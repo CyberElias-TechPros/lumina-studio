@@ -3,6 +3,7 @@ import type { AppEnv } from "../types";
 import { z } from "zod";
 import { parseBody } from "../lib/validate";
 import { rateLimit, hashIdentifier } from "../lib/rate-limit";
+import { idempotentWrite } from "../lib/idempotency";
 import { normalizeEmail } from "../db/client";
 import { verifyTurnstile } from "../lib/turnstile";
 import { sendEmail } from "../lib/email";
@@ -23,7 +24,7 @@ const contactSchema = z.object({
 
 export const contact = new Hono<{ Bindings: AppEnv }>();
 
-contact.post("/", async (c) => {
+contact.post("/", idempotentWrite("contact.submit"), async (c) => {
   const body = await parseBody(c, contactSchema);
   const email = normalizeEmail(body.email);
   const ip = c.req.header("CF-Connecting-IP") ?? c.req.header("x-forwarded-for") ?? "unknown";

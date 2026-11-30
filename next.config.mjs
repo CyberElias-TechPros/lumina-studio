@@ -15,10 +15,17 @@ const privateRobotsHeader = [
  * scripts and inline JSON-LD, so a CSP needs its own allowlist and its own
  * test rather than a guess in a config file.
  */
+// Allow iframe embedding only during non-production sandbox preview sessions
+// (`ALLOW_PREVIEW_EMBED=1`); production always enforces `X-Frame-Options: DENY`.
+const frameGuardHeaders =
+  process.env.NODE_ENV !== "production" && process.env.ALLOW_PREVIEW_EMBED === "1"
+    ? []
+    : [{ key: "X-Frame-Options", value: "DENY" }];
+
 const baselineSecurityHeaders = [
   // Stops the site being framed. The app has no legitimate embedder, so
   // DENY rather than SAMEORIGIN — nothing on cea.ng iframes cea.ng.
-  { key: "X-Frame-Options", value: "DENY" },
+  ...frameGuardHeaders,
   // Stops a browser guessing that a text response is executable.
   { key: "X-Content-Type-Options", value: "nosniff" },
   // HTTPS for two years, subdomains included, preload-eligible. Safe to send

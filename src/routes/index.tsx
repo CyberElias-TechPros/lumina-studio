@@ -28,6 +28,7 @@ import { HeroSkillCore, SkillUniverseExplorer } from "@/components/marketing/ski
 import { HeroMotion } from "@/components/marketing/hero-motion";
 import { HeroField } from "@/components/marketing/hero-field";
 import { LookingFor } from "@/components/marketing/looking-for";
+import { FirstWinMiniLab } from "@/components/marketing/first-win-mini-lab";
 import { courseFamilyTheme } from "@/lib/course-families";
 import { cn } from "@/lib/utils";
 import { faqs } from "@/data/site";
@@ -260,6 +261,8 @@ function Home() {
       </div>
 
       <EzoicUnderTitleAd />
+
+      <FirstWinMiniLab />
 
       {/* ── 02 — THE DISCOVERY ENGINE (Warm Paper) ──────────────────────── */}
       <section className="border-border border-b">

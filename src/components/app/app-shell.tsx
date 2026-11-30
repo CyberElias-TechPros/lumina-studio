@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "@/lib/next-compat/router";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   Bell,
   BookOpen,
@@ -89,7 +89,7 @@ export type AppRole = {
   label: string;
   emoji: string;
   gradient: string;
-  nav: { label: string; icon: ReactNode; to?: string }[];
+  nav: { label: string; icon: ReactNode; to?: string; tier?: "primary" | "more" }[];
 };
 
 export const appRoles: AppRole[] = [
@@ -99,24 +99,85 @@ export const appRoles: AppRole[] = [
     emoji: "🎓",
     gradient: "bg-gradient-learning",
     nav: [
-      { label: "Dashboard", icon: <LayoutDashboard className="size-4" />, to: "/app" },
-      { label: "Learning Hub", icon: <BookOpen className="size-4" />, to: "/app/learn" },
-      { label: "Library", icon: <Library className="size-4" />, to: "/app/library" },
-      { label: "Assignments", icon: <FileText className="size-4" />, to: "/app/assignments" },
-      { label: "Assessments", icon: <ShieldCheck className="size-4" />, to: "/app/assessments" },
-      { label: "Mentorship", icon: <HeartHandshake className="size-4" />, to: "/app/mentorship" },
-      { label: "Grades", icon: <GraduationCap className="size-4" />, to: "/app/grades" },
-      { label: "Portfolio", icon: <BriefcaseBusiness className="size-4" />, to: "/app/portfolio" },
-      { label: "Calendar", icon: <CalendarDays className="size-4" />, to: "/app/calendar" },
-      { label: "Messages", icon: <MessageSquare className="size-4" />, to: "/app/messages" },
-      { label: "Chat", icon: <MessagesSquare className="size-4" />, to: "/app/chat" },
-      { label: "AI Assistant", icon: <Sparkles className="size-4" />, to: "/app/ai" },
-      { label: "Finance", icon: <Building2 className="size-4" />, to: "/app/finance" },
-      { label: "Attendance", icon: <Users className="size-4" />, to: "/app/attendance" },
+      {
+        label: "Dashboard",
+        icon: <LayoutDashboard className="size-4" />,
+        to: "/app",
+        tier: "primary",
+      },
+      {
+        label: "Learning Hub",
+        icon: <BookOpen className="size-4" />,
+        to: "/app/learn",
+        tier: "primary",
+      },
+      {
+        label: "Assignments",
+        icon: <FileText className="size-4" />,
+        to: "/app/assignments",
+        tier: "primary",
+      },
+      {
+        label: "Portfolio",
+        icon: <BriefcaseBusiness className="size-4" />,
+        to: "/app/portfolio",
+        tier: "primary",
+      },
+      {
+        label: "Chat",
+        icon: <MessagesSquare className="size-4" />,
+        to: "/app/chat",
+        tier: "primary",
+      },
+      {
+        label: "Finance",
+        icon: <Building2 className="size-4" />,
+        to: "/app/finance",
+        tier: "primary",
+      },
+      { label: "Library", icon: <Library className="size-4" />, to: "/app/library", tier: "more" },
+      {
+        label: "Assessments",
+        icon: <ShieldCheck className="size-4" />,
+        to: "/app/assessments",
+        tier: "more",
+      },
+      {
+        label: "Mentorship",
+        icon: <HeartHandshake className="size-4" />,
+        to: "/app/mentorship",
+        tier: "more",
+      },
+      {
+        label: "Grades",
+        icon: <GraduationCap className="size-4" />,
+        to: "/app/grades",
+        tier: "more",
+      },
+      {
+        label: "Calendar",
+        icon: <CalendarDays className="size-4" />,
+        to: "/app/calendar",
+        tier: "more",
+      },
+      {
+        label: "Messages",
+        icon: <MessageSquare className="size-4" />,
+        to: "/app/messages",
+        tier: "more",
+      },
+      { label: "AI Assistant", icon: <Sparkles className="size-4" />, to: "/app/ai", tier: "more" },
+      {
+        label: "Attendance",
+        icon: <Users className="size-4" />,
+        to: "/app/attendance",
+        tier: "more",
+      },
       {
         label: "Certificates",
         icon: <HeartHandshake className="size-4" />,
         to: "/app/certificates",
+        tier: "more",
       },
     ],
   },
@@ -1113,6 +1174,41 @@ export function AppShell({
     };
   }, []);
 
+  const prefersReducedMotion = useReducedMotion();
+  const primaryNavItems = role.nav.filter((item) => item.tier !== "more");
+  const moreNavItems = role.nav.filter((item) => item.tier === "more");
+  const isInsideMoreRoute = moreNavItems.some(
+    (item) =>
+      item.to && (location.pathname === item.to || location.pathname.startsWith(`${item.to}/`)),
+  );
+  const [moreNavOpen, setMoreNavOpen] = useState(false);
+  const showMoreNav = moreNavOpen || isInsideMoreRoute;
+
+  const renderNavLink = (item: AppRole["nav"][number], i?: number) => (
+    <Link
+      key={item.label}
+      to={item.to ?? "/app"}
+      data-tour={i === 0 ? "nav-home" : i === 1 ? "nav-secondary" : undefined}
+      data-tour-label={i !== undefined && i < 2 ? item.label : undefined}
+      onClick={() => setSidebarOpen(false)}
+      activeProps={{
+        className:
+          "border-primary-glow/30 bg-primary/12 text-foreground shadow-[0_0_28px_-14px_color-mix(in_oklab,var(--primary-glow)_65%,transparent)] after:scale-y-100",
+      }}
+      activeOptions={{ exact: item.to === "/app" }}
+      className={cn(
+        "relative flex items-center gap-3 rounded-xl border border-transparent px-3 py-2 text-sm font-semibold transition-all duration-200",
+        "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground hover:translate-x-0.5",
+        "after:absolute after:top-1/2 after:left-0 after:h-5 after:w-[3px] after:-translate-y-1/2",
+        "after:rounded-full after:bg-gradient-brand after:scale-y-0 after:transition-transform after:duration-300",
+        "motion-reduce:transition-none motion-reduce:hover:translate-x-0",
+      )}
+    >
+      {item.icon}
+      {item.label}
+    </Link>
+  );
+
   const sidebar = (
     <div className="flex h-full flex-col" data-workspace-label={role.label}>
       <div className="flex items-center gap-2.5 px-5 py-5">
@@ -1125,7 +1221,7 @@ export function AppShell({
         <div>
           <p className="font-display text-sm leading-tight font-extrabold">CEA-OS</p>
           <p className="text-muted-foreground text-[10px] font-semibold tracking-wide uppercase">
-            One platform · Five engines
+            Cyber Elias Academy
           </p>
         </div>
       </div>
@@ -1175,32 +1271,31 @@ export function AppShell({
           {role.label} portal
         </p>
         <nav className="space-y-0.5">
-          {role.nav.map((item, i) => (
-            <Link
-              key={item.label}
-              to={item.to ?? "/app"}
-              data-tour={i === 0 ? "nav-home" : i === 1 ? "nav-secondary" : undefined}
-              data-tour-label={i < 2 ? item.label : undefined}
-              onClick={() => setSidebarOpen(false)}
-              activeProps={{
-                className:
-                  "border-primary-glow/30 bg-primary/12 text-foreground shadow-[0_0_28px_-14px_color-mix(in_oklab,var(--primary-glow)_65%,transparent)] after:scale-y-100",
-              }}
-              activeOptions={{ exact: item.to === "/app" }}
-              className={cn(
-                "relative flex items-center gap-3 rounded-xl border border-transparent px-3 py-2 text-sm font-semibold transition-all duration-200",
-                "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground hover:translate-x-0.5",
-                // Gradient rail: a 3px brand bar that grows in on the active item —
-                // the chapter-index motif, miniature. Pure CSS via activeProps.
-                "after:absolute after:top-1/2 after:left-0 after:h-5 after:w-[3px] after:-translate-y-1/2",
-                "after:rounded-full after:bg-gradient-brand after:scale-y-0 after:transition-transform after:duration-300",
-                "motion-reduce:transition-none motion-reduce:hover:translate-x-0",
+          {primaryNavItems.map((item, i) => renderNavLink(item, i))}
+          {moreNavItems.length > 0 && (
+            <div className="pt-2">
+              <button
+                type="button"
+                aria-expanded={showMoreNav}
+                onClick={() => setMoreNavOpen((prev) => !prev)}
+                className="text-muted-foreground hover:text-foreground hover:bg-foreground/[0.04] flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold tracking-wider uppercase transition-colors"
+              >
+                <span>More tools ({moreNavItems.length})</span>
+                <ChevronDown
+                  className={cn(
+                    "size-3.5 transition-transform duration-200",
+                    showMoreNav && "rotate-180",
+                  )}
+                  aria-hidden="true"
+                />
+              </button>
+              {showMoreNav && (
+                <div className="mt-1 space-y-0.5 border-l border-border/70 pl-2">
+                  {moreNavItems.map((item) => renderNavLink(item))}
+                </div>
               )}
-            >
-              {item.icon}
-              {item.label}
-            </Link>
-          ))}
+            </div>
+          )}
         </nav>
       </ScrollArea>
 
@@ -1359,9 +1454,11 @@ export function AppShell({
           <motion.main
             id="app-main"
             tabIndex={-1}
-            initial={{ opacity: 0, y: 12 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={
+              prefersReducedMotion ? { duration: 0 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
+            }
             className="flex-1 px-4 py-6 sm:px-6 lg:px-8"
           >
             {!isOnline && (

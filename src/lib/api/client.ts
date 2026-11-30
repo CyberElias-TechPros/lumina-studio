@@ -16,6 +16,10 @@ export interface ApiRequestInit extends Omit<RequestInit, "body" | "signal"> {
   query?: QueryParams;
   /** Skip the automatic 401-refresh-and-retry cycle (refresh endpoint only). */
   noRefresh?: boolean;
+  /** Explicit Idempotency-Key header for safe write deduplication. */
+  idempotencyKey?: string;
+  /** Automatically attach a fresh UUID Idempotency-Key for this mutation call. */
+  idempotent?: boolean;
   /** Path of the request — set by the client for mock handlers (internal). */
   path?: string;
 }
@@ -61,7 +65,7 @@ function retryDelayMs(response: Response | undefined, attempt: number): number {
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function apiFetch<T>(path: string, init: ApiRequestInit = {}): Promise<T> {
-  const { body, query, noRefresh, ...requestInit } = init;
+  const { body, query, noRefresh, idempotencyKey, idempotent, ...requestInit } = init;
 
   if (isMockMode) {
     const handler = await getMock(init.method ?? "GET", path);
@@ -75,20 +79,10 @@ export async function apiFetch<T>(path: string, init: ApiRequestInit = {}): Prom
     return (await handler({ ...init, path })) as T;
   }
 
+  // Never silently serve fabricated demo fixtures in live mode: if the API URL
+  // is missing or unreachable, surface an honest service error instead of fake
+  // cohort dates or synthetic assistant replies.
   if (!env.apiUrl) {
-    // Intercept network errors for public endpoints and return mock fallbacks
-    const publicPaths = [
-      "/v1/cohorts",
-      "/v1/cohorts/next",
-      "/v1/assistant/intro",
-      "/v1/assistant/chat",
-    ];
-    if (publicPaths.includes(path)) {
-      const handler = await getMock(init.method ?? "GET", path);
-      if (handler) {
-        return (await handler({ ...init, path })) as T;
-      }
-    }
     throw new ApiError(
       503,
       "API_NOT_CONFIGURED",
@@ -108,6 +102,11 @@ export async function apiFetch<T>(path: string, init: ApiRequestInit = {}): Prom
   let response: Response | undefined;
   const method = (requestInit.method ?? "GET").toUpperCase();
   const retryableMethod = method === "GET" || method === "HEAD" || method === "OPTIONS";
+  const resolvedIdempotencyKey =
+    idempotencyKey ??
+    (idempotent && !retryableMethod && typeof crypto !== "undefined" && "randomUUID" in crypto
+      ? crypto.randomUUID()
+      : undefined);
 
   while (attempt <= MAX_RETRIES) {
     try {
@@ -117,26 +116,13 @@ export async function apiFetch<T>(path: string, init: ApiRequestInit = {}): Prom
         headers: {
           Accept: "application/json",
           ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+          ...(resolvedIdempotencyKey ? { "Idempotency-Key": resolvedIdempotencyKey } : {}),
           ...requestInit.headers,
         },
         body: body !== undefined ? JSON.stringify(body) : undefined,
       });
     } catch (error) {
       if (requestInit.signal?.aborted) throw error;
-
-      // Intercept network errors for public endpoints and return mock fallbacks
-      const publicPaths = [
-        "/v1/cohorts",
-        "/v1/cohorts/next",
-        "/v1/assistant/intro",
-        "/v1/assistant/chat",
-      ];
-      if (publicPaths.includes(path)) {
-        const handler = await getMock(init.method ?? "GET", path);
-        if (handler) {
-          return (await handler({ ...init, path })) as T;
-        }
-      }
 
       if (retryableMethod && attempt < MAX_RETRIES) {
         await sleep(retryDelayMs(undefined, attempt));

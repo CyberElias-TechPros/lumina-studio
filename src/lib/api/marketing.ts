@@ -126,6 +126,14 @@ export interface SubmitContactInput {
 }
 
 /** Public endpoint — writes a lead for the marketing suite. */
-export function submitContact(input: SubmitContactInput): Promise<{ ok: true }> {
-  return apiFetch("/v1/contact", { method: "POST", body: input });
+export function submitContact(
+  input: SubmitContactInput,
+  idempotencyKey?: string,
+): Promise<{ ok: true }> {
+  return apiFetch("/v1/contact", {
+    method: "POST",
+    body: input,
+    idempotent: true,
+    idempotencyKey,
+  });
 }

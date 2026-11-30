@@ -72,34 +72,73 @@ import { account } from "./routes/account";
 import { system } from "./routes/system";
 import { portal } from "./routes/portal";
 import { handleScheduled } from "./jobs/scheduled";
-import { reportError } from "./lib/monitoring";
+import { emitWideEvent, instrumentD1, reportError, type D1Telemetry } from "./lib/monitoring";
 import { ApiError } from "./lib/errors";
 import { RealtimeRoom } from "./durable/realtime-room";
 
 export { RealtimeRoom };
 
-const app = new Hono<{ Bindings: AppEnv }>();
+const app = new Hono<{
+  Bindings: AppEnv;
+  Variables: { d1Stats?: D1Telemetry; errorCode?: string };
+}>();
 
-// Baseline browser hardening belongs at the API boundary, not only at the
-// frontend. The CSP is intentionally not set here because this Worker serves
-// JSON and consumers may have their own document policy.
+// Baseline browser hardening + canonical wide-event observability at the API boundary.
 app.use("*", async (c, next) => {
+  const startedAt = performance.now();
   const requestId = c.req.header("x-request-id")?.slice(0, 128) || crypto.randomUUID();
   c.header("x-request-id", requestId);
   c.header("X-Content-Type-Options", "nosniff");
   c.header("Referrer-Policy", "no-referrer");
   c.header("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
-  await next();
+
+  let d1Stats: D1Telemetry = { queries: 0, durationMs: 0 };
+  if (c.env?.DB) {
+    const instrumented = instrumentD1(c.env.DB);
+    d1Stats = instrumented.stats;
+    c.env = { ...c.env, DB: instrumented.db };
+    c.set("d1Stats", d1Stats);
+  }
+
+  try {
+    await next();
+  } finally {
+    const durationMs = Math.round((performance.now() - startedAt) * 100) / 100;
+    const authUser = c.get("authUser" as never) as { id?: string; roleKey?: string } | undefined;
+    c.header(
+      "Server-Timing",
+      `total;dur=${durationMs}, d1;dur=${Math.round(d1Stats.durationMs * 100) / 100};desc="${d1Stats.queries}q"`,
+    );
+    emitWideEvent(
+      {
+        event: "api.request",
+        ts: new Date().toISOString(),
+        env: c.env?.APP_ENV || "production",
+        requestId,
+        method: c.req.method,
+        path: new URL(c.req.url).pathname,
+        status: c.res?.status ?? 500,
+        durationMs,
+        d1Queries: d1Stats.queries,
+        d1Ms: Math.round(d1Stats.durationMs * 100) / 100,
+        ...(authUser?.id ? { userId: authUser.id } : {}),
+        ...(authUser?.roleKey ? { roleKey: authUser.roleKey } : {}),
+        ...(c.get("errorCode") ? { errorCode: c.get("errorCode") } : {}),
+        ...(c.res?.headers.get("X-Idempotent-Replay") === "true" ? { idempotentReplay: true } : {}),
+      },
+      c.env?.APP_ENV,
+    );
+  }
 });
 
 app.use(
   "*",
   cors({
     origin: (origin, c) => corsOrigin(origin, c.env),
-    allowHeaders: ["Content-Type", "Authorization"],
+    allowHeaders: ["Content-Type", "Authorization", "Idempotency-Key", "X-Request-Id"],
     allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     credentials: true,
-    exposeHeaders: ["Retry-After"],
+    exposeHeaders: ["Retry-After", "X-Request-Id", "X-Idempotent-Replay", "Server-Timing"],
     maxAge: 86_400,
   }),
 );
@@ -192,6 +231,7 @@ app.route("/v1", v1);
 
 app.notFound((c) => c.json({ error: { code: "NOT_FOUND", message: "Not found." } }, 404));
 app.onError((err, c) => {
+  c.set("errorCode", err instanceof ApiError ? err.code : err.name || "INTERNAL_ERROR");
   // Report unexpected failures (not client errors) when SENTRY_DSN is set.
   const expected = err instanceof ApiError && err.status < 500;
   if (!expected && err.name !== "RateLimitExceeded" && err.name !== "ZodError") {
