@@ -9,6 +9,7 @@ import { base64UrlDecode, base64UrlEncode, isoNow, randomToken } from "../lib/cr
 import { normalizeEmail } from "../db/client";
 import { paginate, parsePagination } from "../lib/pagination";
 import { hashIdentifier, rateLimit } from "../lib/rate-limit";
+import { idempotentWrite } from "../lib/idempotency";
 
 export const PIPELINE_STAGES = [
   { key: "submitted", label: "Application received" },
@@ -21,22 +22,90 @@ export const PIPELINE_STAGES = [
 
 const STATUS_ORDER = PIPELINE_STAGES.map((s) => s.key);
 
-/** Flyer short-course slugs (src/data/academy/catalog.ts). Not all are rows in `programs`. */
-const SHORT_COURSE_SLUGS = new Set([
-  "microsoft-office",
-  "computer-basics-typing",
-  "graphic-design",
-  "web-design",
-  "digital-marketing",
-  "social-media-management",
-  "data-entry",
-  "computer-repairs",
-  "web-development",
-  "cybersecurity",
-  "business-freelancing",
-  "content-creation",
-  "online-teaching",
-]);
+/** Flyer short-course catalog entries (src/data/academy/catalog.ts). */
+const SHORT_COURSE_META: Record<
+  string,
+  { title: string; category: string; duration: string; price: number }
+> = {
+  "microsoft-office": {
+    title: "Microsoft Office",
+    category: "Office & Data",
+    duration: "3 weeks",
+    price: 30_000,
+  },
+  "computer-basics-typing": {
+    title: "Typing & Computer Basics",
+    category: "Office & Data",
+    duration: "2 weeks",
+    price: 20_000,
+  },
+  "graphic-design": {
+    title: "Graphic Design",
+    category: "Design & Creative",
+    duration: "4 weeks",
+    price: 40_000,
+  },
+  "web-design": {
+    title: "Web Design",
+    category: "Web & Tech",
+    duration: "4 weeks",
+    price: 50_000,
+  },
+  "digital-marketing": {
+    title: "Digital Marketing",
+    category: "Business & Growth",
+    duration: "4 weeks",
+    price: 40_000,
+  },
+  "social-media-management": {
+    title: "Social Media Management",
+    category: "Business & Growth",
+    duration: "3 weeks",
+    price: 30_000,
+  },
+  "data-entry": {
+    title: "Data Entry",
+    category: "Office & Data",
+    duration: "2 weeks",
+    price: 20_000,
+  },
+  "computer-repairs": {
+    title: "Computer Repairs & Maintenance",
+    category: "Hardware & IT",
+    duration: "4 weeks",
+    price: 50_000,
+  },
+  "web-development": {
+    title: "Web Development",
+    category: "Web & Tech",
+    duration: "6 weeks",
+    price: 60_000,
+  },
+  cybersecurity: {
+    title: "Cybersecurity Foundations",
+    category: "Security",
+    duration: "4 weeks",
+    price: 50_000,
+  },
+  "business-freelancing": {
+    title: "Business & Freelancing",
+    category: "Business & Growth",
+    duration: "2 weeks",
+    price: 25_000,
+  },
+  "content-creation": {
+    title: "Content Creation",
+    category: "Design & Creative",
+    duration: "3 weeks",
+    price: 35_000,
+  },
+  "online-teaching": {
+    title: "Online Teaching",
+    category: "Education",
+    duration: "2 weeks",
+    price: 25_000,
+  },
+};
 
 const createApplicationSchema = z.object({
   fullName: z.string().trim().min(2, "Full name must be at least 2 characters.").max(120),
@@ -64,7 +133,7 @@ applications.use("*", async (c, next) => {
   await next();
 });
 
-applications.post("/", async (c) => {
+applications.post("/", idempotentWrite("applications.create"), async (c) => {
   const input = await parseBody(c, createApplicationSchema);
   const ip = c.req.header("CF-Connecting-IP") ?? c.req.header("x-forwarded-for") ?? "unknown";
   await rateLimit(c.env.RATE_LIMIT, "applications", await hashIdentifier(ip), {
@@ -77,10 +146,31 @@ applications.post("/", async (c) => {
   const program = await c.env.DB.prepare(`SELECT title FROM programs WHERE slug = ?`)
     .bind(input.programSlug)
     .first<{ title: string }>();
-  if (!program && !SHORT_COURSE_SLUGS.has(input.programSlug)) {
+  const shortCourse = SHORT_COURSE_META[input.programSlug];
+  if (!program && !shortCourse) {
     throw new ApiError(400, "PROGRAM_NOT_FOUND", "That program does not exist.", {
       programSlug: ["Choose a program from the list."],
     });
+  }
+  if (!program && shortCourse) {
+    // Satisfy `applications.program_slug REFERENCES programs(slug)` so flyer short-course
+    // applications never crash with an unhandled SQLite foreign-key error.
+    await c.env.DB.batch([
+      c.env.DB.prepare(
+        `INSERT OR IGNORE INTO engines (key, name, tagline, description)
+         VALUES ('learning', 'Learning Engine', 'Practical digital skills', 'Short practical courses and cohorts.')`,
+      ),
+      c.env.DB.prepare(
+        `INSERT OR IGNORE INTO programs (slug, title, category, engine_key, level, duration, mode, price)
+         VALUES (?, ?, ?, 'learning', 'Beginner', ?, 'On-campus · Port Harcourt', ?)`,
+      ).bind(
+        input.programSlug,
+        shortCourse.title,
+        shortCourse.category,
+        shortCourse.duration,
+        shortCourse.price,
+      ),
+    ]);
   }
 
   const id = crypto.randomUUID();

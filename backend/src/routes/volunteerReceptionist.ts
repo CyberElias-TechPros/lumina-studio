@@ -1,7 +1,6 @@
 import { Hono } from "hono";
 import type { AppEnv } from "../types";
-import { base64UrlDecode, base64UrlEncode } from "../lib/crypto";
-import { paginate, parsePagination } from "../lib/pagination";
+import { registerSortedLists } from "../lib/pagination";
 import { requireAuth, requireAnyRole } from "../lib/auth";
 import { z } from "zod";
 import { parseBody } from "../lib/validate";
@@ -79,38 +78,16 @@ const REC_COLS: Record<string, { table: string; columns: string }> = {
   },
 };
 
-function registerLists(router: Hono<{ Bindings: AppEnv }>, collections: typeof VOL_COLS) {
-  for (const [key, { table, columns }] of Object.entries(collections)) {
-    router.get(`/${key}`, async (c) => {
-      const { cursor, limit } = parsePagination(c);
-      const userScoped = key === "signups" || key === "hours";
-      const ownershipWhere = userScoped ? " WHERE (user_id = ? OR user_id IS NULL)" : "";
-      const cursorWhere = cursor ? `${userScoped ? " AND" : " WHERE"} id > ?` : "";
-      const total = await c.env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table}${ownershipWhere}`)
-        .bind(...(userScoped ? [c.get("authUser").id] : []))
-        .first<{
-          n: number;
-        }>();
-      const rows = await c.env.DB.prepare(
-        `SELECT ${columns} FROM ${table}${ownershipWhere}${cursorWhere}
-         ORDER BY sort_order ASC, id ASC LIMIT ?`,
-      )
-        .bind(
-          ...(userScoped ? [c.get("authUser").id] : []),
-          ...(cursor ? [base64UrlDecode(cursor) ?? ""] : []),
-          limit,
-        )
-        .all();
-      return c.json(
-        paginate(rows.results, total?.n ?? 0, (last) => base64UrlEncode(String(last.id))),
-      );
-    });
-  }
-}
-
 export const volunteerDashboard = new Hono<{ Bindings: AppEnv }>();
 volunteerDashboard.use("*", requireAuth, requireAnyRole(["volunteer", "admin"]));
-registerLists(volunteerDashboard, VOL_COLS);
+registerSortedLists(volunteerDashboard, VOL_COLS, {
+  where(c, key) {
+    if (key === "signups" || key === "hours") {
+      return { sql: "user_id = ? OR user_id IS NULL", params: [c.get("authUser").id] };
+    }
+    return undefined;
+  },
+});
 
 const signupSchema = z.object({
   opportunityId: z.string().trim().min(1).max(100),
@@ -205,7 +182,7 @@ const visitorSchema = z.object({
 
 export const receptionistDashboard = new Hono<{ Bindings: AppEnv }>();
 receptionistDashboard.use("*", requireAuth, requireAnyRole(["receptionist", "admin"]));
-registerLists(receptionistDashboard, REC_COLS);
+registerSortedLists(receptionistDashboard, REC_COLS);
 
 /** Receptionist/admin: add a visitor to the active on-site register. */
 receptionistDashboard.post("/check-in", requireAnyRole(["receptionist", "admin"]), async (c) => {

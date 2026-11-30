@@ -1,48 +1,42 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
  * The page-level motion controller.
  *
- * One component runs everything scroll- and pointer-driven, so the site has one
- * animation clock and one set of teardown rules instead of a dozen components
- * each adding their own listeners.
- *
- * ## What it does
- *
- * - **Scroll reveal** — elements marked `data-reveal` fade and rise once, on
- *   entry, then stop being observed. Reveals never replay on scroll-up; a page
- *   that re-animates when you look back at it feels broken rather than alive.
- * - **Magnetic affordances** — `data-magnetic` elements pull toward a fine
- *   pointer within 90px and spring back on leave. Only on fine pointers, because
- *   on touch there is no hover and the effect is invisible dead weight.
- * - **Word reveal** — `data-split` headings are split into masked words and
- *   raised in sequence. Splitting in JS rather than shipping the spans means the
- *   markup stays accessible text (screen readers, search engines and
- *   copy-paste all see the original sentence).
- * - **Scroll progress** — writes a single CSS variable, no layout read per frame.
- *
- * ## What it refuses to do
- *
- * - Runs at all under `prefers-reduced-motion: reduce`. The check is live: if the
- *   visitor changes the setting mid-session, everything reverts.
- * - Hide content before confirming it can animate. `data-motion="ready"` is only
- *   set after the observers are attached, so a script error leaves the page
- *   fully visible.
- * - Animate anything but `transform` and `opacity`, so the compositor does the
- *   work and the main thread stays free for input.
+ * Architectural guarantees:
+ * - **SPA-safe scroll reveal** — subscribes to `usePathname()` so client-side
+ *   `<Link>` navigations always observe newly mounted `[data-reveal]` elements
+ *   instead of leaving them hidden behind `html[data-motion="ready"]`.
+ * - **Accessible headings** — `[data-split]` marks headings as ready without
+ *   destroying text nodes or injecting `<span aria-hidden="true">`, preserving
+ *   screen readers, braille, find-in-page, browser translation, and React DOM
+ *   reconciliation.
+ * - **Zero-thrash magnetic affordances** — pointer listeners attach directly to
+ *   `[data-magnetic]` nodes (never globally on `window`) and cache geometry on
+ *   `pointerenter` instead of calling `getBoundingClientRect()` on every pixel.
+ * - **Off-main-thread scroll progress** — delegates to CSS `animation-timeline:
+ *   scroll()` where supported, falling back to `requestAnimationFrame` otherwise.
  */
 export function MotionController() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const root = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(pointer: fine)");
 
     let revealObserver: IntersectionObserver | null = null;
+    let rafHandle = 0;
     let cleanups: Array<() => void> = [];
 
     const teardown = () => {
+      if (rafHandle) {
+        window.cancelAnimationFrame(rafHandle);
+        rafHandle = 0;
+      }
       revealObserver?.disconnect();
       revealObserver = null;
       for (const fn of cleanups) fn();
@@ -52,33 +46,9 @@ export function MotionController() {
     };
 
     const setupSplit = () => {
-      // Words only: splitting into characters looks impressive once and then
-      // makes the heading unreadable to anyone using a screen reader mid-text.
+      // Keep native heading text nodes intact for screen readers, translation,
+      // find-in-page, and React reconciliation.
       for (const heading of document.querySelectorAll<HTMLElement>("[data-split]")) {
-        if (heading.dataset.splitDone === "true") continue;
-        const text = heading.textContent ?? "";
-        if (!text.trim()) continue;
-
-        heading.setAttribute("aria-label", text);
-        heading.textContent = "";
-        const words = text.split(/(\s+)/);
-        let index = 0;
-        for (const word of words) {
-          if (!word.trim()) {
-            heading.appendChild(document.createTextNode(word));
-            continue;
-          }
-          const outer = document.createElement("span");
-          outer.className = "cea-split";
-          outer.setAttribute("aria-hidden", "true");
-          const inner = document.createElement("span");
-          inner.textContent = word;
-          inner.style.setProperty("--word-delay", `${Math.min(index * 55, 620)}ms`);
-          outer.appendChild(inner);
-          heading.appendChild(outer);
-          index += 1;
-        }
-        heading.dataset.splitDone = "true";
         heading.dataset.in = "true";
       }
     };
@@ -96,16 +66,13 @@ export function MotionController() {
             revealObserver?.unobserve(el);
           }
         },
-        // Start slightly before the element enters, so the motion has finished
-        // by the time it is comfortably in view rather than finishing off-screen.
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.01 },
+        { rootMargin: "0px 0px -6% 0px", threshold: 0.01 },
       );
 
       for (const target of targets) {
-        // Anything already in the first viewport reveals immediately rather than
-        // waiting for a scroll that may never come.
+        if (target.dataset.revealed === "true") continue;
         const rect = target.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.92) {
+        if (rect.top < window.innerHeight * 0.94) {
           target.dataset.revealed = "true";
         } else {
           revealObserver.observe(target);
@@ -119,39 +86,40 @@ export function MotionController() {
       if (nodes.length === 0) return;
 
       for (const node of nodes) {
+        let cachedRect: DOMRect | null = null;
+
+        const onEnter = () => {
+          cachedRect = node.getBoundingClientRect();
+        };
+
         const onMove = (event: PointerEvent) => {
-          const rect = node.getBoundingClientRect();
+          const rect = cachedRect ?? (cachedRect = node.getBoundingClientRect());
           const cx = rect.left + rect.width / 2;
           const cy = rect.top + rect.height / 2;
           const dx = event.clientX - cx;
           const dy = event.clientY - cy;
+          const radius = Math.max(rect.width, rect.height) / 2 + 48;
           const distance = Math.hypot(dx, dy);
-          const radius = Math.max(rect.width, rect.height) / 2 + 70;
-
-          if (distance > radius) {
-            node.removeAttribute("data-magnetic-active");
-            node.style.setProperty("--mx", "0px");
-            node.style.setProperty("--my", "0px");
-            return;
-          }
-          // Damped pull: full strength at the centre, zero at the edge, capped
-          // so a wide button never travels far enough to break its own hit area.
-          const strength = (1 - distance / radius) * 0.28;
+          if (distance > radius) return;
+          const strength = (1 - distance / radius) * 0.22;
           node.setAttribute("data-magnetic-active", "true");
           node.style.setProperty("--mx", `${(dx * strength).toFixed(1)}px`);
           node.style.setProperty("--my", `${(dy * strength).toFixed(1)}px`);
         };
 
         const onLeave = () => {
+          cachedRect = null;
           node.removeAttribute("data-magnetic-active");
           node.style.setProperty("--mx", "0px");
           node.style.setProperty("--my", "0px");
         };
 
-        window.addEventListener("pointermove", onMove, { passive: true });
-        node.addEventListener("pointerleave", onLeave);
+        node.addEventListener("pointerenter", onEnter, { passive: true });
+        node.addEventListener("pointermove", onMove, { passive: true });
+        node.addEventListener("pointerleave", onLeave, { passive: true });
         cleanups.push(() => {
-          window.removeEventListener("pointermove", onMove);
+          node.removeEventListener("pointerenter", onEnter);
+          node.removeEventListener("pointermove", onMove);
           node.removeEventListener("pointerleave", onLeave);
           node.style.removeProperty("--mx");
           node.style.removeProperty("--my");
@@ -160,6 +128,9 @@ export function MotionController() {
     };
 
     const setupProgress = () => {
+      if (typeof CSS !== "undefined" && CSS.supports("animation-timeline", "scroll()")) {
+        return;
+      }
       let ticking = false;
       const update = () => {
         ticking = false;
@@ -197,6 +168,16 @@ export function MotionController() {
     };
 
     setup();
+    // Re-check after paint on client route transitions in case Suspense/streaming
+    // mounts `[data-reveal]` children one frame after pathname updates.
+    rafHandle = window.requestAnimationFrame(() => {
+      rafHandle = 0;
+      if (!reduced.matches) {
+        setupSplit();
+        setupReveal();
+      }
+    });
+
     reduced.addEventListener("change", setup);
     finePointer.addEventListener("change", setup);
 
@@ -205,7 +186,7 @@ export function MotionController() {
       finePointer.removeEventListener("change", setup);
       teardown();
     };
-  }, []);
+  }, [pathname]);
 
   return <div className="cea-progress" aria-hidden="true" />;
 }

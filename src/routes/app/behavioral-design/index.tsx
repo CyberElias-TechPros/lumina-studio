@@ -110,11 +110,11 @@ function BehavioralDesignHub() {
     <AppShell
       roleKey="behavioral-design"
       title="Behavioral design hub"
-      subtitle="7 live experiments · avg lift +7.4% · ethics review passed"
+      subtitle="Calm study rhythms, timely class reminders, and learner-respecting nudges"
       actions={
         <>
-          <Badge className="bg-success/10 text-success border-0 font-semibold">
-            3 wins this quarter
+          <Badge className="bg-learning/10 text-learning border-0 font-semibold">
+            No dark patterns
           </Badge>
           <Button asChild variant="outline" size="sm" className="font-semibold">
             <Link to="/portal/behavioral-designer">
@@ -124,6 +124,15 @@ function BehavioralDesignHub() {
         </>
       }
     >
+      <div className="border-border bg-muted/40 mb-5 rounded-xl border px-4 py-3.5 text-sm leading-relaxed">
+        <p className="font-semibold text-foreground">Learner Respect Charter</p>
+        <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
+          Cyber Elias Academy never uses loss-framed streak penalties, artificial scarcity timers,
+          or peer-shaming leaderboards. Reminders exist solely to help busy learners in Port
+          Harcourt prepare for upcoming classroom sessions and finish practical deliverables.
+        </p>
+      </div>
+
       <QueryState<BdKpi[]>
         query={overviewQuery}
         error={{ title: "Overview unavailable" }}

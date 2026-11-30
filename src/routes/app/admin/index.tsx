@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   ArrowRight,
   BriefcaseBusiness,
+  ClipboardList,
   Gauge,
   KeyRound,
   ScrollText,
@@ -13,7 +14,7 @@ import {
   ShieldAlert,
   Users,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { OwnerWorklist } from "@/components/enrollment/owner-worklist";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AppShell } from "@/components/app/app-shell";
@@ -105,10 +106,14 @@ function AdminHub() {
     <AppShell
       roleKey="admin"
       title="Admin hub"
-      subtitle="cea-os core · all services nominal · zero security alerts"
+      subtitle="Solo-founder command center · daily admissions, tuition, orders & system controls"
       actions={
         <>
-          <Badge className="bg-success/10 text-success border-0 font-semibold">All healthy</Badge>
+          <Button asChild size="sm" className="font-semibold">
+            <Link to="/app/admin/operations">
+              <ClipboardList className="size-4" /> Operations &amp; readiness
+            </Link>
+          </Button>
           <Button asChild variant="outline" size="sm" className="font-semibold">
             <Link to="/portal/admin">
               <ArrowLeft className="size-4" /> Admin portal
@@ -117,6 +122,12 @@ function AdminHub() {
         </>
       }
     >
+      {/* Solo-Founder Daily Command Center — immediate triage without burying
+          real applicants, tuition follow-ups, or gadget orders behind sub-routes. */}
+      <div className="mb-6">
+        <OwnerWorklist />
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <QueryState<AdmKpi[]>
           query={overviewQuery}

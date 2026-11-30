@@ -80,6 +80,7 @@ import chatRoomMembersSql from "../migrations/0078_chat_room_members.sql?raw";
 import participantMessagesSql from "../migrations/0079_participant_messages.sql?raw";
 import liveOwnershipSql from "../migrations/0080_live_ownership.sql?raw";
 import gadgetOrdersSql from "../migrations/0081_gadget_orders.sql?raw";
+import idempotencyKeysSql from "../migrations/0082_idempotency_keys.sql?raw";
 import { seedContentSql } from "../seeds/content";
 import { seedLmsSql } from "../seeds/lms";
 import { seedDomainSql } from "../seeds/domain";
@@ -211,6 +212,7 @@ export async function setupDb(): Promise<void> {
     participantMessagesSql,
     liveOwnershipSql,
     gadgetOrdersSql,
+    idempotencyKeysSql,
   ]) {
     const statements = sql
       .split("\n")

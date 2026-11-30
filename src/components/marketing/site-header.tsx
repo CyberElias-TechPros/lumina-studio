@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@/lib/next-compat/router";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import {
@@ -114,23 +114,26 @@ export function ThemeToggle() {
   );
 }
 
-/** Thin gradient progress hairline pinned to the capsule's bottom edge. */
+/** Thin gradient progress hairline pinned to the capsule's bottom edge — updates
+ * transform directly via a DOM ref so scrolling never triggers React re-renders. */
 function ScrollProgress() {
-  const [scale, setScale] = useState(0);
+  const barRef = useRef<HTMLSpanElement | null>(null);
   useEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
+      if (!barRef.current) return;
       const doc = document.documentElement;
       const max = doc.scrollHeight - doc.clientHeight;
-      setScale(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+      const scale = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      barRef.current.style.transform = `scaleX(${scale.toFixed(4)})`;
     };
     const onScroll = () => {
       if (raf === 0) raf = window.requestAnimationFrame(update);
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
@@ -139,9 +142,10 @@ function ScrollProgress() {
   }, []);
   return (
     <span
+      ref={barRef}
       aria-hidden="true"
       className="cea-header-progress pointer-events-none absolute inset-x-4 bottom-0 h-px"
-      style={{ transform: `scaleX(${scale})` }}
+      style={{ transform: "scaleX(0)" }}
     />
   );
 }

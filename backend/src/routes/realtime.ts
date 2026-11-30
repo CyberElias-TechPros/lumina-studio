@@ -199,6 +199,28 @@ realtime.post("/chat/rooms/:id/messages", async (c) => {
     body,
     createdAt: now,
   };
+
+  // Server-driven Durable Object fan-out: ensures connected peers receive the
+  // message even if the sender's mobile network drops before echoing over WS.
+  const broadcastTask = (async () => {
+    try {
+      const doId = c.env.REALTIME_ROOMS.idFromName(`chat:${roomId}`);
+      const stub = c.env.REALTIME_ROOMS.get(doId);
+      await stub.fetch("https://realtime.internal/broadcast", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messageId: id, roomId, authorUserId: user.id }),
+      });
+    } catch {
+      /* client WS echo remains a fallback if DO call fails */
+    }
+  })();
+  try {
+    c.executionCtx.waitUntil(broadcastTask);
+  } catch {
+    await broadcastTask;
+  }
+
   return c.json(message, 201);
 });
 
@@ -323,5 +345,26 @@ realtime.delete("/admin/rooms/:id/members/:userId", requireAdmin, async (c) => {
     ).bind(crypto.randomUUID(), now, actor, room, user, op),
   ]);
   if (!results[0]?.meta.changes) throw ApiError.notFound("Active membership not found.");
+
+  // Proactively evict any idle open WebSockets for the revoked participant.
+  const evictTask = (async () => {
+    try {
+      const doId = c.env.REALTIME_ROOMS.idFromName(`chat:${room}`);
+      const stub = c.env.REALTIME_ROOMS.get(doId);
+      await stub.fetch("https://realtime.internal/evict-member", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ roomId: room, userId: user }),
+      });
+    } catch {
+      /* next frame check remains fail-closed if eviction RPC fails */
+    }
+  })();
+  try {
+    c.executionCtx.waitUntil(evictTask);
+  } catch {
+    await evictTask;
+  }
+
   return c.json({ ok: true });
 });

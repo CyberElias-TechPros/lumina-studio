@@ -169,50 +169,51 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* THE DIGITAL FRONTIER — Obsidian (#101214) × Warm Paper (#F4F1E9) × Electric Lime (#D6FE52) × Digital Iris (#7774FF) × Signal Orange (#F17C52) */
+/* THE DIGITAL FRONTIER — perceptually uniform oklch() palette
+   Obsidian × Warm Paper × Electric Lime × Digital Iris × Signal Orange */
 .marketing-shell {
-  --background: #f4f1e9;
-  --foreground: #101214;
-  --card: #faf8f3;
-  --card-foreground: #101214;
-  --popover: #faf8f3;
-  --popover-foreground: #101214;
-  --muted: #ebe6da;
-  --muted-foreground: #464c54;
-  --border: #ddd6c6;
-  --input: #ddd6c6;
-  --primary: #101214;
-  --primary-foreground: #f4f1e9;
-  --primary-glow: #7774ff;
-  --accent: #e5e1d4;
-  --accent-foreground: #101214;
-  --ring: #7774ff;
+  --background: oklch(0.958 0.012 91);
+  --foreground: oklch(0.181 0.006 248);
+  --card: oklch(0.981 0.008 91);
+  --card-foreground: oklch(0.181 0.006 248);
+  --popover: oklch(0.981 0.008 91);
+  --popover-foreground: oklch(0.181 0.006 248);
+  --muted: oklch(0.925 0.016 90);
+  --muted-foreground: oklch(0.415 0.016 252);
+  --border: oklch(0.876 0.02 88);
+  --input: oklch(0.876 0.02 88);
+  --primary: oklch(0.181 0.006 248);
+  --primary-foreground: oklch(0.958 0.012 91);
+  --primary-glow: oklch(0.625 0.194 277);
+  --accent: oklch(0.908 0.018 92);
+  --accent-foreground: oklch(0.181 0.006 248);
+  --ring: oklch(0.625 0.194 277);
 
-  --frontier-obsidian: #101214;
-  --frontier-graphite: #242a31;
-  --frontier-paper: #f4f1e9;
-  --frontier-lime: #d6fe52;
-  --frontier-iris: #7774ff;
-  --frontier-orange: #f17c52;
+  --frontier-obsidian: oklch(0.181 0.006 248);
+  --frontier-graphite: oklch(0.283 0.016 248);
+  --frontier-paper: oklch(0.958 0.012 91);
+  --frontier-lime: oklch(0.938 0.198 118);
+  --frontier-iris: oklch(0.625 0.194 277);
+  --frontier-orange: oklch(0.716 0.168 41);
 }
 
 .dark .marketing-shell {
-  --background: #101214;
-  --foreground: #f4f1e9;
-  --card: #181c20;
-  --card-foreground: #f4f1e9;
-  --popover: #181c20;
-  --popover-foreground: #f4f1e9;
-  --muted: #242a31;
-  --muted-foreground: #b4bac4;
-  --border: #2c333c;
-  --input: #2c333c;
-  --primary: #d6fe52;
-  --primary-foreground: #101214;
-  --primary-glow: #7774ff;
-  --accent: #242a31;
-  --accent-foreground: #f4f1e9;
-  --ring: #d6fe52;
+  --background: oklch(0.181 0.006 248);
+  --foreground: oklch(0.958 0.012 91);
+  --card: oklch(0.224 0.009 248);
+  --card-foreground: oklch(0.958 0.012 91);
+  --popover: oklch(0.224 0.009 248);
+  --popover-foreground: oklch(0.958 0.012 91);
+  --muted: oklch(0.283 0.016 248);
+  --muted-foreground: oklch(0.788 0.014 256);
+  --border: oklch(0.322 0.018 250);
+  --input: oklch(0.322 0.018 250);
+  --primary: oklch(0.938 0.198 118);
+  --primary-foreground: oklch(0.181 0.006 248);
+  --primary-glow: oklch(0.625 0.194 277);
+  --accent: oklch(0.283 0.016 248);
+  --accent-foreground: oklch(0.958 0.012 91);
+  --ring: oklch(0.938 0.198 118);
 }
 
 :root {
@@ -1897,8 +1898,16 @@ html.cursor-off * {
 
 .cea-blueprint-grid {
   background-image:
-    linear-gradient(to right, color-mix(in oklch, var(--foreground) 5.5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 5.5%, transparent) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--foreground) 5.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--foreground) 5.5%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 28px 28px;
 }
 
@@ -1930,12 +1939,22 @@ html.cursor-off * {
 }
 
 .cea-receipt::before {
-  background-image: radial-gradient(circle at 8px 0, var(--background) 6px, var(--border) 6.5px, var(--card) 7px);
+  background-image: radial-gradient(
+    circle at 8px 0,
+    var(--background) 6px,
+    var(--border) 6.5px,
+    var(--card) 7px
+  );
   border-top: 1px solid var(--border);
 }
 
 .cea-receipt::after {
-  background-image: radial-gradient(circle at 8px 10px, var(--background) 6px, var(--border) 6.5px, var(--card) 7px);
+  background-image: radial-gradient(
+    circle at 8px 10px,
+    var(--background) 6px,
+    var(--border) 6.5px,
+    var(--card) 7px
+  );
   border-bottom: 1px solid var(--border);
 }
 
@@ -1959,7 +1978,9 @@ html.cursor-off * {
   margin-block: 1rem;
 }
 
-.ezoic-slot-wrapper[data-ezoic-format="in-content"]:not([data-ezoic-state="unfilled"]):has(> div:not(:empty)) {
+.ezoic-slot-wrapper[data-ezoic-format="in-content"]:not([data-ezoic-state="unfilled"]):has(
+    > div:not(:empty)
+  ) {
   min-height: 250px;
   margin-block: 1.5rem;
 }
@@ -2005,12 +2026,12 @@ html.cursor-off * {
    -------------------------------------------------------------------------- */
 
 :root {
-  /* The hero accent, read by the canvas field so it cannot drift from theme. */
-  --cea-lime: #d6fe52;
-  --cea-ink: #101214;
-  --cea-paper: #f4f1e9;
-  --reveal-distance: 22px;
-  --reveal-duration: 780ms;
+  /* Perceptually uniform oklch() motion & accent tokens. */
+  --cea-lime: oklch(0.938 0.198 118);
+  --cea-ink: oklch(0.181 0.006 248);
+  --cea-paper: oklch(0.958 0.012 91);
+  --reveal-distance: 14px;
+  --reveal-duration: 360ms;
 }
 
 /* ---------- Scroll reveal ---------- */
@@ -2104,8 +2125,10 @@ html[data-hero="in"] .cea-split > span,
   overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-.cea-marquee:hover .cea-marquee,
-.cea-marquee:focus-within .cea-marquee {
+.cea-marquee:hover,
+.cea-marquee:focus-within,
+.cea-marquee-mask:hover .cea-marquee,
+.cea-marquee-mask:focus-within .cea-marquee {
   animation-play-state: paused;
 }
 
@@ -2140,6 +2163,15 @@ html[data-hero="in"] .cea-split > span,
 }
 
 /* ---------- Scroll progress hairline ---------- */
+@keyframes cea-scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .cea-progress {
   position: fixed;
   inset-inline: 0;
@@ -2152,8 +2184,18 @@ html[data-hero="in"] .cea-split > span,
   pointer-events: none;
 }
 
+@supports (animation-timeline: scroll()) {
+  .cea-progress {
+    animation: cea-scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
 /* ---------- Reduced motion: nothing above runs ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .cea-progress {
+    animation: none !important;
+  }
   html[data-motion="ready"] [data-reveal],
   html[data-motion="ready"] [data-reveal]:not([data-revealed]) {
     opacity: 1 !important;

@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import type { AppEnv } from "../types";
 import { base64UrlDecode, base64UrlEncode } from "../lib/crypto";
-import { paginate, parsePagination } from "../lib/pagination";
+import { paginate, parsePagination, querySortedTable } from "../lib/pagination";
 import { requireAuth, requireAnyRole } from "../lib/auth";
 import { parseBody } from "../lib/validate";
 import { ApiError } from "../lib/errors";
@@ -141,7 +141,10 @@ function registerLists(router: Hono<{ Bindings: AppEnv }>, collections: typeof S
           "This information is unavailable until learner-specific records are connected.",
         );
       }
-      const scopedProjects = isProjectCollection && !isAdmin;
+      if (!isProjectCollection) {
+        return c.json(await querySortedTable(c.env.DB, { table, columns }, { cursor, limit }));
+      }
+      const scopedProjects = !isAdmin;
       const ownershipWhere = scopedProjects ? " WHERE user_id = ?" : "";
       const cursorWhere = cursor ? `${scopedProjects ? " AND" : " WHERE"} id > ?` : "";
       const count = await c.env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table}${ownershipWhere}`)
@@ -149,23 +152,25 @@ function registerLists(router: Hono<{ Bindings: AppEnv }>, collections: typeof S
         .first<{ n: number }>();
       const rows = await c.env.DB.prepare(
         `SELECT ${columns} FROM ${table}${ownershipWhere}${cursorWhere}
-         ORDER BY ${isProjectCollection ? "id" : "sort_order ASC, id"} ASC LIMIT ?`,
+         ORDER BY id ASC LIMIT ?`,
       )
         .bind(
           ...(scopedProjects ? [userId] : []),
           ...(cursor ? [base64UrlDecode(cursor) ?? ""] : []),
-          limit,
+          limit + 1,
         )
-        .all();
-      const items = isProjectCollection
-        ? rows.results.map((row) => ({
-            ...row,
-            tags: parseProjectTags(row.tags),
-            featured: Number(row.featured ?? 0),
-            url: typeof row.url === "string" ? row.url : "",
-          }))
-        : rows.results;
-      return c.json(paginate(items, count?.n ?? 0, (last) => base64UrlEncode(String(last.id))));
+        .all<Record<string, unknown> & { id: string }>();
+      const hasMore = rows.results.length > limit;
+      const slice = hasMore ? rows.results.slice(0, limit) : rows.results;
+      const items = slice.map((row) => ({
+        ...row,
+        tags: parseProjectTags(row.tags),
+        featured: Number(row.featured ?? 0),
+        url: typeof row.url === "string" ? row.url : "",
+      }));
+      const page = paginate(items, count?.n ?? 0, (last) => base64UrlEncode(String(last.id)));
+      if (!hasMore) delete page.nextCursor;
+      return c.json(page);
     });
   }
 }

@@ -92,8 +92,16 @@ export interface ApplicationResult {
 }
 
 /** Public endpoint — creates an admissions application. */
-export function submitApplication(input: SubmitApplicationInput): Promise<ApplicationResult> {
-  return apiFetch<ApplicationResult>("/v1/applications", { method: "POST", body: input });
+export function submitApplication(
+  input: SubmitApplicationInput,
+  idempotencyKey?: string,
+): Promise<ApplicationResult> {
+  return apiFetch<ApplicationResult>("/v1/applications", {
+    method: "POST",
+    body: input,
+    idempotent: true,
+    idempotencyKey,
+  });
 }
 
 export interface ApplicationStageState {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter as useNextRouter } from "next/navigation";
 import { use, useEffect } from "react";
 import { isCompatRedirect, isRouteNotFound, Link, type CompatRedirect } from "./router";
 import { RouteStateProvider, type RouteLocation, type RouteState } from "./route-context";
@@ -103,6 +104,7 @@ function NotFoundPage() {
 }
 
 function RedirectPage({ target }: { target: CompatRedirect }) {
+  const router = useNextRouter();
   const destination = target.options;
   const href = destination.to.replace(/\$([A-Za-z0-9_]+)/g, (token, key: string) => {
     const value = destination.params?.[key];
@@ -110,9 +112,15 @@ function RedirectPage({ target }: { target: CompatRedirect }) {
   });
 
   useEffect(() => {
-    if (destination.replace ?? destination.code === 301) window.location.replace(href);
+    const shouldReplace = destination.replace ?? destination.code === 301;
+    if (href.startsWith("/")) {
+      if (shouldReplace) router.replace(href);
+      else router.push(href);
+      return;
+    }
+    if (shouldReplace) window.location.replace(href);
     else window.location.assign(href);
-  }, [destination.code, destination.replace, href]);
+  }, [destination.code, destination.replace, href, router]);
 
   return (
     <main className="flex min-h-[45vh] items-center justify-center bg-background px-4">
@@ -124,6 +132,13 @@ function RedirectPage({ target }: { target: CompatRedirect }) {
 function RouteHead({ head }: { head: HeadResult | undefined }) {
   useEffect(() => {
     if (!head) return;
+
+    const createdNodes: HTMLElement[] = [];
+    const mutatedAttrs: Array<{
+      el: HTMLMetaElement | HTMLLinkElement;
+      attr: "content" | "href";
+      prev: string;
+    }> = [];
 
     for (const item of head.meta ?? []) {
       const title = typeof item.title === "string" ? item.title : undefined;
@@ -144,6 +159,9 @@ function RouteHead({ head }: { head: HeadResult | undefined }) {
           if (name) element.name = name;
           if (property) element.setAttribute("property", property);
           document.head.appendChild(element);
+          createdNodes.push(element);
+        } else {
+          mutatedAttrs.push({ el: element, attr: "content", prev: element.content });
         }
         element.content = content;
       }
@@ -156,9 +174,20 @@ function RouteHead({ head }: { head: HeadResult | undefined }) {
         canonical = document.createElement("link");
         canonical.rel = "canonical";
         document.head.appendChild(canonical);
+        createdNodes.push(canonical);
+      } else {
+        mutatedAttrs.push({ el: canonical, attr: "href", prev: canonical.href });
       }
       canonical.href = item.href;
     }
+
+    return () => {
+      for (const node of createdNodes) node.remove();
+      for (const { el, attr, prev } of mutatedAttrs) {
+        if (attr === "content") (el as HTMLMetaElement).content = prev;
+        else (el as HTMLLinkElement).href = prev;
+      }
+    };
   }, [head]);
 
   const scripts = head?.scripts ?? [];

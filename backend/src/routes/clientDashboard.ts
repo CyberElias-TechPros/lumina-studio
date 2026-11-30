@@ -1,7 +1,6 @@
 import { Hono } from "hono";
 import type { AppEnv } from "../types";
-import { base64UrlDecode, base64UrlEncode } from "../lib/crypto";
-import { paginate, parsePagination } from "../lib/pagination";
+import { registerSortedLists } from "../lib/pagination";
 import { requireAuth, requireAnyRole } from "../lib/auth";
 import { z } from "zod";
 import { parseBody } from "../lib/validate";
@@ -42,47 +41,28 @@ const CLI_COLS: Record<string, { table: string; columns: string }> = {
   },
 };
 
-function registerLists(router: Hono<{ Bindings: AppEnv }>, collections: typeof CLI_COLS) {
-  for (const [key, { table, columns }] of Object.entries(collections)) {
-    router.get(`/${key}`, async (c) => {
-      const { cursor, limit } = parsePagination(c);
-      const user = c.get("authUser");
-      // The legacy collections have no client/project ownership columns. Until
-      // those are modelled, returning them to clients would expose other clients.
-      if (key !== "tickets" && user.roleKey !== "admin") {
-        throw new ApiError(
-          503,
-          "CLIENT_DATA_UNAVAILABLE",
-          "This workspace is unavailable until client-specific records are connected.",
-        );
-      }
-      const userScoped = key === "tickets" && user.roleKey !== "admin";
-      const ownershipWhere = userScoped ? " WHERE client_id = ?" : "";
-      const cursorWhere = cursor ? `${userScoped ? " AND" : " WHERE"} id > ?` : "";
-      const total = await c.env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table}${ownershipWhere}`)
-        .bind(...(userScoped ? [user.id] : []))
-        .first<{
-          n: number;
-        }>();
-      const rows = await c.env.DB.prepare(
-        `SELECT ${columns} FROM ${table}${ownershipWhere}${cursorWhere} ORDER BY sort_order ASC, id ASC LIMIT ?`,
-      )
-        .bind(
-          ...(userScoped ? [user.id] : []),
-          ...(cursor ? [base64UrlDecode(cursor) ?? ""] : []),
-          limit,
-        )
-        .all();
-      return c.json(
-        paginate(rows.results, total?.n ?? 0, (last) => base64UrlEncode(String(last.id))),
-      );
-    });
-  }
-}
-
 export const clientDashboard = new Hono<{ Bindings: AppEnv }>();
 clientDashboard.use("*", requireAuth, requireAnyRole(["client", "admin"]));
-registerLists(clientDashboard, CLI_COLS);
+registerSortedLists(clientDashboard, CLI_COLS, {
+  beforeQuery(c, key) {
+    // The legacy collections have no client/project ownership columns. Until
+    // those are modelled, returning them to clients would expose other clients.
+    if (key !== "tickets" && c.get("authUser").roleKey !== "admin") {
+      throw new ApiError(
+        503,
+        "CLIENT_DATA_UNAVAILABLE",
+        "This workspace is unavailable until client-specific records are connected.",
+      );
+    }
+  },
+  where(c, key) {
+    const user = c.get("authUser");
+    if (key === "tickets" && user.roleKey !== "admin") {
+      return { sql: "client_id = ?", params: [user.id] };
+    }
+    return undefined;
+  },
+});
 
 const ticketSchema = z.object({
   title: z.string().trim().min(1, "Ticket title is required.").max(200),

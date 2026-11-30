@@ -1,10 +1,102 @@
 import type { AppEnv } from "../types";
 
 /**
- * Minimal, dependency-free error reporting to Sentry (or any Sentry-compatible
- * endpoint such as GlitchTip) via the envelope HTTP API. Activated purely by
- * setting the `SENTRY_DSN` secret; a no-op otherwise. Never throws.
+ * Dependency-free observability for Cloudflare Workers:
+ * 1. Canonical structured wide events (`emitWideEvent`) capturing request_id,
+ *    route, status, latency, D1 query count/duration, role, and error codes
+ *    (including 4xx authz/validation anomalies, without PII or secrets).
+ * 2. Sentry-compatible envelope reporting (`reportError`) when `SENTRY_DSN` is set.
  */
+
+export interface D1Telemetry {
+  queries: number;
+  durationMs: number;
+}
+
+/**
+ * Wrap a D1Database binding for a single request to count prepared statement
+ * executions and measure cumulative SQL wall-clock latency without altering
+ * D1's runtime contract.
+ */
+export function instrumentD1(db: D1Database): { db: D1Database; stats: D1Telemetry } {
+  const stats: D1Telemetry = { queries: 0, durationMs: 0 };
+  const rawStatements = new WeakMap<object, D1PreparedStatement>();
+
+  const wrapStatement = (stmt: D1PreparedStatement): D1PreparedStatement => {
+    const proxy = new Proxy(stmt, {
+      get(target, prop, receiver) {
+        const value = Reflect.get(target, prop, receiver);
+        if (prop === "bind" && typeof value === "function") {
+          return (...args: unknown[]) => wrapStatement(value.apply(target, args));
+        }
+        if (
+          (prop === "first" || prop === "all" || prop === "run" || prop === "raw") &&
+          typeof value === "function"
+        ) {
+          return async (...args: unknown[]) => {
+            const t0 = performance.now();
+            stats.queries += 1;
+            try {
+              return await value.apply(target, args);
+            } finally {
+              stats.durationMs += performance.now() - t0;
+            }
+          };
+        }
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+    rawStatements.set(proxy, stmt);
+    return proxy;
+  };
+
+  const proxyDb = new Proxy(db, {
+    get(target, prop, receiver) {
+      const value = Reflect.get(target, prop, receiver);
+      if (prop === "prepare" && typeof value === "function") {
+        return (query: string) => wrapStatement(value.call(target, query));
+      }
+      if (prop === "batch" && typeof value === "function") {
+        return async (stmts: D1PreparedStatement[]) => {
+          const t0 = performance.now();
+          stats.queries += stmts.length;
+          const nativeStmts = stmts.map((s) => rawStatements.get(s) ?? s);
+          try {
+            return await value.call(target, nativeStmts);
+          } finally {
+            stats.durationMs += performance.now() - t0;
+          }
+        };
+      }
+      return typeof value === "function" ? value.bind(target) : value;
+    },
+  });
+
+  return { db: proxyDb, stats };
+}
+
+export interface CanonicalWideEvent {
+  event: "api.request";
+  ts: string;
+  env: string;
+  requestId: string;
+  method: string;
+  path: string;
+  status: number;
+  durationMs: number;
+  d1Queries: number;
+  d1Ms: number;
+  userId?: string;
+  roleKey?: string;
+  errorCode?: string;
+  idempotentReplay?: boolean;
+}
+
+export function emitWideEvent(wide: CanonicalWideEvent, appEnv?: string): void {
+  // Suppress noisy per-request stdout lines inside automated unit test suites unless needed.
+  if (appEnv === "test") return;
+  console.info(JSON.stringify(wide));
+}
 
 interface ParsedDsn {
   endpoint: string;

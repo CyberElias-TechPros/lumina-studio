@@ -13,6 +13,7 @@ import { paginate, parsePagination, type Paginated } from "../lib/pagination";
 import { requireAuth } from "../lib/auth";
 import { ApiError } from "../lib/errors";
 import { isTrustedOrigin } from "../lib/origin";
+import { idempotentWrite } from "../lib/idempotency";
 
 export interface ApiPayment {
   id: string;
@@ -73,7 +74,7 @@ function toApiPayment(row: PaymentRow): ApiPayment {
 export const payments = new Hono<{ Bindings: AppEnv }>();
 
 /** Create a checkout session. Hosted Paystack Checkout in production; mock URL when no secret is set (dev). */
-payments.post("/checkout", requireAuth, async (c) => {
+payments.post("/checkout", requireAuth, idempotentWrite("payments.checkout"), async (c) => {
   const body = (await c.req.json().catch(() => null)) as {
     amount?: unknown;
     description?: unknown;

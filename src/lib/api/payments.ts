@@ -43,9 +43,14 @@ export function verifyPayment(reference: string): Promise<VerifyPaymentResult> {
   return apiFetch<VerifyPaymentResult>(`/v1/payments/verify/${encodeURIComponent(reference)}`);
 }
 
-export function createCheckout(input: CheckoutInput): Promise<CheckoutResponse> {
+export function createCheckout(
+  input: CheckoutInput,
+  idempotencyKey?: string,
+): Promise<CheckoutResponse> {
   return apiFetch<CheckoutResponse>("/v1/payments/checkout", {
     method: "POST",
     body: input,
+    idempotent: true,
+    idempotencyKey,
   });
 }
