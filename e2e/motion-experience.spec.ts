@@ -115,18 +115,22 @@ test("the hero is fully usable without JavaScript", async ({ browser, baseURL })
   }
 });
 
-test("scroll enhancement switches off, including on private pages", async ({ page }) => {
+test("motion enhancement switches off live under reduced motion and never hijacks scroll", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await expect(page.locator("html")).toHaveClass(/lenis/);
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "ready");
+  await expect(page.locator("html")).not.toHaveClass(/lenis/);
 
   // Changing the preference mid-session must take effect live, not on reload.
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("html")).not.toHaveAttribute("data-motion");
   await expect(page.locator("html")).not.toHaveClass(/lenis/);
 
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/auth/sign-in");
-  // Sign-in is a private surface: borrowed scroll there is a defect, not polish.
+  // Sign-in is a private surface: wheel-hijacking scroll there is a defect, not polish.
   await expect(page.locator("html")).not.toHaveClass(/lenis/);
 });
 
