@@ -1508,6 +1508,40 @@ export function AppShell({
             ) : (
               children
             )}
+            {/*
+              Workspace footer. The marketing shell carries the full directory
+              footer, but every /app/** page is a signed-in surface with no
+              marketing chrome — so without this the company registration and
+              the LoveWorld affiliation would be missing from the pages staff
+              and students actually sit in all day.
+            */}
+            <footer className="border-border text-muted-foreground mt-12 border-t py-5 text-xs">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span>
+                  © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Cyber Elias
+                  Academy Ltd · RC 8413776
+                </span>
+                <span aria-hidden="true">·</span>
+                <a
+                  href="https://loveworld.inc/"
+                  rel="noopener"
+                  target="_blank"
+                  className="hover:text-foreground inline-flex items-center gap-1.5 transition-colors"
+                  aria-label="LoveWorld First — Believers LoveWorld (opens in a new tab)"
+                >
+                  <img
+                    src="/images/brand/loveworld-mark.png"
+                    alt=""
+                    width={16}
+                    height={16}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-4 rounded-full opacity-90"
+                  />
+                  <span>LoveWorld First</span>
+                </a>
+              </div>
+            </footer>
           </motion.main>
         </div>
       </div>

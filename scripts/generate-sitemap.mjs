@@ -17,6 +17,7 @@ const staticRoutes = [
   "/accessibility",
   "/admissions",
   "/blog",
+  "/bizz",
   "/certificates/verify",
   "/contact",
   "/classes",
