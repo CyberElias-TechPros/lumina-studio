@@ -31,6 +31,7 @@ const columns = [
       { label: "Services Studio", to: "/services" },
       { label: "Request a solution", to: "/request-project" },
       { label: "Schools & partners", to: "/schools" },
+      { label: "Bizz — WhatsApp storefronts", to: "/bizz" },
       { label: "Shop & templates", to: "/shop" },
     ],
   },
@@ -166,9 +167,39 @@ export function SiteFooter() {
           {/* The year is read from the clock at render time: the server (UTC)
               and the browser (Africa/Lagos) can disagree around New Year, so
               the text node is exempt from hydration comparison. */}
-          <p>
-            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Cyber Elias Academy
-            Ltd · RC 8413776
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>
+              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Cyber Elias Academy
+              Ltd · RC 8413776
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              ·
+            </span>
+            {/*
+              Believers LoveWorld affiliation. The mark is set to 20px and held at
+              0.9 opacity so it reads as a provenance mark beside the company
+              line, not as a co-brand competing with the CEA lockup above. Alt
+              text stays short because the adjacent "LoveWorld First" carries the
+              meaning for assistive tech.
+            */}
+            <a
+              href="https://loveworld.inc/"
+              rel="noopener"
+              target="_blank"
+              className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-100"
+              aria-label="LoveWorld First — Believers LoveWorld (opens in a new tab)"
+            >
+              <img
+                src="/images/brand/loveworld-mark.png"
+                alt=""
+                width={20}
+                height={20}
+                loading="lazy"
+                decoding="async"
+                className="size-5 rounded-full opacity-90"
+              />
+              <span className="text-[#c6cdd6]">LoveWorld First</span>
+            </a>
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <span>Mon–Sat, 8:00–20:00 WAT</span>

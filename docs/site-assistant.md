@@ -77,6 +77,24 @@ var) and the widget asks for one human check per conversation — on the first
 message only, never mid-chat. Without the secret bound, the backend ignores the
 field entirely.
 
+## When it stops working: read what the widget says
+
+The widget used to collapse every failure into one sentence, which made four
+completely different problems look identical. It now distinguishes them. Match
+the symptom below before changing any code.
+
+| What the visitor sees                                                            | What actually happened                                                                                                                                               | Where to look                                                                                                                    |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| A red **"The assistant is offline"** banner above the greeting                   | `GET /v1/assistant/intro` failed at the network level: wrong `NEXT_PUBLIC_API_URL`, Worker not deployed, origin not in `FRONTEND_ORIGINS`, or the visitor is offline | The response headers in the browser Network tab. No response at all is usually CORS or a bad base URL, not the model             |
+| A **"Server unreachable"** note under an answer                                  | The chat `POST` returned 5xx or did not complete                                                                                                                     | `wrangler tail cea-api` — a 5xx here is our code, a 1102 is CPU time, a 522 is the Worker not responding                         |
+| A **"Preview answer — the AI assistant is live once the API is connected"** note | A real answer came back with `mock: true`: the **fallback text**, because `AI_API_KEY` is missing, the provider errored, or the daily budget is spent                | `AI_API_KEY` on the Worker, then the NVIDIA key's validity, then the daily counter `assistant:daily:<date>` in the RATE_LIMIT KV |
+| **"Assistant unavailable"**                                                      | A 4xx from the API that is not rate limiting — usually `CAPTCHA_REQUIRED` (secret bound but the visitor has no token) or a rejected message shape                    | `TURNSTILE_SECRET_KEY` on the Worker vs `NEXT_PUBLIC_TURNSTILE_SITE_KEY` in the build — they must be set together                |
+| **The launcher button is missing entirely**                                      | `intro.enabled` is false: the `assistant.public` flag is off in KV, or `intro` never resolved                                                                        | `/app/admin/config` → Public site assistant; then `GET /v1/assistant/intro`                                                      |
+| Rate-limit message on the first question                                         | 30 messages / 10 min per IP, or the 800-request daily budget is spent                                                                                                | Expected. The daily key is `assistant:daily:<date>`; delete it in KV to reset                                                    |
+
+Nothing in that table is fixed by editing the prompt. The prompt is never the
+cause of "it isn't working" — it is only the cause of a wrong answer.
+
 ## Learning from what people ask
 
 Every question is logged (question, whether the answer was a real model answer or

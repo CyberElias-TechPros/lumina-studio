@@ -12,6 +12,8 @@ Updated 2026-11-25, after the site owner confirmed the imagery situation.
 | `/images/blog/` | 439 | **generated** (AI) | Stated by the owner; visual check agrees. |
 | `/images/classes/` | 2 | **generated** (AI) | Stated by the owner. |
 | `/images/products/` | 3 | **generated** (AI) | Stated by the owner. |
+| `/images/bizz/` | 3 | **generated** (AI) | Generated for the `/bizz` product page; each one captioned as an illustration on the page. |
+| `/images/brand/` | 1 | **licensed** (third-party mark) | The LoveWorld mark, used nominatively in the footer affiliation line. Not a CEA asset. |
 
 Before this record the registry called the AI-generated set `owner-supplied`, which
 was a claim about rights rather than about origin. It is now recorded for what it

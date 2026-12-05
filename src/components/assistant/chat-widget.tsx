@@ -14,6 +14,7 @@ import {
   type AssistantIntro,
   type AssistantTurn,
 } from "@/lib/api/assistant";
+import { ApiError } from "@/lib/errors";
 
 /**
  * Public site assistant — a floating chat panel for marketing pages.
@@ -71,6 +72,14 @@ export function ChatWidget() {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [unread, setUnread] = useState(false);
+  /**
+   * True when the intro call failed — the API is not answering at all (wrong
+   * NEXT_PUBLIC_API_URL, Worker down, CORS, offline). Kept separate from
+   * `note` because it changes what the panel says before anyone types: the
+   * bot quietly renders its fallback greeting otherwise, which reads as a
+   * working assistant and hides a total outage behind a plausible answer.
+   */
+  const [unreachable, setUnreachable] = useState(false);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -91,9 +100,13 @@ export function ChatWidget() {
     let cancelled = false;
     fetchAssistantIntro()
       .then((data) => {
-        if (!cancelled) setIntro({ ...FALLBACK_INTRO, ...data });
+        if (cancelled) return;
+        setIntro({ ...FALLBACK_INTRO, ...data });
+        setUnreachable(false);
       })
-      .catch(() => undefined);
+      .catch(() => {
+        if (!cancelled) setUnreachable(true);
+      });
     return () => {
       cancelled = true;
     };
@@ -164,16 +177,24 @@ export function ChatWidget() {
               : "Preview answer — the AI assistant is live once the API is connected.",
           );
         }
-      } catch {
+      } catch (error) {
+        // Two different failures used to produce one message, which made a
+        // misconfigured API URL or a Worker outage indistinguishable from the
+        // AI provider being down. A 5xx from our own API, a network failure and
+        // a provider error now each say what they are.
+        const status = error instanceof ApiError ? error.status : 0;
+        const serverFault = status === 0 || status >= 500;
+        if (serverFault) setUnreachable(true);
         setTurns((prev) => [
           ...prev,
           {
             role: "assistant",
-            content:
-              "I couldn't reach the server just now. Please message us on WhatsApp at 0905 862 8386 (Mon–Sat, 8am–8pm WAT) — or email help@cea.ng.",
+            content: serverFault
+              ? "I can't reach the academy's server from here — that's on us, not on you. Message us on WhatsApp at 0905 862 8386 (Mon–Sat, 8am–8pm WAT), or email help@cea.ng, and a person will answer straight away."
+              : "I couldn't complete that answer just now. Message us on WhatsApp at 0905 862 8386 (Mon–Sat, 8am–8pm WAT) — or email help@cea.ng.",
           },
         ]);
-        setNote("Connection problem");
+        setNote(serverFault ? "Server unreachable" : "Assistant unavailable");
         if (firstMessage) resetCaptcha();
       } finally {
         setBusy(false);
@@ -240,6 +261,15 @@ export function ChatWidget() {
           </header>
 
           <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+            {unreachable && (
+              <p
+                role="status"
+                className="border-destructive/30 bg-destructive/10 text-foreground rounded-md border px-3 py-2 text-[11px] leading-relaxed"
+              >
+                <strong className="font-semibold">The assistant is offline.</strong> Live answers
+                are unavailable right now, so the two links below are the fastest route to a person.
+              </p>
+            )}
             <Bubble role="assistant">{intro.greeting}</Bubble>
 
             {turns.length === 0 && (

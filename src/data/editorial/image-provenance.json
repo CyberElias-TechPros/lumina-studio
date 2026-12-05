@@ -35,6 +35,18 @@
       "note": "AI-GENERATED, stated by the site owner on 2026-11-25. Figures inside course lesson pages."
     },
     {
+      "prefix": "/images/brand/",
+      "status": "licensed",
+      "holder": "Believers LoveWorld Incorporated",
+      "note": "loveworld-mark.png is the LoveWorld mark, reduced to 96x96 and trimmed for the footer affiliation line beside the company registration. It is a third-party trademark, used nominatively to identify the ministry CEA is affiliated with; it is not a CEA asset and must not be reused anywhere else on the site. If the affiliation ends, delete the file and the footer link together."
+    },
+    {
+      "prefix": "/images/bizz/",
+      "status": "generated",
+      "holder": "Cyber Elias Academy",
+      "note": "AI-GENERATED. vendor-phone.jpg, catalogue-flatlay.jpg and buyer-browsing.jpg were generated for the /bizz product page and depict the subject only — they are not photographs of any named vendor, buyer or stock. Every one is captioned on the page as an illustration. bizz-logo.png is not generated: it is the official Bizz wordmark taken from brand/bizz-logo-master.png in the CyberElias-TechPros/store repository, which is the same team's asset, trimmed and set on transparency."
+    },
+    {
       "prefix": "/images/products/",
       "status": "generated",
       "holder": "Cyber Elias Academy",
