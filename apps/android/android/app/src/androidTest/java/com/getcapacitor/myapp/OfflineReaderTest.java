@@ -25,10 +25,21 @@ public class OfflineReaderTest {
             String count="";
             for(int attempt=0;attempt<100;attempt++) {
                 count=evaluate(activity,"document.querySelectorAll('#results button').length");
-                if(count.equals("210"))break;
+                // The reader lists every published lesson, so the number moves as
+                // lessons are added. This used to be pinned to 210, which failed
+                // the moment the companion articles brought the library to 227 —
+                // a stale literal testing the wrong thing. Assert that a real
+                // library loaded, not that it never grows.
+                try {
+                    if(Integer.parseInt(count.trim().replaceAll("\"","")) >= 210) break;
+                } catch (NumberFormatException ignored) {
+                    // The WebView answers "null" until the page has loaded.
+                }
                 android.os.SystemClock.sleep(100);
             }
-            assertEquals("Bundled reader did not load", "210",count);
+            int lessonCount=Integer.parseInt(count.trim().replaceAll("\"",""));
+            // 210 was the original series; the library must never regress below it.
+            assertTrue("Bundled reader did not load: "+count, lessonCount >= 210);
             evaluate(activity,"document.querySelector('#results button').click()");
             android.os.SystemClock.sleep(300);
             assertEquals("\"Sitting down at a computer for the first time\"",evaluate(activity,"document.getElementById('title').textContent"));
