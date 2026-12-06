@@ -267,7 +267,7 @@ export function CourseFinder({ id = "course-finder" }: { id?: string }) {
   };
 
   return (
-    <section id={id} className="border-border scroll-mt-24 border-y bg-muted/35">
+    <section id={id} className="border-border border-y bg-muted/35">
       <div className="container-page py-14 md:py-20">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
           <div>
@@ -481,7 +481,7 @@ export function CourseFinder({ id = "course-finder" }: { id?: string }) {
           <aside
             id={`${id}-results`}
             aria-label="Course recommendation"
-            className="border-border bg-background scroll-mt-24 rounded-xl border p-5 md:p-6"
+            className="border-border bg-background rounded-xl border p-5 md:p-6"
           >
             <p className="sr-only" aria-live="polite">
               {recommendations.length

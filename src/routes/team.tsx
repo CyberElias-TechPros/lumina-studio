@@ -39,7 +39,7 @@ function TeamPage() {
             <article
               key={m.slug}
               id={m.slug}
-              className="border-border scroll-mt-24 rounded-lg border p-6 sm:p-8"
+              className="border-border rounded-lg border p-6 sm:p-8"
             >
               <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
                 <Image

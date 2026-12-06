@@ -19,7 +19,7 @@ export function UtilitySectionHeading({
   className?: string;
 }) {
   return (
-    <div id={id} className={cn("scroll-mt-24 border-b border-foreground/10 pb-4", className)}>
+    <div id={id} className={cn(" border-b border-foreground/10 pb-4", className)}>
       <span
         aria-hidden="true"
         className="font-mono text-xs font-semibold tracking-[0.14em] text-primary-glow uppercase"

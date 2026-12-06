@@ -293,7 +293,7 @@ function Blog() {
         </aside>
 
         {/* Results */}
-        <div ref={resultsRef} className="min-w-0 scroll-mt-32">
+        <div ref={resultsRef} className="min-w-0">
           <div className="border-border flex flex-wrap items-center justify-between gap-4 border-b pb-5">
             <div>
               <p className="font-display text-xl font-semibold tracking-tight" aria-live="polite">

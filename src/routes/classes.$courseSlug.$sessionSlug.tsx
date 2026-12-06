@@ -382,7 +382,7 @@ function SessionPage() {
         )}
 
         {/* Objectives */}
-        <section id="objectives" className="mt-14 scroll-mt-28">
+        <section id="objectives" className="mt-14">
           <SectionLabel icon={Target}>Learning objectives</SectionLabel>
           <p className="text-muted-foreground mt-3 text-sm">
             By the end of this session you will be able to do each of these without prompting.
@@ -403,7 +403,7 @@ function SessionPage() {
         <EzoicUnderFirstParagraphAd />
 
         {lecture.learningPath && (
-          <section id="path" className="mt-14 scroll-mt-28">
+          <section id="path" className="mt-14">
             <SectionLabel icon={GraduationCap}>Where this fits</SectionLabel>
             <div className="border-foreground/12 mt-6 rounded-lg-[14px] border p-6">
               <p className="text-foreground/85 text-[16px] leading-relaxed">
@@ -487,7 +487,7 @@ function SessionPage() {
         )}
 
         {/* Theory */}
-        <section id="theory" className="mt-14 scroll-mt-28">
+        <section id="theory" className="mt-14">
           <SectionLabel icon={BookOpen}>The taught content</SectionLabel>
           <div className="mt-7 space-y-10">
             {lecture.blocks.map((block) => (
@@ -521,7 +521,7 @@ function SessionPage() {
         <EzoicMidContentAd />
 
         {/* Demonstration */}
-        <section id="demonstration" className="mt-14 scroll-mt-28">
+        <section id="demonstration" className="mt-14">
           <SectionLabel icon={MonitorPlay}>Instructor demonstration</SectionLabel>
           <p className="text-muted-foreground mt-3 text-[15.5px] leading-relaxed">
             {lecture.demonstration.intro}
@@ -547,7 +547,7 @@ function SessionPage() {
         </section>
 
         {/* Practice */}
-        <section id="practice" className="mt-14 scroll-mt-28">
+        <section id="practice" className="mt-14">
           <SectionLabel icon={NotebookPen}>Guided practice</SectionLabel>
           <div className="border-primary/25 bg-primary/[0.04] mt-6 rounded-lg-[14px] border p-6">
             <h3 className="font-display text-xl font-bold tracking-tight">
@@ -581,7 +581,7 @@ function SessionPage() {
         </section>
 
         {lecture.exercises && lecture.exercises.length > 0 && (
-          <section id="exercises" className="mt-14 scroll-mt-28">
+          <section id="exercises" className="mt-14">
             <SectionLabel icon={NotebookPen}>Practice on your own</SectionLabel>
             <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
               Do these after the guided practice. The solution stays closed until you have tried.
@@ -625,7 +625,7 @@ function SessionPage() {
         )}
 
         {/* Mistakes */}
-        <section id="mistakes" className="mt-14 scroll-mt-28">
+        <section id="mistakes" className="mt-14">
           <SectionLabel icon={AlertTriangle}>Common mistakes and how to fix them</SectionLabel>
           <div className="mt-7 space-y-4">
             {lecture.pitfalls.map((pitfall) => (
@@ -644,7 +644,7 @@ function SessionPage() {
         </section>
 
         {lecture.troubleshooting && lecture.troubleshooting.length > 0 && (
-          <section id="troubleshooting" className="mt-14 scroll-mt-28">
+          <section id="troubleshooting" className="mt-14">
             <SectionLabel icon={Wrench}>Troubleshooting by symptom</SectionLabel>
             <p className="text-muted-foreground mt-3 max-w-2xl text-[15px] leading-relaxed">
               Start from what you can see, not from a guess about what is broken. One check at a
@@ -685,7 +685,7 @@ function SessionPage() {
         )}
 
         {lecture.safetyNotes && lecture.safetyNotes.length > 0 && (
-          <section id="safety" className="mt-14 scroll-mt-28">
+          <section id="safety" className="mt-14">
             <SectionLabel icon={Shield}>Safety, privacy, and shared machines</SectionLabel>
             <ul className="mt-6 space-y-4">
               {lecture.safetyNotes.map((note) => (
@@ -701,7 +701,7 @@ function SessionPage() {
         )}
 
         {/* Expert notes */}
-        <section id="expert" className="mt-14 scroll-mt-28">
+        <section id="expert" className="mt-14">
           <SectionLabel icon={Lightbulb}>Expert notes</SectionLabel>
           <p className="text-muted-foreground mt-3 text-sm">
             The habits that separate someone who can do this from someone who does it well.
@@ -719,7 +719,7 @@ function SessionPage() {
         </section>
 
         {/* Vocabulary */}
-        <section id="vocabulary" className="mt-14 scroll-mt-28">
+        <section id="vocabulary" className="mt-14">
           <SectionLabel icon={ListChecks}>Key terms</SectionLabel>
           <dl className="mt-7 grid gap-4 sm:grid-cols-2">
             {lecture.vocabulary.map((entry) => (
@@ -734,7 +734,7 @@ function SessionPage() {
         </section>
 
         {/* Homework */}
-        <section id="homework" className="mt-14 scroll-mt-28">
+        <section id="homework" className="mt-14">
           <SectionLabel icon={ClipboardList}>Homework before the next session</SectionLabel>
           <div className="mt-7 space-y-4">
             {lecture.homework.map((item) => (
@@ -747,7 +747,7 @@ function SessionPage() {
         </section>
 
         {lecture.mastery && lecture.mastery.length > 0 && (
-          <section id="mastery" className="mt-14 scroll-mt-28">
+          <section id="mastery" className="mt-14">
             <SectionLabel icon={ListChecks}>Can you do this?</SectionLabel>
             <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
               Close the page and answer from the machine, not from memory of the sentences. A no
@@ -768,7 +768,7 @@ function SessionPage() {
         )}
 
         {/* Rubric */}
-        <section id="rubric" className="mt-14 scroll-mt-28">
+        <section id="rubric" className="mt-14">
           <SectionLabel icon={Target}>Assessment rubric</SectionLabel>
           <p className="text-muted-foreground mt-3 text-sm">
             How this session is marked. The certificate for {course.title} is awarded on the
@@ -805,7 +805,7 @@ function SessionPage() {
         </section>
 
         {/* Session questions */}
-        <section id="questions" className="mt-14 scroll-mt-28">
+        <section id="questions" className="mt-14">
           <SectionLabel icon={HelpCircle}>Session questions</SectionLabel>
           <div className="divide-foreground/10 mt-6 divide-y">
             {lecture.faqs.map((faq) => (
@@ -825,7 +825,7 @@ function SessionPage() {
         </section>
 
         {lecture.sources && lecture.sources.length > 0 && (
-          <section id="sources" className="mt-14 scroll-mt-28">
+          <section id="sources" className="mt-14">
             <SectionLabel icon={BookOpen}>Sources and what to verify</SectionLabel>
             <ul className="mt-6 space-y-4">
               {lecture.sources.map((source) => (

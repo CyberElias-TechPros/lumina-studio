@@ -259,7 +259,7 @@ function OpenCurriculumPage() {
       {/* ── Launch sequence ───────────────────────────────────────────── */}
       <section
         id="launch"
-        className="border-border bg-aurora-soft scroll-mt-24 bg-[#070d1d] py-16 text-[#eef2fb] md:py-24"
+        className="border-border bg-aurora-soft bg-[#070d1d] py-16 text-[#eef2fb] md:py-24"
         aria-labelledby="launch-title"
       >
         <div className="container-page relative">
@@ -310,7 +310,7 @@ function OpenCurriculumPage() {
       {/* ── The directory ─────────────────────────────────────────────── */}
       <section
         id="directory"
-        className="container-page scroll-mt-24 py-16 md:py-24"
+        className="container-page py-16 md:py-24"
         aria-labelledby="directory-title"
       >
         <Eyebrow>

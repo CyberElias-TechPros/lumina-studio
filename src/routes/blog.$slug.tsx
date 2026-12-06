@@ -109,7 +109,7 @@ function Block({ block }: { block: BlogBlock }) {
     return (
       <h2
         id={slugifyHeading(block.text)}
-        className="font-display mt-10 scroll-mt-24 text-2xl font-semibold tracking-tight"
+        className="font-display mt-10 text-2xl font-semibold tracking-tight"
       >
         {block.text}
       </h2>

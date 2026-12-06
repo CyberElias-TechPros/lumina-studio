@@ -194,7 +194,7 @@ function CourseGroup({
 }) {
   const categories = courseCategories.filter((cat) => courses.some((c) => c.category === cat));
   return (
-    <section id={id} className="border-foreground/10 border-b scroll-mt-24">
+    <section id={id} className="border-foreground/10 border-b">
       <div className="container-page py-16 md:py-20">
         <div className="max-w-3xl">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-balance md:text-4xl">
@@ -207,7 +207,7 @@ function CourseGroup({
           <div
             key={category}
             id={`${id ?? "core"}-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-            className="mt-12 scroll-mt-24"
+            className="mt-12"
           >
             <div className="border-foreground/10 flex items-center gap-4 border-b pb-3">
               <span className="font-mono text-primary text-xs font-semibold tracking-wider uppercase">
@@ -646,7 +646,7 @@ function Classes() {
           </p>
           <h2
             id="browse-areas"
-            className="font-display mt-3 scroll-mt-24 text-2xl font-semibold tracking-tight sm:text-3xl"
+            className="font-display mt-3 text-2xl font-semibold tracking-tight sm:text-3xl"
           >
             Choose a starting point.
           </h2>
