@@ -22,7 +22,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
-@Serializable data class LessonBlock(val type: String, val text: String = "", val items: List<String> = emptyList(), val src: String = "", val alt: String = "", val caption: String = "")
+@Serializable data class LessonBlock(val type: String, val text: String = "", val items: List<String> = emptyList(), val src: String = "", val alt: String = "", val caption: String = "", val headers: List<String> = emptyList(), val rows: List<List<String>> = emptyList())
 @Serializable data class PublicLesson(val slug: String, val title: String, val excerpt: String = "", val series: String = "", val author: String = "", val order: Int = 0, val body: List<LessonBlock>)
 @Serializable data class LessonBundle(val version: Int, val posts: List<PublicLesson>)
 object LessonCodec {
@@ -33,8 +33,11 @@ object LessonCodec {
         bundle.posts.forEach { lesson ->
             require(lesson.slug.matches(Regex("[a-z0-9-]+")) && lesson.title.isNotBlank() && lesson.body.isNotEmpty())
             lesson.body.forEach { block ->
-                require(block.type in setOf("p", "h2", "ul", "figure"))
+                require(block.type in setOf("p", "h2", "ul", "figure", "table"))
                 if (block.type == "figure") require(block.src.matches(Regex("/images/blog/[a-z0-9-]+\\.(jpg|png|webp)")))
+                // A table with ragged rows would render as a broken grid, so it is
+                // rejected at decode time rather than displayed badly later.
+                if (block.type == "table") require(block.headers.isNotEmpty() && block.rows.all { it.size == block.headers.size })
             }
         }
         return bundle.posts.sortedBy { it.order }
@@ -102,10 +105,42 @@ fun PublicLessonReader(lessons: List<PublicLesson>) {
                         "p" -> SelectionContainer { Text(block.text) }
                         "ul" -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { block.items.forEach { SelectionContainer { Text("• $it") } } }
                         "figure" -> LessonFigure(block)
+                        "table" -> LessonTable(block)
                     }
                 }
                 item { OutlinedButton(onClick = { selectedSlug = null }) { Text("Back to public lessons") } }
             }
+        }
+    }
+}
+
+/**
+ * A comparison table, rendered as stacked label/value rows rather than a grid.
+ *
+ * On a phone a five-column table is unreadable however it is laid out, and the
+ * figure's own data (headers plus a handful of rows) works better as repeated
+ * blocks: each row becomes its header pairing, which stays legible at the
+ * narrowest widths and with large accessibility font sizes.
+ */
+@Composable
+private fun LessonTable(block: LessonBlock) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.semantics { heading() },
+    ) {
+        block.rows.forEach { row ->
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                block.headers.forEachIndexed { index, header ->
+                    val cell = row.getOrNull(index).orEmpty()
+                    if (cell.isNotBlank()) {
+                        Text(header, style = MaterialTheme.typography.labelMedium)
+                        SelectionContainer { Text(cell) }
+                    }
+                }
+            }
+        }
+        if (block.caption.isNotBlank()) {
+            Text(block.caption, style = MaterialTheme.typography.bodySmall)
         }
     }
 }

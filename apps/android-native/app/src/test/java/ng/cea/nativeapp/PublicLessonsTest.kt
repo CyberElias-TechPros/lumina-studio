@@ -20,4 +20,24 @@ class PublicLessonsTest {
     @Test(expected = IllegalArgumentException::class) fun rejectsRemoteFigures() {
         LessonCodec.decode(valid.replace("{\"type\":\"p\",\"text\":\"Start here\"}", "{\"type\":\"figure\",\"src\":\"https://example.com/image.jpg\"}"))
     }
+    @Test fun decodesTablesAndKeepsEveryCell() {
+        // The companion articles use `table`. It used to be rejected outright,
+        // which dropped the whole article from the native bundle.
+        val withTable = valid.replace(
+            "{\"type\":\"p\",\"text\":\"Start here\"}",
+            "{\"type\":\"table\",\"headers\":[\"Plan\",\"Price\"],\"rows\":[[\"Basic\",\"N20,000\"],[\"Pro\",\"N45,000\"]]}"
+        )
+        val block = LessonCodec.decode(withTable).single().body.single()
+        assertEquals("table", block.type)
+        assertEquals(listOf("Plan", "Price"), block.headers)
+        assertEquals(listOf(listOf("Basic", "N20,000"), listOf("Pro", "N45,000")), block.rows)
+    }
+    @Test(expected = IllegalArgumentException::class) fun rejectsRaggedTables() {
+        // A row shorter than the header count would render as a broken grid.
+        val ragged = valid.replace(
+            "{\"type\":\"p\",\"text\":\"Start here\"}",
+            "{\"type\":\"table\",\"headers\":[\"Plan\",\"Price\"],\"rows\":[[\"Basic\"]]}"
+        )
+        LessonCodec.decode(ragged)
+    }
 }
