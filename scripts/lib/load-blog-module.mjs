@@ -37,7 +37,6 @@
  * @returns {Promise<Record<string, unknown>>} The entry module's exports.
  */
 
-import ts from "typescript";
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
@@ -57,6 +56,41 @@ export async function loadBlogModule({
   entry = "src/data/blog.ts",
   tmpName = "blog-module",
 }) {
+  /*
+   * Resolve TypeScript from whichever install actually has it.
+   *
+   * A bare top-level `import ts from "typescript"` resolves against the *calling
+   * script*, and the two callers disagree about where dependencies live:
+   *
+   *   · the native job runs `npm ci` at the repo root;
+   *   · the Capacitor job runs `npm ci` inside `apps/android` and never creates a
+   *     root `node_modules` at all.
+   *
+   * So a single fixed base is wrong for one of them either way. Try the known
+   * install roots in order and use the first that resolves, with a clear error
+   * naming every place that was searched.
+   */
+  const tsBases = [
+    path.join(root, "package.json"),
+    path.join(root, "apps/android/package.json"),
+    path.join(process.cwd(), "package.json"),
+  ];
+  let ts;
+  for (const base of tsBases) {
+    try {
+      ts = createRequire(base)("typescript");
+      break;
+    } catch {
+      // Try the next install root.
+    }
+  }
+  if (!ts) {
+    throw new Error(
+      `Cannot resolve typescript. Looked in: ${tsBases.join(", ")}. ` +
+        `Run \`npm ci\` at the repo root or in apps/android.`,
+    );
+  }
+
   const tmp = path.join(root, "node_modules", ".cache", tmpName);
   await rm(tmp, { recursive: true, force: true });
   await mkdir(tmp, { recursive: true });
@@ -99,8 +133,8 @@ export async function loadBlogModule({
 
   try {
     await emit(entry);
-    const require = createRequire(pathToFileURL(path.join(tmp, "entry.cjs")));
-    return require(path.join(tmp, emitted.get(entry)));
+    const loadFrom = createRequire(pathToFileURL(path.join(tmp, "entry.cjs")));
+    return loadFrom(path.join(tmp, emitted.get(entry)));
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }
