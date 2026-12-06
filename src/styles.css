@@ -1,7 +1,9 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "lenis/dist/lenis.css";
+/* Lenis was retired from the runtime (see `scroll-experience.tsx`), so its
+   stylesheet is gone too: every rule it shipped was keyed on `.lenis` classes
+   that nothing emits any more. */
 
 @custom-variant dark (&:is(.dark *));
 
