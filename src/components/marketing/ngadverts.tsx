@@ -148,7 +148,7 @@ export function AdUnit({ slotId, className }: { slotId: string; className?: stri
       data-ad-slot={slotId}
       data-ad-network={NGADVERTS.network}
     >
-      <p className="text-muted-foreground mb-1.5 text-[11px] font-medium tracking-[0.12em] uppercase">
+      <p className="text-muted-foreground mb-1.5 text-xs font-medium tracking-[0.12em] uppercase">
         Advertisement
       </p>
       <div ref={hostRef} className="flex justify-center">
@@ -188,7 +188,7 @@ function PreviewUnit({
       data-ad-slot={slotId}
       data-ad-preview="true"
     >
-      <p className="text-muted-foreground mb-1.5 text-[11px] font-medium tracking-[0.12em] uppercase">
+      <p className="text-muted-foreground mb-1.5 text-xs font-medium tracking-[0.12em] uppercase">
         Advertisement
       </p>
       <div
@@ -199,11 +199,11 @@ function PreviewUnit({
           <p className="text-xs font-semibold tracking-wide uppercase">
             {NGADVERTS.network} · {NGADVERTS.width}×{NGADVERTS.height}
           </p>
-          <p className="font-mono text-[11px]">
+          <p className="font-mono text-xs">
             slot {slotId}
             {format ? ` · ${format}` : ""}
           </p>
-          <p className="max-w-[26ch] text-[11px] leading-snug">
+          <p className="max-w-[26ch] text-xs leading-snug">
             Placement preview. No ad requested, no cookie set. Ads only serve after consent and
             network approval.
           </p>

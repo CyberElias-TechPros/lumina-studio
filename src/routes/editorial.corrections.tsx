@@ -116,11 +116,12 @@ function CorrectionsPage() {
               What we can and cannot date
             </h2>
             <p className="text-muted-foreground mt-3 text-base leading-relaxed">
-              Our records have a limit, and it is better stated than hidden. The 210 lessons were
-              written and released during 2026, but we did not keep a per-lesson publication day for
-              the lessons released before 26 October 2026. So we do not display one. What we can
-              evidence is the span: 26 of these lessons were already live at our 24 August 2026
-              audit, and the series was complete by 24 October 2026.
+              Our records have a limit, and it is better stated than hidden. The 210 lessons in the
+              original series were written and released during 2026 (227 are published now), but we
+              did not keep a per-lesson publication day for the lessons released before 26 October
+              2026. So we do not display one. What we can evidence is the span: 26 of these lessons
+              were already live at our 24 August 2026 audit, and the series was complete by 24
+              October 2026.
             </p>
             <ul className="text-muted-foreground mt-4 space-y-2 text-sm leading-relaxed">
               <li className="flex items-start gap-2">

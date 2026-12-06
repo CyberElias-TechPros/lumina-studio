@@ -130,8 +130,8 @@ function SecurityPage() {
                       <span
                         className={
                           isMfaEnabled
-                            ? "bg-success/10 text-success ml-2 rounded-full px-2 py-0.5 text-[10px] font-bold"
-                            : "bg-muted text-muted-foreground ml-2 rounded-full px-2 py-0.5 text-[10px] font-bold"
+                            ? "bg-success/10 text-success ml-2 rounded-full px-2 py-0.5 text-xs font-bold"
+                            : "bg-muted text-muted-foreground ml-2 rounded-full px-2 py-0.5 text-xs font-bold"
                         }
                       >
                         {isMfaEnabled ? "On" : "Off"}
@@ -157,7 +157,7 @@ function SecurityPage() {
                   <div className="space-y-3 rounded-xl border p-4">
                     <div className="grid gap-2 sm:grid-cols-2">
                       <div>
-                        <Label className="text-[10px] tracking-wide uppercase">Secret</Label>
+                        <Label className="text-xs tracking-wide uppercase">Secret</Label>
                         <div className="mt-1 flex items-center gap-2 rounded-lg bg-muted px-3 py-2">
                           <code className="min-w-0 flex-1 truncate font-mono text-xs">
                             {mfaSetupData.secret}
@@ -176,8 +176,8 @@ function SecurityPage() {
                         </div>
                       </div>
                       <div>
-                        <Label className="text-[10px] tracking-wide uppercase">Recovery keys</Label>
-                        <p className="text-muted-foreground mt-1 text-[11px] leading-snug">
+                        <Label className="text-xs tracking-wide uppercase">Recovery keys</Label>
+                        <p className="text-muted-foreground mt-1 text-xs leading-snug">
                           Save these — each can be used once to get back in.
                         </p>
                       </div>
@@ -192,7 +192,7 @@ function SecurityPage() {
                             setCopied(rc);
                             setTimeout(() => setCopied(null), 1500);
                           }}
-                          className="rounded-lg bg-muted px-2 py-1 font-mono text-[11px]"
+                          className="rounded-lg bg-muted px-2 py-1 font-mono text-xs"
                           title="Click to copy"
                         >
                           {copied === rc ? "Copied ✓" : rc}
@@ -269,7 +269,7 @@ function SecurityPage() {
                             <p className="text-sm font-bold">
                               {d.deviceLabel}
                               {d.current && (
-                                <span className="bg-success/10 text-success ml-2 rounded-full px-2 py-0.5 text-[10px] font-bold">
+                                <span className="bg-success/10 text-success ml-2 rounded-full px-2 py-0.5 text-xs font-bold">
                                   This device
                                 </span>
                               )}

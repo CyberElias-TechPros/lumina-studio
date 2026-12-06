@@ -33,7 +33,7 @@ export function PaymentStep({ meta, draft, update }: PaymentStepProps) {
       {meta && (
         <Card className="border-primary/30 bg-primary/5">
           <CardContent className="p-5">
-            <p className="text-muted-foreground text-[11px] font-bold tracking-wide uppercase">
+            <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
               {meta.title} — fee summary
             </p>
             <div className="mt-3 space-y-2 text-sm">
@@ -106,7 +106,7 @@ export function PaymentStep({ meta, draft, update }: PaymentStepProps) {
                   <p className="text-muted-foreground mt-0.5 text-xs">{p.detail}</p>
                 </div>
                 {p.value === "full-10-off" && meta && (
-                  <Badge className="bg-success/10 text-success h-5 shrink-0 border-0 text-[10px] font-bold">
+                  <Badge className="bg-success/10 text-success h-5 shrink-0 border-0 text-xs font-bold">
                     Save {formatFee(Math.round(meta.fee * 0.1))}
                   </Badge>
                 )}

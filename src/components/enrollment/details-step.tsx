@@ -57,7 +57,7 @@ export function DetailsStep({ draft, update, errors }: DetailsStepProps) {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-muted-foreground flex items-center gap-2 text-[11px] font-bold tracking-wide uppercase">
+        <p className="text-muted-foreground flex items-center gap-2 text-xs font-bold tracking-wide uppercase">
           <UserRound className="text-primary size-3.5" /> Your details
         </p>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
@@ -156,7 +156,7 @@ export function DetailsStep({ draft, update, errors }: DetailsStepProps) {
       </div>
 
       <div className="border-border/70 border-t pt-5">
-        <p className="text-muted-foreground flex items-center gap-2 text-[11px] font-bold tracking-wide uppercase">
+        <p className="text-muted-foreground flex items-center gap-2 text-xs font-bold tracking-wide uppercase">
           <Wallet className="text-primary size-3.5" /> Background &amp; goals
         </p>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">

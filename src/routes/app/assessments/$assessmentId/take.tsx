@@ -276,7 +276,7 @@ function AssessmentPlayer() {
                             {submitAssessmentMutation.error.message}
                           </p>
                         )}
-                        <p className="text-muted-foreground mt-2 text-[11px]">
+                        <p className="text-muted-foreground mt-2 text-xs">
                           You can review flagged questions before submitting.
                         </p>
                       </CardContent>
@@ -310,7 +310,7 @@ function AssessmentPlayer() {
                           </button>
                         ))}
                       </div>
-                      <div className="mt-4 flex flex-wrap gap-3 border-t pt-3 text-[11px] font-semibold">
+                      <div className="mt-4 flex flex-wrap gap-3 border-t pt-3 text-xs font-semibold">
                         <span className="flex items-center gap-1.5">
                           <span className="bg-primary size-2.5 rounded-md" /> Current
                         </span>

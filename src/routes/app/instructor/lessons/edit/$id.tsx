@@ -286,7 +286,7 @@ Homework: extend the lab with a CSRF guard before Friday."
                       </span>
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-bold">{r.title}</p>
-                        <p className="text-muted-foreground text-[11px]">
+                        <p className="text-muted-foreground text-xs">
                           {r.author} · {r.dateLabel}
                         </p>
                       </div>

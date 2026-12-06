@@ -136,7 +136,7 @@ function InternMessages() {
             </label>
             <textarea
               id="intern-message"
-              className="bg-muted placeholder:text-muted-foreground min-h-24 w-full resize-none rounded-xl border-0 p-3 text-sm font-medium outline-none"
+              className="bg-muted placeholder:text-muted-foreground min-h-24 w-full resize-none rounded-xl border-0 p-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
               placeholder="Type your message…"
             />
             <div className="flex items-center justify-between gap-3">

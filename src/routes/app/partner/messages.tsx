@@ -106,7 +106,7 @@ function PartnerMessages() {
                       <div className="flex items-center gap-2">
                         <p className="text-sm font-bold">{t.name}</p>
                         {t.unread > 0 && (
-                          <span className="bg-primary text-primary-foreground grid min-w-4 place-items-center rounded-full px-1.5 text-[10px] font-bold">
+                          <span className="bg-primary text-primary-foreground grid min-w-4 place-items-center rounded-full px-1.5 text-xs font-bold">
                             {t.unread}
                           </span>
                         )}
@@ -155,13 +155,13 @@ function PartnerMessages() {
                         m.fromLabel === "You" && "bg-primary/5 ml-auto",
                       )}
                     >
-                      <span className="bg-muted-foreground grid size-8 shrink-0 place-items-center rounded-lg text-[10px] font-bold text-inverse">
+                      <span className="bg-muted-foreground grid size-8 shrink-0 place-items-center rounded-lg text-xs font-bold text-inverse">
                         {m.fromLabel.slice(0, 2).toUpperCase()}
                       </span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
                           <p className="text-xs font-bold">{m.fromLabel}</p>
-                          <span className="text-muted-foreground text-[10px]">{m.timeLabel}</span>
+                          <span className="text-muted-foreground text-xs">{m.timeLabel}</span>
                         </div>
                         <p className="text-muted-foreground mt-0.5 text-xs font-medium">{m.body}</p>
                       </div>
@@ -177,7 +177,7 @@ function PartnerMessages() {
               </span>
             </div>
             <textarea
-              className="bg-muted placeholder:text-muted-foreground min-h-24 w-full resize-none rounded-xl border-0 p-3 text-sm font-medium outline-none"
+              className="bg-muted placeholder:text-muted-foreground min-h-24 w-full resize-none rounded-xl border-0 p-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
               placeholder="Type your message…"
               value={draft}
               onChange={(event) => setDraft(event.target.value)}

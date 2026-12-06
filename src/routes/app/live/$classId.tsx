@@ -94,7 +94,7 @@ function WhiteboardPanel({ classId }: { classId: string }) {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Add a note…"
-            className="bg-muted h-9 flex-1 rounded-lg border-0 px-3 text-xs outline-none"
+            className="bg-muted h-9 flex-1 rounded-lg border-0 px-3 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />
           <Button
             type="submit"
@@ -317,7 +317,7 @@ function ClassContent({ classId, session }: { classId: string; session: LiveClas
                         key={m.id}
                         className={cn("flex flex-col", mine ? "items-end" : "items-start")}
                       >
-                        <span className="text-muted-foreground text-[11px] font-semibold">
+                        <span className="text-muted-foreground text-xs font-semibold">
                           {m.userName}
                         </span>
                         <span
@@ -338,7 +338,7 @@ function ClassContent({ classId, session }: { classId: string; session: LiveClas
               <input
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
-                className="bg-muted placeholder:text-muted-foreground h-10 flex-1 rounded-lg border-0 px-3 text-xs font-medium outline-none"
+                className="bg-muted placeholder:text-muted-foreground h-10 flex-1 rounded-lg border-0 px-3 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 placeholder={chatOpen ? "Message the class…" : "Class has ended"}
                 disabled={!chatOpen || sendChat.isPending}
               />
@@ -440,7 +440,7 @@ function PollsPanel({
               required
             />
             {createPoll.isError && (
-              <p role="alert" className="text-destructive text-[11px] font-semibold">
+              <p role="alert" className="text-destructive text-xs font-semibold">
                 {getErrorMessage(createPoll.error)}
               </p>
             )}
@@ -523,7 +523,7 @@ function Poll({
           );
         })}
       </div>
-      <p className="text-muted-foreground mt-2 text-[11px] font-semibold">
+      <p className="text-muted-foreground mt-2 text-xs font-semibold">
         {voted
           ? `You voted · ${total} vote${total === 1 ? "" : "s"}`
           : `${total} vote${total === 1 ? "" : "s"} — tap an option to vote`}

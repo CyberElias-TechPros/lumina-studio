@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "@/lib/next-compat/router";
 import { motion, useReducedMotion } from "motion/react";
@@ -1220,7 +1221,7 @@ export function AppShell({
         </Link>
         <div>
           <p className="font-display text-sm leading-tight font-extrabold">CEA-OS</p>
-          <p className="text-muted-foreground text-[10px] font-semibold tracking-wide uppercase">
+          <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
             Cyber Elias Academy
           </p>
         </div>
@@ -1321,9 +1322,7 @@ export function AppShell({
           </Avatar>
           <span className="flex-1">
             <span className="block truncate text-sm font-bold">{user?.name ?? "Signed in"}</span>
-            <span className="text-muted-foreground block text-[11px]">
-              {user?.email ?? role.label}
-            </span>
+            <span className="text-muted-foreground block text-xs">{user?.email ?? role.label}</span>
           </span>
           <LogOut className="text-muted-foreground size-4" aria-hidden="true" />
           <span className="sr-only">Sign out</span>
@@ -1421,7 +1420,7 @@ export function AppShell({
                     {(unreadNotifications?.count ?? 0) > 0 && (
                       <span
                         aria-hidden="true"
-                        className="bg-primary text-primary-foreground absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full border-2 border-background px-1 text-[9px] font-bold leading-none"
+                        className="bg-primary text-primary-foreground border-background absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 px-1 text-xs font-bold leading-none"
                       >
                         {(unreadNotifications?.count ?? 0) > 99
                           ? "99+"
@@ -1529,7 +1528,7 @@ export function AppShell({
                   className="hover:text-foreground inline-flex items-center gap-1.5 transition-colors"
                   aria-label="LoveWorld First — Believers LoveWorld (opens in a new tab)"
                 >
-                  <img
+                  <Image
                     src="/images/brand/loveworld-mark.png"
                     alt=""
                     width={16}

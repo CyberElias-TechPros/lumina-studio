@@ -69,7 +69,7 @@ function ReceptionistDirectory() {
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            className="placeholder:text-muted-foreground w-full bg-transparent text-sm font-medium outline-none"
+            className="placeholder:text-muted-foreground w-full bg-transparent text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder="Name, department, extension…"
             aria-label="Search staff directory"
           />

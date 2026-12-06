@@ -75,7 +75,7 @@ export function WordCounter() {
   return (
     <div className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
       <div className="border-foreground/10 flex items-center justify-between gap-3 border-b px-4 py-3 sm:px-6">
-        <p className="text-muted-foreground font-mono text-[9px] tracking-[0.24em] uppercase">
+        <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
           Paste or type — everything stays on this device
         </p>
         <div className="flex items-center gap-1.5">
@@ -106,7 +106,7 @@ export function WordCounter() {
         value={text}
         onChange={(event) => setText(event.target.value)}
         placeholder="Start typing or paste your essay, email, script…"
-        className="placeholder:text-muted-foreground/60 h-56 w-full resize-y bg-transparent px-4 py-4 text-base leading-relaxed outline-none sm:h-64 sm:px-6"
+        className="placeholder:text-muted-foreground/60 h-56 w-full resize-y bg-transparent px-4 py-4 text-base leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-64 sm:px-6"
         autoFocus
       />
 
@@ -123,7 +123,7 @@ export function WordCounter() {
         ].map(([label, value]) => (
           <div key={label} className="bg-card px-4 py-4 text-center">
             <p className="font-display text-2xl font-semibold tabular-nums">{value}</p>
-            <p className="text-muted-foreground mt-1 font-mono text-[8px] tracking-[0.22em] uppercase">
+            <p className="text-muted-foreground mt-1 font-mono text-xs tracking-[0.14em] uppercase">
               {label}
             </p>
           </div>
@@ -132,7 +132,7 @@ export function WordCounter() {
 
       {stats.topKeywords.length > 0 && (
         <div className="border-foreground/10 border-t px-4 py-4 sm:px-6">
-          <p className="text-muted-foreground font-mono text-[9px] tracking-[0.24em] uppercase">
+          <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
             Top keywords
           </p>
           <ul className="mt-2.5 flex flex-wrap gap-2">

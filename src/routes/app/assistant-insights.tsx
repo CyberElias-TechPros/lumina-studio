@@ -107,13 +107,13 @@ function AssistantInsights() {
                         className="flex items-start justify-between gap-3 rounded-lg border px-3 py-2"
                       >
                         <p className="text-sm">{item.question}</p>
-                        <Badge variant="secondary" className="shrink-0 text-[11px]">
+                        <Badge variant="secondary" className="shrink-0 text-xs">
                           ×{item.count}
                         </Badge>
                       </div>
                     ))
                   )}
-                  <p className="text-muted-foreground pt-2 text-[11px]">
+                  <p className="text-muted-foreground pt-2 text-xs">
                     A question asked three times is a page that needs fixing — or an FAQ entry.
                   </p>
                 </CardContent>
@@ -139,7 +139,7 @@ function AssistantInsights() {
                       d.unanswered.map((item, i) => (
                         <div key={`${item.createdAt}-${i}`} className="rounded-lg border px-3 py-2">
                           <p className="text-sm">{item.question}</p>
-                          <p className="text-muted-foreground mt-1 text-[11px]">
+                          <p className="text-muted-foreground mt-1 text-xs">
                             {item.page ?? "site"} · {item.createdAt.slice(0, 16).replace("T", " ")}
                           </p>
                         </div>
@@ -166,7 +166,7 @@ function AssistantInsights() {
                     )}
                   >
                     <p className="text-sm">{item.question}</p>
-                    <span className="text-muted-foreground text-[11px]">
+                    <span className="text-muted-foreground text-xs">
                       {item.page ?? "site"} · {item.createdAt.slice(0, 16).replace("T", " ")}
                       {item.fallback ? " · handed to a human" : ""}
                     </span>

@@ -91,7 +91,7 @@ function AiEngineeringPage() {
               <p className="font-display text-4xl font-semibold tracking-tight tabular-nums sm:text-5xl">
                 {value}
               </p>
-              <p className="text-muted-foreground mx-auto mt-2 max-w-37.5 text-[11px] leading-snug sm:text-xs">
+              <p className="text-muted-foreground mx-auto mt-2 max-w-37.5 text-xs leading-snug sm:text-xs">
                 {label}
               </p>
             </div>
@@ -204,7 +204,7 @@ function AiEngineeringPage() {
                 to={route.startingHref}
                 className="card-lift border-foreground/10 bg-card group flex flex-col rounded-xl border p-6"
               >
-                <p className="text-muted-foreground/70 font-mono text-[10px] tracking-[0.24em] uppercase">
+                <p className="text-muted-foreground/70 font-mono text-xs tracking-[0.14em] uppercase">
                   Route {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="font-display mt-3 flex items-center justify-between gap-3 text-xl font-semibold tracking-tight">
@@ -217,7 +217,7 @@ function AiEngineeringPage() {
                 <p className="text-muted-foreground mt-3 flex-1 text-sm leading-relaxed">
                   {route.summary}
                 </p>
-                <p className="border-foreground/10 mt-5 border-t pt-4 text-[11px]">
+                <p className="border-foreground/10 mt-5 border-t pt-4 text-xs">
                   <span className="text-muted-foreground">Start with: </span>
                   <span className="font-semibold">{route.startingPoint}</span>
                 </p>
@@ -247,7 +247,7 @@ function AiEngineeringPage() {
                   className="card-lift border-foreground/10 bg-card group flex h-full flex-col rounded-xl border p-5"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <p className="text-muted-foreground font-mono text-[8px] tracking-[0.2em] uppercase">
+                    <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
                       {lesson.phase}
                     </p>
                   </div>
@@ -257,11 +257,11 @@ function AiEngineeringPage() {
                   <p className="text-muted-foreground mt-2 flex-1 text-[13px] leading-relaxed">
                     {lesson.summary}
                   </p>
-                  <div className="border-foreground/10 mt-4 flex items-center justify-between gap-3 border-t pt-4 text-[11px]">
+                  <div className="border-foreground/10 mt-4 flex items-center justify-between gap-3 border-t pt-4 text-xs">
                     <span className="text-primary inline-flex items-center gap-1.5 font-semibold">
                       <Clock className="size-3.5" aria-hidden="true" /> ~{lesson.minutes} min
                     </span>
-                    <span className="border-primary/30 bg-primary/8 rounded-full border px-2.5 py-1 font-mono text-[8px] tracking-[0.18em] text-primary uppercase">
+                    <span className="border-primary/30 bg-primary/8 rounded-full border px-2.5 py-1 font-mono text-xs tracking-[0.18em] text-primary uppercase">
                       {lesson.tag}
                     </span>
                   </div>
@@ -276,7 +276,7 @@ function AiEngineeringPage() {
       <section className="border-border border-t" aria-labelledby="ai-mirror">
         <div className="container-page flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between md:gap-10">
           <p id="ai-mirror" className="leading-relaxed">
-            <span className="font-mono text-[10px] tracking-[0.22em] text-primary uppercase">
+            <span className="font-mono text-xs tracking-[0.14em] text-primary uppercase">
               Hosted here
             </span>
             <span className="mt-1 block font-semibold text-balance">
@@ -312,14 +312,14 @@ function AiEngineeringPage() {
                   to="/ai-engineering/lessons"
                   className="hover:bg-foreground/[0.03] group flex flex-col gap-1.5 px-5 py-4 transition-colors sm:flex-row sm:items-baseline sm:gap-6 sm:px-6"
                 >
-                  <span className="text-muted-foreground/70 w-14 shrink-0 font-mono text-[10px] tracking-[0.2em] tabular-nums">
+                  <span className="text-muted-foreground/70 w-14 shrink-0 font-mono text-xs tracking-[0.2em] tabular-nums">
                     {phase.id.slice(0, 2)}
                   </span>
                   <span className="w-52 shrink-0 font-semibold tracking-tight">{phase.title}</span>
                   <span className="text-muted-foreground flex-1 text-[13px] leading-relaxed">
                     {phase.blurb}
                   </span>
-                  <span className="text-muted-foreground shrink-0 font-mono text-[10px] tracking-[0.2em] uppercase tabular-nums">
+                  <span className="text-muted-foreground shrink-0 font-mono text-xs tracking-[0.14em] uppercase tabular-nums">
                     {phase.lessons} lessons
                     <ArrowUpRight className="ml-2 inline size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
                   </span>
@@ -363,9 +363,9 @@ function AiEngineeringPage() {
                 <p className="text-muted-foreground mt-3 flex-1 text-sm leading-relaxed">
                   {route.summary}
                 </p>
-                <dl className="border-foreground/10 mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-4 text-[11px]">
+                <dl className="border-foreground/10 mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-4 text-xs">
                   <div>
-                    <dt className="text-muted-foreground font-mono text-[8px] tracking-[0.2em] uppercase">
+                    <dt className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
                       Lesson time
                     </dt>
                     <dd className="mt-0.5 font-semibold tabular-nums">
@@ -374,7 +374,7 @@ function AiEngineeringPage() {
                   </div>
                   {route.portfolioProof && (
                     <div>
-                      <dt className="text-muted-foreground font-mono text-[8px] tracking-[0.2em] uppercase">
+                      <dt className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
                         Proof project
                       </dt>
                       <dd className="mt-0.5 font-semibold">{route.portfolioProof}</dd>
@@ -427,7 +427,7 @@ function AiEngineeringPage() {
                 key={index}
                 className="border-white/10 bg-white/[0.04] rounded-xl border p-5 backdrop-blur-sm"
               >
-                <p className="font-mono text-[10px] tracking-[0.24em] text-[#5b9dff]">{index}</p>
+                <p className="font-mono text-xs tracking-[0.24em] text-[#5b9dff]">{index}</p>
                 <h3 className="mt-3 text-base leading-snug font-semibold text-white">{title}</h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-[#a9bcd6]">{body}</p>
               </li>

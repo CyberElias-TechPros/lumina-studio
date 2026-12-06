@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { createFileRoute } from "@/lib/next-compat/route-definition";
 import { Link } from "@/lib/next-compat/router";
 import {
@@ -29,10 +30,13 @@ import { HeroMotion } from "@/components/marketing/hero-motion";
 import { HeroField } from "@/components/marketing/hero-field";
 import { LookingFor } from "@/components/marketing/looking-for";
 import { FirstWinMiniLab } from "@/components/marketing/first-win-mini-lab";
+import { ProofBand } from "@/components/marketing/proof-band";
+import { proofHeading } from "@/data/proof";
 import { courseFamilyTheme } from "@/lib/course-families";
 import { cn } from "@/lib/utils";
 import { faqs } from "@/data/site";
 import { blogIndex } from "@/data/blog-index.generated";
+import { CEA_BUILT_IN_LABS } from "@/data/cea-lab-registry";
 import { flyerCourses, formatFee, teachingLoop } from "@/data/academy/catalogue";
 import { getPageHead } from "@/lib/seo";
 
@@ -50,7 +54,7 @@ export const Route = createFileRoute("/")({
     return getPageHead({
       title: "Cyber Elias Academy — A Digital Learning Universe in Port Harcourt",
       description:
-        "Learn, practise and create with Cyber Elias Academy: practical short courses from ₦20,000, 10 interactive browser labs, 210 free Notes lessons, and Digital Solutions in Port Harcourt.",
+        "Learn, practise and create with Cyber Elias Academy: practical short courses from ₦20,000, 15 interactive browser labs, 227 free Notes lessons, and Digital Solutions in Port Harcourt.",
       path: "/",
       structuredData: faqSchema,
     });
@@ -145,7 +149,7 @@ function Home() {
           </p>
           <Link
             to="/opportunities/idice-skills-to-jobs"
-            className="group inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-semibold whitespace-nowrap text-[#d6fe52] hover:underline"
+            className="group inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-semibold whitespace-nowrap text-frontier-lime hover:underline"
           >
             How to apply
             <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -181,7 +185,7 @@ function Home() {
               <span className="rounded-full border border-[#2c333c] bg-[#181c20] px-3 py-1 text-[#f4f1e9]">
                 Cyber Elias Academy · Port Harcourt
               </span>
-              <span className="text-[#d6fe52]">Learn / Practise / Create</span>
+              <span className="text-frontier-lime">Learn / Practise / Create</span>
             </div>
 
             <h1
@@ -190,7 +194,7 @@ function Home() {
               className="font-display mt-6 max-w-2xl text-[clamp(2.65rem,5.5vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance text-[#f4f1e9]"
             >
               Your next skill{" "}
-              <span className="font-serif font-normal text-[#d6fe52] italic">
+              <span className="font-serif font-normal text-frontier-lime italic">
                 changes everything.
               </span>
             </h1>
@@ -207,7 +211,7 @@ function Home() {
               <a
                 href="#home-course-finder"
                 data-magnetic
-                className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#d6fe52] px-7 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
+                className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-frontier-lime px-7 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
               >
                 Explore your learning path
                 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -220,7 +224,7 @@ function Home() {
               </Link>
               <Link
                 to="/tools"
-                className="inline-flex min-h-[44px] items-center gap-1.5 px-2 font-mono text-xs font-semibold text-[#d6fe52] hover:underline"
+                className="inline-flex min-h-[44px] items-center gap-1.5 px-2 font-mono text-xs font-semibold text-frontier-lime hover:underline"
               >
                 Try Practice Lab →
               </Link>
@@ -233,8 +237,8 @@ function Home() {
               {[
                 ["From ₦20,000", "Published fees"],
                 ["2–4 weeks", "2 sessions / week"],
-                ["210 notes", "Knowledge library"],
-                ["10 labs", "Practise in browser"],
+                [`${blogIndex.length} notes`, "Knowledge library"],
+                [`${CEA_BUILT_IN_LABS.length} labs`, "Practise in browser"],
               ].map(([top, bottom]) => (
                 <div key={top}>
                   <dt className="font-display text-lg font-semibold text-[#f4f1e9] tabular-nums">
@@ -287,7 +291,7 @@ function Home() {
             </p>
             <h2 className="font-display mt-3 text-3xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance sm:text-5xl">
               There is more than one way into{" "}
-              <span className="font-serif font-normal text-[#d6fe52] italic">technology.</span>
+              <span className="font-serif font-normal text-frontier-lime italic">technology.</span>
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#c6cdd6]">
               Explore all seven CEA skill territories. Each opens straight into real tools, finished
@@ -435,12 +439,12 @@ function Home() {
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#d6fe52] uppercase">
+              <p className="font-mono text-xs font-semibold tracking-[0.16em] text-frontier-lime uppercase">
                 CEA Lab · Free Browser Environments
               </p>
               <h2 className="font-display mt-3 text-3xl leading-[1.05] font-semibold tracking-[-0.035em] text-balance sm:text-5xl">
                 Don&rsquo;t just learn it.{" "}
-                <span className="font-serif font-normal text-[#d6fe52] italic">Try it.</span>
+                <span className="font-serif font-normal text-frontier-lime italic">Try it.</span>
               </h2>
               <p className="mt-3 max-w-xl text-base leading-relaxed text-[#d6dce4]">
                 Practise coding, SQL queries, spreadsheet formulas, and keyboard typing right inside
@@ -449,9 +453,9 @@ function Home() {
             </div>
             <Link
               to="/tools"
-              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#d6fe52] px-6 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
+              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-frontier-lime px-6 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
             >
-              Open all 10 labs
+              Open all {CEA_BUILT_IN_LABS.length} labs
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
@@ -461,23 +465,23 @@ function Home() {
               <li key={lab.to}>
                 <Link
                   to={lab.to}
-                  className="group flex h-full flex-col justify-between rounded-xl border border-[#3a424d] bg-[#101214] p-5 transition-colors hover:border-[#d6fe52]"
+                  className="group flex h-full flex-col justify-between rounded-xl border border-[#3a424d] bg-[#101214] p-5 transition-colors hover:border-frontier-lime"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="grid size-10 place-items-center rounded-xl bg-[#242a31] text-[#d6fe52]">
+                      <span className="grid size-10 place-items-center rounded-xl bg-[#242a31] text-frontier-lime">
                         <lab.icon className="size-5" aria-hidden="true" />
                       </span>
                       <span className="font-mono text-xs font-semibold text-[#9ea7b4]">
                         {lab.tag}
                       </span>
                     </div>
-                    <h3 className="font-display mt-4 text-lg font-semibold text-[#f4f1e9] group-hover:text-[#d6fe52]">
+                    <h3 className="font-display mt-4 text-lg font-semibold text-[#f4f1e9] group-hover:text-frontier-lime">
                       {lab.name}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#b4bac4]">{lab.detail}</p>
                   </div>
-                  <span className="mt-5 inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#d6fe52]">
+                  <span className="mt-5 inline-flex items-center gap-1 font-mono text-xs font-semibold text-frontier-lime">
                     Launch lab <ArrowUpRight className="size-3.5" aria-hidden="true" />
                   </span>
                 </Link>
@@ -559,8 +563,8 @@ function Home() {
                   Ellis Dennis Graham
                 </h3>
                 <p className="text-muted-foreground mt-2 text-sm leading-relaxed sm:text-base">
-                  Runs the centre at 24 Ebony Road and teaches the courses. The 210 free Notes on
-                  this site are written in his classroom voice.
+                  Runs the centre at 24 Ebony Road and teaches the courses. The {blogIndex.length}{" "}
+                  free Notes on this site are written in his classroom voice.
                 </p>
                 <Link
                   to="/about"
@@ -602,6 +606,36 @@ function Home() {
         </div>
       </section>
 
+      {/* ── 06b — THE PROOF STAGE (Warm Paper) ──────────────────────────────
+          Sits between the teaching method and the free library, because that is
+          the moment the reader starts asking "how do I know any of this is
+          true". Every card is a claim with the page that backs it. See
+          `@/data/proof` for why there are no invented testimonials here. */}
+      <section
+        id="proof"
+        aria-labelledby="proof-heading"
+        className="border-border bg-muted/40 border-b py-14 md:py-20"
+      >
+        <div className="container-page">
+          <div className="max-w-2xl">
+            <Eyebrow>Check us before you trust us</Eyebrow>
+            <h2
+              id="proof-heading"
+              className="font-display mt-4 text-3xl leading-[1.05] font-semibold tracking-[-0.035em] text-balance sm:text-5xl"
+            >
+              {proofHeading}{" "}
+              <span className="font-serif font-normal text-[#d4572c] italic">yourself.</span>
+            </h2>
+            <p className="text-muted-foreground mt-4 leading-relaxed">
+              No screenshots of chat messages, no borrowed faces. Each card links to the page that
+              proves it — a price, a lesson, a lab, a refund rule, a door you can walk through, and
+              the log of every correction we have published.
+            </p>
+          </div>
+          <ProofBand className="mt-9" />
+        </div>
+      </section>
+
       {/* ── 07 — THE FREE LEARNING LIBRARY (Warm Paper) ─────────────────── */}
       <section className="container-page py-14 md:py-20">
         <div className="flex flex-wrap items-end justify-between gap-6">
@@ -637,11 +671,12 @@ function Home() {
                   className="border-border bg-card hover:border-foreground/45 group flex h-full flex-col overflow-hidden rounded-xl border shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <div className="bg-muted relative aspect-[16/9] overflow-hidden">
-                    <img
+                    <Image
                       src={post.cover}
                       alt={post.coverAlt}
-                      loading="lazy"
-                      className="size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
+                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                     />
                     <span className="border-border bg-background/95 text-foreground absolute bottom-3 left-3 rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold shadow-sm">
                       Lesson {String(post.order).padStart(2, "0")} · {post.minutes} min read
@@ -810,13 +845,39 @@ function Home() {
       {/* ── 09 — THE FINAL CONVERSION (Graphite Trio) ───────────────────── */}
       <section className="border-t border-[#2c333c] bg-[#242a31] py-14 text-[#f4f1e9] md:py-16">
         <div className="container-page">
-          <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#d6fe52] uppercase">
+          <p className="font-mono text-xs font-semibold tracking-[0.16em] text-frontier-lime uppercase">
             Begin Today
           </p>
           <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
             Your journey can begin today.
           </h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {/*
+            The page used to end on three equal cards that all led somewhere
+            *else* — courses, the library, the agency — and never once offered
+            the thing the school wants: an application. The primary action is now
+            the application, with a human alternative beside it for anyone who is
+            not ready to fill a form, and the three cards below as the wide
+            routes for people who are still deciding.
+          */}
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Link
+              to="/apply"
+              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-frontier-lime px-7 text-base font-semibold text-[#0b0d0f] transition-transform hover:scale-[1.02]"
+            >
+              Apply for a place <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/visit"
+              className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#3a424d] bg-[#242a31] px-6 text-base font-semibold text-[#f4f1e9] hover:border-frontier-lime"
+            >
+              Visit before you decide
+            </Link>
+            <p className="text-sm text-[#9ea7b4] sm:ml-2">
+              Free to submit. You see the full fee and the terms before anything is due.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
             {[
               {
                 icon: GraduationCap,
@@ -824,13 +885,13 @@ function Home() {
                 body: "Find a course, inspect its fee receipt, and begin your training.",
                 cta: "Explore courses",
                 to: "/classes",
-                accent: "border-[#d6fe52]/40 hover:border-[#d6fe52]",
-                tagColor: "text-[#d6fe52]",
+                accent: "border-frontier-lime/40 hover:border-frontier-lime",
+                tagColor: "text-frontier-lime",
               },
               {
                 icon: BookOpen,
                 title: "Explore",
-                body: "Start with 210 free Notes lessons and 10 browser practice labs.",
+                body: `Start with ${blogIndex.length} free Notes lessons and ${CEA_BUILT_IN_LABS.length} browser practice labs.`,
                 cta: "Open Knowledge Library",
                 to: "/blog",
                 accent: "border-[#f17c52]/40 hover:border-[#f17c52]",

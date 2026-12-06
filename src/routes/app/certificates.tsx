@@ -159,9 +159,7 @@ function StudentCertificates() {
                         <p className="text-muted-foreground text-xs">
                           Cyber Elias Academy · Issued {formatDate(c.issuedAt)}
                         </p>
-                        <p className="text-muted-foreground mt-0.5 font-mono text-[11px]">
-                          {c.code}
-                        </p>
+                        <p className="text-muted-foreground mt-0.5 font-mono text-xs">{c.code}</p>
                       </div>
                       <Badge
                         className={cn(

@@ -61,7 +61,7 @@ export function ReviewStep({ meta, draft, update, errors, onToken }: ReviewStepP
           <CardContent className="p-5">
             <p className="font-display text-base font-bold">
               {meta.title}{" "}
-              <Badge className="bg-muted text-muted-foreground ml-1 h-5 border-0 text-[10px] font-bold">
+              <Badge className="bg-muted text-muted-foreground ml-1 h-5 border-0 text-xs font-bold">
                 {meta.kind === "long" ? "Long-form" : "Short course"}
               </Badge>
             </p>
@@ -128,7 +128,7 @@ export function ReviewStep({ meta, draft, update, errors, onToken }: ReviewStepP
       </Card>
 
       <div className="space-y-3">
-        <p className="text-muted-foreground flex items-center gap-2 text-[11px] font-bold tracking-wide uppercase">
+        <p className="text-muted-foreground flex items-center gap-2 text-xs font-bold tracking-wide uppercase">
           <ShieldCheck className="text-primary size-3.5" /> Agreements
         </p>
         {(

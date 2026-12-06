@@ -202,7 +202,7 @@ function LiveClasses() {
                           ? "Scheduled"
                           : "Ended"}
                     </Badge>
-                    <span className="text-muted-foreground flex items-center gap-1.5 text-[11px] font-semibold">
+                    <span className="text-muted-foreground flex items-center gap-1.5 text-xs font-semibold">
                       <CalendarDays className="size-3.5" /> {liveItem.startsAt}
                     </span>
                   </div>

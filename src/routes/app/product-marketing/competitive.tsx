@@ -132,19 +132,19 @@ function CompetitiveIntel() {
                       </CardHeader>
                       <CardContent className="grid gap-3 sm:grid-cols-3">
                         <div className="rounded-xl border p-3">
-                          <p className="text-success text-[10px] font-bold tracking-wide uppercase">
+                          <p className="text-success text-xs font-bold tracking-wide uppercase">
                             Strength
                           </p>
                           <p className="mt-1 text-xs font-semibold">{c.strength}</p>
                         </div>
                         <div className="rounded-xl border p-3">
-                          <p className="text-error text-[10px] font-bold tracking-wide uppercase">
+                          <p className="text-error text-xs font-bold tracking-wide uppercase">
                             Weakness
                           </p>
                           <p className="mt-1 text-xs font-semibold">{c.weakness}</p>
                         </div>
                         <div className="rounded-xl border p-3">
-                          <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                          <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                             Win/loss
                           </p>
                           <p className="mt-1 text-xs font-semibold">{c.notes}</p>

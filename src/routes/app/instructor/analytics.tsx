@@ -144,7 +144,7 @@ function InstructorAnalytics() {
                       style={{ height: `${(v / max) * 100}%` }}
                     />
                     {i % 3 === 0 && (
-                      <span className="text-muted-foreground text-[10px] font-bold">
+                      <span className="text-muted-foreground text-xs font-bold">
                         {gradebook[i]?.student.split(" ")[0]}
                       </span>
                     )}

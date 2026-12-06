@@ -166,7 +166,7 @@ function GradebookPage() {
                         <div className="overflow-x-auto">
                           <table className="w-full min-w-[480px] text-sm">
                             <thead>
-                              <tr className="text-muted-foreground border-b text-left text-[11px] font-bold tracking-wide uppercase">
+                              <tr className="text-muted-foreground border-b text-left text-xs font-bold tracking-wide uppercase">
                                 <th className="py-2 pr-4">Assessment</th>
                                 <th className="py-2 pr-4">Type</th>
                                 <th className="py-2 pr-4">Weight</th>

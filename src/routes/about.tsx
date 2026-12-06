@@ -1,3 +1,5 @@
+import { blogIndex } from "@/data/blog-index.generated";
+import { CEA_BUILT_IN_LABS } from "@/data/cea-lab-registry";
 import { createFileRoute } from "@/lib/next-compat/route-definition";
 import { Link } from "@/lib/next-compat/router";
 import { ArrowRight } from "lucide-react";
@@ -79,8 +81,8 @@ function About() {
               than doing.
             </p>
           </div>
-          <div className="rounded-xl border border-[#d6fe52]/35 bg-[#181c20] p-7">
-            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#d6fe52] uppercase">
+          <div className="rounded-xl border border-frontier-lime/35 bg-[#181c20] p-7">
+            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-frontier-lime uppercase">
               03 — The mission
             </p>
             <h2 className="font-display mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -88,8 +90,9 @@ function About() {
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[#c6cdd6] sm:text-base">
               {flyerCourses.length} core short courses with published Naira fees,{" "}
-              {rotatingCourses.length} rotating specialist tracks, 210 free self-study Notes, and 10
-              browser practice labs — every course built around a finished work you can show.
+              {rotatingCourses.length} rotating specialist tracks, {blogIndex.length} free
+              self-study Notes, and {CEA_BUILT_IN_LABS.length} browser practice labs — every course
+              built around a finished work you can show.
             </p>
           </div>
         </div>

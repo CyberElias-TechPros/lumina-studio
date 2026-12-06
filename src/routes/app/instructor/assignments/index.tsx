@@ -131,7 +131,7 @@ function AssignmentCenter() {
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[640px] text-sm">
                     <thead>
-                      <tr className="text-muted-foreground border-b text-left text-[11px] font-bold tracking-wide uppercase">
+                      <tr className="text-muted-foreground border-b text-left text-xs font-bold tracking-wide uppercase">
                         <th className="px-4 py-3">Student</th>
                         <th className="py-3 pr-4">Submitted</th>
                         <th className="py-3 pr-4">File</th>
@@ -145,7 +145,7 @@ function AssignmentCenter() {
                         <tr key={s.id} className="hover:bg-muted/40 transition-colors">
                           <td className="px-4 py-3.5">
                             <div className="flex items-center gap-2.5">
-                              <span className="bg-gradient-brand text-primary-foreground font-display grid size-8 shrink-0 place-items-center rounded-full text-[10px] font-bold">
+                              <span className="bg-gradient-brand text-primary-foreground font-display grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold">
                                 {s.student
                                   .split(" ")
                                   .map((n) => n[0])
@@ -153,7 +153,7 @@ function AssignmentCenter() {
                               </span>
                               <div>
                                 <p className="text-xs font-bold">{s.student}</p>
-                                {s.late && <p className="text-error text-[10px] font-bold">LATE</p>}
+                                {s.late && <p className="text-error text-xs font-bold">LATE</p>}
                               </div>
                             </div>
                           </td>

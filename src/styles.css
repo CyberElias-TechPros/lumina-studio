@@ -112,6 +112,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-glow: var(--primary-glow);
+  --color-frontier-lime: var(--frontier-lime);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -187,11 +188,17 @@
   --primary-glow: oklch(0.625 0.194 277);
   --accent: oklch(0.908 0.018 92);
   --accent-foreground: oklch(0.181 0.006 248);
+  /* Focus ring on the warm-paper ground: 3.34:1 against --background and 4.98:1
+     against the dark surfaces the same ring is drawn on, clearing the 3:1 that
+     WCAG 1.4.11 asks of a focus indicator on both. Iris rather than the lime:
+     lime on paper is 1.03:1, i.e. no visible ring at all. */
   --ring: oklch(0.625 0.194 277);
 
   --frontier-obsidian: oklch(0.181 0.006 248);
   --frontier-graphite: oklch(0.283 0.016 248);
   --frontier-paper: oklch(0.958 0.012 91);
+  /* The lime that the marketing pages use for emphasis on obsidian and
+     graphite only — 1.02:1 on cream, so it is never a text colour on paper. */
   --frontier-lime: oklch(0.938 0.198 118);
   --frontier-iris: oklch(0.625 0.194 277);
   --frontier-orange: oklch(0.716 0.168 41);
@@ -213,7 +220,13 @@
   --primary-glow: oklch(0.625 0.194 277);
   --accent: oklch(0.283 0.016 248);
   --accent-foreground: oklch(0.958 0.012 91);
-  --ring: oklch(0.938 0.198 118);
+  /* NOT the lime. `--ring` inverts with `--primary` above, but a focus ring is
+     not a fill: lime is 1.03:1 on warm paper, so in light mode every focused
+     control drew an effectively invisible outline. Iris is the one accent that
+     clears the 3:1 WCAG 1.4.11 asks of an indicator on BOTH grounds — 3.34:1 on
+     paper, 4.98:1 on obsidian — so the ring stays visible when a visitor flips
+     the theme mid-form. Measured, not eyeballed. */
+  --ring: oklch(0.625 0.194 277);
 }
 
 :root {
@@ -373,7 +386,10 @@
 
   --border: oklch(0.96 0.01 90 / 12%);
   --input: oklch(0.96 0.01 90 / 16%);
-  --ring: oklch(0.78 0.16 18);
+  /* Warm and deliberately faint: an ember ring on this near-black ground is
+     about 1.5:1, invisible. Lifted in lightness, not in hue, so it still reads
+     as the same brand accent. */
+  --ring: oklch(0.86 0.13 22);
 
   --ember: oklch(0.72 0.19 14);
   --ember-foreground: oklch(0.17 0.04 20);
@@ -449,6 +465,15 @@
 
   html {
     scroll-behavior: smooth;
+    /* The header is `sticky top-0 z-[70]` and about 72px tall, so an in-page
+       anchor (`#home-course-finder`, a table of contents, a skip target) used to
+       land underneath it. This clears the capsule for every anchor navigation
+       and smooth scroll, so individual targets no longer need their own
+       `scroll-mt-*` — and the few that have one now agree with this rather than
+       fight it. `scrollbar-gutter` stops the page shifting sideways when a
+       dialog locks scroll. */
+    scroll-padding-top: 6.5rem;
+    scrollbar-gutter: stable;
     /* Native UI surfaces (form controls, scrollbars) follow the theme. */
     color-scheme: light;
   }

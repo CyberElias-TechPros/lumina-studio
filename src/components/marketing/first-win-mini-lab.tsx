@@ -215,7 +215,7 @@ export function FirstWinMiniLab() {
                     value={formula}
                     onChange={(e) => setFormula(e.target.value)}
                     placeholder="=SUM(B2:B4)"
-                    className="border-border bg-background focus-visible:ring-ring h-11 flex-1 rounded-lg border px-3 font-mono text-sm focus:outline-none focus-visible:ring-2"
+                    className="border-border bg-background focus-visible:ring-ring h-11 flex-1 rounded-lg border px-3 font-mono text-sm focus-visible:outline-none focus-visible:ring-2"
                   />
                   <button
                     type="button"
@@ -278,7 +278,7 @@ export function FirstWinMiniLab() {
                     type="text"
                     value={shopName}
                     onChange={(e) => setShopName(e.target.value)}
-                    className="border-border bg-background focus-visible:ring-ring mt-1.5 h-10 w-full rounded-lg border px-3 text-sm focus:outline-none focus-visible:ring-2"
+                    className="border-border bg-background focus-visible:ring-ring mt-1.5 h-10 w-full rounded-lg border px-3 text-sm focus-visible:outline-none focus-visible:ring-2"
                   />
                 </div>
                 <div>
@@ -293,7 +293,7 @@ export function FirstWinMiniLab() {
                     type="text"
                     value={offerLine}
                     onChange={(e) => setOfferLine(e.target.value)}
-                    className="border-border bg-background focus-visible:ring-ring mt-1.5 h-10 w-full rounded-lg border px-3 text-sm focus:outline-none focus-visible:ring-2"
+                    className="border-border bg-background focus-visible:ring-ring mt-1.5 h-10 w-full rounded-lg border px-3 text-sm focus-visible:outline-none focus-visible:ring-2"
                   />
                 </div>
                 <div>
@@ -327,7 +327,7 @@ export function FirstWinMiniLab() {
               </div>
 
               <div className="rounded-xl border border-[#2c333c] bg-[#101214] p-6 text-[#f4f1e9]">
-                <p className="font-mono text-[11px] tracking-widest text-[#9ea7b4] uppercase">
+                <p className="font-mono text-xs tracking-widest text-[#9ea7b4] uppercase">
                   Live Browser Preview
                 </p>
                 <h3 className="font-display mt-2 text-xl font-semibold tracking-tight">
@@ -340,7 +340,7 @@ export function FirstWinMiniLab() {
                   <span
                     className={cn(
                       "inline-flex min-h-[38px] items-center rounded-full px-4 text-xs font-bold text-[#101214]",
-                      accentChoice === "lime" && "bg-[#d6fe52]",
+                      accentChoice === "lime" && "bg-frontier-lime",
                       accentChoice === "iris" && "bg-[#7774ff] text-white",
                       accentChoice === "orange" && "bg-[#f17c52]",
                     )}
@@ -349,7 +349,7 @@ export function FirstWinMiniLab() {
                   </span>
                   <Link
                     to="/tools/code-studio"
-                    className="font-mono text-xs font-semibold text-[#d6fe52] hover:underline"
+                    className="font-mono text-xs font-semibold text-frontier-lime hover:underline"
                   >
                     Continue in Code Studio →
                   </Link>
@@ -392,7 +392,7 @@ export function FirstWinMiniLab() {
                     setTyped(e.target.value);
                   }}
                   placeholder="Start typing here — accuracy matters more than speed…"
-                  className="border-border bg-background focus-visible:ring-ring mt-3 h-11 w-full rounded-lg border px-3.5 text-sm focus:outline-none focus-visible:ring-2"
+                  className="border-border bg-background focus-visible:ring-ring mt-3 h-11 w-full rounded-lg border px-3.5 text-sm focus-visible:outline-none focus-visible:ring-2"
                 />
               </div>
 

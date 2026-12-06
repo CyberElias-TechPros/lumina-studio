@@ -103,7 +103,7 @@ export const WEEKLY_TRAJECTORY: readonly {
  */
 export const COHORTS: readonly Cohort[] = [
   {
-    label: "The 210-lesson notes (/blog/)",
+    label: "The Notes library (/blog/)",
     note: "The corpus the whole strategy was built around. Ranks in striking distance and converts almost nobody.",
     clicks: 9,
     impressions: 4016,

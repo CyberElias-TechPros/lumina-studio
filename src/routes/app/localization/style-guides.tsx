@@ -109,9 +109,7 @@ function StyleGuides() {
                   </CardHeader>
                   <CardContent className="grid gap-3 sm:grid-cols-2">
                     <div className="rounded-xl border border-success/20 p-3">
-                      <p className="text-success text-[10px] font-bold tracking-wide uppercase">
-                        Do
-                      </p>
+                      <p className="text-success text-xs font-bold tracking-wide uppercase">Do</p>
                       <ul className="mt-2 space-y-1.5">
                         {g.dos.map((d) => (
                           <li key={d} className="flex items-start gap-1.5 text-xs font-semibold">
@@ -121,13 +119,11 @@ function StyleGuides() {
                       </ul>
                     </div>
                     <div className="rounded-xl border border-error/20 p-3">
-                      <p className="text-error text-[10px] font-bold tracking-wide uppercase">
-                        Don't
-                      </p>
+                      <p className="text-error text-xs font-bold tracking-wide uppercase">Don't</p>
                       <ul className="mt-2 space-y-1.5">
                         {g.donts.map((d) => (
                           <li key={d} className="flex items-start gap-1.5 text-xs font-semibold">
-                            <span className="text-error mt-0.5 grid size-3.5 shrink-0 place-items-center text-[10px] font-extrabold">
+                            <span className="text-error mt-0.5 grid size-3.5 shrink-0 place-items-center text-xs font-extrabold">
                               x
                             </span>
                             {d}

@@ -179,7 +179,7 @@ function ReferralManager() {
                 <span>{x.v}%</span>
               </div>
               <Progress value={x.v} className="mt-1.5 h-2" />
-              <p className="text-muted-foreground mt-1 text-[10px] font-semibold">{x.s}</p>
+              <p className="text-muted-foreground mt-1 text-xs font-semibold">{x.s}</p>
             </div>
           ))}
         </CardContent>

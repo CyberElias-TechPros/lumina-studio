@@ -132,7 +132,7 @@ function CampaignBriefs() {
                       { l: "Success metric", v: b.metric },
                     ].map((f) => (
                       <div key={f.l} className="rounded-xl border p-3">
-                        <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                        <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                           {f.l}
                         </p>
                         <p className="mt-0.5 text-xs font-semibold">{f.v}</p>

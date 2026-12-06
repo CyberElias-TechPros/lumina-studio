@@ -42,7 +42,7 @@ export function ExpenseForm({ onDone }: { onDone?: () => void }) {
   const [error, setError] = useState("");
 
   const inputClass =
-    "border-input bg-background focus-visible:ring-ring mt-1 w-full rounded-lg border px-3 py-2 text-sm focus-visible:ring-1 focus-visible:outline-none";
+    "border-input bg-background focus-visible:ring-ring mt-1 w-full rounded-lg border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none";
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -173,7 +173,7 @@ export function PnlDownload({ className }: { className?: string }) {
           type="month"
           value={month}
           onChange={(e) => setMonth(e.target.value)}
-          className="border-input bg-background focus-visible:ring-ring mt-1 block rounded-lg border px-3 py-2 text-sm focus-visible:ring-1 focus-visible:outline-none"
+          className="border-input bg-background focus-visible:ring-ring mt-1 block rounded-lg border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
         />
       </label>
       {href ? (
@@ -187,7 +187,7 @@ export function PnlDownload({ className }: { className?: string }) {
           <Button size="sm" className="font-semibold" disabled>
             Download P&L (CSV)
           </Button>
-          <p className="text-muted-foreground mt-1 text-[11px]" role="status">
+          <p className="text-muted-foreground mt-1 text-xs" role="status">
             Available when the finance API is connected.
           </p>
         </div>

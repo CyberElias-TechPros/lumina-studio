@@ -131,7 +131,7 @@ export function RelatedContent({ currentSlug, currentType, className, maxItems =
                   <Icon className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <Badge variant="outline" className="mb-1 text-[10px]">
+                  <Badge variant="outline" className="mb-1 text-xs">
                     {typeLabels[item.type]}
                   </Badge>
                   <p className="group-hover:text-primary text-sm font-semibold">{item.label}</p>

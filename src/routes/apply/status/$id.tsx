@@ -198,12 +198,12 @@ function ApplyStatusDetailPage() {
                           <div className="flex flex-wrap items-center gap-2">
                             <p className="font-display text-sm font-extrabold">{s.label}</p>
                             {s.active && (
-                              <Badge className="bg-primary/10 text-primary h-5 border-0 text-[10px] font-bold">
+                              <Badge className="bg-primary/10 text-primary h-5 border-0 text-xs font-bold">
                                 Current
                               </Badge>
                             )}
                             {s.done && (
-                              <Badge className="bg-success/10 text-success h-5 border-0 text-[10px] font-bold">
+                              <Badge className="bg-success/10 text-success h-5 border-0 text-xs font-bold">
                                 Complete
                               </Badge>
                             )}
@@ -234,7 +234,7 @@ function ApplyStatusDetailPage() {
                       <f.icon className="text-primary size-4.5 shrink-0" />
                       <div>
                         <p className="text-xs font-bold">{f.t}</p>
-                        <p className="text-muted-foreground text-[11px]">{f.d}</p>
+                        <p className="text-muted-foreground text-xs">{f.d}</p>
                       </div>
                     </div>
                   </StaggerItem>

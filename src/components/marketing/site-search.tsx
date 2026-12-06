@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
  *
  * It cannot answer "which page mentions preheated ovens" or "where do you
  * explain what a dataset is", because the lesson bodies are never searched
- * there. With 210 lessons averaging 782 words, most of the site's actual
+ * there. With 227 lessons averaging 782 words, most of the site's actual
  * content is invisible to the only search box the site has.
  *
  * This page indexes full body text and — crucially — has a URL. Results can be
@@ -198,7 +198,7 @@ export function SiteSearch({
           }}
           placeholder="Search inside every lesson — try “mb or kb” or “naira”"
           aria-label="Search inside lessons and tools"
-          className="border-foreground/12 bg-card focus:border-primary/60 placeholder:text-muted-foreground/80 h-12 w-full rounded-xl border pr-10 pl-11 text-sm outline-none"
+          className="border-foreground/12 bg-card focus:border-primary/60 placeholder:text-muted-foreground/80 h-12 w-full rounded-xl border pr-10 pl-11 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
         {query && (
           <button
@@ -219,7 +219,7 @@ export function SiteSearch({
               <button
                 type="button"
                 onClick={() => setQuery(suggestion)}
-                className="border-foreground/10 text-muted-foreground hover:text-foreground hover:border-foreground/25 cursor-pointer rounded-full border px-3 py-1.5 text-[11px] font-medium transition-colors"
+                className="border-foreground/10 text-muted-foreground hover:text-foreground hover:border-foreground/25 cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
               >
                 {suggestion}
               </button>
@@ -230,7 +230,7 @@ export function SiteSearch({
 
       {results.length > 0 && (
         <>
-          <p className="text-muted-foreground mt-3 text-[11px]">
+          <p className="text-muted-foreground mt-3 text-xs">
             {results.length} result{results.length === 1 ? "" : "s"}, best match first
           </p>
           <ul className="border-foreground/10 bg-card mt-2 divide-y divide-foreground/10 overflow-hidden rounded-xl border">
@@ -240,7 +240,7 @@ export function SiteSearch({
                   href={result.href}
                   className="hover:bg-foreground/[0.03] block px-4 py-3 transition-colors"
                 >
-                  <span className="text-muted-foreground font-mono text-[9px] tracking-[0.16em] uppercase">
+                  <span className="text-muted-foreground font-mono text-xs tracking-[0.16em] uppercase">
                     {result.kind === "tool" ? "Tool" : "Lesson"} · {result.meta}
                   </span>
                   <span className="text-foreground mt-0.5 block text-sm font-semibold">

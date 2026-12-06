@@ -8,6 +8,7 @@ import {
   Smartphone,
   Store,
 } from "lucide-react";
+import Image from "next/image";
 import { createFileRoute } from "@/lib/next-compat/route-definition";
 import { CTASection, Eyebrow, PageShell, SectionHeading } from "@/components/marketing/shell";
 import { getPageHead } from "@/lib/seo";
@@ -198,11 +199,13 @@ function Figure({
   return (
     <figure className={className}>
       <div className="border-border overflow-hidden rounded-2xl border">
-        <img
+        <Image
           src={src}
           alt={alt}
+          width={1280}
+          height={800}
+          sizes="(max-width: 768px) 100vw, 720px"
           loading="lazy"
-          decoding="async"
           className="h-full w-full object-cover"
         />
       </div>
@@ -256,7 +259,7 @@ function BizzPage() {
             </div>
 
             <div className="border-border bg-card relative overflow-hidden rounded-3xl border p-6 sm:p-8">
-              <img
+              <Image
                 src="/images/bizz/bizz-logo.png"
                 alt="The Bizz logo: an orange shopping bag with a stylised B, beside the wordmark Bizz"
                 width={640}

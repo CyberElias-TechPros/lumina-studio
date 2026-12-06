@@ -164,7 +164,7 @@ function PerformanceAnalytics() {
                     )}
                     style={{ height: `${h}%` }}
                   />
-                  <span className="text-muted-foreground text-center text-[10px] font-semibold">
+                  <span className="text-muted-foreground text-center text-xs font-semibold">
                     {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"][i]}
                   </span>
                 </div>

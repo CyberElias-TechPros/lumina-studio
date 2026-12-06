@@ -120,7 +120,7 @@ function CohortsPage() {
     (cohort) => cohort.programSlug.trim() !== "" && cohort.status === "scheduled",
   );
   const inputClass =
-    "border-input bg-background focus-visible:ring-ring w-full rounded-lg border px-3 py-2 text-sm focus-visible:ring-1 focus-visible:outline-none";
+    "border-input bg-background focus-visible:ring-ring w-full rounded-lg border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none";
 
   return (
     <AppShell
@@ -180,15 +180,12 @@ function CohortsPage() {
                         {cohort.enrollmentOpen ? "Offers open" : "New offers closed"}
                       </Badge>
                       <Badge
-                        className={cn(
-                          "border-0 text-[11px] font-semibold",
-                          statusTone[cohort.status],
-                        )}
+                        className={cn("border-0 text-xs font-semibold", statusTone[cohort.status])}
                       >
                         {cohort.status}
                       </Badge>
                       {cohort.programSlug && (
-                        <Badge variant="secondary" className="font-mono text-[10px]">
+                        <Badge variant="secondary" className="font-mono text-xs">
                           {cohort.programSlug}
                         </Badge>
                       )}

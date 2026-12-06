@@ -56,23 +56,19 @@ export function PromptLab() {
           className="grid gap-4 p-5 sm:p-6 md:grid-cols-[7rem_1fr_1fr] md:gap-6"
         >
           <div>
-            <p className="font-mono text-[9px] tracking-[0.22em] text-primary uppercase">
+            <p className="font-mono text-xs tracking-[0.14em] text-primary uppercase">
               {String(index + 1).padStart(2, "0")}
             </p>
             <p className="mt-1.5 text-[13px] leading-snug font-semibold">{pair.label}</p>
           </div>
           <div className="border-destructive/25 rounded-xl border border-dashed p-4">
-            <p className="font-mono text-[8px] tracking-[0.22em] text-destructive uppercase">
-              Vague
-            </p>
+            <p className="font-mono text-xs tracking-[0.14em] text-destructive uppercase">Vague</p>
             <p className="text-muted-foreground mt-2 text-sm leading-relaxed italic">
               “{pair.before}”
             </p>
           </div>
           <div className="relative border-success/30 bg-success/5 rounded-xl border border-solid p-4">
-            <p className="text-success font-mono text-[8px] tracking-[0.22em] uppercase">
-              Engineered
-            </p>
+            <p className="text-success font-mono text-xs tracking-[0.14em] uppercase">Engineered</p>
             <p className="mt-2 text-[13px] leading-relaxed">{pair.after}</p>
             <button
               type="button"
@@ -89,7 +85,7 @@ export function PromptLab() {
           </div>
         </div>
       ))}
-      <p className="text-muted-foreground flex items-center gap-2 px-5 py-3 text-[11px] sm:px-6">
+      <p className="text-muted-foreground flex items-center gap-2 px-5 py-3 text-xs sm:px-6">
         <Sparkles className="text-primary size-3.5 shrink-0" aria-hidden="true" />
         Role + context + constraints + format. Same model, same question — wildly different answer.
         Adapted from “Prompt Engineering” in AI Engineering from Scratch (MIT © 2026 Rohit Ghumare).

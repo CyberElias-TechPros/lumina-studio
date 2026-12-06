@@ -152,7 +152,7 @@ function NudgeCampaigns() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="rounded-xl border p-4">
-              <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+              <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                 Trigger
               </p>
               <p className="mt-1 text-sm font-semibold">

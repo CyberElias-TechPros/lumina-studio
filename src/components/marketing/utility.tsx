@@ -22,7 +22,7 @@ export function UtilitySectionHeading({
     <div id={id} className={cn("scroll-mt-24 border-b border-foreground/10 pb-4", className)}>
       <span
         aria-hidden="true"
-        className="font-mono text-[9px] font-semibold tracking-[0.32em] text-primary-glow uppercase"
+        className="font-mono text-xs font-semibold tracking-[0.14em] text-primary-glow uppercase"
       >
         {index}
       </span>

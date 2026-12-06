@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "@/lib/next-compat/router";
 import { CookieSettingsButton } from "./cookie-settings-button";
@@ -56,14 +57,14 @@ export function SiteFooter() {
       <div className="container-page relative border-b border-[#242a31] py-12 md:py-16">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#d6fe52] uppercase">
-              <span className="size-1.5 rounded-full bg-[#d6fe52]" aria-hidden="true" />
+            <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-frontier-lime uppercase">
+              <span className="size-1.5 rounded-full bg-frontier-lime" aria-hidden="true" />
               CEA · Learn. Practise. Create.
             </p>
             <h2 className="font-display mt-3 text-3xl leading-[1.03] font-semibold tracking-[-0.035em] text-balance text-[#f4f1e9] sm:text-5xl">
               One room. One keyboard.
               <br />
-              <span className="font-serif font-normal text-[#d6fe52] italic">
+              <span className="font-serif font-normal text-frontier-lime italic">
                 Practical capability you can show.
               </span>
             </h2>
@@ -71,14 +72,14 @@ export function SiteFooter() {
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-end">
             <Link
               to="/apply"
-              className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#d6fe52] px-7 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
+              className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-frontier-lime px-7 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
             >
               Apply for admission
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <Link
               to="/visit"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#d6dce4] hover:text-[#d6fe52]"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#d6dce4] hover:text-frontier-lime"
             >
               Visit 24 Ebony Road first
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -92,7 +93,7 @@ export function SiteFooter() {
         <div>
           <Link to="/" className="inline-flex items-center gap-3">
             <span className="relative grid size-9 place-items-center rounded-xl border border-[#2c333c] bg-[#242a31]">
-              <span className="absolute top-1 right-1 size-1.5 rounded-full bg-[#d6fe52]" />
+              <span className="absolute top-1 right-1 size-1.5 rounded-full bg-frontier-lime" />
               <span className="font-display text-xs font-extrabold text-[#f4f1e9]">CEA</span>
             </span>
             <span className="font-display text-base font-bold tracking-tight text-[#f4f1e9]">
@@ -123,7 +124,7 @@ export function SiteFooter() {
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
           {columns.map((col) => (
             <div key={col.title}>
-              <h3 className="font-mono text-xs font-semibold tracking-wider text-[#d6fe52] uppercase">
+              <h3 className="font-mono text-xs font-semibold tracking-wider text-frontier-lime uppercase">
                 {col.title}
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -156,7 +157,7 @@ export function SiteFooter() {
         <div className="container-page py-8">
           <p className="font-display max-w-4xl text-xl leading-tight font-semibold tracking-tight text-[#f4f1e9] sm:text-3xl">
             THE FUTURE IS NOT SOMETHING YOU WAIT FOR.{" "}
-            <span className="text-[#d6fe52]">IT IS SOMETHING YOU LEARN TO BUILD.</span>
+            <span className="text-frontier-lime">IT IS SOMETHING YOU LEARN TO BUILD.</span>
           </p>
         </div>
       </div>
@@ -189,7 +190,7 @@ export function SiteFooter() {
               className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-100"
               aria-label="LoveWorld First — Believers LoveWorld (opens in a new tab)"
             >
-              <img
+              <Image
                 src="/images/brand/loveworld-mark.png"
                 alt=""
                 width={20}

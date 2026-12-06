@@ -130,7 +130,7 @@ export function PasswordStrength() {
   return (
     <div className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
       <div className="border-foreground/10 border-b px-4 py-3 sm:px-6">
-        <p className="text-muted-foreground font-mono text-[9px] tracking-[0.24em] uppercase">
+        <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
           Checked locally — your password never leaves this page
         </p>
       </div>
@@ -149,7 +149,7 @@ export function PasswordStrength() {
               autoComplete="new-password"
               spellCheck={false}
               autoCapitalize="off"
-              className="border-foreground/12 bg-foreground/[0.03] placeholder:text-muted-foreground/60 h-14 w-full rounded-xl border pr-14 pl-4 font-mono text-base tracking-wide outline-none transition-shadow focus:ring-2 focus:ring-[color-mix(in_oklab,var(--primary-glow)_55%,transparent)]"
+              className="border-foreground/12 bg-foreground/[0.03] placeholder:text-muted-foreground/60 focus-visible:ring-ring h-14 w-full rounded-xl border pr-14 pl-4 font-mono text-base tracking-wide transition-shadow outline-none focus-visible:ring-2"
             />
             <button
               type="button"
@@ -177,7 +177,7 @@ export function PasswordStrength() {
               <analysis.Icon className={cn("size-5", analysis.text)} aria-hidden="true" />
               <span className={analysis.text}>{analysis.label}</span>
             </span>
-            <span className="text-muted-foreground font-mono text-[10px] tracking-[0.18em] uppercase tabular-nums">
+            <span className="text-muted-foreground font-mono text-xs tracking-[0.18em] uppercase tabular-nums">
               {password ? `${Math.round(analysis.entropy)} bits of entropy` : "—"}
             </span>
           </div>

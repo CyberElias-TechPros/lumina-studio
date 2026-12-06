@@ -117,7 +117,7 @@ export const changelog: ChangeEntry[] = [
     kind: "infrastructure",
     title: "A 180-day review cycle, staggered into a weekly rotation",
     detail:
-      "Each lesson is now scheduled for review every six months. The first cycle is staggered so the team checks roughly eight lessons a week rather than all 210 at once; the cycle starts today, so a lesson published in January is not treated as late on a rule adopted in October. A reviewer's name appears only after a person has read and signed the page.",
+      "Each lesson is now scheduled for review every six months. The first cycle is staggered so the team checks roughly eight lessons a week rather than the whole library at once (210 lessons at the time of this entry); the cycle starts today, so a lesson published in January is not treated as late on a rule adopted in October. A reviewer's name appears only after a person has read and signed the page.",
     affected: [{ label: "The review record", href: "/editorial/corrections" }],
   },
   {

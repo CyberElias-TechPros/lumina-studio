@@ -182,7 +182,7 @@ function EmployerPipeline() {
                 {r}
               </p>
             ))}
-            <p className="text-muted-foreground text-[11px]">
+            <p className="text-muted-foreground text-xs">
               Rejections auto-send feedback — CEA keeps its reputation pipeline clean.
             </p>
           </CardContent>

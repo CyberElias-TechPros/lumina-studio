@@ -283,7 +283,7 @@ export function SqlDataLab() {
           {/* Schema Sidebar */}
           <aside className="border-foreground/10 bg-card space-y-4 rounded-xl border p-4">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.2em] text-primary uppercase">
+              <p className="font-mono text-xs tracking-[0.14em] text-primary uppercase">
                 Sample Database
               </p>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -307,16 +307,16 @@ export function SqlDataLab() {
                       <Table2 className="text-primary size-3.5" aria-hidden="true" />
                       {t.name}
                     </span>
-                    <span className="text-muted-foreground font-mono text-[10px]">
+                    <span className="text-muted-foreground font-mono text-xs">
                       {t.rows.length} rows
                     </span>
                   </button>
                   {selectedTable === t.name && (
-                    <ul className="border-foreground/10 mt-2 space-y-1 border-t pt-2 font-mono text-[11px]">
+                    <ul className="border-foreground/10 mt-2 space-y-1 border-t pt-2 font-mono text-xs">
                       {t.columns.map((c) => (
                         <li key={c.name} className="flex items-center justify-between gap-2">
                           <span className="truncate">{c.name}</span>
-                          <span className="text-muted-foreground text-[9px]">{c.type}</span>
+                          <span className="text-muted-foreground text-xs">{c.type}</span>
                         </li>
                       ))}
                     </ul>
@@ -353,7 +353,7 @@ export function SqlDataLab() {
             <div className="border-foreground/10 bg-card rounded-xl border p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="text-primary font-mono text-[10px] tracking-[0.2em] uppercase">
+                  <p className="text-primary font-mono text-xs tracking-[0.14em] uppercase">
                     Challenge · {activeChallenge.level}
                   </p>
                   <h2 className="font-display mt-1 text-lg font-semibold">
@@ -377,7 +377,7 @@ export function SqlDataLab() {
 
               <div className="mt-4 overflow-hidden rounded-xl border border-slate-800 bg-[#0b1220]">
                 <div className="flex items-center justify-between border-b border-slate-800 px-3 py-2 text-xs text-slate-300">
-                  <span className="font-mono text-[10px] tracking-[0.18em] uppercase">
+                  <span className="font-mono text-xs tracking-[0.18em] uppercase">
                     SQL Editor (Read-only sandbox)
                   </span>
                   <button
@@ -418,7 +418,7 @@ export function SqlDataLab() {
                         {result.rowCount} row(s) · {result.elapsedMs} ms
                       </span>
                       {activeChallenge.verify(result) && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
                           <CheckCircle2 className="size-3" /> Challenge passed
                         </span>
                       )}
@@ -460,7 +460,7 @@ export function SqlDataLab() {
 
                   <div className="overflow-x-auto rounded-xl border border-foreground/10">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-muted/60 font-mono text-[10px] uppercase">
+                      <thead className="bg-muted/60 font-mono text-xs uppercase">
                         <tr>
                           {result.columns.map((col) => (
                             <th key={col} className="px-3 py-2.5 font-semibold">
@@ -498,7 +498,7 @@ export function SqlDataLab() {
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="border-foreground/10 bg-card space-y-4 rounded-xl border p-5">
             <div>
-              <p className="text-primary font-mono text-[10px] tracking-[0.2em] uppercase">
+              <p className="text-primary font-mono text-xs tracking-[0.14em] uppercase">
                 CSV Data Cleaning Lab
               </p>
               <h2 className="font-display mt-1 text-xl font-semibold">
@@ -535,26 +535,26 @@ export function SqlDataLab() {
           </div>
 
           <div className="border-foreground/10 bg-card space-y-4 rounded-xl border p-5">
-            <p className="text-primary font-mono text-[10px] tracking-[0.2em] uppercase">
+            <p className="text-primary font-mono text-xs tracking-[0.14em] uppercase">
               Quality Report
             </p>
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="border-foreground/10 rounded-xl border p-3">
                 <p className="font-display text-2xl font-bold">{csvAudit.duplicateCount}</p>
-                <p className="text-muted-foreground text-[11px]">Duplicate rows</p>
+                <p className="text-muted-foreground text-xs">Duplicate rows</p>
               </div>
               <div className="border-foreground/10 rounded-xl border p-3">
                 <p className="font-display text-2xl font-bold">{csvAudit.missingCells}</p>
-                <p className="text-muted-foreground text-[11px]">Blank cells</p>
+                <p className="text-muted-foreground text-xs">Blank cells</p>
               </div>
               <div className="border-foreground/10 rounded-xl border p-3">
                 <p className="font-display text-2xl font-bold">{csvAudit.invalidNumbers}</p>
-                <p className="text-muted-foreground text-[11px]">Bad numbers</p>
+                <p className="text-muted-foreground text-xs">Bad numbers</p>
               </div>
             </div>
             <div className="overflow-x-auto rounded-xl border border-foreground/10">
               <table className="w-full text-left text-xs">
-                <thead className="bg-muted/60 font-mono text-[10px] uppercase">
+                <thead className="bg-muted/60 font-mono text-xs uppercase">
                   <tr>
                     {csvAudit.headers.map((h) => (
                       <th key={h} className="px-3 py-2">

@@ -215,9 +215,13 @@ export function ChatWidget() {
         aria-label={open ? "Close the CEA assistant" : "Ask the CEA assistant a question"}
         aria-expanded={open}
         className={cn(
-          "fixed right-4 bottom-20 z-[80] flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg transition-transform",
+          /* Stacked above the WhatsApp pill, which owns the bottom-right corner
+             at `bottom-4`. 4.25rem clears its 48px height plus a 16px gap, and
+             both move together at the `sm` breakpoint — they used to be tuned
+             independently and overlapped on short viewports. */
+          "fixed right-4 bottom-[4.5rem] z-[80] flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg transition-transform",
           "bg-primary text-primary-foreground hover:scale-[1.03] focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
-          "sm:right-6 sm:bottom-20",
+          "sm:right-6 sm:bottom-[4.75rem]",
         )}
       >
         {open ? <X className="size-5" /> : <MessageCircle className="size-5" />}
@@ -235,8 +239,8 @@ export function ChatWidget() {
           aria-modal="false"
           aria-label="CEA assistant"
           className={cn(
-            "bg-card fixed right-4 bottom-36 z-[80] flex w-[min(92vw,26rem)] flex-col overflow-hidden rounded-xl border shadow-2xl",
-            "max-h-[calc(100dvh-11rem)] sm:max-h-[min(65vh,34rem)] sm:right-6 sm:bottom-36",
+            "bg-card fixed right-4 bottom-[8.5rem] z-[80] flex w-[min(92vw,26rem)] flex-col overflow-hidden rounded-xl border shadow-2xl",
+            "max-h-[calc(100dvh-11rem)] sm:max-h-[min(65vh,34rem)] sm:right-6 sm:bottom-[9rem]",
           )}
         >
           <header className="bg-primary text-primary-foreground flex items-center gap-3 px-4 py-3">
@@ -245,7 +249,7 @@ export function ChatWidget() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold">CEA assistant</p>
-              <p className="truncate text-[11px] opacity-80">
+              <p className="truncate text-xs opacity-80">
                 Courses · fees · schedules · how to enrol
               </p>
             </div>
@@ -264,7 +268,7 @@ export function ChatWidget() {
             {unreachable && (
               <p
                 role="status"
-                className="border-destructive/30 bg-destructive/10 text-foreground rounded-md border px-3 py-2 text-[11px] leading-relaxed"
+                className="border-destructive/30 bg-destructive/10 text-foreground rounded-md border px-3 py-2 text-xs leading-relaxed"
               >
                 <strong className="font-semibold">The assistant is offline.</strong> Live answers
                 are unavailable right now, so the two links below are the fastest route to a person.
@@ -299,7 +303,7 @@ export function ChatWidget() {
               </div>
             )}
 
-            {note && <p className="text-muted-foreground text-[11px] italic">{note}</p>}
+            {note && <p className="text-muted-foreground text-xs italic">{note}</p>}
           </div>
 
           <div className="border-t px-4 py-3">
@@ -318,7 +322,7 @@ export function ChatWidget() {
                 placeholder="Ask about a course, fee or date…"
                 maxLength={600}
                 aria-label="Your question"
-                className="border-input bg-background focus-visible:ring-ring min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm focus-visible:ring-1 focus-visible:outline-none"
+                className="border-input bg-background focus-visible:ring-ring min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
               />
               <Button
                 type="submit"
@@ -334,7 +338,7 @@ export function ChatWidget() {
               </Button>
             </form>
 
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
               <a
                 href={whatsappHref(lastQuestion, intro.whatsapp)}
                 target="_blank"
@@ -356,7 +360,7 @@ export function ChatWidget() {
               >
                 <ArrowUpRight className="size-3.5" /> All courses
               </Link>
-              <Badge variant="secondary" className="ml-auto h-5 px-1.5 text-[10px] font-medium">
+              <Badge variant="secondary" className="ml-auto h-5 px-1.5 text-xs font-medium">
                 AI · may be imperfect
               </Badge>
             </div>

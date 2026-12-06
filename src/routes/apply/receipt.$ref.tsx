@@ -100,7 +100,7 @@ function ReceiptPage() {
                   {receipt.issuedBy.email} · {receipt.issuedBy.phone}
                 </p>
               </div>
-              <Badge variant="secondary" className="shrink-0 font-mono text-[11px]">
+              <Badge variant="secondary" className="shrink-0 font-mono text-xs">
                 {receipt.ref}
               </Badge>
             </div>
@@ -214,7 +214,7 @@ function ReceiptPage() {
               </>
             )}
 
-            <p className="text-muted-foreground mt-6 border-t pt-4 text-[11px]">
+            <p className="text-muted-foreground mt-6 border-t pt-4 text-xs">
               Computer-generated receipt · Cyber Elias Academy Ltd · cea.ng · help@cea.ng
             </p>
           </CardContent>

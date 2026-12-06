@@ -35,7 +35,7 @@ function Section({
 }) {
   return (
     <div className="border-border/70 border-t px-5 py-4 first:border-t-0">
-      <p className="text-muted-foreground flex items-center gap-2 text-[11px] font-bold tracking-wide uppercase">
+      <p className="text-muted-foreground flex items-center gap-2 text-xs font-bold tracking-wide uppercase">
         <Icon className="size-3.5 text-primary" /> {title}
       </p>
       <div className="mt-2">{children}</div>
@@ -70,20 +70,20 @@ export function InfoPanel({ meta, plan, timeSlot, mode, scheduleDays }: InfoPane
     <aside className="border-card shadow-soft lg:sticky lg:top-24">
       <div className="overflow-hidden rounded-xl border">
         <div className="bg-primary/5 px-5 py-4">
-          <p className="text-muted-foreground text-[11px] font-bold tracking-wide uppercase">
+          <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
             Your enrollment at a glance
           </p>
           {meta ? (
             <>
               <p className="font-display mt-1 text-lg leading-tight font-extrabold">{meta.title}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
-                <Badge className="bg-primary/10 text-primary h-5 border-0 text-[10px] font-bold">
+                <Badge className="bg-primary/10 text-primary h-5 border-0 text-xs font-bold">
                   {meta.level}
                 </Badge>
-                <Badge className="bg-muted text-muted-foreground h-5 border-0 text-[10px] font-bold">
+                <Badge className="bg-muted text-muted-foreground h-5 border-0 text-xs font-bold">
                   {meta.kind === "long" ? "Long-form training" : "Short course"}
                 </Badge>
-                <Badge className="bg-muted text-muted-foreground h-5 border-0 text-[10px] font-bold">
+                <Badge className="bg-muted text-muted-foreground h-5 border-0 text-xs font-bold">
                   {meta.daysPerWeek} days/week
                 </Badge>
               </div>

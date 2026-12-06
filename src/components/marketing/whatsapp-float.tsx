@@ -21,6 +21,13 @@ export function WhatsAppFloat() {
       aria-label="Chat with Cyber Elias Academy on WhatsApp"
       title="Chat with us on WhatsApp"
       /* Dark ink on the brand green keeps the button recognisable while meeting WCAG AA contrast (~7.8:1). */
+      /*
+       * The bottom-right corner is shared with the assistant launcher, which
+       * stacks directly above this pill at `bottom-[4.5rem]`. These two values
+       * are a pair: change one and check the other, or the buttons overlap on a
+       * short viewport. `bottom-4`/`sm:bottom-6` plus a 48px pill leaves exactly
+       * the 8px gutter the assistant's offset was chosen to clear.
+       */
       className="fixed right-4 bottom-4 z-50 flex items-center gap-2 rounded-full bg-[#25D366] py-3 pr-4 pl-3.5 text-[#06301A] shadow-lg shadow-black/25 transition-transform hover:scale-[1.03] active:scale-95 sm:right-6 sm:bottom-6"
     >
       <svg viewBox="0 0 448 512" aria-hidden="true" className="size-6 fill-current">

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { createFileRoute } from "@/lib/next-compat/route-definition";
 import { Link, useParams } from "@/lib/next-compat/router";
 import {
@@ -310,7 +311,7 @@ function SessionPage() {
             aria-label="On this page"
             className="border-foreground/12 bg-muted/30 mt-9 rounded-xl border p-5"
           >
-            <p className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+            <p className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
               On this page
             </p>
             <ol className="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
@@ -341,7 +342,7 @@ function SessionPage() {
                       href={`#${id}`}
                       className="hover:text-primary flex items-baseline gap-2 transition-colors"
                     >
-                      <span className="text-muted-foreground/60 text-[10px] tabular-nums">
+                      <span className="text-muted-foreground/60 text-xs tabular-nums">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       {label}
@@ -410,7 +411,7 @@ function SessionPage() {
               </p>
               <dl className="mt-6 grid gap-5 sm:grid-cols-2">
                 <div>
-                  <dt className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+                  <dt className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
                     Before you start
                   </dt>
                   <dd className="mt-2">
@@ -424,7 +425,7 @@ function SessionPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+                  <dt className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
                     What this unlocks
                   </dt>
                   <dd className="text-foreground/80 mt-2 text-[15px] leading-relaxed">
@@ -432,7 +433,7 @@ function SessionPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+                  <dt className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
                     Focused practice
                   </dt>
                   <dd className="text-foreground/80 mt-2 text-[15px] leading-relaxed">
@@ -440,7 +441,7 @@ function SessionPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+                  <dt className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
                     Next lesson
                   </dt>
                   <dd className="mt-2 text-[15px] leading-relaxed">
@@ -454,7 +455,7 @@ function SessionPage() {
                 </div>
               </dl>
               <div className="border-foreground/10 mt-6 border-t pt-5">
-                <p className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+                <p className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
                   You are done when
                 </p>
                 <ul className="mt-3 space-y-2">
@@ -470,7 +471,7 @@ function SessionPage() {
                 </ul>
               </div>
               <div className="border-foreground/10 mt-5 border-t pt-5">
-                <p className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+                <p className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
                   Assumed environment
                 </p>
                 <ul className="mt-3 space-y-1.5">
@@ -569,7 +570,7 @@ function SessionPage() {
               ))}
             </ol>
             <div className="border-primary/20 mt-6 border-t pt-5">
-              <p className="font-label text-primary text-[10px] tracking-[0.16em] uppercase">
+              <p className="font-label text-primary text-xs tracking-[0.16em] uppercase">
                 The standard we hold you to
               </p>
               <p className="text-foreground/85 mt-2 text-[15px] leading-relaxed">
@@ -592,7 +593,7 @@ function SessionPage() {
                   key={exercise.title}
                   className="border-foreground/12 rounded-lg-[12px] border p-5"
                 >
-                  <p className="font-label text-primary text-[10px] tracking-[0.16em] uppercase">
+                  <p className="font-label text-primary text-xs tracking-[0.16em] uppercase">
                     {exercise.kind}
                   </p>
                   <h3 className="font-display mt-1.5 text-[17px] font-bold">{exercise.title}</h3>
@@ -781,7 +782,7 @@ function SessionPage() {
                     <th
                       key={heading}
                       scope="col"
-                      className="font-label text-muted-foreground py-3 pr-5 text-[10px] tracking-[0.16em] uppercase"
+                      className="font-label text-muted-foreground py-3 pr-5 text-xs tracking-[0.16em] uppercase"
                     >
                       {heading}
                     </th>
@@ -904,7 +905,7 @@ function SessionPage() {
 
         {/* Course CTA */}
         <div className="border-foreground/12 bg-card/60 mt-10 rounded-lg-[14px] border p-6 backdrop-blur-md">
-          <p className="font-label text-primary text-[10px] tracking-[0.16em] uppercase">
+          <p className="font-label text-primary text-xs tracking-[0.16em] uppercase">
             This session is part of
           </p>
           <p className="font-display mt-2 text-2xl leading-tight font-bold">{course.title}</p>
@@ -975,7 +976,7 @@ function LectureCodeBlock({
         <span className="text-foreground font-mono text-[13px] font-semibold">
           {sample.filename ?? sample.language}
         </span>
-        <span className="text-muted-foreground text-[11px] tracking-wide uppercase">
+        <span className="text-muted-foreground text-xs tracking-wide uppercase">
           {sample.language}
         </span>
       </figcaption>
@@ -1008,7 +1009,15 @@ function LectureFigures({
           key={figure.id}
           className="border-foreground/12 overflow-hidden rounded-lg-[12px] border"
         >
-          <img src={figure.src} alt={figure.alt} className="h-auto w-full" loading="lazy" />
+          <Image
+            src={figure.src}
+            alt={figure.alt}
+            width={1200}
+            height={750}
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="h-auto w-full"
+            loading="lazy"
+          />
           <figcaption className="text-muted-foreground px-4 py-3 text-sm leading-relaxed">
             {figure.caption}
           </figcaption>

@@ -105,7 +105,7 @@ function InstructorCalendar() {
                     {weekdays.map((d) => (
                       <p
                         key={d}
-                        className="text-muted-foreground pb-2 text-center text-[11px] font-bold tracking-wide uppercase"
+                        className="text-muted-foreground pb-2 text-center text-xs font-bold tracking-wide uppercase"
                       >
                         {d}
                       </p>
@@ -127,7 +127,7 @@ function InstructorCalendar() {
                             <>
                               <span
                                 className={cn(
-                                  "mx-auto grid size-6 place-items-center rounded-full text-[11px] font-bold",
+                                  "mx-auto grid size-6 place-items-center rounded-full text-xs font-bold",
                                   day === 12
                                     ? "bg-gradient-brand text-white"
                                     : "text-muted-foreground",
@@ -140,7 +140,7 @@ function InstructorCalendar() {
                                   <span
                                     key={e.id}
                                     className={cn(
-                                      "block truncate rounded-lg px-1.5 py-0.5 text-[10px] font-bold",
+                                      "block truncate rounded-lg px-1.5 py-0.5 text-xs font-bold",
                                       kindTone[e.kind],
                                     )}
                                   >
@@ -148,7 +148,7 @@ function InstructorCalendar() {
                                   </span>
                                 ))}
                                 {dayEvents.length > 2 && (
-                                  <span className="text-muted-foreground block text-center text-[10px] font-bold">
+                                  <span className="text-muted-foreground block text-center text-xs font-bold">
                                     +{dayEvents.length - 2} more
                                   </span>
                                 )}
@@ -172,7 +172,7 @@ function InstructorCalendar() {
                   <CardContent className="space-y-4">
                     {week.map((w) => (
                       <div key={w.d}>
-                        <p className="text-muted-foreground text-[11px] font-bold tracking-wide uppercase">
+                        <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                           {w.d}
                         </p>
                         <div className="mt-1.5 space-y-1.5">

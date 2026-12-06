@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Fragment } from "react";
 import { createFileRoute } from "@/lib/next-compat/route-definition";
 import { Link, notFound, redirect } from "@/lib/next-compat/router";
@@ -166,9 +167,12 @@ function Block({ block }: { block: BlogBlock }) {
   if (block.type === "figure") {
     return (
       <figure className="border-border my-8 overflow-hidden rounded-lg border">
-        <img
+        <Image
           src={block.src}
           alt={block.alt}
+          width={1200}
+          height={750}
+          sizes="(max-width: 768px) 100vw, 768px"
           className="h-auto w-full object-cover"
           loading="lazy"
         />
@@ -306,7 +310,15 @@ function Article({ slug }: { slug: string }) {
 
       <article className="container-page max-w-3xl py-12 md:py-16">
         <figure className="border-border overflow-hidden rounded-xl border shadow-sm">
-          <img src={post.cover} alt={post.coverAlt} className="aspect-[16/9] w-full object-cover" />
+          <Image
+            src={post.cover}
+            alt={post.coverAlt}
+            width={1200}
+            height={675}
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="aspect-[16/9] w-full object-cover"
+            priority
+          />
         </figure>
 
         {post.quickAnswer && (

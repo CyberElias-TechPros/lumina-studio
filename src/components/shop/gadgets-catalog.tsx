@@ -24,6 +24,7 @@ import {
 } from "@/lib/gadget-basket";
 import { createGadgetOrder, lookupGadgetOrder, type GadgetOrderReceipt } from "@/lib/api/gadgets";
 import { getErrorMessage } from "@/lib/errors";
+import Image from "next/image";
 
 type Gadget = {
   image: string;
@@ -675,11 +676,13 @@ export function GadgetsCatalog({ includeDigital = false }: { includeDigital?: bo
             <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {digital.map((product) => (
                 <Card key={product.id} className="flex flex-col overflow-hidden">
-                  <div className="bg-muted aspect-[4/3]">
-                    <img
+                  <div className="bg-muted relative aspect-[4/3]">
+                    <Image
                       src={product.image}
                       alt={product.imageAlt}
-                      className="h-full w-full object-cover"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
+                      className="object-cover"
                       loading="lazy"
                     />
                   </div>
@@ -729,13 +732,19 @@ export function GadgetsCatalog({ includeDigital = false }: { includeDigital?: bo
                   key={item.image}
                   className="border-card flex h-full flex-col overflow-hidden shadow-soft"
                 >
-                  <div className="bg-muted aspect-[4/3] overflow-hidden">
-                    <img
+                  <div className="bg-muted relative aspect-[4/3] overflow-hidden">
+                    {/* Supplier photos are third-party URLs, so the optimiser
+                        cannot fetch them: `unoptimized` keeps the browser doing
+                        the work while still giving the card a reserved box. */}
+                    <Image
                       src={item.image}
                       alt={item.title}
-                      loading="lazy"
+                      fill
+                      unoptimized
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
                       referrerPolicy="no-referrer"
-                      className="h-full w-full object-contain"
+                      className="object-contain"
+                      loading="lazy"
                     />
                   </div>
                   <CardContent className="flex flex-1 flex-col p-5">

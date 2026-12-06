@@ -418,7 +418,7 @@ export function CourseFinder({ id = "course-finder" }: { id?: string }) {
                     aria-hidden="true"
                     className="relative flex min-h-28 items-center justify-center overflow-hidden rounded-xl bg-[#e8f2f7] text-[#194587] dark:bg-[#263b4e] dark:text-[#b6d7ff]"
                   >
-                    <span className="absolute top-3 left-3 text-[10px] font-bold tracking-widest uppercase opacity-70">
+                    <span className="absolute top-3 left-3 text-xs font-bold tracking-widest uppercase opacity-70">
                       SCENARIO 0{index + 1}
                     </span>
                     <span className="absolute -right-5 -bottom-8 size-28 rounded-full border-[18px] border-current opacity-[0.07]" />

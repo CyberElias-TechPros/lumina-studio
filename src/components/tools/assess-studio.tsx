@@ -439,7 +439,7 @@ export function AssessStudio() {
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-foreground/10 pb-4">
               <div>
-                <p className="text-primary font-mono text-[10px] tracking-[0.2em] uppercase">
+                <p className="text-primary font-mono text-xs tracking-[0.14em] uppercase">
                   Question {qIdx + 1} of {track.questions.length} · {question.topic}
                 </p>
                 <p className="text-muted-foreground mt-0.5 text-xs">{track.title}</p>
@@ -493,7 +493,7 @@ export function AssessStudio() {
                       !isRevealed && !isSelected && "border-foreground/12 hover:bg-muted/50",
                     )}
                   >
-                    <span className="border-foreground/20 mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border font-mono text-[10px]">
+                    <span className="border-foreground/20 mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border font-mono text-xs">
                       {String.fromCharCode(65 + idx)}
                     </span>
                     <span className="flex-1">{opt}</span>
@@ -561,7 +561,7 @@ export function AssessStudio() {
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-foreground/10 pb-5">
               <div>
-                <p className="text-primary font-mono text-[10px] tracking-[0.2em] uppercase">
+                <p className="text-primary font-mono text-xs tracking-[0.14em] uppercase">
                   Self-Assessment Complete
                 </p>
                 <h2 className="font-display mt-1 text-3xl font-bold">
@@ -623,7 +623,7 @@ export function AssessStudio() {
               })}
             </ul>
 
-            <p className="text-muted-foreground flex items-start gap-2 rounded-xl border border-foreground/10 p-3 text-[11px] leading-relaxed">
+            <p className="text-muted-foreground flex items-start gap-2 rounded-xl border border-foreground/10 p-3 text-xs leading-relaxed">
               <ShieldAlert className="size-4 shrink-0 text-primary" aria-hidden="true" />
               This free browser diagnostic helps you choose the right starting track. Official CEA
               certificates are issued only after supervised assessments inside your cohort.

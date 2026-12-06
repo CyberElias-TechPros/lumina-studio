@@ -78,7 +78,7 @@ export function OpenLabsBrowser() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search repositories, licences, targets (e.g. Python, SQL, MIT, Docker)..."
               aria-label="Filter open-source lab repositories"
-              className="border-foreground/15 bg-background w-full rounded-full border py-2 pr-4 pl-10 text-sm focus:ring-2 focus:ring-primary/30 focus:outline-none"
+              className="border-foreground/15 bg-background w-full rounded-full border py-2 pr-4 pl-10 text-sm focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none"
             />
           </div>
           <span className="text-muted-foreground font-mono text-xs">
@@ -125,7 +125,7 @@ export function OpenLabsBrowser() {
         <div className="border-primary/40 bg-card overflow-hidden rounded-xl border shadow-lg">
           <div className="border-foreground/10 bg-muted/50 flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
             <div>
-              <p className="text-primary font-mono text-[10px] tracking-[0.2em] uppercase">
+              <p className="text-primary font-mono text-xs tracking-[0.14em] uppercase">
                 Opt-In External Open-Source Sandbox · {activeEmbed.licenseVerified}
               </p>
               <p className="font-display text-base font-semibold">
@@ -174,13 +174,13 @@ export function OpenLabsBrowser() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
                     className={cn(
-                      "rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
+                      "rounded-full border px-2.5 py-0.5 text-xs font-semibold",
                       meta.tone,
                     )}
                   >
                     {meta.label}
                   </span>
-                  <span className="text-muted-foreground font-mono text-[11px]">
+                  <span className="text-muted-foreground font-mono text-xs">
                     {item.licenseVerified} · ★ {item.stars.toLocaleString("en-US")}
                   </span>
                 </div>

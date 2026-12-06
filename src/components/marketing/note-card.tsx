@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight, Clock } from "lucide-react";
 import { Link } from "@/lib/next-compat/router";
 import type { BlogIndexEntry } from "@/data/blog-meta";
@@ -17,11 +18,12 @@ export function NoteCard({ post, className }: { post: BlogIndexEntry; className?
       )}
     >
       <div className="bg-muted relative aspect-[16/10] overflow-hidden">
-        <img
+        <Image
           src={post.cover}
           alt=""
-          loading="lazy"
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
         <span className="bg-background/90 text-foreground absolute top-3 left-3 rounded-lg px-2.5 py-1 text-xs font-semibold shadow-sm backdrop-blur">
           Lesson {post.order}

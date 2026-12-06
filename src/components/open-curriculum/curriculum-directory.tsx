@@ -102,7 +102,7 @@ export function CurriculumDirectory({ courses, departments }: Props) {
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search courses, skills, sources, licences…"
               aria-label="Search the open curriculum directory"
-              className="border-foreground/15 bg-background focus:border-primary h-11 w-full rounded-full border pr-4 pl-11 text-sm outline-none transition-colors"
+              className="border-foreground/15 bg-background focus:border-primary h-11 w-full rounded-full border pr-4 pl-11 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors"
             />
           </label>
           <div className="flex flex-wrap items-center gap-2">
@@ -110,7 +110,7 @@ export function CurriculumDirectory({ courses, departments }: Props) {
               value={department}
               onChange={(event) => setDepartment(event.target.value)}
               aria-label="Filter by department"
-              className="border-foreground/15 bg-background focus:border-primary h-11 rounded-full border px-4 text-sm outline-none"
+              className="border-foreground/15 bg-background focus:border-primary h-11 rounded-full border px-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="all">All departments</option>
               {departments.map((d) => (
@@ -123,7 +123,7 @@ export function CurriculumDirectory({ courses, departments }: Props) {
               value={level}
               onChange={(event) => setLevel(event.target.value)}
               aria-label="Filter by level"
-              className="border-foreground/15 bg-background focus:border-primary h-11 rounded-full border px-4 text-sm outline-none"
+              className="border-foreground/15 bg-background focus:border-primary h-11 rounded-full border px-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="all">All levels</option>
               <option value="1">Level 1 — Foundations</option>
@@ -189,17 +189,17 @@ export function CurriculumDirectory({ courses, departments }: Props) {
             className="border-foreground/10 bg-card flex h-full flex-col rounded-xl border p-5"
           >
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-muted-foreground font-mono text-[9px] tracking-[0.2em] uppercase">
+              <span className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
                 {departmentName.get(course.department)}
               </span>
               <span aria-hidden="true" className="text-foreground/20">
                 •
               </span>
-              <span className="text-muted-foreground font-mono text-[9px] tracking-[0.2em] uppercase">
+              <span className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
                 Level {course.level}
               </span>
               {course.launchPriority ? (
-                <span className="border-primary/40 bg-primary/10 text-primary inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[8px] tracking-[0.18em] uppercase">
+                <span className="border-primary/40 bg-primary/10 text-primary inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs tracking-[0.18em] uppercase">
                   <Rocket className="size-3" aria-hidden="true" /> Launch #{course.launchPriority}
                 </span>
               ) : null}
@@ -212,7 +212,7 @@ export function CurriculumDirectory({ courses, departments }: Props) {
               {course.summary}
             </p>
 
-            <dl className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px]">
+            <dl className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs">
               <div className="inline-flex items-center gap-1.5">
                 <Clock className="text-muted-foreground size-3.5" aria-hidden="true" />
                 <span className="font-semibold tabular-nums">
@@ -232,7 +232,7 @@ export function CurriculumDirectory({ courses, departments }: Props) {
             <div className="mt-3">
               <span
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[8px] tracking-[0.16em] uppercase",
+                  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-xs tracking-[0.16em] uppercase",
                   licenseStyles[course.licenseKind],
                 )}
                 title={course.licenseNote}
@@ -250,7 +250,7 @@ export function CurriculumDirectory({ courses, departments }: Props) {
               {course.skills.slice(0, 5).map((skill) => (
                 <li
                   key={skill}
-                  className="border-foreground/12 bg-muted/40 rounded-full border px-2 py-0.5 text-[10px]"
+                  className="border-foreground/12 bg-muted/40 rounded-full border px-2 py-0.5 text-xs"
                 >
                   {skill}
                 </li>
@@ -288,7 +288,7 @@ export function CurriculumDirectory({ courses, departments }: Props) {
                   Open source curriculum
                 </a>
               )}
-              <span className="text-muted-foreground text-[10px]">{course.ceaFormat}</span>
+              <span className="text-muted-foreground text-xs">{course.ceaFormat}</span>
             </div>
           </li>
         ))}

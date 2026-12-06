@@ -131,7 +131,7 @@ function SchoolsWorkspace() {
     .reduce((sum, p) => sum + p.total, 0);
 
   const inputClass =
-    "border-input bg-background focus-visible:ring-ring w-full rounded-lg border px-3 py-2 text-sm focus-visible:ring-1 focus-visible:outline-none";
+    "border-input bg-background focus-visible:ring-ring w-full rounded-lg border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none";
 
   async function copyLink(ref: string) {
     const url = `${window.location.origin}/schools/proposal/${ref}`;
@@ -198,12 +198,12 @@ function SchoolsWorkspace() {
                     <div key={inquiry.id} className="rounded-lg border p-4">
                       <div className="flex flex-wrap items-center gap-2">
                         <p className="text-sm font-semibold">{inquiry.schoolName}</p>
-                        <Badge variant="secondary" className="text-[11px]">
+                        <Badge variant="secondary" className="text-xs">
                           {inquiry.level}
                         </Badge>
                         <Badge
                           className={cn(
-                            "border-0 text-[11px] font-semibold",
+                            "border-0 text-xs font-semibold",
                             inquiry.status === "new"
                               ? "bg-warning/10 text-warning"
                               : inquiry.status === "converted"
@@ -421,13 +421,13 @@ function SchoolsWorkspace() {
                         <p className="text-sm font-semibold">{proposal.schoolName}</p>
                         <Badge
                           className={cn(
-                            "border-0 text-[11px] font-semibold",
+                            "border-0 text-xs font-semibold",
                             proposalTone[proposal.status],
                           )}
                         >
                           {proposal.status}
                         </Badge>
-                        <Badge variant="secondary" className="font-mono text-[10px]">
+                        <Badge variant="secondary" className="font-mono text-xs">
                           {proposal.ref}
                         </Badge>
                       </div>
@@ -487,12 +487,12 @@ function SchoolsWorkspace() {
               <div key={school.id} className="rounded-lg border p-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="text-sm font-semibold">{school.name}</p>
-                  <Badge variant="secondary" className="text-[11px]">
+                  <Badge variant="secondary" className="text-xs">
                     {school.level}
                   </Badge>
                   <Badge
                     className={cn(
-                      "border-0 text-[11px] font-semibold",
+                      "border-0 text-xs font-semibold",
                       school.status === "won"
                         ? "bg-success/10 text-success"
                         : school.status === "lost"

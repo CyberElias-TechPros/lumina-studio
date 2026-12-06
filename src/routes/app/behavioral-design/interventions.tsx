@@ -121,25 +121,25 @@ function InterventionLibrary() {
                 <CardContent className="space-y-3">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="rounded-xl border p-3">
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                      <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         Goal
                       </p>
                       <p className="mt-1 text-xs font-semibold">{x.goal}</p>
                     </div>
                     <div className="rounded-xl border p-3">
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                      <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         Mechanism
                       </p>
                       <p className="mt-1 text-xs font-semibold">{x.mechanism}</p>
                     </div>
                     <div className="rounded-xl border p-3">
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                      <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         Effort
                       </p>
                       <p className="mt-1 text-xs font-semibold">{x.effort}</p>
                     </div>
                     <div className="rounded-xl border p-3">
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                      <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         Evidence
                       </p>
                       <p className="mt-1 text-xs font-semibold">{x.evidence}</p>

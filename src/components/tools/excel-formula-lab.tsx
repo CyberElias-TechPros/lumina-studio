@@ -333,7 +333,7 @@ export function ExcelFormulaLab() {
       <div className="border-foreground/10 bg-card rounded-xl border p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-primary font-mono text-[10px] tracking-[0.2em] uppercase">
+            <p className="text-primary font-mono text-xs tracking-[0.14em] uppercase">
               Target cell: {active.targetCell}
             </p>
             <h2 className="font-display mt-1 text-lg font-semibold">{active.title}</h2>
@@ -380,14 +380,14 @@ export function ExcelFormulaLab() {
             value={cells[selectedCell] ?? ""}
             onChange={(e) => updateCell(selectedCell, e.target.value)}
             placeholder="Type a number, text, or formula starting with ="
-            className="border-foreground/15 bg-background min-w-[220px] flex-1 rounded-lg border px-3 py-1.5 font-mono text-xs focus:ring-2 focus:ring-primary/30 focus:outline-none"
+            className="border-foreground/15 bg-background min-w-[220px] flex-1 rounded-lg border px-3 py-1.5 font-mono text-xs focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:outline-none"
           />
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-xs">
             <thead>
-              <tr className="bg-muted/50 font-mono text-[11px]">
+              <tr className="bg-muted/50 font-mono text-xs">
                 <th className="border-foreground/10 w-10 border-r border-b px-2 py-2 text-center text-muted-foreground" />
                 {COLS.map((col) => (
                   <th
@@ -402,7 +402,7 @@ export function ExcelFormulaLab() {
             <tbody>
               {ROWS.map((row) => (
                 <tr key={row}>
-                  <td className="border-foreground/10 bg-muted/30 text-muted-foreground border-r border-b px-2 py-2 text-center font-mono text-[11px]">
+                  <td className="border-foreground/10 bg-muted/30 text-muted-foreground border-r border-b px-2 py-2 text-center font-mono text-xs">
                     {row}
                   </td>
                   {COLS.map((col) => {
@@ -437,7 +437,7 @@ export function ExcelFormulaLab() {
                             {ev?.display ?? ""}
                           </span>
                           {isTarget && (
-                            <span className="text-[9px] font-sans uppercase text-primary/70">
+                            <span className="text-xs font-sans uppercase text-primary/70">
                               target
                             </span>
                           )}

@@ -78,7 +78,7 @@ export function GlobalSearchTrigger({ className }: { className?: string }) {
       >
         <Search className="size-3.5" aria-hidden="true" />
         <span className="hidden sm:inline">Search</span>
-        <kbd className="border-border bg-background text-muted-foreground hidden rounded-lg px-1.5 py-0.5 font-mono text-[10px] sm:inline">
+        <kbd className="border-border bg-background text-muted-foreground hidden rounded-lg px-1.5 py-0.5 font-mono text-xs sm:inline">
           ⌘K
         </kbd>
       </button>
@@ -191,14 +191,14 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-[#2c333c] px-4 py-3.5">
-          <Search className="size-4.5 shrink-0 text-[#d6fe52]" aria-hidden="true" />
+          <Search className="size-4.5 shrink-0 text-frontier-lime" aria-hidden="true" />
           <input
             type="search"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="What do you want to learn, practise, or build?"
-            className="w-full bg-transparent text-sm text-[#f4f1e9] placeholder:text-[#9ea7b4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d6fe52] focus-visible:ring-inset sm:text-base"
+            className="w-full bg-transparent text-sm text-[#f4f1e9] placeholder:text-[#9ea7b4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frontier-lime focus-visible:ring-inset sm:text-base"
           />
           <button
             type="button"
@@ -217,7 +217,7 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
               key={term}
               type="button"
               onClick={() => setQuery(term)}
-              className="rounded-full border border-[#2c333c] bg-[#242a31] px-2.5 py-0.5 text-xs text-[#f4f1e9] transition-colors hover:border-[#d6fe52] hover:text-[#d6fe52]"
+              className="rounded-full border border-[#2c333c] bg-[#242a31] px-2.5 py-0.5 text-xs text-[#f4f1e9] transition-colors hover:border-frontier-lime hover:text-frontier-lime"
             >
               {term}
             </button>
@@ -242,7 +242,7 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
                 <Link
                   to="/search"
                   onClick={onClose}
-                  className="rounded-full bg-[#d6fe52] px-4 py-2 text-xs font-semibold text-[#101214]"
+                  className="rounded-full bg-frontier-lime px-4 py-2 text-xs font-semibold text-[#101214]"
                 >
                   Search all lesson text
                 </Link>
@@ -266,7 +266,7 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
             <>
               {matches.courses.length > 0 && (
                 <div>
-                  <p className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-[#d6fe52] uppercase">
+                  <p className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-frontier-lime uppercase">
                     <GraduationCap className="size-3.5" aria-hidden="true" />
                     Courses
                   </p>
@@ -277,17 +277,17 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
                           to="/classes/$courseSlug"
                           params={{ courseSlug: course.slug }}
                           onClick={onClose}
-                          className="group flex items-center justify-between gap-3 rounded-xl border border-[#242a31] bg-[#181c20] px-3.5 py-2.5 transition-colors hover:border-[#d6fe52]/60"
+                          className="group flex items-center justify-between gap-3 rounded-xl border border-[#242a31] bg-[#181c20] px-3.5 py-2.5 transition-colors hover:border-frontier-lime/60"
                         >
                           <span className="min-w-0">
-                            <span className="block truncate text-sm font-semibold text-[#f4f1e9] group-hover:text-[#d6fe52]">
+                            <span className="block truncate text-sm font-semibold text-[#f4f1e9] group-hover:text-frontier-lime">
                               {course.title}
                             </span>
                             <span className="block truncate text-xs text-[#9ea7b4]">
                               {course.weeks} weeks · {course.deliverable.title}
                             </span>
                           </span>
-                          <span className="shrink-0 font-mono text-xs font-semibold text-[#d6fe52] tabular-nums">
+                          <span className="shrink-0 font-mono text-xs font-semibold text-frontier-lime tabular-nums">
                             {indexData.formatFee(course.fee)}
                           </span>
                         </Link>

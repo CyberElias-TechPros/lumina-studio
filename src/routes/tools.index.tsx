@@ -118,12 +118,13 @@ function ToolsPage() {
       {/* Obsidian Digital Frontier Practice Lab Header */}
       <section className="cea-frontier-grid border-b border-[#2c333c] bg-[#101214] text-[#f4f1e9]">
         <div className="container-page py-14 md:py-20">
-          <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-[#d6fe52] uppercase">
-            <span className="size-1.5 rounded-full bg-[#d6fe52]" aria-hidden="true" />
+          <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-frontier-lime uppercase">
+            <span className="size-1.5 rounded-full bg-frontier-lime" aria-hidden="true" />
             CEA LAB / EXPERIMENT 001 · 100% CLIENT-SIDE
           </p>
           <h1 className="font-display mt-5 max-w-4xl text-[clamp(2.6rem,5.4vw,4.5rem)] leading-[0.98] font-semibold tracking-[-0.045em]">
-            Learn by <span className="font-serif font-normal text-[#d6fe52] italic">doing.</span>
+            Learn by{" "}
+            <span className="font-serif font-normal text-frontier-lime italic">doing.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#c6cdd6] sm:text-lg">
             Practice real digital skills through interactive coding, SQL, spreadsheet, typing, and
@@ -136,7 +137,7 @@ function ToolsPage() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="rounded-full border border-[#2c333c] bg-[#181c20] px-3.5 py-1.5 text-xs font-medium text-[#f4f1e9] transition-colors hover:border-[#d6fe52] hover:text-[#d6fe52]"
+                className="rounded-full border border-[#2c333c] bg-[#181c20] px-3.5 py-1.5 text-xs font-medium text-[#f4f1e9] transition-colors hover:border-frontier-lime hover:text-frontier-lime"
               >
                 {item.label}
               </Link>
@@ -147,7 +148,7 @@ function ToolsPage() {
           <ol className="mt-10 grid gap-3 border-t border-[#242a31] pt-8 sm:grid-cols-5">
             {LAB_LOOP.map(([num, label, desc]) => (
               <li key={label} className="rounded-xl border border-[#242a31] bg-[#181c20] p-4">
-                <span className="font-mono text-xs font-bold text-[#d6fe52]">{num}</span>
+                <span className="font-mono text-xs font-bold text-frontier-lime">{num}</span>
                 <p className="font-display mt-1.5 text-base font-semibold text-[#f4f1e9]">
                   {label}
                 </p>
@@ -168,7 +169,7 @@ function ToolsPage() {
             return (
               <div key={group.id}>
                 <div className="mb-6 flex flex-col gap-1 border-b border-[#2c333c] pb-4">
-                  <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#d6fe52] uppercase">
+                  <p className="font-mono text-xs font-semibold tracking-[0.14em] text-frontier-lime uppercase">
                     {group.title}
                   </p>
                   <p className="text-sm text-[#b4bac4]">{group.subtitle}</p>
@@ -182,22 +183,22 @@ function ToolsPage() {
                         <Link
                           to={tool.to}
                           className={cn(
-                            "group flex h-full flex-col rounded-xl border border-[#2c333c] bg-[#101214] p-6 transition-all hover:border-[#d6fe52]/70",
+                            "group flex h-full flex-col rounded-xl border border-[#2c333c] bg-[#101214] p-6 transition-all hover:border-frontier-lime/70",
                             trackTheme.accentBar,
                           )}
                         >
                           <div className="flex items-start justify-between gap-4">
-                            <span className="grid size-12 place-items-center rounded-xl bg-[#242a31] text-[#d6fe52]">
+                            <span className="grid size-12 place-items-center rounded-xl bg-[#242a31] text-frontier-lime">
                               <Icon className="size-6" aria-hidden="true" />
                             </span>
                             <div className="flex items-center gap-2">
                               {tool.isNew && (
-                                <span className="rounded-full bg-[#d6fe52] px-2.5 py-0.5 font-mono text-xs font-bold text-[#101214]">
+                                <span className="rounded-full bg-frontier-lime px-2.5 py-0.5 font-mono text-xs font-bold text-[#101214]">
                                   New Lab
                                 </span>
                               )}
                               <ArrowUpRight
-                                className="size-5 shrink-0 text-[#9ea7b4] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#d6fe52]"
+                                className="size-5 shrink-0 text-[#9ea7b4] transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-frontier-lime"
                                 aria-hidden="true"
                               />
                             </div>
@@ -205,7 +206,7 @@ function ToolsPage() {
                           <p className="mt-5 font-mono text-xs font-semibold tracking-wider text-[#7774ff] uppercase">
                             {tool.badge}
                           </p>
-                          <h2 className="font-display mt-2 text-2xl leading-snug font-semibold tracking-tight text-[#f4f1e9] group-hover:text-[#d6fe52]">
+                          <h2 className="font-display mt-2 text-2xl leading-snug font-semibold tracking-tight text-[#f4f1e9] group-hover:text-frontier-lime">
                             {tool.headline}
                           </h2>
                           <p className="mt-3 flex-1 text-sm leading-relaxed text-[#b4bac4]">

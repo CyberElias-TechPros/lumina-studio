@@ -221,7 +221,7 @@ function AlumniProfile() {
                           </span>
                           <div className="min-w-0 flex-1">
                             <p className="text-xs font-bold">{a.title}</p>
-                            <p className="text-muted-foreground text-[11px]">
+                            <p className="text-muted-foreground text-xs">
                               {a.org} · {a.year}
                             </p>
                           </div>

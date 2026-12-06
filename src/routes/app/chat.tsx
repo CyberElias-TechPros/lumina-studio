@@ -130,7 +130,7 @@ function Chat() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-bold">{room.name}</span>
-                          <span className="text-muted-foreground block text-[11px] font-semibold">
+                          <span className="text-muted-foreground block text-xs font-semibold">
                             {room.kind === "live" ? "Live class" : "Chat room"}
                           </span>
                         </span>
@@ -230,7 +230,7 @@ function RoomAccessPanel({ roomId }: { roomId: string }) {
             </Button>
           </div>
           {grantMember.isError && (
-            <p role="alert" className="text-destructive text-[11px] font-semibold">
+            <p role="alert" className="text-destructive text-xs font-semibold">
               {getErrorMessage(grantMember.error)}
             </p>
           )}
@@ -246,8 +246,8 @@ function RoomAccessPanel({ roomId }: { roomId: string }) {
                 className="bg-muted/40 flex items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-xs"
               >
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-mono text-[11px] font-semibold">{member.userId}</p>
-                  <p className="text-muted-foreground text-[10px]">
+                  <p className="truncate font-mono text-xs font-semibold">{member.userId}</p>
+                  <p className="text-muted-foreground text-xs">
                     {member.active ? `Expires ${member.expiresAt.slice(0, 10)}` : "Revoked"}
                   </p>
                 </div>
@@ -394,7 +394,7 @@ function Thread({
                   key={message.id}
                   className={cn("flex flex-col", mine ? "items-end" : "items-start")}
                 >
-                  <span className="text-muted-foreground text-[11px] font-semibold">
+                  <span className="text-muted-foreground text-xs font-semibold">
                     {mine ? "You" : message.userName}
                   </span>
                   <span

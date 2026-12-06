@@ -51,9 +51,18 @@ export function HeroField({ className }: { className?: string }) {
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    // Read the brand accent from CSS so the field cannot drift from the theme.
+    /*
+     * Read the brand accent from CSS so the field cannot drift from the theme.
+     * `--frontier-lime` is the token the rest of the marketing surface uses; the
+     * old `--cea-lime` is kept as the fallback for the legacy app shell, which
+     * still defines it. The literal is the last resort for a canvas that starts
+     * before the stylesheet has resolved.
+     */
+    const rootStyle = getComputedStyle(document.documentElement);
     const accent =
-      getComputedStyle(document.documentElement).getPropertyValue("--cea-lime").trim() || "#d6fe52";
+      rootStyle.getPropertyValue("--frontier-lime").trim() ||
+      rootStyle.getPropertyValue("--cea-lime").trim() ||
+      "oklch(0.938 0.198 118)";
 
     type Node = { x: number; y: number; vx: number; vy: number; r: number; d: number };
 
@@ -246,7 +255,7 @@ export function HeroField({ className }: { className?: string }) {
   );
 }
 
-/** `#d6fe52` → `rgba(214, 254, 82, 0.4)`, tolerating both hex and oklch input. */
+/** `oklch(…)` → `color-mix(… 40%, transparent)`, tolerating hex input too. */
 function hexToRgba(colour: string, alpha: number): string {
   const hex = colour.trim();
   if (hex.startsWith("#") && (hex.length === 7 || hex.length === 4)) {
@@ -258,5 +267,5 @@ function hexToRgba(colour: string, alpha: number): string {
   }
   // Non-hex token (oklch etc.): fall back to the literal colour with opacity
   // handled by the alpha channel syntax, which every target browser supports.
-  return `color-mix(in oklab, ${hex || "#d6fe52"} ${Math.round(alpha * 100)}%, transparent)`;
+  return `color-mix(in oklab, ${hex || "oklch(0.938 0.198 118)"} ${Math.round(alpha * 100)}%, transparent)`;
 }
