@@ -100,7 +100,6 @@ export async function loadBlogModule({
   try {
     await emit(entry);
     const require = createRequire(pathToFileURL(path.join(tmp, "entry.cjs")));
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
     return require(path.join(tmp, emitted.get(entry)));
   } finally {
     await rm(tmp, { recursive: true, force: true });
