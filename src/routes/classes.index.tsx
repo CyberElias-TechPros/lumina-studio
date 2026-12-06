@@ -23,7 +23,7 @@ import {
   resolvedRotatingCourses,
   teachingLoop,
   type ResolvedCourse,
-} from "@/data/academy";
+} from "@/data/academy/catalogue";
 import { getPageHead } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 

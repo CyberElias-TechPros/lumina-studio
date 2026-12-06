@@ -4,7 +4,7 @@ import { PageShell } from "@/components/marketing/shell";
 import { EzoicUnderTitleAd } from "@/components/ezoic/ezoic-ads";
 import { LearningTrail } from "@/components/practice/learning-trail";
 import { beginnerLessonSlugs } from "@/data/practice/beginner-challenges";
-import { blogPosts } from "@/data/blog";
+import { blogIndex } from "@/data/blog-index.generated";
 import { getPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/learning-trail")({
@@ -20,8 +20,8 @@ export const Route = createFileRoute("/learning-trail")({
 
 function LearningTrailPage() {
   const lessons = beginnerLessonSlugs
-    .map((slug) => blogPosts.find((post) => post.slug === slug))
-    .filter((post): post is (typeof blogPosts)[number] => Boolean(post))
+    .map((slug) => blogIndex.find((post) => post.slug === slug))
+    .filter((post): post is (typeof blogIndex)[number] => Boolean(post))
     .map(({ slug, title }) => ({ slug, title }));
   return (
     <PageShell>

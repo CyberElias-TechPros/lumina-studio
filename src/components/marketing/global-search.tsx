@@ -12,13 +12,13 @@ import {
   X,
 } from "lucide-react";
 import { Link } from "@/lib/next-compat/router";
-import type { BlogPost } from "@/data/blog";
+import type { BlogIndexEntry } from "@/data/blog-meta";
 import type { AcademyCourse } from "@/data/academy/types";
 import type { BuiltInLabEntry } from "@/data/cea-lab-registry";
 
 type SearchIndexData = {
   courses: AcademyCourse[];
-  notes: BlogPost[];
+  notes: BlogIndexEntry[];
   labs: BuiltInLabEntry[];
   faqs: { q: string; a: string }[];
   formatFee: (n: number) => string;
@@ -95,8 +95,8 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     let active = true;
     Promise.all([
-      import("@/data/academy"),
-      import("@/data/blog"),
+      import("@/data/academy/catalogue"),
+      import("@/data/blog-index.generated"),
       import("@/data/cea-lab-registry"),
       import("@/data/site"),
     ]).then(([academyMod, blogMod, labsMod, siteMod]) => {
@@ -104,7 +104,7 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
       setIndexData({
         courses: academyMod.flyerCourses,
         formatFee: academyMod.formatFee,
-        notes: blogMod.blogPosts,
+        notes: blogMod.blogIndex,
         labs: labsMod.CEA_BUILT_IN_LABS,
         faqs: siteMod.faqs,
       });
@@ -232,8 +232,8 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
           ) : total === 0 ? (
             <div className="py-8 text-center">
               <p className="text-sm text-[#b4bac4]">
-                No direct match for &ldquo;{query}&rdquo;. Explore courses or browse all 210 free
-                lessons.
+                No direct match for &ldquo;{query}&rdquo;. Explore courses or browse all{" "}
+                {indexData?.notes.length ?? 0} free lessons.
               </p>
               {/* This modal matches titles, excerpts and slugs only. Full lesson
                   body text lives on /search, so hand the query over rather than

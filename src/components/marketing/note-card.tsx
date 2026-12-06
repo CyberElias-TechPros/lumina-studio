@@ -1,12 +1,11 @@
 import { ArrowRight, Clock } from "lucide-react";
 import { Link } from "@/lib/next-compat/router";
-import type { BlogPost } from "@/data/blog";
+import type { BlogIndexEntry } from "@/data/blog-meta";
 import { chapterForOrder } from "@/data/note-chapters";
-import { readingTimeLabel } from "@/lib/blog-reading-time";
 import { cn } from "@/lib/utils";
 
 /** Card for a single lesson: cover, chapter, title, summary and reading time. */
-export function NoteCard({ post, className }: { post: BlogPost; className?: string }) {
+export function NoteCard({ post, className }: { post: BlogIndexEntry; className?: string }) {
   const chapter = chapterForOrder(post.order);
   return (
     <Link
@@ -42,7 +41,7 @@ export function NoteCard({ post, className }: { post: BlogPost; className?: stri
         </p>
         <div className="border-border text-muted-foreground mt-5 flex items-center justify-between border-t pt-4 text-xs">
           <span className="flex items-center gap-1.5">
-            <Clock className="size-3.5" /> {readingTimeLabel(post.body)} read
+            <Clock className="size-3.5" /> {post.minutes} min read
           </span>
           <span className="text-primary inline-flex items-center gap-1 font-semibold">
             Read lesson{" "}

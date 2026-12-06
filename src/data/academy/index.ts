@@ -1,4 +1,26 @@
+/**
+ * The Academy including its lecture prose — the server-side barrel.
+ *
+ * This module is the classroom: `sessionLectures` builds a 3.3 MB record from 40
+ * lesson files, and `resolvedCourses` attaches those lectures to every session.
+ * Only three things genuinely need it:
+ *
+ *   - `src/routes/classes/$courseSlug/$sessionSlug.tsx`, which renders a lecture
+ *   - `src/lib/next-compat/{metadata,server-route}.ts`, which read lecture titles
+ *   - `src/lib/next-compat/static-params.ts`, which enumerates published sessions
+ *
+ * Everything else — the classes index, the flyer, the enrolment wizard, the fee
+ * receipt, site search, the mock API — needs courses and fees only, and must
+ * import `./catalogue` instead. Importing this module from a client component
+ * pulled all 40 lesson files into the browser: 832 kB gzip on `/` and `/classes`.
+ *
+ * The test is mechanical: if the file has `"use client"` at the top, it belongs
+ * on `./catalogue`.
+ */
 import { allCourses, flyerCourses, rotatingCourses } from "./catalog";
+
+import { resolveCourse as catalogueResolveCourse } from "./catalogue";
+import type { ResolvedSession as CatalogueResolvedSession } from "./catalogue";
 import type { AcademyCourse, ClassSession, SessionLecture } from "./types";
 import { microsoftOfficeLessons } from "./lessons/microsoft-office";
 import { microsoftOfficeLessonsB } from "./lessons/microsoft-office-documents";
@@ -52,23 +74,12 @@ import { itSupportLessonsB } from "./lessons/it-support-b";
 import { digitalProductivityLessons } from "./lessons/digital-productivity";
 import { aiProductivityLessons } from "./lessons/ai-productivity";
 
-export * from "./types";
-export * from "./media";
-export { allCourses, flyerCourses, rotatingCourses };
-export {
-  longformPrograms,
-  findLongformProgram,
-  longScheduleOptions,
-  shortScheduleOptions,
-  timeSlotOptions,
-  modeOptions,
-  shortPaymentPlans,
-  longPaymentPlans,
-  NEXT_COHORTS,
-  WHAT_TO_BRING,
-  FEE_NOTES,
-} from "./longform";
-export type { LongformProgram, ScheduleOption, PaymentPlanOption } from "./longform";
+/*
+ * Everything the catalogue exports is re-exported here so existing server-side
+ * imports of `@/data/academy` keep working. The value exports below are the
+ * lecture-aware ones this module adds.
+ */
+export * from "./catalogue";
 
 /** Every published class lecture, keyed by "course/session". */
 export const sessionLectures: Record<string, SessionLecture> = {
@@ -182,9 +193,7 @@ function withCoursePrefix(
 }
 
 /** A session with its lecture resolved, ready to render. */
-export interface ResolvedSession extends ClassSession {
-  courseSlug: string;
-  courseTitle: string;
+export interface ResolvedSession extends CatalogueResolvedSession {
   lecture?: SessionLecture;
 }
 
@@ -196,25 +205,30 @@ export interface ResolvedCourse extends Omit<AcademyCourse, "sessions"> {
   totalMinutes: number;
 }
 
+/**
+ * Attach lectures to a course's sessions.
+ *
+ * `resolveCourse` from `./catalogue` already flattened the sessions and counted
+ * them; this only adds the prose. `publishedCount` is recomputed because a
+ * catalogue count and a lecture-map lookup can only agree when the generated
+ * key list is current — and this file can see the real answer.
+ */
 export function resolveCourse(course: AcademyCourse): ResolvedCourse {
-  const sessions = course.sessions.map((session) => ({
+  const resolved = catalogueResolveCourse(course);
+  const sessions = resolved.sessions.map((session) => ({
     ...session,
-    courseSlug: course.slug,
-    courseTitle: course.title,
     lecture: sessionLectures[`${course.slug}/${session.slug}`],
   }));
   return {
-    ...course,
+    ...resolved,
     sessions,
-    sessionCount: sessions.length,
     publishedCount: sessions.filter((s) => s.lecture).length,
-    totalMinutes: sessions.reduce((sum, s) => sum + s.minutes, 0),
   };
 }
 
 export const resolvedCourses: ResolvedCourse[] = allCourses.map(resolveCourse);
-export const resolvedFlyerCourses = flyerCourses.map(resolveCourse);
-export const resolvedRotatingCourses = rotatingCourses.map(resolveCourse);
+export const resolvedFlyerCourses: ResolvedCourse[] = flyerCourses.map(resolveCourse);
+export const resolvedRotatingCourses: ResolvedCourse[] = rotatingCourses.map(resolveCourse);
 
 export function findCourse(slug: string): ResolvedCourse | undefined {
   return resolvedCourses.find((c) => c.slug === slug);
@@ -316,19 +330,3 @@ export function lectureReadingMinutes(lecture: SessionLecture): number {
 export function lectureWordCount(lecture: SessionLecture): number {
   return lectureProse(lecture).split(/\s+/).filter(Boolean).length;
 }
-
-export function formatFee(fee: number): string {
-  return `₦${fee.toLocaleString("en-NG")}`;
-}
-
-export function formatDuration(course: ResolvedCourse | AcademyCourse): string {
-  return `${course.weeks} week${course.weeks === 1 ? "" : "s"} · ${course.sessions.length} sessions`;
-}
-
-export const courseCategories = [
-  "Office & Data",
-  "Creative & Media",
-  "Web & Code",
-  "Hardware & Security",
-  "Business & Teaching",
-] as const;

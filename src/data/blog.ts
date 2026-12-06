@@ -1,51 +1,27 @@
-import type {
-  CeaArticleTypeId,
-  CeaCategoryId,
-  CeaDifficulty,
-} from "./editorial/publication-standard";
-
+/**
+ * Blog data — the lesson bodies.
+ *
+ * SERVER-SIDE ONLY, INTENTIONALLY.
+ *
+ * This module carries ~1.2 MB of lesson body text. It used to be reachable
+ * from client components (`NoteCard`, `site-search`, the homepage's "recent
+ * notes" strip), which pulled all of it into the browser bundle: one measured
+ * build shipped 351 kB gzip of lesson prose to every visitor of `/`, `/blog`
+ * and `/classes`.
+ *
+ * The split is:
+ *   - `blog-meta.ts`    types + metadata-derivation helpers (safe anywhere)
+ *   - `blog-index.ts`   the 227 posts minus their `body` (safe in the browser)
+ *   - `blog.ts`         this file: the full posts WITH bodies (server + node scripts)
+ *
+ * Nothing that a client component needs may be imported from here. If you find
+ * yourself reaching for `blogPosts` in a file with `"use client"`, use
+ * `blogIndex` from `./blog-index` instead.
+ */
 import { companionPosts } from "./companion-posts";
+import { type BlogBlock, type BlogPost } from "./blog-meta";
 
-export type BlogBlock =
-  | { type: "p"; text: string }
-  | { type: "h2"; text: string }
-  | { type: "ul"; items: string[] }
-  | { type: "table"; caption?: string; headers: string[]; rows: string[][] }
-  | { type: "figure"; src: string; alt: string; caption: string };
-
-export type BlogPost = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  /** Optional search-intent optimised title/description used in <title> and meta tags without altering the editorial H1. */
-  seoTitle?: string;
-  seoDescription?: string;
-  /** Optional explicit CEA-LPS overrides; defaults are derived via resolveLessonStandard(). */
-  category?: CeaCategoryId;
-  articleType?: CeaArticleTypeId;
-  difficulty?: CeaDifficulty;
-  learningObjectives?: string[];
-  /**
-   * The answer, in one or two sentences, rendered in a lead box ABOVE the body.
-   *
-   * Why this exists: the 2026-11 Search Console export showed ~150 queries at
-   * 0 clicks with the top entry "soc room" at 50 impressions. The lessons were
-   * already ranking on page 1-2, but 98% of them opened with a catalogue line
-   * ("This lesson teaches you…") instead of answering the question the reader
-   * typed. Someone arriving from a phone snippet gets their answer in the first
-   * sentence or they bounce back to the results.
-   *
-   * Keep it to what a person would say out loud if asked the question directly.
-   * No "in this lesson", no promise of what comes later.
-   */
-  quickAnswer?: string;
-  series: string;
-  order: number;
-  author: string;
-  cover: string;
-  coverAlt: string;
-  body: BlogBlock[];
-};
+export type { BlogBlock, BlogPost };
 
 const p = (text: string): BlogBlock => ({ type: "p", text });
 const h2 = (text: string): BlogBlock => ({ type: "h2", text });
@@ -66,11 +42,7 @@ const fig = (src: string, alt: string, caption: string): BlogBlock => ({
 const SERIES = "Computer skills from scratch";
 const AUTHOR = "Ellis Dennis Graham";
 
-export const NOTES_AUTHOR = {
-  name: AUTHOR,
-  role: "Founder & Lead Educator, Cyber Elias Academy",
-  photo: "/images/team/ellis-dennis-graham.jpg",
-};
+export { NOTES_AUTHOR } from "./notes-author";
 
 const NOTES_SERIES: BlogPost[] = [
   {

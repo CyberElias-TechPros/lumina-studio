@@ -1,5 +1,5 @@
-import { flyerCourses, longformPrograms, formatFee } from "@/data/academy";
-import type { AcademyCourse, LongformProgram } from "@/data/academy";
+import { flyerCourses, longformPrograms, formatFee } from "@/data/academy/catalogue";
+import type { AcademyCourse, LongformProgram } from "@/data/academy/catalogue";
 
 export interface ProgramMeta {
   slug: string;

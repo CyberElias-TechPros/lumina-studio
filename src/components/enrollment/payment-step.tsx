@@ -5,7 +5,7 @@ import { TUITION_POLICY } from "@/data/academy/tuition-policy";
 import { BadgeCheck, CreditCard, Landmark, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { longPaymentPlans, shortPaymentPlans } from "@/data/academy";
+import { longPaymentPlans, shortPaymentPlans } from "@/data/academy/catalogue";
 import { cn } from "@/lib/utils";
 import { depositFor, feeFor, formatFee, type ProgramMeta } from "./meta";
 import type { EnrollmentDraft } from "./types";

@@ -12,7 +12,7 @@ import {
   Timer,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { FEE_NOTES, WHAT_TO_BRING } from "@/data/academy";
+import { FEE_NOTES, WHAT_TO_BRING } from "@/data/academy/catalogue";
 import { cn } from "@/lib/utils";
 import { depositFor, durationLabel, feeFor, formatFee, type ProgramMeta } from "./meta";
 

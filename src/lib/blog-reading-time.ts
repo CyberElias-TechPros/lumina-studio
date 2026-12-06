@@ -1,4 +1,4 @@
-import type { BlogBlock } from "@/data/blog";
+import type { BlogBlock } from "@/data/blog-meta";
 
 function blockText(block: BlogBlock | string): string {
   if (typeof block === "string") return block;

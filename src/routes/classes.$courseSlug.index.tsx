@@ -25,9 +25,9 @@ import {
   coursePhotoSrc,
   findCourse,
   formatFee,
-  lectureReadingMinutes,
   resolvedCourses,
-} from "@/data/academy";
+  resolvedSessionLectures,
+} from "@/data/academy/catalogue";
 import { getPageHead } from "@/lib/seo";
 import { TUITION_POLICY } from "@/data/academy/tuition-policy";
 import { CourseIntake } from "@/components/enrollment/course-intake";
@@ -406,10 +406,9 @@ function CoursePage() {
 
                     <ol className="mt-6 grid gap-4 lg:grid-cols-2">
                       {sessions.map((session) => {
-                        const hasLecture = Boolean(session.lecture);
-                        const minutes = session.lecture
-                          ? lectureReadingMinutes(session.lecture)
-                          : null;
+                        const hasLecture = resolvedSessionLectures.has(
+                          `${course.slug}/${session.slug}`,
+                        );
                         return (
                           <li key={session.slug}>
                             <Link
@@ -424,7 +423,6 @@ function CoursePage() {
                                 <span className="text-foreground/50 flex items-center gap-1.5 text-[11px]">
                                   <Clock className="size-3.5" />
                                   {session.minutes} min
-                                  {minutes ? ` · ${minutes} min read` : ""}
                                 </span>
                               </div>
                               <h4 className="font-display mt-3 text-lg leading-snug font-semibold transition-colors group-hover:text-primary">

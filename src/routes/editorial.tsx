@@ -3,7 +3,7 @@ import { Link } from "@/lib/next-compat/router";
 import { ArrowRight, BookOpenCheck, Mail, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CTASection, PageHero, PageShell } from "@/components/marketing/shell";
-import { NOTES_AUTHOR } from "@/data/blog";
+import { NOTES_AUTHOR } from "@/data/notes-author";
 import {
   CEA_ARTICLE_TYPES,
   CEA_CATEGORIES,

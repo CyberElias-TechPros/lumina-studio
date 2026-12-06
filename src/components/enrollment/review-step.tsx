@@ -4,7 +4,7 @@ import { AlertCircle, CheckCircle2, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
-import { longPaymentPlans, shortPaymentPlans } from "@/data/academy";
+import { longPaymentPlans, shortPaymentPlans } from "@/data/academy/catalogue";
 import { depositFor, durationLabel, feeFor, formatFee, type ProgramMeta } from "./meta";
 import { Turnstile } from "./turnstile";
 import type { EnrollmentDraft } from "./types";

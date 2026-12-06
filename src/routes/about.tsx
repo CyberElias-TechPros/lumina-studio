@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { CTASection, Eyebrow, PageShell } from "@/components/marketing/shell";
 import { EzoicMidContentAd, EzoicUnderTitleAd } from "@/components/ezoic/ezoic-ads";
 import { CampusImg } from "@/components/marketing/photos";
-import { flyerCourses, rotatingCourses, teachingLoop } from "@/data/academy";
+import { flyerCourses, rotatingCourses, teachingLoop } from "@/data/academy/catalogue";
 import { FounderPhoto } from "@/components/marketing/founder-photo";
 import { getPageHead } from "@/lib/seo";
 

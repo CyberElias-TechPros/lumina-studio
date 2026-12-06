@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PageShell, PageHero, CTASection } from "@/components/marketing/shell";
 import { CampusImg } from "@/components/marketing/photos";
-import { campusGallery } from "@/data/academy";
+import { campusGallery } from "@/data/academy/catalogue";
 import { cn } from "@/lib/utils";
 import { submitContact } from "@/lib/api/marketing";
 import { getPageHead } from "@/lib/seo";

@@ -1,14 +1,14 @@
-"use client";
-
 import { Fragment } from "react";
 import { createFileRoute } from "@/lib/next-compat/route-definition";
-import { Link, notFound, useParams, redirect } from "@/lib/next-compat/router";
+import { Link, notFound, redirect } from "@/lib/next-compat/router";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CTASection, PageShell } from "@/components/marketing/shell";
 import { NoteCard } from "@/components/marketing/note-card";
 import { ReadingSpine } from "@/components/marketing/reading-spine";
-import { blogPosts, NOTES_AUTHOR, type BlogBlock } from "@/data/blog";
+import { blogPosts, type BlogBlock } from "@/data/blog";
+import { NOTES_AUTHOR } from "@/data/notes-author";
+import { readingTimeLabel } from "@/lib/blog-reading-time";
 import { FounderPhoto } from "@/components/marketing/founder-photo";
 import { LessonEndAd, LessonInArticleAd } from "@/components/marketing/ad-slots";
 import {
@@ -18,9 +18,9 @@ import {
 } from "@/components/ezoic/ezoic-ads";
 import { LessonChallengeCard } from "@/components/practice/lesson-challenge";
 import { beginnerChallenges } from "@/data/practice/beginner-challenges";
-import { adjacentNotes, chapterForOrder, relatedNotes } from "@/data/note-chapters";
+import { chapterForOrder } from "@/data/note-chapters";
+import { adjacentNotes, relatedNotes } from "@/lib/note-navigation";
 import { getPageHead } from "@/lib/seo";
-import { readingTimeLabel } from "@/lib/blog-reading-time";
 import { lessonEditorial, lessonEditorialIso, SERIES_RELEASE } from "@/data/editorial";
 import { resolveLessonStandard, slugifyHeading } from "@/data/editorial/publication-standard";
 import { resolveBlogSlugRedirect } from "@/lib/legacy-redirects";
@@ -181,8 +181,18 @@ function Block({ block }: { block: BlogBlock }) {
   return <p className="text-foreground/80 text-[17px] leading-[1.75]">{block.text}</p>;
 }
 
-function Article() {
-  const { slug } = useParams({ from: "/blog/$slug" });
+/**
+ * The lesson itself.
+ *
+ * This is a server component: `params` arrives from the generated page in
+ * `src/app/(generated)/blog/[slug]/page.tsx`, so the 1.2 MB of lesson prose is
+ * rendered on the server and never shipped. It used to read the slug from the
+ * client route context, which forced the whole `blog.ts` module into the bundle.
+ *
+ * Interactive pieces inside it (`ReadingSpine`, the ad slots, the challenge card)
+ * are separate client components.
+ */
+function Article({ slug }: { slug: string }) {
   const post = blogPosts.find((p) => p.slug === slug) ?? blogPosts[0];
   const { prev, next } = adjacentNotes(post);
   const chapter = chapterForOrder(post.order);

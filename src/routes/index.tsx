@@ -32,9 +32,8 @@ import { FirstWinMiniLab } from "@/components/marketing/first-win-mini-lab";
 import { courseFamilyTheme } from "@/lib/course-families";
 import { cn } from "@/lib/utils";
 import { faqs } from "@/data/site";
-import { blogPosts } from "@/data/blog";
-import { flyerCourses, formatFee, teachingLoop } from "@/data/academy";
-import { readingTimeLabel } from "@/lib/blog-reading-time";
+import { blogIndex } from "@/data/blog-index.generated";
+import { flyerCourses, formatFee, teachingLoop } from "@/data/academy/catalogue";
 import { getPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
@@ -612,7 +611,7 @@ function Home() {
               Knowledge should not have a gate.
             </h2>
             <p className="text-muted-foreground mt-3 max-w-xl leading-relaxed">
-              {blogPosts.length} free self-paced lessons across 21 chapters: files, email, office
+              {blogIndex.length} free self-paced lessons across 21 chapters: files, email, office
               work, phones, spreadsheets, and safer browsing.
             </p>
           </div>
@@ -627,7 +626,7 @@ function Home() {
         </div>
 
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {[...blogPosts]
+          {[...blogIndex]
             .sort((a, b) => a.order - b.order)
             .slice(0, 6)
             .map((post) => (
@@ -645,7 +644,7 @@ function Home() {
                       className="size-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                     />
                     <span className="border-border bg-background/95 text-foreground absolute bottom-3 left-3 rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold shadow-sm">
-                      Lesson {String(post.order).padStart(2, "0")} · {readingTimeLabel(post.body)}
+                      Lesson {String(post.order).padStart(2, "0")} · {post.minutes} min read
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col p-5">

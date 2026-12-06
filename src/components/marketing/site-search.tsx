@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
-import { blogPosts } from "@/data/blog";
+import { blogIndex } from "@/data/blog-index.generated";
 import { CEA_BUILT_IN_LABS } from "@/data/cea-lab-registry";
+import { loadSearchCorpus } from "@/lib/blog-search";
 import { cn } from "@/lib/utils";
 
 /**
@@ -24,12 +25,17 @@ import { cn } from "@/lib/utils";
  * This page indexes full body text and — crucially — has a URL. Results can be
  * linked, shared, bookmarked and tested, which the modal cannot be.
  *
- * ## Why it is client-side
+ * ## Why it is client-side, and why the corpus is not in the bundle
  *
- * The corpus is already in the bundle for the blog index. A server route would
- * need an API that does not exist, would be slower for the reader, and would not
- * work offline. The index is built once at module load (~200KB of strings, no
- * network) and every keystroke is an in-memory filter.
+ * The corpus is ~1 MB of plain text. It used to enter the JavaScript bundle of
+ * every page through `@/data/blog`, which is why `/` shipped 351 kB gzip of
+ * lesson prose nobody had asked to read. It is now a static file
+ * (`public/search-index.json`, written by `scripts/generate-blog-index.mjs`) that
+ * this component fetches the first time a query reaches two characters.
+ *
+ * Until it arrives, matching runs against titles and summaries, which are
+ * already in the bundle. Results are ranked identically either way; only the
+ * "appears somewhere in the body" tier needs the file.
  */
 
 type Document = {
@@ -41,25 +47,30 @@ type Document = {
   haystack: string;
   /** Chip label shown above the title. */
   meta: string;
+  /** Lesson slug — used to attach full text when the corpus loads. */
+  slug?: string;
+  /** Lowercased lesson prose. Empty until the corpus is fetched. */
+  body: string;
 };
 
+/**
+ * Title and summary of every lesson — the part that can be indexed for free.
+ *
+ * `slug` is how the prose is looked up once the corpus arrives, and `body` holds
+ * it — empty until then, when `score` falls back to title and summary instead of
+ * treating the lesson as "no match".
+ */
 function buildIndex(): Document[] {
-  const lessons: Document[] = blogPosts.map((post) => ({
+  const lessons: Document[] = blogIndex.map((post) => ({
     kind: "lesson",
+    slug: post.slug,
     title: post.seoTitle ?? post.title,
     description: post.quickAnswer ?? post.excerpt,
     href: `/blog/${post.slug}`,
     meta: `Lesson ${post.order}`,
     haystack:
-      `${post.title} ${post.seoTitle ?? ""} ${post.excerpt} ${post.quickAnswer ?? ""} ${post.body
-        .map((block) => {
-          if (block.type === "p") return block.text;
-          if (block.type === "h2") return block.text;
-          if (block.type === "ul") return block.items.join(" ");
-          if (block.type === "table") return block.rows.flat().join(" ");
-          return block.caption ?? "";
-        })
-        .join(" ")}`.toLowerCase(),
+      `${post.title} ${post.seoTitle ?? ""} ${post.excerpt} ${post.quickAnswer ?? ""}`.toLowerCase(),
+    body: "",
   }));
 
   const tools: Document[] = CEA_BUILT_IN_LABS.map((lab) => ({
@@ -69,6 +80,7 @@ function buildIndex(): Document[] {
     href: lab.to,
     meta: lab.badge,
     haystack: `${lab.name} ${lab.headline} ${lab.blurb} ${lab.meta}`.toLowerCase(),
+    body: "",
   }));
 
   return [...tools, ...lessons];
@@ -104,13 +116,14 @@ function score(doc: Document, phrase: string): number | null {
   if (title.includes(phrase)) return 1000 - title.indexOf(phrase);
 
   const words = phrase.split(/\s+/).filter(Boolean);
-  const haystack = doc.haystack;
+  const known = doc.body ? doc.haystack + " " + doc.body : doc.haystack;
+  const knownBody = doc.body.length > 0;
   const inTitle = words.filter((word) => title.includes(word)).length;
-  const inHaystack = words.filter((word) => doc.haystack.includes(word)).length;
+  const inHaystack = words.filter((word) => known.includes(word)).length;
 
   if (inTitle === words.length) return 800 - title.indexOf(words[0]);
   if (inTitle > 0 && inTitle + inHaystack >= words.length) return 500 + inTitle * 10;
-  if (inHaystack === words.length) return 200;
+  if (inHaystack === words.length) return knownBody ? 200 : 150;
   return null;
 }
 
@@ -126,16 +139,38 @@ export function SiteSearch({
   className?: string;
 }) {
   const [query, setQuery] = useState(initialQuery);
+  const [corpus, setCorpus] = useState<Record<string, string> | null>(null);
+
+  const phrase = query.trim().toLowerCase();
+
+  useEffect(() => {
+    if (phrase.length < 2 || corpus) return;
+    let active = true;
+    loadSearchCorpus().then((loaded) => {
+      if (active && loaded) setCorpus(loaded.haystacks);
+    });
+    return () => {
+      active = false;
+    };
+  }, [phrase, corpus]);
+
+  /** The static index plus whatever full text has arrived. */
+  const index = useMemo<Document[]>(() => {
+    if (!corpus) return INDEX;
+    return INDEX.map((doc) =>
+      doc.slug && corpus[doc.slug] ? { ...doc, body: corpus[doc.slug] } : doc,
+    );
+  }, [corpus]);
 
   const results = useMemo(() => {
-    const phrase = query.trim().toLowerCase();
     if (phrase.length < 2) return [];
-    return INDEX.map((doc) => ({ doc, rank: score(doc, phrase) }))
+    return index
+      .map((doc) => ({ doc, rank: score(doc, phrase) }))
       .filter((entry): entry is { doc: Document; rank: number } => entry.rank !== null)
       .sort((a, b) => b.rank - a.rank)
       .slice(0, limit)
       .map((entry) => entry.doc);
-  }, [query, limit]);
+  }, [index, phrase, limit]);
 
   const tooShort = query.trim().length < 2;
   const noResults = !tooShort && results.length === 0;

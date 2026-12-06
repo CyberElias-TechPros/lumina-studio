@@ -3,7 +3,7 @@
 import { Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { flyerCourses, rotatingCourses } from "@/data/academy";
+import { flyerCourses, rotatingCourses } from "@/data/academy/catalogue";
 import { cn } from "@/lib/utils";
 import { formatFee } from "./meta";
 

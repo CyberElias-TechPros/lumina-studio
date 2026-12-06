@@ -3,9 +3,9 @@ import { Link } from "@/lib/next-compat/router";
 import { getPageHead } from "@/lib/seo";
 import { PageShell, PageHero } from "@/components/marketing/shell";
 import { Mail, MapPin } from "lucide-react";
-import { NOTES_AUTHOR } from "@/data/blog";
+import { NOTES_AUTHOR } from "@/data/notes-author";
 import { TEAM, trainersFor } from "@/data/team";
-import { allCourses, flyerCourses, rotatingCourses } from "@/data/academy";
+import { allCourses, flyerCourses, rotatingCourses } from "@/data/academy/catalogue";
 import { SITE_URL } from "@/lib/site-url";
 
 const courseBySlug = new Map(allCourses.map((c) => [c.slug, c]));

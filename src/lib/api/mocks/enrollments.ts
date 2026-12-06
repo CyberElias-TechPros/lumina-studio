@@ -1,7 +1,7 @@
 import { registerMock, registerMockPattern } from "@/lib/api/client";
 import type { ApiRequestInit } from "@/lib/api/client";
 import { ApiError } from "@/lib/errors";
-import { flyerCourses, longformPrograms } from "@/data/academy";
+import { flyerCourses, longformPrograms } from "@/data/academy/catalogue";
 import type { AdminEnrollment } from "@/lib/api/enrollments";
 
 function delay(milliseconds = 150): Promise<void> {

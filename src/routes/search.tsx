@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Search } from "lucide-react";
 import { PageShell, PageHero, CTASection, Eyebrow } from "@/components/marketing/shell";
 import { SiteSearch } from "@/components/marketing/site-search";
 import { getPageHead } from "@/lib/seo";
-import { blogPosts } from "@/data/blog";
+import { blogIndex } from "@/data/blog-index.generated";
 import { CEA_BUILT_IN_LABS } from "@/data/cea-lab-registry";
 
 export const Route = createFileRoute("/search")({
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/search")({
 });
 
 function SearchPage() {
-  const lessonCount = blogPosts.length;
+  const lessonCount = blogIndex.length;
   const toolCount = CEA_BUILT_IN_LABS.length;
 
   return (

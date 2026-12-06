@@ -1,5 +1,3 @@
-import { blogPosts, type BlogPost } from "./blog";
-
 export type NoteChapter = {
   slug: string;
   title: string;
@@ -228,12 +226,7 @@ export const noteChapters: NoteChapter[] = [
   },
 ];
 
-const byOrder = [...blogPosts].sort((a, b) => a.order - b.order);
-
-export function notesInOrder(): BlogPost[] {
-  return byOrder;
-}
-
+/** Chapter for a lesson order, or undefined for companion articles (1000+). */
 export function chapterForOrder(order: number): NoteChapter | undefined {
   return noteChapters.find((c) => order >= c.from && order <= c.to);
 }
@@ -249,24 +242,4 @@ export function chapterForOrder(order: number): NoteChapter | undefined {
  */
 export function isCompanionOrder(order: number): boolean {
   return order >= 1000;
-}
-
-export function notesInChapter(chapter: NoteChapter): BlogPost[] {
-  return byOrder.filter((p) => p.order >= chapter.from && p.order <= chapter.to);
-}
-
-export function adjacentNotes(post: BlogPost): { prev?: BlogPost; next?: BlogPost } {
-  const i = byOrder.findIndex((p) => p.slug === post.slug);
-  if (i < 0) return {};
-  return { prev: byOrder[i - 1], next: byOrder[i + 1] };
-}
-
-export function relatedNotes(post: BlogPost, count = 3): BlogPost[] {
-  const chapter = chapterForOrder(post.order);
-  const pool = chapter
-    ? notesInChapter(chapter).filter((p) => p.slug !== post.slug)
-    : byOrder.filter((p) => p.slug !== post.slug);
-  const later = pool.filter((p) => p.order > post.order);
-  const earlier = pool.filter((p) => p.order < post.order).reverse();
-  return [...later, ...earlier].slice(0, count);
 }

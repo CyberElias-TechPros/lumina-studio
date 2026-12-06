@@ -1,8 +1,8 @@
 import { FileText, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/motion";
-import { blogPosts } from "@/data/blog";
-import { flyerCourses } from "@/data/academy";
+import { blogIndex } from "@/data/blog-index.generated";
+import { flyerCourses } from "@/data/academy/catalogue";
 
 interface RelatedItem {
   label: string;
@@ -26,10 +26,10 @@ function getRelatedItems(
   const items: RelatedItem[] = [];
 
   if (currentType === "blog" && currentSlug) {
-    const post = blogPosts.find((b) => b.slug === currentSlug);
+    const post = blogIndex.find((b) => b.slug === currentSlug);
     if (post) {
-      const later = blogPosts.filter((b) => b.order > post.order).sort((a, b) => a.order - b.order);
-      const earlier = blogPosts
+      const later = blogIndex.filter((b) => b.order > post.order).sort((a, b) => a.order - b.order);
+      const earlier = blogIndex
         .filter((b) => b.order < post.order)
         .sort((a, b) => b.order - a.order);
       items.push(
@@ -74,7 +74,7 @@ function getRelatedItems(
       );
       const hay = `${course.title} ${course.category}`.toLowerCase();
       items.push(
-        ...blogPosts
+        ...blogIndex
           .filter((b) => {
             const blob = `${b.title} ${b.excerpt} ${b.series}`.toLowerCase();
             return hay.split(" ").some((w) => w.length > 4 && blob.includes(w));
