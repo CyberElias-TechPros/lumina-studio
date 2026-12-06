@@ -33,9 +33,41 @@ function property(object, name) {
   )?.initializer;
 }
 
-function staticString(node) {
+/**
+ * Where a description could not be read as a plain literal.
+ *
+ * Two different things land here, and only one is a fault in the page:
+ *
+ *  1. `description: \`${course.hook}, ${formatFee(course.fee)}\`` — a genuine
+ *     template expression. The page renders it correctly at request time; this
+ *     script cannot evaluate the module, so the manifest entry falls back to the
+ *     site default. Harmless, so it is a note.
+ *
+ *  2. `description: "${course.hook}, ..."` — a literal that *contains* `${`.
+ *     Nothing ever interpolates it, so the raw `${…}` reaches the meta tag and
+ *     the crawler. That is always a bug, and it is why the home page once
+ *     shipped `${CEA_BUILT_IN_LABS.length}` as its search description.
+ */
+const descriptionTemplates = [];
+const descriptionLiteralLeaks = [];
+
+/**
+ * Read a string only when it is a literal — otherwise record why not.
+ */
+function staticString(node, field) {
   if (!node) return undefined;
-  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
+
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+    if (field === "description" && node.text.includes("${")) {
+      descriptionLiteralLeaks.push(node.getText().replace(/\s+/g, " ").slice(0, 140));
+      return undefined;
+    }
+    return node.text;
+  }
+
+  if (field === "description" && ts.isTemplateExpression(node)) {
+    descriptionTemplates.push(node.getText().replace(/\s+/g, " ").slice(0, 110));
+  }
   return undefined;
 }
 
@@ -98,7 +130,7 @@ function extractHeadMetadata(options) {
           : undefined;
     return {
       title: staticString(property(input, "title")),
-      description: staticString(property(input, "description")),
+      description: staticString(property(input, "description"), "description"),
       type: staticString(property(input, "type")),
       image: staticString(property(input, "image")),
       noIndex,
@@ -118,7 +150,8 @@ function extractHeadMetadata(options) {
       const name = staticString(property(item, "name"));
       const prop = staticString(property(item, "property"));
       if (property(item, "title")) title = staticString(property(item, "title"));
-      if (name === "description") description = staticString(property(item, "content"));
+      if (name === "description")
+        description = staticString(property(item, "content"), "description");
       if (prop === "og:type") type = staticString(property(item, "content"));
     }
   }
@@ -126,7 +159,7 @@ function extractHeadMetadata(options) {
   // For metadata objects that contain a static title / description outside the
   // meta array (for example a custom page helper), use only literal values.
   title ??= staticString(findPropertyInTree(head, "title"));
-  description ??= staticString(findPropertyInTree(head, "description"));
+  description ??= staticString(findPropertyInTree(head, "description"), "description");
   return { title, description, type, image: undefined };
 }
 
@@ -486,6 +519,23 @@ function cleanGeneratedDirectory(directory) {
 cleanGeneratedDirectory(generatedRouteRoot);
 
 const metadataCount = routes.filter((route) => route.title || route.description).length;
+if (descriptionTemplates.length) {
+  console.warn(
+    `  note: ${descriptionTemplates.length} page(s) build their description with a template ` +
+      `expression. The manifest falls back to the site default for these; the pages themselves ` +
+      `still render correctly.`,
+  );
+  for (const t of descriptionTemplates.slice(0, 3)) console.warn(`        ${t}`);
+}
+if (descriptionLiteralLeaks.length) {
+  console.error(
+    `  x ${descriptionLiteralLeaks.length} description(s) contain a literal \${...}, which ships ` +
+      `raw to crawlers. Use a template expression or a plain string:`,
+  );
+  for (const l of descriptionLiteralLeaks) console.error(`        ${l}`);
+  process.exitCode = 1;
+}
+
 console.log(
   `Next.js route files generated: ${generatedPages} pages from ${routes.length} route definitions (${metadataCount} with static SEO metadata).`,
 );
