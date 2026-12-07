@@ -14,7 +14,7 @@ The rejection was justified on three fronts:
 
 | Check | Status before | Detail |
 |---|---|---|
-| `/ads.txt` | ❌ missing | AdSense requires it to authorize sellers. Created with `pub-9117572925263537`. |
+| `/ads.txt` | ❌ missing | AdSense requires it to authorize sellers. Created with `pub-1270179436380403`. |
 | `/sitemap.xml` | ❌ 404 | Route `sitemap.xml.tsx` registered as `/sitemap/xml` (TanStack treats the dot as a folder separator) AND returned HTML — loaders can't emit raw Responses for document requests. Replaced with build-time generated static `public/sitemap.xml`. |
 | robots.txt | ⚠️ | Pointed at dead `/sitemap/xml`; now points to `/sitemap.xml`. Crawl rules themselves were fine. |
 | Sitemap coverage | ⚠️ | Missing `/privacy`, `/terms`, `/team`, `/accessibility`, `/work`, `/certificates/verify`, plus 5 newer posts. Generator covers all 66 URLs (32 static + 8 programs + 26 posts). |
