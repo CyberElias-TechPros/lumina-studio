@@ -428,7 +428,7 @@ function ApplyPage() {
                       />
                       <span
                         className={cn(
-                          "hidden truncate text-[11px] font-semibold sm:block",
+                          "hidden truncate text-xs font-semibold sm:block",
                           state === "todo" && "text-muted-foreground/70",
                         )}
                       >
@@ -436,7 +436,7 @@ function ApplyPage() {
                       </span>
                       <span
                         className={cn(
-                          "truncate text-[11px] font-semibold sm:hidden",
+                          "truncate text-xs font-semibold sm:hidden",
                           state === "todo" && "text-muted-foreground/70",
                         )}
                       >

@@ -121,7 +121,7 @@ function SegmentExplorer() {
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <div className="rounded-xl border p-3">
-                    <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                    <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                       Size
                     </p>
                     <p className="mt-0.5 text-xs font-semibold">
@@ -129,7 +129,7 @@ function SegmentExplorer() {
                     </p>
                   </div>
                   <div className="rounded-xl border p-3">
-                    <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                    <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                       Behaviour traits
                     </p>
                     <p className="mt-0.5 text-xs font-semibold">{s.traits}</p>

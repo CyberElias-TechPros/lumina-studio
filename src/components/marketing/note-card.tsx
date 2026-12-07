@@ -1,12 +1,12 @@
+import Image from "next/image";
 import { ArrowRight, Clock } from "lucide-react";
 import { Link } from "@/lib/next-compat/router";
-import type { BlogPost } from "@/data/blog";
+import type { BlogIndexEntry } from "@/data/blog-meta";
 import { chapterForOrder } from "@/data/note-chapters";
-import { readingTimeLabel } from "@/lib/blog-reading-time";
 import { cn } from "@/lib/utils";
 
 /** Card for a single lesson: cover, chapter, title, summary and reading time. */
-export function NoteCard({ post, className }: { post: BlogPost; className?: string }) {
+export function NoteCard({ post, className }: { post: BlogIndexEntry; className?: string }) {
   const chapter = chapterForOrder(post.order);
   return (
     <Link
@@ -18,11 +18,12 @@ export function NoteCard({ post, className }: { post: BlogPost; className?: stri
       )}
     >
       <div className="bg-muted relative aspect-[16/10] overflow-hidden">
-        <img
+        <Image
           src={post.cover}
           alt=""
-          loading="lazy"
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
         <span className="bg-background/90 text-foreground absolute top-3 left-3 rounded-lg px-2.5 py-1 text-xs font-semibold shadow-sm backdrop-blur">
           Lesson {post.order}
@@ -42,7 +43,7 @@ export function NoteCard({ post, className }: { post: BlogPost; className?: stri
         </p>
         <div className="border-border text-muted-foreground mt-5 flex items-center justify-between border-t pt-4 text-xs">
           <span className="flex items-center gap-1.5">
-            <Clock className="size-3.5" /> {readingTimeLabel(post.body)} read
+            <Clock className="size-3.5" /> {post.minutes} min read
           </span>
           <span className="text-primary inline-flex items-center gap-1 font-semibold">
             Read lesson{" "}

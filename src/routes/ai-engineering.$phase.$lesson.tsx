@@ -166,7 +166,7 @@ async function AiLessonPage({ params }: { params: LessonParams }) {
 
         {/* Meta badges */}
         <div className="mt-6 flex flex-wrap items-center gap-2">
-          <Badge variant="secondary" className="font-mono text-[10px] tracking-[0.14em] uppercase">
+          <Badge variant="secondary" className="font-mono text-xs tracking-[0.14em] uppercase">
             {phaseEntry.title}
           </Badge>
           {lesson.minutes ? (
@@ -229,7 +229,7 @@ async function AiLessonPage({ params }: { params: LessonParams }) {
         >
           <div className="flex items-center gap-2">
             <Github className="text-primary size-4" aria-hidden="true" />
-            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-muted-foreground">
+            <p className="font-mono text-xs tracking-[0.14em] uppercase text-muted-foreground">
               Source & licence
             </p>
           </div>
@@ -282,7 +282,7 @@ async function AiLessonPage({ params }: { params: LessonParams }) {
               params={{ phase: neighbors.previous.phase, lesson: neighbors.previous.lesson }}
               className="group border-foreground/12 hover:border-primary/50 rounded-xl border p-4 transition-colors"
             >
-              <span className="text-muted-foreground flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] uppercase">
+              <span className="text-muted-foreground flex items-center gap-1.5 font-mono text-xs tracking-[0.14em] uppercase">
                 <ChevronLeft
                   className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5"
                   aria-hidden="true"
@@ -302,7 +302,7 @@ async function AiLessonPage({ params }: { params: LessonParams }) {
               params={{ phase: neighbors.next.phase, lesson: neighbors.next.lesson }}
               className="group border-foreground/12 hover:border-primary/50 rounded-xl border p-4 text-right transition-colors sm:justify-self-end sm:w-full"
             >
-              <span className="text-muted-foreground flex items-center gap-1.5 justify-end font-mono text-[10px] tracking-[0.2em] uppercase">
+              <span className="text-muted-foreground flex items-center gap-1.5 justify-end font-mono text-xs tracking-[0.14em] uppercase">
                 Next
                 <ChevronRight
                   className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"

@@ -144,7 +144,7 @@ export function CloudExplainer() {
       {/* ── The plain answer ──────────────────────────────────────────── */}
       <section className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
         <div className="border-foreground/10 border-b px-5 py-3.5">
-          <p className="text-muted-foreground font-mono text-[9px] tracking-[0.24em] uppercase">
+          <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
             What the cloud is, in one paragraph
           </p>
         </div>
@@ -162,7 +162,7 @@ export function CloudExplainer() {
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             <div className="border-foreground/10 rounded-xl border p-3.5">
-              <p className="text-primary font-mono text-[9px] tracking-[0.18em] uppercase">
+              <p className="text-primary font-mono text-xs tracking-[0.18em] uppercase">
                 What it solves
               </p>
               <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed">
@@ -170,7 +170,7 @@ export function CloudExplainer() {
               </p>
             </div>
             <div className="border-foreground/10 rounded-xl border p-3.5">
-              <p className="text-primary font-mono text-[9px] tracking-[0.18em] uppercase">
+              <p className="text-primary font-mono text-xs tracking-[0.18em] uppercase">
                 What it costs
               </p>
               <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed">
@@ -179,7 +179,7 @@ export function CloudExplainer() {
               </p>
             </div>
             <div className="border-foreground/10 rounded-xl border p-3.5">
-              <p className="text-primary font-mono text-[9px] tracking-[0.18em] uppercase">
+              <p className="text-primary font-mono text-xs tracking-[0.18em] uppercase">
                 What it is not
               </p>
               <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed">
@@ -194,7 +194,7 @@ export function CloudExplainer() {
       {/* ── Where your own files actually are ─────────────────────────── */}
       <section className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
         <div className="border-foreground/10 border-b px-5 py-3.5">
-          <p className="text-muted-foreground font-mono text-[9px] tracking-[0.24em] uppercase">
+          <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
             Where the things on your phone actually live
           </p>
         </div>
@@ -209,7 +209,7 @@ export function CloudExplainer() {
                   <p className="text-foreground text-sm font-semibold">{store.name}</p>
                   <span
                     className={cn(
-                      "rounded-full border px-2 py-0.5 font-mono text-[9px] tracking-[0.12em] uppercase",
+                      "rounded-full border px-2 py-0.5 font-mono text-xs tracking-[0.12em] uppercase",
                       store.id === "local"
                         ? "border-foreground/15 text-muted-foreground"
                         : "border-primary/30 bg-primary/8 text-primary",
@@ -218,10 +218,8 @@ export function CloudExplainer() {
                     {store.id === "local" ? "on device only" : "in the cloud"}
                   </span>
                 </div>
-                <p className="text-muted-foreground mt-0.5 font-mono text-[10px]">{store.where}</p>
-                <p className="text-muted-foreground mt-1.5 text-[11px] leading-relaxed">
-                  {store.note}
-                </p>
+                <p className="text-muted-foreground mt-0.5 font-mono text-xs">{store.where}</p>
+                <p className="text-muted-foreground mt-1.5 text-xs leading-relaxed">{store.note}</p>
               </div>
               <span className="mt-1 shrink-0">
                 {store.offline ? (
@@ -244,7 +242,7 @@ export function CloudExplainer() {
       {/* ── What happens when… ────────────────────────────────────────── */}
       <section className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
         <div className="border-foreground/10 border-b px-5 py-3.5">
-          <p className="text-muted-foreground font-mono text-[9px] tracking-[0.24em] uppercase">
+          <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
             What happens when…
           </p>
         </div>
@@ -256,7 +254,7 @@ export function CloudExplainer() {
                 type="button"
                 onClick={() => setScenario(item.id)}
                 className={cn(
-                  "cursor-pointer rounded-full border px-3 py-1.5 text-[11px] font-medium transition-colors",
+                  "cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                   scenario === item.id
                     ? "border-primary/50 bg-primary/10 text-primary"
                     : "border-foreground/10 text-muted-foreground hover:text-foreground",
@@ -273,7 +271,7 @@ export function CloudExplainer() {
       {/* ── Bundle maths ─────────────────────────────────────────────── */}
       <section className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
         <div className="border-foreground/10 flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3.5">
-          <p className="text-muted-foreground font-mono text-[9px] tracking-[0.24em] uppercase">
+          <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
             What your data bundle buys
           </p>
           <div className="flex items-center gap-1">
@@ -283,7 +281,7 @@ export function CloudExplainer() {
                 type="button"
                 onClick={() => setBundle(value)}
                 className={cn(
-                  "cursor-pointer rounded-lg px-2 py-1 font-mono text-[10px] transition-colors",
+                  "cursor-pointer rounded-lg px-2 py-1 font-mono text-xs transition-colors",
                   bundle === value
                     ? "bg-primary/12 text-primary"
                     : "text-muted-foreground hover:text-foreground",
@@ -296,7 +294,7 @@ export function CloudExplainer() {
         </div>
         <div className="p-5">
           <label className="block">
-            <span className="text-muted-foreground font-mono text-[9px] tracking-[0.2em] uppercase">
+            <span className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
               Bundle size in MB
             </span>
             <div className="mt-1.5 flex items-center gap-3">
@@ -325,7 +323,7 @@ export function CloudExplainer() {
                 <span className="text-muted-foreground min-w-0 flex-1 text-xs leading-snug">
                   {row.action}
                 </span>
-                <span className="text-muted-foreground shrink-0 font-mono text-[10px]">
+                <span className="text-muted-foreground shrink-0 font-mono text-xs">
                   {row.label}
                 </span>
                 <span className="text-foreground shrink-0 font-mono text-xs font-semibold tabular-nums">
@@ -337,7 +335,7 @@ export function CloudExplainer() {
             ))}
           </ul>
 
-          <p className="text-muted-foreground mt-4 border-t border-foreground/10 pt-4 text-[11px] leading-relaxed">
+          <p className="text-muted-foreground mt-4 border-t border-foreground/10 pt-4 text-xs leading-relaxed">
             Rule of thumb on a Nigerian bundle:{" "}
             <strong className="text-foreground">
               text is almost free, photos are cheap, video is expensive

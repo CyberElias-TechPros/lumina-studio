@@ -68,7 +68,7 @@ function Admissions() {
         />
         <div className="container-page relative z-10 grid gap-10 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:py-24">
           <div>
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.22em] text-[#D6FE52] uppercase">
+            <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#D6FE52] uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D6FE52]" />
               Admissions · 5-Step Enrolment Flow
             </p>
@@ -101,7 +101,7 @@ function Admissions() {
           </div>
 
           <div className="rounded-xl border border-[#F4F1E9]/15 bg-[#161A1F] p-6 sm:p-7">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#F17C52] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#F17C52] uppercase">
               Protection Promise
             </p>
             <p className="font-display mt-3 text-2xl font-semibold text-[#F4F1E9]">
@@ -128,7 +128,7 @@ function Admissions() {
       <section className="container-page py-16 md:py-24">
         <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:self-start">
-            <p className="text-primary font-mono text-xs font-semibold tracking-[0.2em] uppercase">
+            <p className="text-primary font-mono text-xs font-semibold tracking-[0.14em] uppercase">
               The Process / 01 — 05
             </p>
             <h2 className="font-display mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -159,7 +159,7 @@ function Admissions() {
                   <span className="font-mono text-sm font-bold tracking-wider text-primary">
                     STEP {s.n}
                   </span>
-                  <span className="bg-muted text-muted-foreground rounded-full px-3 py-1 font-mono text-[11px] font-medium">
+                  <span className="bg-muted text-muted-foreground rounded-full px-3 py-1 font-mono text-xs font-medium">
                     {s.tag}
                   </span>
                 </div>

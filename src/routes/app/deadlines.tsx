@@ -103,7 +103,7 @@ function DeadlinesPage() {
   const critical = items.filter((d) => d.urgency === "critical" && !d.overdue).length;
 
   const inputClass =
-    "border-input bg-background focus-visible:ring-ring w-full rounded-lg border px-3 py-2 text-sm focus-visible:ring-1 focus-visible:outline-none";
+    "border-input bg-background focus-visible:ring-ring w-full rounded-lg border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none";
 
   return (
     <AppShell
@@ -169,16 +169,16 @@ function DeadlinesPage() {
                               ? "Due today"
                               : `${deadline.daysRemaining} days left`}
                         </Badge>
-                        <Badge variant="secondary" className="text-[11px]">
+                        <Badge variant="secondary" className="text-xs">
                           {deadline.authority}
                         </Badge>
                         {deadline.recurrence !== "none" && (
-                          <Badge variant="outline" className="text-[11px]">
+                          <Badge variant="outline" className="text-xs">
                             {deadline.recurrence}
                           </Badge>
                         )}
                         {deadline.status !== "open" && (
-                          <Badge className="bg-success/10 text-success border-0 text-[11px] font-semibold">
+                          <Badge className="bg-success/10 text-success border-0 text-xs font-semibold">
                             {deadline.status === "done" ? "Filed" : "Waived"}
                           </Badge>
                         )}

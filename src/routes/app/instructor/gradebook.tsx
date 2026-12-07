@@ -124,7 +124,7 @@ function GradebookManagement() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[720px] text-sm">
                   <thead>
-                    <tr className="text-muted-foreground border-b text-left text-[11px] font-bold tracking-wide uppercase">
+                    <tr className="text-muted-foreground border-b text-left text-xs font-bold tracking-wide uppercase">
                       <th className="px-4 py-3">Student</th>
                       <th className="py-3 pr-4">Quiz 10%</th>
                       <th className="py-3 pr-4">Lab 15%</th>
@@ -152,28 +152,28 @@ function GradebookManagement() {
                           <input
                             defaultValue={r.quiz}
                             aria-label={`${r.student} quiz score`}
-                            className="bg-muted w-14 rounded-lg border-0 px-2 py-1.5 text-xs font-bold text-center outline-none"
+                            className="bg-muted w-14 rounded-lg border-0 px-2 py-1.5 text-xs font-bold text-center outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           />
                         </td>
                         <td className="py-3 pr-4">
                           <input
                             defaultValue={r.lab}
                             aria-label={`${r.student} lab score`}
-                            className="bg-muted w-14 rounded-lg border-0 px-2 py-1.5 text-xs font-bold text-center outline-none"
+                            className="bg-muted w-14 rounded-lg border-0 px-2 py-1.5 text-xs font-bold text-center outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           />
                         </td>
                         <td className="py-3 pr-4">
                           <input
                             defaultValue={r.assignment}
                             aria-label={`${r.student} assignment score`}
-                            className="bg-muted w-14 rounded-lg border-0 px-2 py-1.5 text-xs font-bold text-center outline-none"
+                            className="bg-muted w-14 rounded-lg border-0 px-2 py-1.5 text-xs font-bold text-center outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           />
                         </td>
                         <td className="py-3 pr-4">
                           <input
                             defaultValue={r.midterm}
                             aria-label={`${r.student} midterm score`}
-                            className="bg-muted w-14 rounded-lg border-0 px-2 py-1.5 text-xs font-bold text-center outline-none"
+                            className="bg-muted w-14 rounded-lg border-0 px-2 py-1.5 text-xs font-bold text-center outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           />
                         </td>
                         <td className="text-muted-foreground py-3 pr-4 text-xs font-semibold">—</td>

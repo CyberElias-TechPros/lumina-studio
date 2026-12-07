@@ -196,7 +196,7 @@ export function CTASection({
   return (
     <section className="border-t border-[#2c333c] bg-[#161a1f] text-[#f4f1e9]">
       <div className="container-page relative py-16 text-center md:py-20">
-        <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#d6fe52] uppercase">
+        <p className="font-mono text-xs font-semibold tracking-[0.18em] text-frontier-lime uppercase">
           Next step
         </p>
         <h2 className="font-display mx-auto mt-4 max-w-3xl text-3xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-[#f4f1e9] sm:text-5xl">
@@ -211,7 +211,7 @@ export function CTASection({
               href={primary.to}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#d6fe52] px-7 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
+              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-frontier-lime px-7 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
             >
               {primary.label}
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -219,7 +219,7 @@ export function CTASection({
           ) : (
             <Link
               to={primary.to}
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#d6fe52] px-7 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
+              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-frontier-lime px-7 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
             >
               {primary.label}
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />

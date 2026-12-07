@@ -1,19 +1,12 @@
-import ts from "typescript";
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { loadBlogModule } from "../../../scripts/lib/load-blog-module.mjs";
 const root = fileURLToPath(new URL("../../../", import.meta.url));
-const source = await readFile(path.join(root, "src/data/blog.ts"), "utf8");
 // Compile trusted repository data only. Never evaluate downloaded lesson code.
-const js = ts.transpileModule(source, {
-  compilerOptions: {
-    module: ts.ModuleKind.CommonJS,
-    target: ts.ScriptTarget.ES2022,
-  },
-}).outputText;
-const exports = {};
-new Function("exports", js)(exports);
-const posts = exports.blogPosts;
+// The loader walks `blog.ts`'s own imports, so splitting the data into another
+// module does not break this script (it used to evaluate a single file).
+const { blogPosts: posts } = await loadBlogModule({ root, tmpName: "native-lessons" });
 if (!Array.isArray(posts) || !posts.length) throw new Error("No public lessons");
 const slugs = new Set();
 const images = new Set();
@@ -23,7 +16,10 @@ for (const post of posts) {
   slugs.add(post.slug);
   if (!post.title || !post.body?.length) throw new Error("Incomplete lesson");
   for (const block of post.body) {
-    if (!["p", "h2", "ul", "figure"].includes(block.type))
+    // `table` is here because the companion articles use it. Refusing the block
+    // and dropping the article was the old behaviour; the native reader now
+    // renders tables, so the content ships whole.
+    if (!["p", "h2", "ul", "figure", "table"].includes(block.type))
       throw new Error("Unsupported block: " + block.type);
     if (block.type === "figure") {
       if (!/^\/images\/blog\/[a-z0-9-]+\.(jpg|png|webp)$/.test(block.src) || !block.alt)
@@ -32,6 +28,14 @@ for (const post of posts) {
     } else if (block.type === "ul") {
       if (!block.items?.length || block.items.some((item) => typeof item !== "string"))
         throw new Error("Invalid list");
+    } else if (block.type === "table") {
+      if (
+        !Array.isArray(block.headers) ||
+        !block.headers.length ||
+        !Array.isArray(block.rows) ||
+        block.rows.some((row) => !Array.isArray(row) || row.length !== block.headers.length)
+      )
+        throw new Error("Invalid table");
     } else if (typeof block.text !== "string" || !block.text) throw new Error("Missing text");
   }
 }

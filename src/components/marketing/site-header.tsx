@@ -7,6 +7,8 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { GlobalSearchTrigger } from "@/components/marketing/global-search";
@@ -21,17 +23,44 @@ const nav = [
   { label: "Admissions", to: "/admissions" },
 ] as const;
 
-/** Secondary links, grouped under "More" on desktop and listed after the primary links on mobile. */
+/**
+ * Secondary links. Eight flat items under one "More" trigger is a list, not a
+ * menu — nobody scans eight equal labels to find "Visit campus". They are
+ * grouped by what the visitor is trying to do instead, which turns a 13-stop
+ * header into 5 destinations plus one organised menu. Every link that used to
+ * be in the bar is still one click away, and on mobile the same groups render
+ * as labelled sections rather than one undifferentiated grid.
+ */
 const moreNav = [
-  { label: "About CEA", to: "/about" },
-  { label: "AI Engineering", to: "/ai-engineering" },
-  { label: "Open curriculum", to: "/open-curriculum" },
-  { label: "Visit campus", to: "/visit" },
-  { label: "Shop", to: "/shop" },
-  { label: "Schools & partners", to: "/schools" },
-  { label: "Contact", to: "/contact" },
-  { label: "FAQ", to: "/faq" },
+  {
+    label: "Start here",
+    items: [
+      { label: "About CEA", to: "/about" },
+      { label: "Visit campus", to: "/visit" },
+      { label: "Contact", to: "/contact" },
+    ],
+  },
+  {
+    label: "Go deeper",
+    items: [
+      { label: "AI Engineering", to: "/ai-engineering" },
+      { label: "Open curriculum", to: "/open-curriculum" },
+      { label: "Schools & partners", to: "/schools" },
+    ],
+  },
+  {
+    label: "Elsewhere",
+    items: [
+      { label: "Shop", to: "/shop" },
+      { label: "FAQ", to: "/faq" },
+    ],
+  },
 ] as const;
+
+type NavItem = { readonly label: string; readonly to: string };
+
+/** Flat list for anything that wants the old shape (mobile grid, tests). */
+const moreNavFlat: NavItem[] = moreNav.flatMap((group) => [...group.items]);
 
 /** Free, time-sensitive opportunity: always visible as its own highlighted link. */
 const featured = {
@@ -53,7 +82,7 @@ function FeaturedLink({ className, onClick }: { className?: string; onClick?: ()
       <span className="size-1.5 rounded-full bg-[#f17c52]" aria-hidden="true" />
       <span className="xl:hidden">iDICE</span>
       <span className="hidden xl:inline">{featured.label}</span>
-      <span className="rounded-full bg-[#d6fe52] px-1.5 py-px text-[11px] font-bold tracking-wider text-[#101214] uppercase">
+      <span className="rounded-full bg-frontier-lime px-1.5 py-px text-xs font-bold tracking-wider text-[#101214] uppercase">
         {featured.tag}
       </span>
     </Link>
@@ -70,7 +99,7 @@ export function BrandMark({ className }: { className?: string }) {
       <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-xl border border-[#2c333c] bg-[#101214] shadow-sm">
         <span
           aria-hidden="true"
-          className="absolute top-1 right-1 size-1.5 rounded-full bg-[#d6fe52]"
+          className="absolute top-1 right-1 size-1.5 rounded-full bg-frontier-lime"
         />
         <span className="font-display relative text-xs font-extrabold tracking-wider text-[#f4f1e9]">
           CEA
@@ -80,7 +109,7 @@ export function BrandMark({ className }: { className?: string }) {
         <span className="font-display block text-[15px] font-bold tracking-tight whitespace-nowrap">
           Cyber Elias Academy
         </span>
-        <span className="text-muted-foreground block font-mono text-[11px] font-medium tracking-wider uppercase">
+        <span className="text-muted-foreground block font-mono text-xs font-medium tracking-wider uppercase">
           Port Harcourt · NG
         </span>
       </span>
@@ -195,17 +224,25 @@ export function SiteHeader() {
               );
             })}
             <DropdownMenu>
-              <DropdownMenuTrigger className="text-muted-foreground hover:text-foreground data-[state=open]:text-foreground inline-flex cursor-pointer items-center gap-1 text-[13px] transition-colors outline-none xl:text-sm">
+              <DropdownMenuTrigger className="text-muted-foreground hover:text-foreground data-[state=open]:text-foreground inline-flex cursor-pointer items-center gap-1 text-[13px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring xl:text-sm">
                 More{" "}
                 <ChevronDown className="size-3.5 transition-transform duration-200 data-[state=open]:rotate-180" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="min-w-48 rounded-xl p-1.5">
-                {moreNav.map((item) => (
-                  <DropdownMenuItem key={item.to} asChild>
-                    <Link to={item.to} className="cursor-pointer rounded-lg">
-                      {item.label}
-                    </Link>
-                  </DropdownMenuItem>
+              <DropdownMenuContent align="end" className="min-w-52 rounded-xl p-1.5">
+                {moreNav.map((group, i) => (
+                  <div key={group.label}>
+                    {i > 0 && <DropdownMenuSeparator />}
+                    <DropdownMenuLabel className="text-muted-foreground px-2 pt-1.5 pb-1 font-mono text-xs tracking-[0.14em] uppercase">
+                      {group.label}
+                    </DropdownMenuLabel>
+                    {group.items.map((item) => (
+                      <DropdownMenuItem key={item.to} asChild>
+                        <Link to={item.to} className="cursor-pointer rounded-lg">
+                          {item.label}
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </div>
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
@@ -223,7 +260,7 @@ export function SiteHeader() {
             </Link>
             <Link
               to="/apply"
-              className="group hidden h-9 items-center gap-1.5 rounded-full bg-[#d6fe52] px-4 text-sm font-bold text-[#101214] shadow-sm transition-all hover:opacity-90 sm:inline-flex"
+              className="group hidden h-9 items-center gap-1.5 rounded-full bg-frontier-lime px-4 text-sm font-bold text-[#101214] shadow-sm transition-all hover:opacity-90 sm:inline-flex"
             >
               Apply
               <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -279,17 +316,19 @@ export function SiteHeader() {
               );
             })}
             <div className="mt-6 grid grid-cols-2 gap-2">
-              {[...moreNav, { label: "Sign in", to: "/auth/sign-in" } as const].map((item, i) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setOpen(false)}
-                  style={{ animationDelay: `${380 + i * 50}ms` }}
-                  className="cea-menu-link rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm font-medium text-[#c8d6ef]"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {[...moreNavFlat, { label: "Sign in", to: "/auth/sign-in" } as const].map(
+                (item, i) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setOpen(false)}
+                    style={{ animationDelay: `${380 + i * 50}ms` }}
+                    className="cea-menu-link rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm font-medium text-[#c8d6ef]"
+                  >
+                    {item.label}
+                  </Link>
+                ),
+              )}
             </div>
             <Link
               to="/apply"

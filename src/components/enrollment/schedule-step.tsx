@@ -9,7 +9,7 @@ import {
   modeOptions,
   shortScheduleOptions,
   timeSlotOptions,
-} from "@/data/academy";
+} from "@/data/academy/catalogue";
 import { fetchNextCohort, type Cohort } from "@/lib/api/operations";
 import { isMockMode } from "@/lib/env";
 import { cn } from "@/lib/utils";

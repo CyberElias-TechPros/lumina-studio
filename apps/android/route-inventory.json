@@ -14,6 +14,10 @@
       "source": "src/routes/accessibility.tsx"
     },
     {
+      "route": "/ad-placements",
+      "source": "src/routes/ad-placements.tsx"
+    },
+    {
       "route": "/admissions",
       "source": "src/routes/admissions.tsx"
     },
@@ -1334,6 +1338,10 @@
       "source": "src/routes/auth.verify-email.tsx"
     },
     {
+      "route": "/bizz",
+      "source": "src/routes/bizz.tsx"
+    },
+    {
       "route": "/blog/",
       "source": "src/routes/blog.index.tsx"
     },
@@ -1674,6 +1682,10 @@
       "source": "src/routes/schools/proposal.$ref.tsx"
     },
     {
+      "route": "/search",
+      "source": "src/routes/search.tsx"
+    },
+    {
       "route": "/services",
       "source": "src/routes/services.tsx"
     },
@@ -1702,6 +1714,10 @@
       "source": "src/routes/shop.gadgets.tsx"
     },
     {
+      "route": "/status",
+      "source": "src/routes/status.tsx"
+    },
+    {
       "route": "/stories",
       "source": "src/routes/stories.tsx"
     },
@@ -1718,12 +1734,56 @@
       "source": "src/routes/tools.index.tsx"
     },
     {
+      "route": "/tools/assess",
+      "source": "src/routes/tools.assess.tsx"
+    },
+    {
+      "route": "/tools/cloud-explainer",
+      "source": "src/routes/tools.cloud-explainer.tsx"
+    },
+    {
+      "route": "/tools/code-studio",
+      "source": "src/routes/tools.code-studio.tsx"
+    },
+    {
       "route": "/tools/color-contrast",
       "source": "src/routes/tools.color-contrast.tsx"
     },
     {
+      "route": "/tools/css-layout-lab",
+      "source": "src/routes/tools.css-layout-lab.tsx"
+    },
+    {
+      "route": "/tools/data-size-converter",
+      "source": "src/routes/tools.data-size-converter.tsx"
+    },
+    {
+      "route": "/tools/digital-signature",
+      "source": "src/routes/tools.digital-signature.tsx"
+    },
+    {
+      "route": "/tools/excel-formula-lab",
+      "source": "src/routes/tools.excel-formula-lab.tsx"
+    },
+    {
+      "route": "/tools/naira-keyboard",
+      "source": "src/routes/tools.naira-keyboard.tsx"
+    },
+    {
+      "route": "/tools/open-labs",
+      "source": "src/routes/tools.open-labs.tsx"
+    },
+    {
       "route": "/tools/password-strength",
       "source": "src/routes/tools.password-strength.tsx"
+    },
+    {
+      "route": "/tools/security-assessment",
+      "source": "src/routes/tools.security-assessment.tsx"
+    },
+    {
+      "route": "/tools/sql-datalab",
+      "source": "src/routes/tools.sql-datalab.tsx"
     },
     {
       "route": "/tools/typing-test",

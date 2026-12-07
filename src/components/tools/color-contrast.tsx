@@ -70,7 +70,7 @@ function Badge({ pass, label }: { pass: boolean; label: string }) {
   return (
     <span
       className={cn(
-        "rounded-full border px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase",
+        "rounded-full border px-3 py-1 font-mono text-xs font-semibold tracking-[0.14em] uppercase",
         pass
           ? "border-success/40 bg-success/10 text-success"
           : "border-destructive/40 bg-destructive/10 text-destructive",
@@ -135,7 +135,7 @@ export function ColorContrast() {
       {/* ── Contrast checker ─────────────────────────────────────────── */}
       <section className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
         <div className="border-foreground/10 flex items-center justify-between gap-3 border-b px-5 py-3.5">
-          <p className="font-mono text-[9px] tracking-[0.24em] text-muted-foreground uppercase">
+          <p className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
             WCAG contrast checker
           </p>
           <button
@@ -167,7 +167,7 @@ export function ColorContrast() {
               ] as const
             ).map(({ label, value, set }) => (
               <label key={label} className="block">
-                <span className="text-muted-foreground font-mono text-[9px] tracking-[0.22em] uppercase">
+                <span className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
                   {label}
                 </span>
                 <span className="border-foreground/12 mt-1.5 flex h-12 items-center gap-2 rounded-xl border pl-1.5">
@@ -192,7 +192,7 @@ export function ColorContrast() {
                     onChange={(event) => set(event.target.value)}
                     spellCheck={false}
                     autoCapitalize="off"
-                    className="w-full bg-transparent font-mono text-sm outline-none"
+                    className="w-full bg-transparent font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     aria-label={`${label} hex value`}
                   />
                 </span>
@@ -214,7 +214,7 @@ export function ColorContrast() {
             </div>
           )}
           <div className="mt-4">
-            <p className="text-muted-foreground font-mono text-[8px] tracking-[0.22em] uppercase">
+            <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
               Presets
             </p>
             <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -226,7 +226,7 @@ export function ColorContrast() {
                       setFg(preset.fg);
                       setBg(preset.bg);
                     }}
-                    className="border-foreground/10 cursor-pointer overflow-hidden rounded-lg border text-[10px] font-semibold transition-transform hover:-translate-y-0.5"
+                    className="border-foreground/10 cursor-pointer overflow-hidden rounded-lg border text-xs font-semibold transition-transform hover:-translate-y-0.5"
                     aria-label={`Apply preset ${preset.name}`}
                   >
                     <span
@@ -246,12 +246,12 @@ export function ColorContrast() {
       {/* ── Palette harmony ───────────────────────────────────────────── */}
       <section className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
         <div className="border-foreground/10 border-b px-5 py-3.5">
-          <p className="font-mono text-[9px] tracking-[0.24em] text-muted-foreground uppercase">
+          <p className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
             Palette harmony — click any chip to copy
           </p>
         </div>
         <div className="p-5">
-          <label className="text-muted-foreground font-mono text-[9px] tracking-[0.22em] uppercase">
+          <label className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
             Base colour
             <span className="border-foreground/12 mt-1.5 flex h-14 w-full max-w-56 items-center gap-2 rounded-xl border pl-1.5">
               <span className="relative size-11 shrink-0 overflow-hidden rounded-lg border border-black/10">
@@ -274,7 +274,7 @@ export function ColorContrast() {
                 onChange={(event) => setBase(event.target.value)}
                 spellCheck={false}
                 autoCapitalize="off"
-                className="w-full bg-transparent font-mono outline-none"
+                className="w-full bg-transparent font-mono outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label="Base hex value"
               />
             </span>
@@ -300,8 +300,8 @@ export function ColorContrast() {
                       )}
                     </span>
                   </span>
-                  <span className="mt-2 block text-[11px] font-semibold">{name}</span>
-                  <span className="text-muted-foreground block font-mono text-[10px] uppercase">
+                  <span className="mt-2 block text-xs font-semibold">{name}</span>
+                  <span className="text-muted-foreground block font-mono text-xs uppercase">
                     {hex}
                   </span>
                 </button>

@@ -130,7 +130,7 @@ export const DEMAND_SIGNALS: readonly DemandSignal[] = [
     confidence: "high",
     coverage: "strong",
     evidence:
-      "This is the single best-served signal in the list. 210 notes across 21 chapters start at 'sitting down at a computer', the chapter structure is an explicit learning order, and /classes/computer-basics-typing is live and indexed. The demand and the asset already match.",
+      "This is the single best-served signal in the list. 210 notes across 21 chapters (the count when this signal was logged) start at 'sitting down at a computer', the chapter structure is an explicit learning order, and /classes/computer-basics-typing is live and indexed. The demand and the asset already match.",
     action:
       "No new content. This is a discoverability problem: 199 lessons still open with a catalogue line instead of an answer, so the pages that should win this query do not earn the click. Fix the short answers before writing anything new.",
   },
@@ -208,7 +208,7 @@ export const DEMAND_SIGNALS: readonly DemandSignal[] = [
     confidence: "high",
     coverage: "strong",
     evidence:
-      "The 210 notes are free, /classes/web-development exists, and /tools/code-studio plus /open-curriculum give a free practice path. 'Free' is the operative word in the query and it is met.",
+      "The notes library is free, /classes/web-development exists, and /tools/code-studio plus /open-curriculum give a free practice path. 'Free' is the operative word in the query and it is met.",
     action:
       "No new content. Link the free practice tools from the coding lessons; the tools are the differentiator, not another tutorial.",
   },

@@ -69,7 +69,7 @@ function AlumniNetwork() {
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            className="placeholder:text-muted-foreground w-full bg-transparent text-sm font-medium outline-none"
+            className="placeholder:text-muted-foreground w-full bg-transparent text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder="Name, cohort, company, city…"
             aria-label="Search alumni"
           />
@@ -124,7 +124,7 @@ function AlumniNetwork() {
                     <p className="text-muted-foreground text-xs">
                       {m.cohort} · {m.roleLabel}
                     </p>
-                    <p className="text-muted-foreground mt-0.5 flex items-center gap-1 text-[11px]">
+                    <p className="text-muted-foreground mt-0.5 flex items-center gap-1 text-xs">
                       <MapPin className="size-3" /> {m.city}
                     </p>
                   </div>

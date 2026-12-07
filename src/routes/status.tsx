@@ -159,7 +159,7 @@ function StatusPage() {
                     <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                       <p className="text-foreground text-sm font-semibold">{check.label}</p>
                       <span
-                        className={`font-mono text-[10px] tracking-[0.14em] uppercase ${copy.className}`}
+                        className={`font-mono text-xs tracking-[0.14em] uppercase ${copy.className}`}
                       >
                         {copy.label}
                       </span>

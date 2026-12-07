@@ -57,7 +57,7 @@ function EmployerTalentSearch() {
           </label>
           <input
             id="employer_talent_search"
-            className="placeholder:text-muted-foreground w-full bg-transparent text-sm font-medium outline-none"
+            className="placeholder:text-muted-foreground w-full bg-transparent text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder="Skills, track, certification, name…"
           />
         </div>

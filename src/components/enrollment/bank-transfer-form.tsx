@@ -81,7 +81,7 @@ export function BankTransferForm({
   }
 
   const inputClass =
-    "border-input bg-background focus-visible:ring-ring w-full rounded-lg border px-3 py-2 text-sm focus-visible:ring-1 focus-visible:outline-none";
+    "border-input bg-background focus-visible:ring-ring w-full rounded-lg border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none";
 
   return (
     <div className="mt-4 space-y-3">
@@ -220,7 +220,7 @@ export function BankTransferForm({
             {state === "sending" && <Loader2 className="size-4 animate-spin" />}
             Report my transfer
           </Button>
-          <p className="text-muted-foreground text-[11px]">
+          <p className="text-muted-foreground text-xs">
             Reporting a transfer does not mark it as paid. Finance verifies it against the bank
             statement before recording the payment; admissions confirms course availability, your
             place and start date separately.

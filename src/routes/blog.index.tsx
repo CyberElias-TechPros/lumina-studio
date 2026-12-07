@@ -10,9 +10,11 @@ import { CTASection, PageShell } from "@/components/marketing/shell";
 import { NoteCard } from "@/components/marketing/note-card";
 import { BlogIndexAd } from "@/components/marketing/ad-slots";
 import { EzoicMidContentAd, EzoicUnderTitleAd } from "@/components/ezoic/ezoic-ads";
-import { blogPosts } from "@/data/blog";
+import { blogIndex } from "@/data/blog-index.generated";
 import { CEA_CATEGORIES } from "@/data/editorial/publication-standard";
-import { noteChapters, notesInChapter } from "@/data/note-chapters";
+import { noteChapters } from "@/data/note-chapters";
+import { notesInChapter } from "@/lib/note-navigation";
+import { loadSearchCorpus } from "@/lib/blog-search";
 import {
   browseNotes,
   countNotesInCategory,
@@ -47,6 +49,12 @@ function Blog() {
   const [page, setPage] = useState(1);
   const [restored, setRestored] = useState(false);
   const resultsRef = useRef<HTMLDivElement>(null);
+  /**
+   * The lesson prose is not in the bundle any more; the filter box fetches the
+   * plain-text corpus when someone actually types, and matches titles and
+   * excerpts until then.
+   */
+  const [haystacks, setHaystacks] = useState<Record<string, string> | null>(null);
 
   // Read a shared view (?chapter=&category=&q=&sort=&page=) once on the client, then keep
   // the URL in step so readers can bookmark or share the view they are on.
@@ -78,9 +86,29 @@ function Blog() {
     window.history.replaceState(window.history.state, "", url);
   }, [restored, chapter, category, query, sort, page]);
 
+  const searching = query.trim().length > 0;
+
+  useEffect(() => {
+    if (!searching || haystacks) return;
+    let active = true;
+    loadSearchCorpus().then((corpus) => {
+      if (active && corpus) setHaystacks(corpus.haystacks);
+    });
+    return () => {
+      active = false;
+    };
+  }, [searching, haystacks]);
+
   const results = useMemo(
-    () => browseNotes({ query, chapter, category, sort }),
-    [query, chapter, category, sort],
+    () =>
+      browseNotes({
+        query,
+        chapter,
+        category,
+        sort,
+        haystackFor: haystacks ? (slug) => haystacks[slug] : undefined,
+      }),
+    [query, chapter, category, sort, haystacks],
   );
   const totalPages = Math.max(1, Math.ceil(results.length / NOTES_PAGE_SIZE));
   const current = Math.min(page, totalPages);
@@ -91,7 +119,6 @@ function Blog() {
     chapter === ALL ? null : (noteChapters.find((c) => c.slug === chapter) ?? null);
   const activeCategory =
     category === ALL ? null : (CEA_CATEGORIES.find((c) => c.id === category) ?? null);
-  const searching = query.trim().length > 0;
   const filtered = Boolean(activeChapter) || Boolean(activeCategory) || searching;
 
   const chooseChapter = (slug: string) => {
@@ -141,13 +168,13 @@ function Blog() {
           <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <div className="max-w-3xl">
               <p className="font-mono text-xs font-semibold tracking-[0.14em] uppercase">
-                CEA Knowledge Library · 210 Free Lessons
+                CEA Knowledge Library · {blogIndex.length} Free Lessons
               </p>
               <h1 className="font-display mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
                 A better place to begin.
               </h1>
               <p className="text-muted-foreground mt-5 text-base leading-relaxed text-pretty sm:text-[17px]">
-                {blogPosts.length} practical explanations, guides and step-by-step lessons in{" "}
+                {blogIndex.length} practical explanations, guides and step-by-step lessons in{" "}
                 {noteChapters.length} chapters, written by Ellis Dennis Graham at Cyber Elias
                 Academy. Search a task, skill or question, or start at Lesson 1.
               </p>
@@ -246,7 +273,7 @@ function Blog() {
                     active={chapter === ALL}
                     onClick={() => chooseChapter(ALL)}
                     label="All lessons"
-                    count={blogPosts.length}
+                    count={blogIndex.length}
                   />
                 </li>
                 {noteChapters.map((ch) => (
@@ -266,7 +293,7 @@ function Blog() {
         </aside>
 
         {/* Results */}
-        <div ref={resultsRef} className="min-w-0 scroll-mt-32">
+        <div ref={resultsRef} className="min-w-0">
           <div className="border-border flex flex-wrap items-center justify-between gap-4 border-b pb-5">
             <div>
               <p className="font-display text-xl font-semibold tracking-tight" aria-live="polite">

@@ -167,10 +167,10 @@ const ACCENT_STYLES: Record<
   { chip: string; badge: string; dot: string; border: string }
 > = {
   lime: {
-    chip: "border-[#d6fe52] bg-[#d6fe52] text-[#101214]",
-    badge: "bg-[#d6fe52]/15 text-[#d6fe52] border-[#d6fe52]/35",
-    dot: "bg-[#d6fe52]",
-    border: "border-[#d6fe52]/40",
+    chip: "border-frontier-lime bg-frontier-lime text-[#101214]",
+    badge: "bg-frontier-lime/15 text-frontier-lime border-frontier-lime/35",
+    dot: "bg-frontier-lime",
+    border: "border-frontier-lime/40",
   },
   iris: {
     chip: "border-[#7774ff] bg-[#7774ff] text-white",
@@ -195,7 +195,7 @@ export function HeroSkillCore() {
     <div className="rounded-xl border border-[#2c333c] bg-[#161a1f]/95 p-5 shadow-2xl sm:p-6">
       <div className="flex items-center justify-between gap-3 border-b border-[#242a31] pb-4">
         <div>
-          <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#d6fe52] uppercase">
+          <p className="font-mono text-xs font-semibold tracking-[0.14em] text-frontier-lime uppercase">
             CEA Skill Core · 07 Worlds
           </p>
           <p className="mt-0.5 text-xs text-[#9ea7b4]">
@@ -276,7 +276,7 @@ export function HeroSkillCore() {
         <div className="mt-5 grid gap-2.5 border-t border-[#242a31] pt-4 sm:grid-cols-2">
           <Link
             to={active.course.to}
-            className="group flex min-h-[44px] items-center justify-between rounded-xl bg-[#d6fe52] px-4 py-2 text-xs font-bold text-[#101214] transition-opacity hover:opacity-95"
+            className="group flex min-h-[44px] items-center justify-between rounded-xl bg-frontier-lime px-4 py-2 text-xs font-bold text-[#101214] transition-opacity hover:opacity-95"
           >
             <span>Course: {active.course.label}</span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -286,7 +286,7 @@ export function HeroSkillCore() {
             className="group flex min-h-[44px] items-center justify-between rounded-xl border border-[#2c333c] bg-[#242a31] px-4 py-2 text-xs font-semibold text-[#f4f1e9] transition-colors hover:border-[#f4f1e9]/40"
           >
             <span>Lab: {active.lab.label}</span>
-            <ArrowRight className="size-4 text-[#d6fe52]" />
+            <ArrowRight className="size-4 text-frontier-lime" />
           </Link>
         </div>
       </div>
@@ -313,7 +313,7 @@ export function SkillUniverseExplorer() {
               className={cn(
                 "flex min-h-[58px] items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all",
                 isSelected
-                  ? "border-[#d6fe52]/60 bg-[#242a31] text-white"
+                  ? "border-frontier-lime/60 bg-[#242a31] text-white"
                   : "border-[#242a31] bg-[#161a1f] text-[#b4bac4] hover:border-[#3a424d] hover:text-white",
               )}
             >
@@ -329,7 +329,7 @@ export function SkillUniverseExplorer() {
               <ArrowRight
                 className={cn(
                   "size-4 shrink-0 transition-transform",
-                  isSelected ? "translate-x-0.5 text-[#d6fe52]" : "opacity-40",
+                  isSelected ? "translate-x-0.5 text-frontier-lime" : "opacity-40",
                 )}
                 aria-hidden="true"
               />
@@ -394,13 +394,15 @@ export function SkillUniverseExplorer() {
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           <Link
             to={active.course.to}
-            className="flex flex-col justify-between rounded-xl border border-[#d6fe52]/40 bg-[#d6fe52]/10 p-3.5 transition-colors hover:bg-[#d6fe52]/18"
+            className="flex flex-col justify-between rounded-xl border border-frontier-lime/40 bg-frontier-lime/10 p-3.5 transition-colors hover:bg-frontier-lime/18"
           >
-            <GraduationCap className="size-4 text-[#d6fe52]" aria-hidden="true" />
+            <GraduationCap className="size-4 text-frontier-lime" aria-hidden="true" />
             <span className="mt-2 block text-xs font-semibold text-[#f4f1e9]">
               {active.course.label}
             </span>
-            <span className="mt-0.5 block font-mono text-xs text-[#d6fe52]">View syllabus →</span>
+            <span className="mt-0.5 block font-mono text-xs text-frontier-lime">
+              View syllabus →
+            </span>
           </Link>
           <Link
             to={active.lab.to}

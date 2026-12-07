@@ -98,7 +98,7 @@ function ReceptionistCheckIn() {
             <form onSubmit={submitCheckIn}>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <input
-                  className="bg-muted placeholder:text-muted-foreground h-10 rounded-lg border-0 px-3 text-sm font-medium outline-none"
+                  className="bg-muted placeholder:text-muted-foreground h-10 rounded-lg border-0 px-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   placeholder="Full name"
                   aria-label="Visitor full name"
                   value={fullName}
@@ -107,7 +107,7 @@ function ReceptionistCheckIn() {
                   required
                 />
                 <input
-                  className="bg-muted placeholder:text-muted-foreground h-10 rounded-lg border-0 px-3 text-sm font-medium outline-none"
+                  className="bg-muted placeholder:text-muted-foreground h-10 rounded-lg border-0 px-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   placeholder="Who are you visiting"
                   aria-label="Host name"
                   value={hostLabel}
@@ -116,7 +116,7 @@ function ReceptionistCheckIn() {
                   required
                 />
                 <input
-                  className="bg-muted placeholder:text-muted-foreground h-10 rounded-lg border-0 px-3 text-sm font-medium outline-none"
+                  className="bg-muted placeholder:text-muted-foreground h-10 rounded-lg border-0 px-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   placeholder="Phone number"
                   aria-label="Visitor phone number"
                   value={phone}
@@ -125,7 +125,7 @@ function ReceptionistCheckIn() {
                   type="tel"
                 />
                 <input
-                  className="bg-muted placeholder:text-muted-foreground h-10 rounded-lg border-0 px-3 text-sm font-medium outline-none"
+                  className="bg-muted placeholder:text-muted-foreground h-10 rounded-lg border-0 px-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   placeholder="Purpose of visit"
                   aria-label="Visit purpose"
                   value={purpose}

@@ -162,8 +162,19 @@ selectable `LectureCode` blocks, not images.
 - `src/data/site.ts` — programs, engines, FAQs, landing stats
 - `src/data/academy/` — the practical digital skills curriculum: `catalog.ts`
   (22 courses / 142 sessions from the course flyer), `lessons/*.ts` (one full
-  class lecture per session), `index.ts` (resolution + reading-time helpers).
-  Adding a lecture = add its key to `sessionLectures` in `index.ts`.
+  class lecture per session). **Two barrels, and the difference is a bundle:**
+  `catalogue.ts` (courses, sessions, fees — safe in a client component) and
+  `index.ts` (the same *plus* `sessionLectures`, 3.3 MB of lecture prose). If the
+  file says `"use client"`, import `catalogue.ts`; importing `index.ts` from
+  client code ships every lecture to the browser. Adding a lecture = add its key
+  to `sessionLectures` in `index.ts`, then rerun
+  `node scripts/generate-academy-index.mjs` so `catalogue.ts` knows it is published.
+- `src/data/blog.ts` — the 227 Notes lessons **with bodies; server-side only**.
+  Client components use `src/data/blog-index.generated.ts` (`blogIndex`: metadata
+  plus reading time) or fetch `public/search-index.json` for full text via
+  `src/lib/blog-search.ts`. Types live in `blog-meta.ts`, the byline in
+  `notes-author.ts`, and "read next" in `src/lib/note-navigation.ts`. Generated
+  by `scripts/generate-blog-index.mjs`, which runs in `prebuild`/`predev`.
 - `src/data/blog-posts-new.ts`, `glossary.ts`, `module-details.ts`,
   `career-guides.ts`, `resources.ts`, `library-catalog.json`
 - `src/data/rbac.ts` — canonical role keys, aliases, default permissions

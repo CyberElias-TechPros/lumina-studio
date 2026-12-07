@@ -115,10 +115,10 @@ function Card({
     <div className="border-foreground/10 bg-card rounded-xl border p-4">
       <div className="text-muted-foreground flex items-center gap-2">
         <span className="grid size-7 place-items-center rounded-lg bg-foreground/5">{icon}</span>
-        <p className="font-mono text-[9px] tracking-[0.2em] uppercase">{label}</p>
+        <p className="font-mono text-xs tracking-[0.14em] uppercase">{label}</p>
       </div>
       <p className="font-display mt-2 text-lg font-semibold tracking-tight">{value}</p>
-      <p className="text-muted-foreground mt-0.5 text-[11px] leading-snug">{hint}</p>
+      <p className="text-muted-foreground mt-0.5 text-xs leading-snug">{hint}</p>
     </div>
   );
 }
@@ -166,7 +166,7 @@ export function DataSizeConverter() {
       {/* ── Input + ladder ─────────────────────────────────────────────── */}
       <section className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
         <div className="border-foreground/10 border-b px-5 py-3.5">
-          <p className="text-muted-foreground font-mono text-[9px] tracking-[0.24em] uppercase">
+          <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
             Type any size — 500 MB, 1.5 GB, 250 KB
           </p>
         </div>
@@ -188,7 +188,7 @@ export function DataSizeConverter() {
                 spellCheck={false}
                 autoComplete="off"
                 aria-label="Size to convert, for example 500 MB or 1.5 GB"
-                className="font-display w-full bg-transparent text-2xl font-semibold tracking-tight outline-none"
+                className="font-display w-full bg-transparent text-2xl font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </div>
           </label>
@@ -207,7 +207,7 @@ export function DataSizeConverter() {
                   type="button"
                   onClick={() => setInput(preset.value)}
                   className={cn(
-                    "border-foreground/10 cursor-pointer rounded-full border px-3 py-1.5 text-[11px] font-medium transition-colors",
+                    "border-foreground/10 cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                     input === preset.value
                       ? "border-primary/50 bg-primary/10 text-primary"
                       : "text-muted-foreground hover:text-foreground",
@@ -248,7 +248,7 @@ export function DataSizeConverter() {
 
               {/* Smallest → largest ladder */}
               <div className="mt-5">
-                <p className="text-muted-foreground font-mono text-[9px] tracking-[0.22em] uppercase">
+                <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
                   Smallest → largest
                 </p>
                 <ul className="mt-2 space-y-1.5">
@@ -265,13 +265,13 @@ export function DataSizeConverter() {
                         <span className="flex items-baseline gap-2">
                           <span
                             className={cn(
-                              "font-mono text-[10px] tracking-wider uppercase",
+                              "font-mono text-xs tracking-wider uppercase",
                               active ? "text-primary" : "text-muted-foreground",
                             )}
                           >
                             {row.unit}
                           </span>
-                          <span className="text-muted-foreground text-[11px]">
+                          <span className="text-muted-foreground text-xs">
                             {UNIT_NAMES[row.unit].plural}
                           </span>
                         </span>
@@ -311,7 +311,7 @@ export function DataSizeConverter() {
       <div className="space-y-5">
         <section className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
           <div className="border-foreground/10 border-b px-5 py-3.5">
-            <p className="text-muted-foreground font-mono text-[9px] tracking-[0.24em] uppercase">
+            <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
               What that actually holds
             </p>
           </div>
@@ -350,7 +350,7 @@ export function DataSizeConverter() {
             )}
           </div>
           {sizes && (
-            <p className="text-muted-foreground border-t border-foreground/10 px-5 py-3 text-[11px] leading-relaxed">
+            <p className="text-muted-foreground border-t border-foreground/10 px-5 py-3 text-xs leading-relaxed">
               Or {fitLabel(sizes.bytes / REFERENCE.wordDoc, "Word document", "Word documents")} of
               typing, or{" "}
               {fitLabel(sizes.bytes / REFERENCE.pdfScan, "scanned page", "scanned pages")}. Photos
@@ -361,7 +361,7 @@ export function DataSizeConverter() {
 
         <section className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
           <div className="border-foreground/10 flex items-center justify-between gap-3 border-b px-5 py-3.5">
-            <p className="text-muted-foreground font-mono text-[9px] tracking-[0.24em] uppercase">
+            <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
               Why your 16 GB phone shows 14 GB
             </p>
           </div>
@@ -376,32 +376,32 @@ export function DataSizeConverter() {
             {sizes ? (
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div className="border-foreground/10 rounded-xl border p-3.5">
-                  <p className="text-muted-foreground font-mono text-[9px] tracking-[0.2em] uppercase">
+                  <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
                     Decimal (network, Android)
                   </p>
                   <p className="font-display mt-1.5 text-2xl font-semibold tabular-nums">
                     {fmtNumber(sizes.decimal[2].value)}
                     <span className="text-muted-foreground text-sm font-normal"> MB</span>
                   </p>
-                  <p className="text-muted-foreground mt-0.5 font-mono text-[10px]">
+                  <p className="text-muted-foreground mt-0.5 font-mono text-xs">
                     {fmtNumber(sizes.decimal[3].value)} GB
                   </p>
                 </div>
                 <div className="border-foreground/10 rounded-xl border p-3.5">
-                  <p className="text-muted-foreground font-mono text-[9px] tracking-[0.2em] uppercase">
+                  <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
                     Binary (Windows &quot;GB&quot;)
                   </p>
                   <p className="font-display mt-1.5 text-2xl font-semibold tabular-nums">
                     {fmtNumber(sizes.binary[2].value)}
                     <span className="text-muted-foreground text-sm font-normal"> MiB</span>
                   </p>
-                  <p className="text-muted-foreground mt-0.5 font-mono text-[10px]">
+                  <p className="text-muted-foreground mt-0.5 font-mono text-xs">
                     {fmtNumber(sizes.binary[3].value)} GiB
                   </p>
                 </div>
               </div>
             ) : null}
-            <p className="text-muted-foreground mt-3 text-[11px] leading-relaxed">
+            <p className="text-muted-foreground mt-3 text-xs leading-relaxed">
               The gap is about 7% at GB and 10% at TB. It appears nowhere else in your life: data
               bundles, NEPA-free battery talk, and every &quot;16 GB&quot; advert use decimal.
             </p>
@@ -409,7 +409,7 @@ export function DataSizeConverter() {
         </section>
 
         <section className="border-foreground/10 bg-primary/5 rounded-xl border p-5">
-          <p className="text-primary font-mono text-[9px] tracking-[0.22em] uppercase">
+          <p className="text-primary font-mono text-xs tracking-[0.14em] uppercase">
             The one-line answer
           </p>
           <p className="text-foreground mt-2 text-sm leading-relaxed">

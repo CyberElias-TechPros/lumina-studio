@@ -3,7 +3,7 @@
 import { Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { flyerCourses, rotatingCourses } from "@/data/academy";
+import { flyerCourses, rotatingCourses } from "@/data/academy/catalogue";
 import { cn } from "@/lib/utils";
 import { formatFee } from "./meta";
 
@@ -48,9 +48,7 @@ export function ProgramStep({ selected, onSelect, error }: ProgramStepProps) {
               <CardContent className="p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-muted-foreground text-[11px] font-semibold">
-                      {course.category}
-                    </p>
+                    <p className="text-muted-foreground text-xs font-semibold">{course.category}</p>
                     <p className="font-display mt-0.5 text-sm leading-snug font-bold">
                       {course.title}
                     </p>
@@ -70,13 +68,13 @@ export function ProgramStep({ selected, onSelect, error }: ProgramStepProps) {
                   {course.hook}
                 </p>
                 <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                  <Badge className="bg-success/10 text-success h-5 border-0 text-[10px] font-bold">
+                  <Badge className="bg-success/10 text-success h-5 border-0 text-xs font-bold">
                     {formatFee(course.fee)}
                   </Badge>
-                  <Badge className="bg-muted text-muted-foreground h-5 border-0 text-[10px] font-bold">
+                  <Badge className="bg-muted text-muted-foreground h-5 border-0 text-xs font-bold">
                     {course.weeks} weeks · {course.sessionsPerWeek}/week
                   </Badge>
-                  <Badge className="bg-muted text-muted-foreground h-5 border-0 text-[10px] font-bold">
+                  <Badge className="bg-muted text-muted-foreground h-5 border-0 text-xs font-bold">
                     {course.level}
                   </Badge>
                 </div>

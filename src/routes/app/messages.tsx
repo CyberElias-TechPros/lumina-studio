@@ -189,12 +189,12 @@ function MessagesPage() {
                       <span className="font-semibold">{thread.name}</span>
                       <div className="flex items-center gap-1.5">
                         {thread.legacy && (
-                          <Badge variant="outline" className="text-[10px]">
+                          <Badge variant="outline" className="text-xs">
                             Archive
                           </Badge>
                         )}
                         {thread.unread > 0 && (
-                          <Badge className="bg-primary text-primary-foreground text-[10px]">
+                          <Badge className="bg-primary text-primary-foreground text-xs">
                             {thread.unread}
                           </Badge>
                         )}
@@ -256,7 +256,7 @@ function MessagesPage() {
                         )}
                       >
                         {m.senderName && !m.mine && (
-                          <p className="text-muted-foreground mb-1 text-[11px] font-semibold">
+                          <p className="text-muted-foreground mb-1 text-xs font-semibold">
                             {m.senderName}
                           </p>
                         )}

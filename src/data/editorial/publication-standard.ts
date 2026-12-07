@@ -1,4 +1,4 @@
-import type { BlogBlock, BlogPost } from "../blog";
+import type { BlogBlock, BlogPost, BlogPostSummary } from "../blog-meta";
 import type { LessonEditorial } from "./index";
 
 export type CeaCategoryId =
@@ -318,7 +318,7 @@ function findArticleType(id: CeaArticleTypeId): CeaArticleType {
   return CEA_ARTICLE_TYPES.find((t) => t.id === id) ?? CEA_ARTICLE_TYPES[0]!;
 }
 
-function inferArticleType(post: BlogPost): CeaArticleTypeId {
+function inferArticleType(post: LessonStandardInput): CeaArticleTypeId {
   if (post.articleType) return post.articleType;
   const override = TYPE_OVERRIDES[post.slug];
   if (override) return override;
@@ -335,7 +335,7 @@ function inferArticleType(post: BlogPost): CeaArticleTypeId {
   return "tutorial";
 }
 
-function inferDifficulty(post: BlogPost, categoryId: CeaCategoryId): CeaDifficulty {
+function inferDifficulty(post: LessonStandardInput, categoryId: CeaCategoryId): CeaDifficulty {
   if (post.difficulty) return post.difficulty;
   if (post.order <= 40) return "Beginner";
   if (
@@ -350,7 +350,10 @@ function inferDifficulty(post: BlogPost, categoryId: CeaCategoryId): CeaDifficul
   return post.order <= 80 ? "Beginner" : "Basic";
 }
 
-function inferPracticeTool(post: BlogPost, categoryId: CeaCategoryId): CeaPracticeToolLink | null {
+function inferPracticeTool(
+  post: LessonStandardInput,
+  categoryId: CeaCategoryId,
+): CeaPracticeToolLink | null {
   const s = `${post.slug} ${post.title}`.toLowerCase();
   if (/keyboard|typing|hands-on|shortcuts/.test(s)) {
     return {
@@ -411,8 +414,20 @@ function inferPracticeTool(post: BlogPost, categoryId: CeaCategoryId): CeaPracti
   return null;
 }
 
+/**
+ * Everything the standard is derived from: the metadata fields only.
+ *
+ * `BlogPostSummary` is accepted as well as `BlogPost` so the browser can resolve
+ * a category or difficulty from the generated index, without the lesson body
+ * ever entering the bundle.
+ */
+type LessonStandardInput = Pick<
+  BlogPostSummary,
+  "slug" | "title" | "order" | "category" | "articleType" | "difficulty"
+>;
+
 export function resolveLessonStandard(
-  post: BlogPost,
+  post: LessonStandardInput,
   editorial: Pick<LessonEditorial, "isReviewed" | "isOverdue">,
 ): ResolvedLessonStandard {
   const chapterIndex = Math.floor((Math.max(1, post.order) - 1) / 10);

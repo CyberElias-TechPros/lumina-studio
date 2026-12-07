@@ -220,7 +220,7 @@ function CalendarPage() {
                     {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
                       <p
                         key={d}
-                        className="text-muted-foreground py-1 text-[11px] font-bold tracking-wide uppercase"
+                        className="text-muted-foreground py-1 text-xs font-bold tracking-wide uppercase"
                       >
                         {d}
                       </p>
@@ -256,7 +256,7 @@ function CalendarPage() {
                     {legend.map((l) => (
                       <span
                         key={l.kind}
-                        className="flex items-center gap-1.5 text-[11px] font-semibold"
+                        className="flex items-center gap-1.5 text-xs font-semibold"
                       >
                         <span className={cn("size-2.5 rounded-md", kindTone[l.kind])} /> {l.label}
                       </span>
@@ -276,7 +276,7 @@ function CalendarPage() {
                       >
                         <div className="bg-muted grid h-11 w-10 shrink-0 place-items-center rounded-lg text-center">
                           <p className="font-display text-sm font-extrabold">{e.date}</p>
-                          <p className="text-muted-foreground text-[10px] font-bold uppercase">
+                          <p className="text-muted-foreground text-xs font-bold uppercase">
                             {e.day}
                           </p>
                         </div>

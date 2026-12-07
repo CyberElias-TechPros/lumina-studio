@@ -122,19 +122,19 @@ function ChannelAttribution() {
                   </CardHeader>
                   <CardContent className="grid grid-cols-3 gap-3">
                     <div className="rounded-xl border p-3">
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                      <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         CAC
                       </p>
                       <p className="font-display mt-1 text-sm font-extrabold">{c.cac}</p>
                     </div>
                     <div className="rounded-xl border p-3">
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                      <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         LTV
                       </p>
                       <p className="font-display mt-1 text-sm font-extrabold">{c.ltv}</p>
                     </div>
                     <div className="rounded-xl border p-3">
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                      <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         Spend
                       </p>
                       <p className="font-display mt-1 text-sm font-extrabold">{c.spend}</p>

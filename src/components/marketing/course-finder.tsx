@@ -267,7 +267,7 @@ export function CourseFinder({ id = "course-finder" }: { id?: string }) {
   };
 
   return (
-    <section id={id} className="border-border scroll-mt-24 border-y bg-muted/35">
+    <section id={id} className="border-border border-y bg-muted/35">
       <div className="container-page py-14 md:py-20">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
           <div>
@@ -418,7 +418,7 @@ export function CourseFinder({ id = "course-finder" }: { id?: string }) {
                     aria-hidden="true"
                     className="relative flex min-h-28 items-center justify-center overflow-hidden rounded-xl bg-[#e8f2f7] text-[#194587] dark:bg-[#263b4e] dark:text-[#b6d7ff]"
                   >
-                    <span className="absolute top-3 left-3 text-[10px] font-bold tracking-widest uppercase opacity-70">
+                    <span className="absolute top-3 left-3 text-xs font-bold tracking-widest uppercase opacity-70">
                       SCENARIO 0{index + 1}
                     </span>
                     <span className="absolute -right-5 -bottom-8 size-28 rounded-full border-[18px] border-current opacity-[0.07]" />
@@ -481,7 +481,7 @@ export function CourseFinder({ id = "course-finder" }: { id?: string }) {
           <aside
             id={`${id}-results`}
             aria-label="Course recommendation"
-            className="border-border bg-background scroll-mt-24 rounded-xl border p-5 md:p-6"
+            className="border-border bg-background rounded-xl border p-5 md:p-6"
           >
             <p className="sr-only" aria-live="polite">
               {recommendations.length

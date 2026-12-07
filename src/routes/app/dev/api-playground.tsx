@@ -105,7 +105,7 @@ function DevApiPlayground() {
             </label>
             <textarea
               id="api_playground_body"
-              className="bg-muted placeholder:text-muted-foreground min-h-28 w-full resize-none rounded-xl border-0 p-3 font-mono text-xs outline-none"
+              className="bg-muted placeholder:text-muted-foreground min-h-28 w-full resize-none rounded-xl border-0 p-3 font-mono text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
               defaultValue={'{\n  "status": 200,\n  "data": [ ... 64 students ]\n}'}
             />
             <div className="flex items-center justify-between">

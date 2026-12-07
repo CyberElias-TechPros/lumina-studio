@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
-import { NOTES_AUTHOR } from "@/data/blog";
+import { NOTES_AUTHOR } from "@/data/notes-author";
 import { cn } from "@/lib/utils";
 
 export function FounderPhoto({
@@ -26,9 +27,12 @@ export function FounderPhoto({
     );
   }
   return (
-    <img
+    <Image
       src={NOTES_AUTHOR.photo}
       alt={alt}
+      width={640}
+      height={640}
+      sizes="(max-width: 768px) 45vw, 280px"
       className={cn("object-cover", className)}
       onError={() => setFailed(true)}
     />

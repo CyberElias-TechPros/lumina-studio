@@ -110,19 +110,19 @@ function CulturalGlossary() {
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <div className="rounded-xl border p-3">
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                      <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         Definition
                       </p>
                       <p className="mt-0.5 text-xs font-semibold">{t.definition}</p>
                     </div>
                     <div className="rounded-xl border p-3">
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                      <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         Usage
                       </p>
                       <p className="mt-0.5 text-xs font-semibold">{t.usage}</p>
                     </div>
                     <div className="rounded-xl border p-3">
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                      <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         Cultural notes
                       </p>
                       <p className="mt-0.5 text-xs font-semibold">{t.culturalNotes}</p>

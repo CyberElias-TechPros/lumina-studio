@@ -96,7 +96,7 @@ export function PortalPage({ config }: { config: PortalConfig }) {
             WebkitMaskImage: "radial-gradient(120% 90% at 75% 10%, black, transparent 70%)",
           }}
         />
-        <p className="font-mono text-[9px] font-semibold tracking-[0.28em] text-white/80 uppercase">
+        <p className="font-mono text-xs font-semibold tracking-[0.14em] text-white/80 uppercase">
           CEA-OS · {role.label} workspace
         </p>
         <h2 className="font-display mt-3 max-w-3xl text-3xl leading-[1.02] font-semibold tracking-[-0.03em] text-balance sm:text-4xl lg:text-5xl">
@@ -179,7 +179,7 @@ export function PortalPage({ config }: { config: PortalConfig }) {
             <div className="cea-panel rounded-xl p-5 lg:col-span-3">
               <p className="cea-kicker mb-4 flex items-center justify-between border-b pb-3">
                 Modules
-                <span className="text-muted-foreground/70 font-mono text-[9px] tracking-[0.2em] normal-case">
+                <span className="text-muted-foreground/70 font-mono text-xs tracking-[0.2em] normal-case">
                   {modules.length} doors
                 </span>
               </p>
@@ -223,7 +223,7 @@ export function PortalPage({ config }: { config: PortalConfig }) {
                         >
                           {a.title}
                         </p>
-                        <span className="text-muted-foreground/80 shrink-0 font-mono text-[10px]">
+                        <span className="text-muted-foreground/80 shrink-0 font-mono text-xs">
                           {relTime(a.time)}
                         </span>
                       </div>

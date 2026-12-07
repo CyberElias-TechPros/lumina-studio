@@ -1,16 +1,12 @@
-import ts from "typescript";
-import { readFile, writeFile, mkdir, cp } from "node:fs/promises";
+import { writeFile, mkdir, cp } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { loadBlogModule } from "../../../scripts/lib/load-blog-module.mjs";
 const root = fileURLToPath(new URL("../../../", import.meta.url));
-const source = await readFile(path.join(root, "src/data/blog.ts"), "utf8");
-// This is trusted repository source, not downloaded/user-supplied code.
-const js = ts.transpileModule(source, {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-}).outputText;
-const exports = {};
-new Function("exports", js)(exports);
-const posts = exports.blogPosts;
+// Trusted repository source only — no network, no user input. The loader follows
+// `blog.ts`'s own imports, which a single-file `new Function` evaluation could not
+// do once the companion articles moved out.
+const { blogPosts: posts } = await loadBlogModule({ root, tmpName: "offline-reader" });
 if (!Array.isArray(posts) || !posts.length) throw new Error("No public lessons");
 const seen = new Set();
 for (const post of posts) {

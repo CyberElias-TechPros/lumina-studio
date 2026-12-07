@@ -195,7 +195,7 @@ function ParentInvitationAccept() {
                           <div key={f.t} className="rounded-xl border p-4 text-center">
                             <f.icon className="text-primary mx-auto size-5" />
                             <p className="mt-2 text-xs font-bold">{f.t}</p>
-                            <p className="text-muted-foreground text-[11px]">{f.d}</p>
+                            <p className="text-muted-foreground text-xs">{f.d}</p>
                           </div>
                         ))}
                       </div>
@@ -272,7 +272,7 @@ function ParentInvitationAccept() {
                         </p>
                       )}
 
-                      <p className="text-muted-foreground mt-4 text-center text-[11px]">
+                      <p className="text-muted-foreground mt-4 text-center text-xs">
                         Invitation expires{" "}
                         <span suppressHydrationWarning>
                           {new Date(invitation.data.expiresAt).toLocaleDateString(undefined, {

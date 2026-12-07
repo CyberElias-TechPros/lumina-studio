@@ -560,7 +560,7 @@ export function CodeStudio() {
       <div className="border-foreground/10 bg-card rounded-xl border p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
-            <p className="text-primary font-mono text-[10px] tracking-[0.2em] uppercase">
+            <p className="text-primary font-mono text-xs tracking-[0.14em] uppercase">
               {active.track} · {active.difficulty}
             </p>
             <h2 className="font-display mt-1 text-xl font-semibold">{active.title}</h2>
@@ -654,13 +654,13 @@ export function CodeStudio() {
           {/* Console output */}
           <div className="border-foreground/10 border-t bg-[#080d17] px-4 py-3 text-xs text-slate-300">
             <div className="mb-1.5 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] text-slate-400 uppercase">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.18em] text-slate-400 uppercase">
                 <Terminal className="size-3.5" aria-hidden="true" /> Console
               </span>
               <button
                 type="button"
                 onClick={() => setLogs([])}
-                className="cursor-pointer font-mono text-[10px] text-slate-400 hover:text-white"
+                className="cursor-pointer font-mono text-xs text-slate-400 hover:text-white"
               >
                 Clear
               </button>
@@ -692,7 +692,7 @@ export function CodeStudio() {
         <div className="flex flex-col gap-4">
           <div className="border-foreground/12 bg-card flex flex-1 flex-col overflow-hidden rounded-xl border">
             <div className="border-foreground/10 bg-muted/40 flex items-center justify-between border-b px-3 py-2">
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium">
                 <Code2 className="text-primary size-3.5" aria-hidden="true" /> Isolated Preview
                 (sandbox=&quot;allow-scripts&quot;)
               </span>
@@ -737,7 +737,7 @@ export function CodeStudio() {
 
           {checkResults.length > 0 && (
             <div className="border-foreground/10 bg-card rounded-xl border p-4">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-primary uppercase">
+              <p className="font-mono text-xs tracking-[0.14em] text-primary uppercase">
                 Automated Check ({checkResults.filter((c) => c.passed).length}/{checkResults.length}
                 )
               </p>

@@ -1,4 +1,4 @@
-import type { BlogPost, BlogBlock } from "./blog";
+import type { BlogBlock, BlogPost } from "./blog-meta";
 
 /**
  * Companion articles answering the question clusters in the 2026-11 Search

@@ -98,7 +98,7 @@ function AiPage() {
                         {rec.reason}
                       </p>
                       {rec.href && (
-                        <p className="text-primary mt-2 flex items-center gap-1 text-[11px] font-bold">
+                        <p className="text-primary mt-2 flex items-center gap-1 text-xs font-bold">
                           Open{" "}
                           <ArrowRight className="group-hover:translate-x-0.5 size-3 transition-transform" />
                         </p>
@@ -178,7 +178,7 @@ function AskPanel() {
             {ask.data.sources && ask.data.sources.length > 0 && (
               <div className="mt-3 flex flex-wrap gap-2">
                 {ask.data.sources.map((source, index) => (
-                  <Badge key={index} variant="secondary" className="text-[10px] font-semibold">
+                  <Badge key={index} variant="secondary" className="text-xs font-semibold">
                     {source.href ? (
                       <a href={source.href} className="hover:underline">
                         {source.title}
@@ -191,11 +191,11 @@ function AskPanel() {
               </div>
             )}
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="text-[10px] font-semibold">
+              <Badge variant="secondary" className="text-xs font-semibold">
                 {ask.data.model}
               </Badge>
               {!ask.data.mock && (
-                <span className="text-success text-[10px] font-bold">Live · free tier</span>
+                <span className="text-success text-xs font-bold">Live · free tier</span>
               )}
             </div>
           </div>
@@ -211,7 +211,7 @@ function AskPanel() {
                     setQuestion(suggestion);
                     ask.mutate({ question: suggestion, model });
                   }}
-                  className="bg-muted/40 hover:border-primary/40 rounded-lg border p-2.5 text-left text-[11px] font-semibold transition-colors hover:bg-muted/60"
+                  className="bg-muted/40 hover:border-primary/40 rounded-lg border p-2.5 text-left text-xs font-semibold transition-colors hover:bg-muted/60"
                 >
                   {suggestion}
                 </button>
@@ -290,11 +290,11 @@ function GeneratePanel() {
                 {generate.data.kind} · {generate.data.topic}
               </p>
               <div className="flex items-center gap-1.5">
-                <Badge variant="secondary" className="text-[10px] font-semibold">
+                <Badge variant="secondary" className="text-xs font-semibold">
                   {generate.data.model}
                 </Badge>
                 {!generate.data.mock && (
-                  <span className="text-success text-[10px] font-bold">Free tier</span>
+                  <span className="text-success text-xs font-bold">Free tier</span>
                 )}
               </div>
             </div>
@@ -329,7 +329,7 @@ function QuizContent({ content }: { content: unknown }) {
               <p
                 key={optionIndex}
                 className={cn(
-                  "rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold",
+                  "rounded-lg border px-2.5 py-1.5 text-xs font-semibold",
                   optionIndex === question.answerIndex
                     ? "border-success/50 bg-success/10 text-success"
                     : "bg-muted/50 text-muted-foreground",
@@ -339,9 +339,7 @@ function QuizContent({ content }: { content: unknown }) {
               </p>
             ))}
           </div>
-          <p className="text-muted-foreground mt-2 text-[11px] font-medium">
-            {question.explanation}
-          </p>
+          <p className="text-muted-foreground mt-2 text-xs font-medium">{question.explanation}</p>
         </div>
       ))}
     </div>
@@ -368,7 +366,7 @@ function ModelPicker({
         value={selected ?? ""}
         onChange={(event) => onChange(event.target.value || undefined)}
         disabled={models.length === 0}
-        className="text-foreground bg-transparent flex-1 text-[11px] font-bold outline-none"
+        className="text-foreground bg-transparent flex-1 text-xs font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {modelsQuery.isPending && <option value="">Loading models…</option>}
         {models.map((model) => (
@@ -378,7 +376,7 @@ function ModelPicker({
         ))}
       </select>
       {selected && (
-        <span className="text-success bg-success/10 rounded-lg px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide">
+        <span className="text-success bg-success/10 rounded-lg px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide">
           Free
         </span>
       )}
@@ -401,12 +399,12 @@ function ContentSections({ content }: { content: unknown }) {
           <p className="flex items-center gap-1.5 text-xs font-bold">
             <FileText className="text-primary size-3.5" /> {section.heading}
           </p>
-          <p className="text-muted-foreground mt-1 text-[11px] font-medium leading-relaxed">
+          <p className="text-muted-foreground mt-1 text-xs font-medium leading-relaxed">
             {section.body}
           </p>
         </div>
       ))}
-      <p className="text-muted-foreground flex items-center gap-1 text-[10px] font-semibold">
+      <p className="text-muted-foreground flex items-center gap-1 text-xs font-semibold">
         <BookOpen className="size-3" /> Draft — review before publishing
       </p>
     </div>

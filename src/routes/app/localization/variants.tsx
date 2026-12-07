@@ -115,20 +115,20 @@ function CopyVariants() {
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <div className="rounded-xl border p-3">
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                      <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         Locale code
                       </p>
                       <p className="font-mono mt-0.5 text-xs font-bold">{l.code}</p>
                     </div>
                     <div className="rounded-xl border p-3">
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                      <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         Tone notes
                       </p>
                       <p className="mt-0.5 text-xs font-semibold">{l.toneNotes}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <Sparkles className="text-warning size-3.5" />
-                      <span className="text-muted-foreground text-[10px] font-semibold">
+                      <span className="text-muted-foreground text-xs font-semibold">
                         Reviewer: {l.status === "Live" ? "approved" : "assigned"}
                       </span>
                     </div>

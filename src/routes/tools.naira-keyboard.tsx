@@ -99,7 +99,7 @@ function NairaKeyboardPage() {
           </Eyebrow>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="border-foreground/10 bg-card rounded-xl border p-4">
-              <p className="text-muted-foreground font-mono text-[9px] tracking-[0.18em] uppercase">
+              <p className="text-muted-foreground font-mono text-xs tracking-[0.18em] uppercase">
                 Slowest, works everywhere
               </p>
               <p className="font-display mt-1.5 text-lg font-semibold">Copy and paste</p>
@@ -108,7 +108,7 @@ function NairaKeyboardPage() {
               </p>
             </div>
             <div className="border-primary/30 bg-primary/5 rounded-xl border p-4">
-              <p className="text-primary font-mono text-[9px] tracking-[0.18em] uppercase">
+              <p className="text-primary font-mono text-xs tracking-[0.18em] uppercase">
                 Fastest on a laptop
               </p>
               <p className="font-display mt-1.5 text-lg font-semibold">20A6 + Alt+X in Word</p>
@@ -117,7 +117,7 @@ function NairaKeyboardPage() {
               </p>
             </div>
             <div className="border-foreground/10 bg-card rounded-xl border p-4">
-              <p className="text-muted-foreground font-mono text-[9px] tracking-[0.18em] uppercase">
+              <p className="text-muted-foreground font-mono text-xs tracking-[0.18em] uppercase">
                 Best if you type it daily
               </p>
               <p className="font-display mt-1.5 text-lg font-semibold">Word autocorrect: NGN → ₦</p>
@@ -126,7 +126,7 @@ function NairaKeyboardPage() {
               </p>
             </div>
             <div className="border-foreground/10 bg-card rounded-xl border p-4">
-              <p className="text-muted-foreground font-mono text-[9px] tracking-[0.18em] uppercase">
+              <p className="text-muted-foreground font-mono text-xs tracking-[0.18em] uppercase">
                 On a phone
               </p>
               <p className="font-display mt-1.5 text-lg font-semibold">Long-press the $ key</p>

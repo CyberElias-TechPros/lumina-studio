@@ -123,7 +123,7 @@ export function LibraryBrowser({ items, sourceName, canAccessProtected }: Librar
               <Folder className="text-primary size-4 shrink-0" />
             )}
             <span className="min-w-0 flex-1 truncate font-semibold">{item.name}</span>
-            <Badge variant="outline" className="hidden text-[10px] font-semibold sm:inline-flex">
+            <Badge variant="outline" className="hidden text-xs font-semibold sm:inline-flex">
               {children.length} item{children.length === 1 ? "" : "s"}
             </Badge>
             {item.isProtected && !canAccessProtected && (
@@ -161,7 +161,7 @@ export function LibraryBrowser({ items, sourceName, canAccessProtected }: Librar
           <>
             <span className="min-w-0 flex-1 truncate font-medium">{item.name}</span>
             {item.kind === "link" && (
-              <Badge variant="outline" className="hidden text-[10px] font-semibold sm:inline-flex">
+              <Badge variant="outline" className="hidden text-xs font-semibold sm:inline-flex">
                 <ExternalLink className="size-3" /> Link
               </Badge>
             )}
@@ -228,7 +228,7 @@ export function LibraryBrowser({ items, sourceName, canAccessProtected }: Librar
           return (
             <div key={item.id} className="flex items-center gap-2 py-1.5 text-sm">
               <Icon className="text-muted-foreground size-4 shrink-0" />
-              <span className="text-muted-foreground min-w-0 flex-1 truncate font-mono text-[11px]">
+              <span className="text-muted-foreground min-w-0 flex-1 truncate font-mono text-xs">
                 {item.folderPath} / {item.name}
               </span>
               {locked ? (

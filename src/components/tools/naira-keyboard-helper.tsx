@@ -277,7 +277,7 @@ function TokenButton({ item }: { item: Item }) {
       <span className="min-w-0">
         <span className="text-foreground block truncate text-xs font-semibold">{item.name}</span>
         {item.note && (
-          <span className="text-muted-foreground block truncate font-mono text-[9px]">
+          <span className="text-muted-foreground block truncate font-mono text-xs">
             {item.note}
           </span>
         )}
@@ -306,14 +306,14 @@ export function NairaKeyboardHelper() {
       {/* ── Copy-ready characters ─────────────────────────────────────── */}
       <section className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
         <div className="border-foreground/10 flex flex-wrap items-center justify-between gap-2 border-b px-5 py-3.5">
-          <p className="text-muted-foreground font-mono text-[9px] tracking-[0.24em] uppercase">
+          <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
             Tap any character to copy it
           </p>
-          <p className="text-muted-foreground text-[10px]">Then paste with Ctrl+V</p>
+          <p className="text-muted-foreground text-xs">Then paste with Ctrl+V</p>
         </div>
         <div className="space-y-5 p-5">
           <div>
-            <p className="text-muted-foreground font-mono text-[9px] tracking-[0.2em] uppercase">
+            <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
               Currency
             </p>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -323,7 +323,7 @@ export function NairaKeyboardHelper() {
             </div>
           </div>
           <div>
-            <p className="text-muted-foreground font-mono text-[9px] tracking-[0.2em] uppercase">
+            <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
               Accented letters
             </p>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -333,7 +333,7 @@ export function NairaKeyboardHelper() {
             </div>
           </div>
           <div>
-            <p className="text-muted-foreground font-mono text-[9px] tracking-[0.2em] uppercase">
+            <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
               Symbols people ask for
             </p>
             <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -348,7 +348,7 @@ export function NairaKeyboardHelper() {
       {/* ── Methods ───────────────────────────────────────────────────── */}
       <section className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
         <div className="border-foreground/10 border-b px-5 py-3.5">
-          <p className="text-muted-foreground font-mono text-[9px] tracking-[0.24em] uppercase">
+          <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
             Every working way to type ₦
           </p>
         </div>
@@ -356,14 +356,14 @@ export function NairaKeyboardHelper() {
           {METHODS.map((method, index) => (
             <details key={method.id} className="group" open={index === 0}>
               <summary className="hover:bg-foreground/[0.03] flex cursor-pointer list-none items-start gap-3 px-5 py-4">
-                <span className="bg-foreground/[0.06] text-muted-foreground font-mono mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg text-[10px] font-semibold">
+                <span className="bg-foreground/[0.06] text-muted-foreground font-mono mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg text-xs font-semibold">
                   {index + 1}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="text-foreground block text-sm font-semibold">
                     {method.label}
                   </span>
-                  <span className="text-muted-foreground mt-0.5 block text-[11px]">
+                  <span className="text-muted-foreground mt-0.5 block text-xs">
                     {method.where}
                     {method.needsNumpad && (
                       <span className="text-destructive/80 ml-1.5 font-semibold">
@@ -377,7 +377,7 @@ export function NairaKeyboardHelper() {
               <ol className="text-muted-foreground space-y-1.5 px-5 pb-5 pl-14 text-sm leading-relaxed">
                 {method.steps.map((step, stepIndex) => (
                   <li key={stepIndex} className="flex gap-2">
-                    <span className="text-muted-foreground/60 font-mono text-[11px]">
+                    <span className="text-muted-foreground/60 font-mono text-xs">
                       {stepIndex + 1}.
                     </span>
                     <span>{step}</span>
@@ -392,14 +392,14 @@ export function NairaKeyboardHelper() {
       {/* ── Naira in words ────────────────────────────────────────────── */}
       <section className="border-foreground/10 bg-card overflow-hidden rounded-xl border">
         <div className="border-foreground/10 border-b px-5 py-3.5">
-          <p className="text-muted-foreground font-mono text-[9px] tracking-[0.24em] uppercase">
+          <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
             Write an amount in words — for cheques, invoices and bank forms
           </p>
         </div>
         <div className="p-5">
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
             <label className="block">
-              <span className="text-muted-foreground font-mono text-[9px] tracking-[0.2em] uppercase">
+              <span className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
                 Amount in figures
               </span>
               <div className="border-foreground/12 focus-within:border-primary/60 mt-1.5 flex h-14 items-center gap-2 rounded-xl border px-4 transition-colors">
@@ -410,7 +410,7 @@ export function NairaKeyboardHelper() {
                   inputMode="decimal"
                   spellCheck={false}
                   aria-label="Amount in naira"
-                  className="font-display w-full bg-transparent text-xl font-semibold tracking-tight tabular-nums outline-none"
+                  className="font-display w-full bg-transparent text-xl font-semibold tracking-tight tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
                 {amount && (
                   <button
@@ -426,7 +426,7 @@ export function NairaKeyboardHelper() {
             </label>
 
             <fieldset className="sm:pt-6">
-              <legend className="text-muted-foreground font-mono text-[9px] tracking-[0.2em] uppercase">
+              <legend className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
                 Style
               </legend>
               <div className="border-foreground/10 mt-1.5 flex h-14 items-center gap-1 rounded-xl border p-1">
@@ -461,13 +461,13 @@ export function NairaKeyboardHelper() {
             <div className="border-foreground/10 bg-muted/30 mt-4 rounded-xl border p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-muted-foreground font-mono text-[9px] tracking-[0.2em] uppercase">
+                  <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
                     In words
                   </p>
                   <p className="font-display mt-1.5 text-lg leading-snug font-semibold capitalize">
                     {words.words}
                   </p>
-                  <p className="text-muted-foreground mt-1 text-[11px]">
+                  <p className="text-muted-foreground mt-1 text-xs">
                     Capitalise the first letter when writing on a cheque. Nigerian banks accept
                     either style, but never leave a gap between the end of the words and the printed
                     line — draw a line through it.
@@ -489,7 +489,7 @@ export function NairaKeyboardHelper() {
             </div>
           ) : null}
 
-          <p className="text-muted-foreground mt-4 text-[11px] leading-relaxed">
+          <p className="text-muted-foreground mt-4 text-xs leading-relaxed">
             British/Nigerian convention:{" "}
             <em>One million, two hundred and fifty thousand naira, fifty kobo only.</em> The word{" "}
             <em>only</em> closes the amount so nothing can be added after it. Never write kobo as a
@@ -502,7 +502,7 @@ export function NairaKeyboardHelper() {
       <section className="border-foreground/10 bg-primary/5 rounded-xl border p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-primary font-mono text-[9px] tracking-[0.22em] uppercase">
+            <p className="text-primary font-mono text-xs tracking-[0.14em] uppercase">
               Practise here first
             </p>
             <p className="text-muted-foreground mt-1 text-xs">
@@ -524,10 +524,10 @@ export function NairaKeyboardHelper() {
           rows={3}
           placeholder="e.g. Total: ₦125,000 — paid in full. Café invoice, 32°C day."
           spellCheck={false}
-          className="border-foreground/12 focus:border-primary/60 bg-card mt-3 w-full resize-y rounded-xl border p-3.5 font-mono text-sm leading-relaxed outline-none"
+          className="border-foreground/12 focus:border-primary/60 bg-card mt-3 w-full resize-y rounded-xl border p-3.5 font-mono text-sm leading-relaxed outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Practice typing area"
         />
-        <p className="text-muted-foreground mt-2 flex items-start gap-1.5 text-[11px]">
+        <p className="text-muted-foreground mt-2 flex items-start gap-1.5 text-xs">
           <Wand2 className="mt-0.5 size-3.5 shrink-0" />
           If a character shows as a box (▯) in an older program, the program cannot display that
           character — use the word instead: &quot;NGN 125,000&quot;.

@@ -113,20 +113,20 @@ function ComponentExplorer() {
                   </CardHeader>
                   <CardContent className="space-y-3">
                     <div className="rounded-xl border p-3">
-                      <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                      <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         Variants
                       </p>
                       <p className="mt-0.5 text-xs font-semibold">{c.d}</p>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="rounded-xl border p-3">
-                        <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                        <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                           States
                         </p>
                         <p className="mt-0.5 text-xs font-semibold">{c.states}</p>
                       </div>
                       <div className="rounded-xl border p-3">
-                        <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                        <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                           Usage
                         </p>
                         <p className="mt-0.5 text-xs font-semibold">{c.usage}</p>

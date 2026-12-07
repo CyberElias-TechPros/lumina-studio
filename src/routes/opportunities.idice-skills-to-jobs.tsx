@@ -428,7 +428,7 @@ function IdiceOpportunity() {
       </section>
 
       {/* Checklist */}
-      <section id="checklist" className="border-border bg-muted/40 scroll-mt-24 border-y">
+      <section id="checklist" className="border-border bg-muted/40 border-y">
         <div className="container-page py-14 md:py-16">
           <SectionHeading
             eyebrow="Before you open the form"

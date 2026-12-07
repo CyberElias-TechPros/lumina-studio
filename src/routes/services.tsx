@@ -89,7 +89,7 @@ function ServicesPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/request-project"
-                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-[#d6fe52] px-7 py-3 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
+                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-frontier-lime px-7 py-3 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
               >
                 Start a project brief{" "}
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -103,7 +103,7 @@ function ServicesPage() {
             </div>
           </div>
           <div className="rounded-xl border border-[#2c333c] bg-[#181c20] p-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#d6fe52] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-frontier-lime uppercase">
               Studio Standard
             </p>
             <p className="font-display mt-3 text-2xl leading-snug text-[#f4f1e9]">

@@ -314,7 +314,7 @@ export function CssLayoutLab() {
           {/* Controls */}
           <div className="border-foreground/10 bg-card space-y-5 rounded-xl border p-5">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.2em] text-primary uppercase">
+              <p className="font-mono text-xs tracking-[0.14em] text-primary uppercase">
                 1. Layout Engine
               </p>
               <div className="mt-2 grid grid-cols-2 gap-2">
@@ -339,7 +339,7 @@ export function CssLayoutLab() {
             {engine === "flex" ? (
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="block text-xs">
-                  <span className="text-muted-foreground font-mono text-[10px] uppercase">
+                  <span className="text-muted-foreground font-mono text-xs uppercase">
                     flex-direction
                   </span>
                   <select
@@ -355,7 +355,7 @@ export function CssLayoutLab() {
                   </select>
                 </label>
                 <label className="block text-xs">
-                  <span className="text-muted-foreground font-mono text-[10px] uppercase">
+                  <span className="text-muted-foreground font-mono text-xs uppercase">
                     justify-content
                   </span>
                   <select
@@ -373,7 +373,7 @@ export function CssLayoutLab() {
                   </select>
                 </label>
                 <label className="block text-xs">
-                  <span className="text-muted-foreground font-mono text-[10px] uppercase">
+                  <span className="text-muted-foreground font-mono text-xs uppercase">
                     align-items
                   </span>
                   <select
@@ -389,7 +389,7 @@ export function CssLayoutLab() {
                   </select>
                 </label>
                 <label className="block text-xs">
-                  <span className="text-muted-foreground font-mono text-[10px] uppercase">
+                  <span className="text-muted-foreground font-mono text-xs uppercase">
                     flex-wrap
                   </span>
                   <select
@@ -408,7 +408,7 @@ export function CssLayoutLab() {
             ) : (
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="block text-xs sm:col-span-2">
-                  <span className="text-muted-foreground font-mono text-[10px] uppercase">
+                  <span className="text-muted-foreground font-mono text-xs uppercase">
                     grid-template-columns
                   </span>
                   <select
@@ -425,7 +425,7 @@ export function CssLayoutLab() {
                   </select>
                 </label>
                 <label className="block text-xs">
-                  <span className="text-muted-foreground font-mono text-[10px] uppercase">
+                  <span className="text-muted-foreground font-mono text-xs uppercase">
                     align-items
                   </span>
                   <select
@@ -441,7 +441,7 @@ export function CssLayoutLab() {
                   </select>
                 </label>
                 <label className="block text-xs">
-                  <span className="text-muted-foreground font-mono text-[10px] uppercase">
+                  <span className="text-muted-foreground font-mono text-xs uppercase">
                     justify-items
                   </span>
                   <select
@@ -461,7 +461,7 @@ export function CssLayoutLab() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-xs">
-                <span className="text-muted-foreground font-mono text-[10px] uppercase">
+                <span className="text-muted-foreground font-mono text-xs uppercase">
                   gap: {gapPx}px
                 </span>
                 <input
@@ -475,7 +475,7 @@ export function CssLayoutLab() {
                 />
               </label>
               <label className="block text-xs">
-                <span className="text-muted-foreground font-mono text-[10px] uppercase">
+                <span className="text-muted-foreground font-mono text-xs uppercase">
                   Items: {itemCount}
                 </span>
                 <input
@@ -493,7 +493,7 @@ export function CssLayoutLab() {
               <button
                 type="button"
                 onClick={copyCss}
-                className="absolute top-3 right-3 inline-flex cursor-pointer items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10px] text-white hover:bg-white/20"
+                className="absolute top-3 right-3 inline-flex cursor-pointer items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-xs text-white hover:bg-white/20"
               >
                 {copied ? <Check className="size-3" /> : <Copy className="size-3" />}
                 {copied ? "Copied" : "Copy CSS"}
@@ -504,9 +504,7 @@ export function CssLayoutLab() {
 
           {/* Live stage */}
           <div className="border-foreground/10 bg-card flex flex-col rounded-xl border p-5">
-            <p className="font-mono text-[10px] tracking-[0.2em] text-primary uppercase">
-              Live Stage
-            </p>
+            <p className="font-mono text-xs tracking-[0.14em] text-primary uppercase">Live Stage</p>
             <div
               className="border-foreground/15 bg-muted/40 mt-3 min-h-[320px] flex-1 rounded-xl border border-dashed p-4"
               style={
@@ -572,7 +570,7 @@ export function CssLayoutLab() {
             <div className="border-foreground/10 bg-card space-y-4 rounded-xl border p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-primary font-mono text-[10px] tracking-[0.2em] uppercase">
+                  <p className="text-primary font-mono text-xs tracking-[0.14em] uppercase">
                     {activePuzzle.engine.toUpperCase()} PUZZLE
                   </p>
                   <h3 className="font-display mt-1 text-xl font-semibold">{activePuzzle.title}</h3>
@@ -636,7 +634,7 @@ export function CssLayoutLab() {
 
             <div className="border-foreground/10 bg-card flex flex-col rounded-xl border p-5">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-primary uppercase">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.14em] text-primary uppercase">
                   <LayoutGrid className="size-3.5" /> Puzzle Canvas
                 </span>
                 {puzzleSolved && (

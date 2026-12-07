@@ -14,6 +14,7 @@ import {
   type AssistantIntro,
   type AssistantTurn,
 } from "@/lib/api/assistant";
+import { ApiError } from "@/lib/errors";
 
 /**
  * Public site assistant — a floating chat panel for marketing pages.
@@ -71,6 +72,14 @@ export function ChatWidget() {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const [unread, setUnread] = useState(false);
+  /**
+   * True when the intro call failed — the API is not answering at all (wrong
+   * NEXT_PUBLIC_API_URL, Worker down, CORS, offline). Kept separate from
+   * `note` because it changes what the panel says before anyone types: the
+   * bot quietly renders its fallback greeting otherwise, which reads as a
+   * working assistant and hides a total outage behind a plausible answer.
+   */
+  const [unreachable, setUnreachable] = useState(false);
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -91,9 +100,13 @@ export function ChatWidget() {
     let cancelled = false;
     fetchAssistantIntro()
       .then((data) => {
-        if (!cancelled) setIntro({ ...FALLBACK_INTRO, ...data });
+        if (cancelled) return;
+        setIntro({ ...FALLBACK_INTRO, ...data });
+        setUnreachable(false);
       })
-      .catch(() => undefined);
+      .catch(() => {
+        if (!cancelled) setUnreachable(true);
+      });
     return () => {
       cancelled = true;
     };
@@ -164,16 +177,24 @@ export function ChatWidget() {
               : "Preview answer — the AI assistant is live once the API is connected.",
           );
         }
-      } catch {
+      } catch (error) {
+        // Two different failures used to produce one message, which made a
+        // misconfigured API URL or a Worker outage indistinguishable from the
+        // AI provider being down. A 5xx from our own API, a network failure and
+        // a provider error now each say what they are.
+        const status = error instanceof ApiError ? error.status : 0;
+        const serverFault = status === 0 || status >= 500;
+        if (serverFault) setUnreachable(true);
         setTurns((prev) => [
           ...prev,
           {
             role: "assistant",
-            content:
-              "I couldn't reach the server just now. Please message us on WhatsApp at 0905 862 8386 (Mon–Sat, 8am–8pm WAT) — or email help@cea.ng.",
+            content: serverFault
+              ? "I can't reach the academy's server from here — that's on us, not on you. Message us on WhatsApp at 0905 862 8386 (Mon–Sat, 8am–8pm WAT), or email help@cea.ng, and a person will answer straight away."
+              : "I couldn't complete that answer just now. Message us on WhatsApp at 0905 862 8386 (Mon–Sat, 8am–8pm WAT) — or email help@cea.ng.",
           },
         ]);
-        setNote("Connection problem");
+        setNote(serverFault ? "Server unreachable" : "Assistant unavailable");
         if (firstMessage) resetCaptcha();
       } finally {
         setBusy(false);
@@ -194,9 +215,13 @@ export function ChatWidget() {
         aria-label={open ? "Close the CEA assistant" : "Ask the CEA assistant a question"}
         aria-expanded={open}
         className={cn(
-          "fixed right-4 bottom-20 z-[80] flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg transition-transform",
+          /* Stacked above the WhatsApp pill, which owns the bottom-right corner
+             at `bottom-4`. 4.25rem clears its 48px height plus a 16px gap, and
+             both move together at the `sm` breakpoint — they used to be tuned
+             independently and overlapped on short viewports. */
+          "fixed right-4 bottom-[4.5rem] z-[80] flex items-center gap-2 rounded-full px-4 py-3 text-sm font-semibold shadow-lg transition-transform",
           "bg-primary text-primary-foreground hover:scale-[1.03] focus-visible:ring-ring focus-visible:ring-2 focus-visible:outline-none",
-          "sm:right-6 sm:bottom-20",
+          "sm:right-6 sm:bottom-[4.75rem]",
         )}
       >
         {open ? <X className="size-5" /> : <MessageCircle className="size-5" />}
@@ -214,8 +239,8 @@ export function ChatWidget() {
           aria-modal="false"
           aria-label="CEA assistant"
           className={cn(
-            "bg-card fixed right-4 bottom-36 z-[80] flex w-[min(92vw,26rem)] flex-col overflow-hidden rounded-xl border shadow-2xl",
-            "max-h-[calc(100dvh-11rem)] sm:max-h-[min(65vh,34rem)] sm:right-6 sm:bottom-36",
+            "bg-card fixed right-4 bottom-[8.5rem] z-[80] flex w-[min(92vw,26rem)] flex-col overflow-hidden rounded-xl border shadow-2xl",
+            "max-h-[calc(100dvh-11rem)] sm:max-h-[min(65vh,34rem)] sm:right-6 sm:bottom-[9rem]",
           )}
         >
           <header className="bg-primary text-primary-foreground flex items-center gap-3 px-4 py-3">
@@ -224,7 +249,7 @@ export function ChatWidget() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold">CEA assistant</p>
-              <p className="truncate text-[11px] opacity-80">
+              <p className="truncate text-xs opacity-80">
                 Courses · fees · schedules · how to enrol
               </p>
             </div>
@@ -240,6 +265,15 @@ export function ChatWidget() {
           </header>
 
           <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+            {unreachable && (
+              <p
+                role="status"
+                className="border-destructive/30 bg-destructive/10 text-foreground rounded-md border px-3 py-2 text-xs leading-relaxed"
+              >
+                <strong className="font-semibold">The assistant is offline.</strong> Live answers
+                are unavailable right now, so the two links below are the fastest route to a person.
+              </p>
+            )}
             <Bubble role="assistant">{intro.greeting}</Bubble>
 
             {turns.length === 0 && (
@@ -269,7 +303,7 @@ export function ChatWidget() {
               </div>
             )}
 
-            {note && <p className="text-muted-foreground text-[11px] italic">{note}</p>}
+            {note && <p className="text-muted-foreground text-xs italic">{note}</p>}
           </div>
 
           <div className="border-t px-4 py-3">
@@ -288,7 +322,7 @@ export function ChatWidget() {
                 placeholder="Ask about a course, fee or date…"
                 maxLength={600}
                 aria-label="Your question"
-                className="border-input bg-background focus-visible:ring-ring min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm focus-visible:ring-1 focus-visible:outline-none"
+                className="border-input bg-background focus-visible:ring-ring min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm focus-visible:ring-2 focus-visible:outline-none"
               />
               <Button
                 type="submit"
@@ -304,7 +338,7 @@ export function ChatWidget() {
               </Button>
             </form>
 
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
               <a
                 href={whatsappHref(lastQuestion, intro.whatsapp)}
                 target="_blank"
@@ -326,7 +360,7 @@ export function ChatWidget() {
               >
                 <ArrowUpRight className="size-3.5" /> All courses
               </Link>
-              <Badge variant="secondary" className="ml-auto h-5 px-1.5 text-[10px] font-medium">
+              <Badge variant="secondary" className="ml-auto h-5 px-1.5 text-xs font-medium">
                 AI · may be imperfect
               </Badge>
             </div>

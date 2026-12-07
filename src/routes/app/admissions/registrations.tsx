@@ -201,7 +201,7 @@ function AdmissionsRegistrations() {
             id="registrations-search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="placeholder:text-muted-foreground w-full bg-transparent text-sm font-medium outline-none"
+            className="placeholder:text-muted-foreground w-full bg-transparent text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder="Name, email, program, ref…"
           />
         </div>
@@ -248,7 +248,7 @@ function AdmissionsRegistrations() {
                         </div>
                         <Badge
                           className={cn(
-                            "h-5 border-0 text-[10px] font-bold",
+                            "h-5 border-0 text-xs font-bold",
                             r.programKind === "long"
                               ? "bg-success/10 text-success"
                               : "bg-muted text-muted-foreground",
@@ -258,7 +258,7 @@ function AdmissionsRegistrations() {
                         </Badge>
                         <Badge
                           className={cn(
-                            "h-5 border-0 text-[10px] font-bold",
+                            "h-5 border-0 text-xs font-bold",
                             payTone[r.payment.status],
                           )}
                         >
@@ -272,7 +272,7 @@ function AdmissionsRegistrations() {
                         </Badge>
                         <Badge
                           className={cn(
-                            "h-5 shrink-0 border-0 text-[10px] font-bold",
+                            "h-5 shrink-0 border-0 text-xs font-bold",
                             stageTone[r.stage],
                           )}
                         >

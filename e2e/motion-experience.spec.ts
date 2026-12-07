@@ -115,12 +115,31 @@ test("the hero is fully usable without JavaScript", async ({ browser, baseURL })
   }
 });
 
-test("scroll enhancement switches off, including on private pages", async ({ page }) => {
+test("scrolling is native everywhere, including on private pages", async ({ page }) => {
+  /*
+   * This test used to assert that `html` carried a `lenis` class, i.e. that a
+   * momentum-hijacking scroll library was running. That library was deliberately
+   * retired: it broke keyboard paging, find-in-page and nested scroll areas, and
+   * cost bundle weight for an effect nobody asked for. `ScrollExperience` is now
+   * an explicit no-op.
+   *
+   * The assertion is inverted rather than deleted, because the guarantee still
+   * matters — nobody may quietly reintroduce scroll hijacking. It also checks the
+   * public AND the private surface, and that the preference change does not make
+   * a hijacker appear.
+   */
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await expect(page.locator("html")).toHaveClass(/lenis/);
+  await expect(page.locator("html")).not.toHaveClass(/lenis/);
 
-  // Changing the preference mid-session must take effect live, not on reload.
+  // A real scroll must actually move the document, not be intercepted.
+  const before = await page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, 600);
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY), { timeout: 5000 })
+    .toBeGreaterThan(before);
+
+  // Changing the preference mid-session must not swap a hijacker in.
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("html")).not.toHaveClass(/lenis/);
 

@@ -135,7 +135,7 @@ function SchoolsPage() {
   }
 
   const inputClass =
-    "border-input bg-background focus-visible:ring-ring w-full rounded-lg border px-3 py-2.5 text-sm focus-visible:ring-1 focus-visible:outline-none";
+    "border-input bg-background focus-visible:ring-ring w-full rounded-lg border px-3 py-2.5 text-sm focus-visible:ring-2 focus-visible:outline-none";
 
   return (
     <PageShell>
@@ -392,7 +392,7 @@ function SchoolsPage() {
                       )}
                       Send my request
                     </Button>
-                    <p className="text-muted-foreground text-[11px] sm:col-span-2">
+                    <p className="text-muted-foreground text-xs sm:col-span-2">
                       We use your details only to prepare and follow up this proposal. No
                       obligation, no fee to ask.
                     </p>

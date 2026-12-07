@@ -1,11 +1,12 @@
+import Image from "next/image";
 import { createFileRoute } from "@/lib/next-compat/route-definition";
 import { Link } from "@/lib/next-compat/router";
 import { getPageHead } from "@/lib/seo";
 import { PageShell, PageHero } from "@/components/marketing/shell";
 import { Mail, MapPin } from "lucide-react";
-import { NOTES_AUTHOR } from "@/data/blog";
+import { NOTES_AUTHOR } from "@/data/notes-author";
 import { TEAM, trainersFor } from "@/data/team";
-import { allCourses, flyerCourses, rotatingCourses } from "@/data/academy";
+import { allCourses, flyerCourses, rotatingCourses } from "@/data/academy/catalogue";
 import { SITE_URL } from "@/lib/site-url";
 
 const courseBySlug = new Map(allCourses.map((c) => [c.slug, c]));
@@ -38,13 +39,17 @@ function TeamPage() {
             <article
               key={m.slug}
               id={m.slug}
-              className="border-border scroll-mt-24 rounded-lg border p-6 sm:p-8"
+              className="border-border rounded-lg border p-6 sm:p-8"
             >
               <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-                <img
+                <Image
                   src={m.photo}
                   alt={`${m.name}, ${m.role} at Cyber Elias Academy`}
-                  loading={m.slug === TEAM[0].slug ? "eager" : "lazy"}
+                  width={288}
+                  height={288}
+                  sizes="(max-width: 640px) 112px, 144px"
+                  priority={m.slug === TEAM[0].slug}
+                  loading={m.slug === TEAM[0].slug ? undefined : "lazy"}
                   className="size-28 shrink-0 rounded-lg object-cover sm:size-36"
                   style={{ objectPosition: m.photoPosition ?? "center" }}
                 />

@@ -119,7 +119,7 @@ function ProposalPage() {
       <div className="mx-auto max-w-3xl">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
           <div className="flex items-center gap-2">
-            <Badge variant="secondary" className="font-mono text-[11px]">
+            <Badge variant="secondary" className="font-mono text-xs">
               {proposal.ref}
             </Badge>
             <Badge
@@ -169,7 +169,7 @@ function ProposalPage() {
             {/* The three things a school checks, up top. */}
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               <div className="border-primary/30 bg-primary/5 rounded-xl border p-4">
-                <p className="text-muted-foreground flex items-center gap-1.5 text-[11px] font-semibold tracking-wide uppercase">
+                <p className="text-muted-foreground flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
                   <Building2 className="size-3.5" /> Cost to the school
                 </p>
                 <p className="font-display mt-2 text-2xl font-extrabold">
@@ -182,7 +182,7 @@ function ProposalPage() {
                 </p>
               </div>
               <div className="rounded-xl border p-4">
-                <p className="text-muted-foreground flex items-center gap-1.5 text-[11px] font-semibold tracking-wide uppercase">
+                <p className="text-muted-foreground flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
                   <School className="size-3.5" /> What you provide
                 </p>
                 <ul className="mt-2 space-y-1.5 text-xs leading-relaxed">
@@ -195,7 +195,7 @@ function ProposalPage() {
                 </ul>
               </div>
               <div className="rounded-xl border p-4">
-                <p className="text-muted-foreground flex items-center gap-1.5 text-[11px] font-semibold tracking-wide uppercase">
+                <p className="text-muted-foreground flex items-center gap-1.5 text-xs font-semibold tracking-wide uppercase">
                   <BadgeCheck className="size-3.5" /> What parents see
                 </p>
                 <ul className="mt-2 space-y-1.5 text-xs leading-relaxed">
@@ -343,7 +343,7 @@ function ProposalPage() {
                       value={acceptedBy}
                       onChange={(e) => setAcceptedBy(e.target.value)}
                       placeholder="e.g. Ada Okafor"
-                      className="border-input bg-background focus-visible:ring-ring mt-1 w-full rounded-lg border px-3 py-2.5 text-sm focus-visible:ring-1 focus-visible:outline-none"
+                      className="border-input bg-background focus-visible:ring-ring mt-1 w-full rounded-lg border px-3 py-2.5 text-sm focus-visible:ring-2 focus-visible:outline-none"
                     />
                   </label>
                   <label className="text-xs font-medium">
@@ -352,7 +352,7 @@ function ProposalPage() {
                       value={acceptedRole}
                       onChange={(e) => setAcceptedRole(e.target.value)}
                       placeholder="Head teacher / Proprietor"
-                      className="border-input bg-background focus-visible:ring-ring mt-1 w-full rounded-lg border px-3 py-2.5 text-sm focus-visible:ring-1 focus-visible:outline-none"
+                      className="border-input bg-background focus-visible:ring-ring mt-1 w-full rounded-lg border px-3 py-2.5 text-sm focus-visible:ring-2 focus-visible:outline-none"
                     />
                   </label>
                   <Button
@@ -377,7 +377,7 @@ function ProposalPage() {
                   >
                     <XCircle className="size-4" /> Not right now
                   </Button>
-                  <p className="text-muted-foreground text-[11px] sm:col-span-2">
+                  <p className="text-muted-foreground text-xs sm:col-span-2">
                     Accepting here records your name, the time and this exact proposal — no printing
                     or scanning needed. We will still send a signed copy for your files.
                   </p>
@@ -386,7 +386,7 @@ function ProposalPage() {
               )}
             </section>
 
-            <p className="text-muted-foreground mt-8 flex items-center gap-1.5 border-t pt-4 text-[11px]">
+            <p className="text-muted-foreground mt-8 flex items-center gap-1.5 border-t pt-4 text-xs">
               <Clock3 className="size-3.5" /> Generated {proposal.generatedAt.slice(0, 10)} · valid
               until {proposal.validUntil} · {proposal.ref}
             </p>

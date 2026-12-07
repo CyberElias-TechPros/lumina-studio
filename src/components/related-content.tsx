@@ -1,8 +1,8 @@
 import { FileText, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/motion";
-import { blogPosts } from "@/data/blog";
-import { flyerCourses } from "@/data/academy";
+import { blogIndex } from "@/data/blog-index.generated";
+import { flyerCourses } from "@/data/academy/catalogue";
 
 interface RelatedItem {
   label: string;
@@ -26,10 +26,10 @@ function getRelatedItems(
   const items: RelatedItem[] = [];
 
   if (currentType === "blog" && currentSlug) {
-    const post = blogPosts.find((b) => b.slug === currentSlug);
+    const post = blogIndex.find((b) => b.slug === currentSlug);
     if (post) {
-      const later = blogPosts.filter((b) => b.order > post.order).sort((a, b) => a.order - b.order);
-      const earlier = blogPosts
+      const later = blogIndex.filter((b) => b.order > post.order).sort((a, b) => a.order - b.order);
+      const earlier = blogIndex
         .filter((b) => b.order < post.order)
         .sort((a, b) => b.order - a.order);
       items.push(
@@ -74,7 +74,7 @@ function getRelatedItems(
       );
       const hay = `${course.title} ${course.category}`.toLowerCase();
       items.push(
-        ...blogPosts
+        ...blogIndex
           .filter((b) => {
             const blob = `${b.title} ${b.excerpt} ${b.series}`.toLowerCase();
             return hay.split(" ").some((w) => w.length > 4 && blob.includes(w));
@@ -131,7 +131,7 @@ export function RelatedContent({ currentSlug, currentType, className, maxItems =
                   <Icon className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <Badge variant="outline" className="mb-1 text-[10px]">
+                  <Badge variant="outline" className="mb-1 text-xs">
                     {typeLabels[item.type]}
                   </Badge>
                   <p className="group-hover:text-primary text-sm font-semibold">{item.label}</p>

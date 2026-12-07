@@ -498,7 +498,7 @@ export function ScrollCue({ label = "Scroll", className }: { label?: string; cla
         className,
       )}
     >
-      <span className="text-muted-foreground text-[10px] font-bold tracking-[0.28em] uppercase">
+      <span className="text-muted-foreground text-xs font-bold tracking-[0.14em] uppercase">
         {label}
       </span>
       <span className="bg-border relative h-10 w-px overflow-hidden">
@@ -763,9 +763,7 @@ export function CustomCursor() {
         }}
         transition={{ duration: 0.32, ease: EASE }}
       >
-        {label && (
-          <span className="font-label text-foreground text-[9px] leading-none">{label}</span>
-        )}
+        {label && <span className="font-label text-foreground text-xs leading-none">{label}</span>}
       </motion.div>
     </div>
   );
@@ -992,7 +990,7 @@ export function StickyShowcase({
                   />
                 </span>
               ))}
-              <span className="font-label text-muted-foreground ml-2 text-[10px] tabular-nums">
+              <span className="font-label text-muted-foreground ml-2 text-xs tabular-nums">
                 {String(active + 1).padStart(2, "0")}/{String(steps.length).padStart(2, "0")}
               </span>
             </div>
@@ -1016,9 +1014,7 @@ export function StickyShowcase({
                   {step.index}
                 </span>
                 {step.kicker && (
-                  <span className="font-label text-muted-foreground text-[10px]">
-                    {step.kicker}
-                  </span>
+                  <span className="font-label text-muted-foreground text-xs">{step.kicker}</span>
                 )}
               </div>
               <h3 className="text-h3 font-display font-bold text-balance">{step.title}</h3>
@@ -1238,7 +1234,7 @@ export function Arrival({
       </div>
 
       <div className="relative flex flex-1 flex-col justify-between px-6 py-6 md:px-12 md:py-10">
-        <div className="flex items-center justify-between font-label text-[10px] text-muted-foreground">
+        <div className="flex items-center justify-between font-label text-xs text-muted-foreground">
           <span className="flex items-center gap-2">
             <span className="size-1 rounded-full bg-primary" /> CEA · LUMINA — PORT HARCOURT · NG
           </span>
@@ -1255,7 +1251,7 @@ export function Arrival({
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               transition={{ duration: 1, ease: EASE, delay: 0.1 }}
-              className="font-label text-[10px] tracking-[0.2em] text-muted-foreground"
+              className="font-label text-xs tracking-[0.2em] text-muted-foreground"
             >
               Cyber Elias Academy — Digital Operating System
             </motion.p>
@@ -1283,7 +1279,7 @@ export function Arrival({
               >
                 {String(progress).padStart(3, "0")}
               </motion.span>
-              <span className="font-label mt-2 block text-[9px] text-muted-foreground">
+              <span className="font-label mt-2 block text-xs text-muted-foreground">
                 LOADING EXPERIENCE
               </span>
             </div>
@@ -1291,7 +1287,7 @@ export function Arrival({
         </div>
 
         <div className="space-y-4">
-          <div className="flex items-center justify-between font-label text-[9px] text-muted-foreground/60">
+          <div className="flex items-center justify-between font-label text-xs text-muted-foreground/60">
             <span>SCROLL · DRAG · EXPLORE</span>
             <span>04°48′N 07°00′E</span>
           </div>

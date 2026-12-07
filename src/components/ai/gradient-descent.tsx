@@ -139,11 +139,11 @@ export function GradientDescentLab() {
           <span className="size-2 rounded-full bg-[#f87171]" aria-hidden="true" />
           <span className="size-2 rounded-full bg-[#fbbf24]" aria-hidden="true" />
           <span className="size-2 rounded-full bg-[#34d399]" aria-hidden="true" />
-          <span className="ml-2 font-mono text-[10px] tracking-[0.22em] text-[#7fb5ff] uppercase">
+          <span className="ml-2 font-mono text-xs tracking-[0.14em] text-[#7fb5ff] uppercase">
             gradient-descent · live lab
           </span>
         </div>
-        <p className="font-mono text-[10px] tracking-[0.22em] text-[#61759a] uppercase">
+        <p className="font-mono text-xs tracking-[0.14em] text-[#61759a] uppercase">
           L(x) = (x − 2)²
         </p>
       </div>
@@ -170,7 +170,7 @@ export function GradientDescentLab() {
         <div className="flex flex-col gap-5 border-t border-white/8 p-5 sm:p-6 lg:border-t-0 lg:border-l">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-[9px] tracking-[0.24em] text-[#7d94b5] uppercase">
+              <p className="font-mono text-xs tracking-[0.14em] text-[#7d94b5] uppercase">
                 Mean loss
               </p>
               <p className="font-display mt-1 text-4xl font-semibold tracking-tight tabular-nums">
@@ -178,9 +178,7 @@ export function GradientDescentLab() {
               </p>
             </div>
             <div className="text-right">
-              <p className="font-mono text-[9px] tracking-[0.24em] text-[#7d94b5] uppercase">
-                Epoch
-              </p>
+              <p className="font-mono text-xs tracking-[0.14em] text-[#7d94b5] uppercase">Epoch</p>
               <p className="font-display mt-1 text-4xl font-semibold tracking-tight tabular-nums">
                 {epoch}
               </p>
@@ -191,7 +189,7 @@ export function GradientDescentLab() {
             <div className="flex items-baseline justify-between gap-3">
               <label
                 htmlFor="lr"
-                className="font-mono text-[9px] tracking-[0.24em] text-[#7d94b5] uppercase"
+                className="font-mono text-xs tracking-[0.14em] text-[#7d94b5] uppercase"
               >
                 Learning rate η
               </label>
@@ -213,7 +211,7 @@ export function GradientDescentLab() {
               className="mt-2 w-full accent-[#2f6bff]"
               aria-valuetext={`${learningRate.toFixed(2)}`}
             />
-            <div className="mt-1 flex justify-between font-mono text-[8px] tracking-[0.18em] text-[#4b5b7d] uppercase">
+            <div className="mt-1 flex justify-between font-mono text-xs tracking-[0.18em] text-[#4b5b7d] uppercase">
               <span>Safe &amp; slow</span>
               <span>η &lt; 1 stable</span>
               <span>Diverges</span>
@@ -261,7 +259,7 @@ export function GradientDescentLab() {
             </button>
           </div>
 
-          <p className="border-t border-white/8 pt-4 text-[11px] leading-relaxed text-[#8ba3c7]">
+          <p className="border-t border-white/8 pt-4 text-xs leading-relaxed text-[#8ba3c7]">
             Twenty points start on the left and step against the gradient each epoch. Below η = 1
             the run settles into the minimum; at or above it, each step overshoots and the loss
             explodes — the exact stability bound (η &lt; 2/λ<span className="align-sub">max</span>)

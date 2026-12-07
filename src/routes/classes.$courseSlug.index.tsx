@@ -25,9 +25,9 @@ import {
   coursePhotoSrc,
   findCourse,
   formatFee,
-  lectureReadingMinutes,
   resolvedCourses,
-} from "@/data/academy";
+  resolvedSessionLectures,
+} from "@/data/academy/catalogue";
 import { getPageHead } from "@/lib/seo";
 import { TUITION_POLICY } from "@/data/academy/tuition-policy";
 import { CourseIntake } from "@/components/enrollment/course-intake";
@@ -253,7 +253,7 @@ function CoursePage() {
               </h3>
               <Reveal>
                 <div className="border-primary/25 bg-primary/[0.04] mt-5 rounded-lg-[14px] border p-6">
-                  <p className="font-label text-primary text-[10px] tracking-[0.16em] uppercase">
+                  <p className="font-label text-primary text-xs tracking-[0.16em] uppercase">
                     Certificate requirement
                   </p>
                   <p className="font-display mt-3 text-xl leading-snug font-semibold">
@@ -274,7 +274,7 @@ function CoursePage() {
                     key={level.name}
                     className="border-foreground/12 rounded-lg-[12px] border p-5"
                   >
-                    <p className="font-label text-primary text-[10px] tracking-[0.14em] uppercase">
+                    <p className="font-label text-primary text-xs tracking-[0.14em] uppercase">
                       Level {level.level}
                     </p>
                     <p className="font-display mt-1 text-lg font-semibold">{level.name}</p>
@@ -288,7 +288,7 @@ function CoursePage() {
 
             <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
               <div className="border-foreground/12 bg-card/60 rounded-lg-[14px] border p-6 backdrop-blur-md">
-                <h3 className="font-label text-foreground/60 flex items-center gap-2 text-[10px] tracking-[0.16em] uppercase">
+                <h3 className="font-label text-foreground/60 flex items-center gap-2 text-xs tracking-[0.16em] uppercase">
                   <Users className="size-3.5" /> Who this is for
                 </h3>
                 <ul className="mt-4 space-y-2.5">
@@ -301,7 +301,7 @@ function CoursePage() {
               </div>
 
               <div className="border-foreground/12 bg-card/60 rounded-lg-[14px] border p-6 backdrop-blur-md">
-                <h3 className="font-label text-foreground/60 flex items-center gap-2 text-[10px] tracking-[0.16em] uppercase">
+                <h3 className="font-label text-foreground/60 flex items-center gap-2 text-xs tracking-[0.16em] uppercase">
                   <Laptop className="size-3.5" /> What you need
                 </h3>
                 <ul className="mt-4 space-y-2.5">
@@ -314,7 +314,7 @@ function CoursePage() {
               </div>
 
               <div className="border-foreground/12 bg-card/60 rounded-lg-[14px] border p-6 backdrop-blur-md">
-                <h3 className="font-label text-foreground/60 flex items-center gap-2 text-[10px] tracking-[0.16em] uppercase">
+                <h3 className="font-label text-foreground/60 flex items-center gap-2 text-xs tracking-[0.16em] uppercase">
                   <FileText className="size-3.5" /> At a glance
                 </h3>
                 <dl className="mt-4 space-y-2.5 text-[13.5px]">
@@ -406,10 +406,9 @@ function CoursePage() {
 
                     <ol className="mt-6 grid gap-4 lg:grid-cols-2">
                       {sessions.map((session) => {
-                        const hasLecture = Boolean(session.lecture);
-                        const minutes = session.lecture
-                          ? lectureReadingMinutes(session.lecture)
-                          : null;
+                        const hasLecture = resolvedSessionLectures.has(
+                          `${course.slug}/${session.slug}`,
+                        );
                         return (
                           <li key={session.slug}>
                             <Link
@@ -418,13 +417,12 @@ function CoursePage() {
                               className="group border-foreground/12 hover:border-primary/35 bg-card/70 flex h-full flex-col rounded-lg-[12px] border p-5 backdrop-blur-md transition-all duration-400 hover:-translate-y-0.5"
                             >
                               <div className="flex items-start justify-between gap-4">
-                                <span className="font-label text-primary text-[10px] tracking-[0.14em] uppercase">
+                                <span className="font-label text-primary text-xs tracking-[0.14em] uppercase">
                                   Session {session.number}
                                 </span>
-                                <span className="text-foreground/50 flex items-center gap-1.5 text-[11px]">
+                                <span className="text-foreground/50 flex items-center gap-1.5 text-xs">
                                   <Clock className="size-3.5" />
                                   {session.minutes} min
-                                  {minutes ? ` · ${minutes} min read` : ""}
                                 </span>
                               </div>
                               <h4 className="font-display mt-3 text-lg leading-snug font-semibold transition-colors group-hover:text-primary">

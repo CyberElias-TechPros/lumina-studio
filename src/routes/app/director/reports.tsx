@@ -69,7 +69,7 @@ function DirectorReports() {
           </label>
           <input
             id="director_report_search"
-            className="placeholder:text-muted-foreground w-full bg-transparent text-sm font-medium outline-none"
+            className="placeholder:text-muted-foreground w-full bg-transparent text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder="Finance, Cohort 15, ROAS, Abeokuta…"
           />
         </div>

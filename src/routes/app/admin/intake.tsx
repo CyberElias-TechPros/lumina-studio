@@ -675,7 +675,7 @@ function PartnerReviewCard({ item }: { item: PartnerApplication }) {
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg bg-muted/40 px-3 py-2">
-      <p className="text-muted-foreground text-[11px] font-semibold uppercase">{label}</p>
+      <p className="text-muted-foreground text-xs font-semibold uppercase">{label}</p>
       <p className="mt-0.5 text-sm font-medium">{value}</p>
     </div>
   );

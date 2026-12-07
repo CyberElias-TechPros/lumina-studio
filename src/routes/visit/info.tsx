@@ -4,7 +4,7 @@ import { MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageShell, PageHero, CTASection } from "@/components/marketing/shell";
 import { CampusImg } from "@/components/marketing/photos";
-import { campusGallery } from "@/data/academy";
+import { campusGallery } from "@/data/academy/catalogue";
 import { getPageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/visit/info")({

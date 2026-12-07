@@ -141,7 +141,7 @@ function AccountantExpenses() {
         </CardHeader>
         <CardContent>
           <ExpenseForm />
-          <p className="text-muted-foreground mt-3 text-[11px]">
+          <p className="text-muted-foreground mt-3 text-xs">
             Entries land in the same ledger the monthly P&amp;L CSV reads, so there is nothing to
             re-type at month end.
           </p>

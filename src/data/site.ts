@@ -717,8 +717,6 @@ export const events: {
   },
 ];
 
-export { blogPosts } from "./blog";
-
 export const jobs: {
   id: string;
   title: string;

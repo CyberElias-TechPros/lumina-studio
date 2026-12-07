@@ -81,14 +81,14 @@ function CourseBuilder() {
                   <input
                     type="text"
                     defaultValue={course.title}
-                    className="font-display bg-muted mt-2 w-full rounded-xl border-0 px-4 py-3 text-base font-bold outline-none"
+                    className="font-display bg-muted mt-2 w-full rounded-xl border-0 px-4 py-3 text-base font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   />
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     <div>
                       <label className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         Department
                       </label>
-                      <select className="bg-muted mt-2 w-full rounded-xl border-0 px-3 py-2.5 text-sm font-semibold outline-none">
+                      <select className="bg-muted mt-2 w-full rounded-xl border-0 px-3 py-2.5 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring">
                         <option>Software Engineering</option>
                         <option>Cloud & DevOps</option>
                         <option>Design</option>
@@ -98,7 +98,7 @@ function CourseBuilder() {
                       <label className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                         Programme
                       </label>
-                      <select className="bg-muted mt-2 w-full rounded-xl border-0 px-3 py-2.5 text-sm font-semibold outline-none">
+                      <select className="bg-muted mt-2 w-full rounded-xl border-0 px-3 py-2.5 text-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring">
                         <option>Full-Stack Software Development</option>
                         <option>Cloud Engineering & DevOps</option>
                         <option>Product & UI/UX Design</option>
@@ -112,7 +112,7 @@ function CourseBuilder() {
                 <Card key={mod.id} className="bg-card shadow-soft border">
                   <CardHeader className="flex-row items-center gap-2">
                     <GripVertical className="text-muted-foreground/60 size-4 shrink-0" />
-                    <span className="bg-gradient-brand text-white font-display grid size-7 shrink-0 place-items-center rounded-lg text-[10px] font-bold">
+                    <span className="bg-gradient-brand text-white font-display grid size-7 shrink-0 place-items-center rounded-lg text-xs font-bold">
                       M{mi + 1}
                     </span>
                     <CardTitle className="font-display flex-1 text-sm font-extrabold">

@@ -124,7 +124,7 @@ function SignInPage() {
     <div className="cea-auth-layout min-h-screen lg:grid lg:grid-cols-2">
       <aside className="cea-auth-art relative hidden overflow-hidden lg:flex" aria-hidden="true">
         <div className="cea-auth-art-content relative z-10 flex w-full flex-col justify-between p-12 xl:p-16">
-          <p className="font-mono text-xs tracking-[0.2em] text-[#a9caff] uppercase">
+          <p className="font-mono text-xs tracking-[0.14em] text-[#a9caff] uppercase">
             Cyber Elias Academy / CEA-OS
           </p>
           <div>
@@ -136,7 +136,7 @@ function SignInPage() {
               Your learning and workspace, in one place.
             </p>
           </div>
-          <p className="font-mono text-[10px] tracking-[0.18em] text-[#a2b5d0] uppercase">
+          <p className="font-mono text-xs tracking-[0.18em] text-[#a2b5d0] uppercase">
             PORT HARCOURT · LEARN / PRACTISE / CREATE
           </p>
         </div>

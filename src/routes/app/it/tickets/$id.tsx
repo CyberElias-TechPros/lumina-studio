@@ -66,7 +66,7 @@ function ReplyBox({ id }: { id: string }) {
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
-        className="bg-muted placeholder:text-muted-foreground min-h-20 w-full resize-none rounded-xl border-0 p-3 text-sm font-medium outline-none"
+        className="bg-muted placeholder:text-muted-foreground min-h-20 w-full resize-none rounded-xl border-0 p-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
         placeholder="Update the reporter…"
       />
       <Button

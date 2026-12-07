@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { createFileRoute } from "@/lib/next-compat/route-definition";
 import { Link, useParams } from "@/lib/next-compat/router";
 import {
@@ -310,7 +311,7 @@ function SessionPage() {
             aria-label="On this page"
             className="border-foreground/12 bg-muted/30 mt-9 rounded-xl border p-5"
           >
-            <p className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+            <p className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
               On this page
             </p>
             <ol className="mt-3 grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
@@ -341,7 +342,7 @@ function SessionPage() {
                       href={`#${id}`}
                       className="hover:text-primary flex items-baseline gap-2 transition-colors"
                     >
-                      <span className="text-muted-foreground/60 text-[10px] tabular-nums">
+                      <span className="text-muted-foreground/60 text-xs tabular-nums">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       {label}
@@ -381,7 +382,7 @@ function SessionPage() {
         )}
 
         {/* Objectives */}
-        <section id="objectives" className="mt-14 scroll-mt-28">
+        <section id="objectives" className="mt-14">
           <SectionLabel icon={Target}>Learning objectives</SectionLabel>
           <p className="text-muted-foreground mt-3 text-sm">
             By the end of this session you will be able to do each of these without prompting.
@@ -402,7 +403,7 @@ function SessionPage() {
         <EzoicUnderFirstParagraphAd />
 
         {lecture.learningPath && (
-          <section id="path" className="mt-14 scroll-mt-28">
+          <section id="path" className="mt-14">
             <SectionLabel icon={GraduationCap}>Where this fits</SectionLabel>
             <div className="border-foreground/12 mt-6 rounded-lg-[14px] border p-6">
               <p className="text-foreground/85 text-[16px] leading-relaxed">
@@ -410,7 +411,7 @@ function SessionPage() {
               </p>
               <dl className="mt-6 grid gap-5 sm:grid-cols-2">
                 <div>
-                  <dt className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+                  <dt className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
                     Before you start
                   </dt>
                   <dd className="mt-2">
@@ -424,7 +425,7 @@ function SessionPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+                  <dt className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
                     What this unlocks
                   </dt>
                   <dd className="text-foreground/80 mt-2 text-[15px] leading-relaxed">
@@ -432,7 +433,7 @@ function SessionPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+                  <dt className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
                     Focused practice
                   </dt>
                   <dd className="text-foreground/80 mt-2 text-[15px] leading-relaxed">
@@ -440,7 +441,7 @@ function SessionPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+                  <dt className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
                     Next lesson
                   </dt>
                   <dd className="mt-2 text-[15px] leading-relaxed">
@@ -454,7 +455,7 @@ function SessionPage() {
                 </div>
               </dl>
               <div className="border-foreground/10 mt-6 border-t pt-5">
-                <p className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+                <p className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
                   You are done when
                 </p>
                 <ul className="mt-3 space-y-2">
@@ -470,7 +471,7 @@ function SessionPage() {
                 </ul>
               </div>
               <div className="border-foreground/10 mt-5 border-t pt-5">
-                <p className="font-label text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+                <p className="font-label text-muted-foreground text-xs tracking-[0.16em] uppercase">
                   Assumed environment
                 </p>
                 <ul className="mt-3 space-y-1.5">
@@ -486,7 +487,7 @@ function SessionPage() {
         )}
 
         {/* Theory */}
-        <section id="theory" className="mt-14 scroll-mt-28">
+        <section id="theory" className="mt-14">
           <SectionLabel icon={BookOpen}>The taught content</SectionLabel>
           <div className="mt-7 space-y-10">
             {lecture.blocks.map((block) => (
@@ -520,7 +521,7 @@ function SessionPage() {
         <EzoicMidContentAd />
 
         {/* Demonstration */}
-        <section id="demonstration" className="mt-14 scroll-mt-28">
+        <section id="demonstration" className="mt-14">
           <SectionLabel icon={MonitorPlay}>Instructor demonstration</SectionLabel>
           <p className="text-muted-foreground mt-3 text-[15.5px] leading-relaxed">
             {lecture.demonstration.intro}
@@ -546,7 +547,7 @@ function SessionPage() {
         </section>
 
         {/* Practice */}
-        <section id="practice" className="mt-14 scroll-mt-28">
+        <section id="practice" className="mt-14">
           <SectionLabel icon={NotebookPen}>Guided practice</SectionLabel>
           <div className="border-primary/25 bg-primary/[0.04] mt-6 rounded-lg-[14px] border p-6">
             <h3 className="font-display text-xl font-bold tracking-tight">
@@ -569,7 +570,7 @@ function SessionPage() {
               ))}
             </ol>
             <div className="border-primary/20 mt-6 border-t pt-5">
-              <p className="font-label text-primary text-[10px] tracking-[0.16em] uppercase">
+              <p className="font-label text-primary text-xs tracking-[0.16em] uppercase">
                 The standard we hold you to
               </p>
               <p className="text-foreground/85 mt-2 text-[15px] leading-relaxed">
@@ -580,7 +581,7 @@ function SessionPage() {
         </section>
 
         {lecture.exercises && lecture.exercises.length > 0 && (
-          <section id="exercises" className="mt-14 scroll-mt-28">
+          <section id="exercises" className="mt-14">
             <SectionLabel icon={NotebookPen}>Practice on your own</SectionLabel>
             <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
               Do these after the guided practice. The solution stays closed until you have tried.
@@ -592,7 +593,7 @@ function SessionPage() {
                   key={exercise.title}
                   className="border-foreground/12 rounded-lg-[12px] border p-5"
                 >
-                  <p className="font-label text-primary text-[10px] tracking-[0.16em] uppercase">
+                  <p className="font-label text-primary text-xs tracking-[0.16em] uppercase">
                     {exercise.kind}
                   </p>
                   <h3 className="font-display mt-1.5 text-[17px] font-bold">{exercise.title}</h3>
@@ -624,7 +625,7 @@ function SessionPage() {
         )}
 
         {/* Mistakes */}
-        <section id="mistakes" className="mt-14 scroll-mt-28">
+        <section id="mistakes" className="mt-14">
           <SectionLabel icon={AlertTriangle}>Common mistakes and how to fix them</SectionLabel>
           <div className="mt-7 space-y-4">
             {lecture.pitfalls.map((pitfall) => (
@@ -643,7 +644,7 @@ function SessionPage() {
         </section>
 
         {lecture.troubleshooting && lecture.troubleshooting.length > 0 && (
-          <section id="troubleshooting" className="mt-14 scroll-mt-28">
+          <section id="troubleshooting" className="mt-14">
             <SectionLabel icon={Wrench}>Troubleshooting by symptom</SectionLabel>
             <p className="text-muted-foreground mt-3 max-w-2xl text-[15px] leading-relaxed">
               Start from what you can see, not from a guess about what is broken. One check at a
@@ -684,7 +685,7 @@ function SessionPage() {
         )}
 
         {lecture.safetyNotes && lecture.safetyNotes.length > 0 && (
-          <section id="safety" className="mt-14 scroll-mt-28">
+          <section id="safety" className="mt-14">
             <SectionLabel icon={Shield}>Safety, privacy, and shared machines</SectionLabel>
             <ul className="mt-6 space-y-4">
               {lecture.safetyNotes.map((note) => (
@@ -700,7 +701,7 @@ function SessionPage() {
         )}
 
         {/* Expert notes */}
-        <section id="expert" className="mt-14 scroll-mt-28">
+        <section id="expert" className="mt-14">
           <SectionLabel icon={Lightbulb}>Expert notes</SectionLabel>
           <p className="text-muted-foreground mt-3 text-sm">
             The habits that separate someone who can do this from someone who does it well.
@@ -718,7 +719,7 @@ function SessionPage() {
         </section>
 
         {/* Vocabulary */}
-        <section id="vocabulary" className="mt-14 scroll-mt-28">
+        <section id="vocabulary" className="mt-14">
           <SectionLabel icon={ListChecks}>Key terms</SectionLabel>
           <dl className="mt-7 grid gap-4 sm:grid-cols-2">
             {lecture.vocabulary.map((entry) => (
@@ -733,7 +734,7 @@ function SessionPage() {
         </section>
 
         {/* Homework */}
-        <section id="homework" className="mt-14 scroll-mt-28">
+        <section id="homework" className="mt-14">
           <SectionLabel icon={ClipboardList}>Homework before the next session</SectionLabel>
           <div className="mt-7 space-y-4">
             {lecture.homework.map((item) => (
@@ -746,7 +747,7 @@ function SessionPage() {
         </section>
 
         {lecture.mastery && lecture.mastery.length > 0 && (
-          <section id="mastery" className="mt-14 scroll-mt-28">
+          <section id="mastery" className="mt-14">
             <SectionLabel icon={ListChecks}>Can you do this?</SectionLabel>
             <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
               Close the page and answer from the machine, not from memory of the sentences. A no
@@ -767,7 +768,7 @@ function SessionPage() {
         )}
 
         {/* Rubric */}
-        <section id="rubric" className="mt-14 scroll-mt-28">
+        <section id="rubric" className="mt-14">
           <SectionLabel icon={Target}>Assessment rubric</SectionLabel>
           <p className="text-muted-foreground mt-3 text-sm">
             How this session is marked. The certificate for {course.title} is awarded on the
@@ -781,7 +782,7 @@ function SessionPage() {
                     <th
                       key={heading}
                       scope="col"
-                      className="font-label text-muted-foreground py-3 pr-5 text-[10px] tracking-[0.16em] uppercase"
+                      className="font-label text-muted-foreground py-3 pr-5 text-xs tracking-[0.16em] uppercase"
                     >
                       {heading}
                     </th>
@@ -804,7 +805,7 @@ function SessionPage() {
         </section>
 
         {/* Session questions */}
-        <section id="questions" className="mt-14 scroll-mt-28">
+        <section id="questions" className="mt-14">
           <SectionLabel icon={HelpCircle}>Session questions</SectionLabel>
           <div className="divide-foreground/10 mt-6 divide-y">
             {lecture.faqs.map((faq) => (
@@ -824,7 +825,7 @@ function SessionPage() {
         </section>
 
         {lecture.sources && lecture.sources.length > 0 && (
-          <section id="sources" className="mt-14 scroll-mt-28">
+          <section id="sources" className="mt-14">
             <SectionLabel icon={BookOpen}>Sources and what to verify</SectionLabel>
             <ul className="mt-6 space-y-4">
               {lecture.sources.map((source) => (
@@ -904,7 +905,7 @@ function SessionPage() {
 
         {/* Course CTA */}
         <div className="border-foreground/12 bg-card/60 mt-10 rounded-lg-[14px] border p-6 backdrop-blur-md">
-          <p className="font-label text-primary text-[10px] tracking-[0.16em] uppercase">
+          <p className="font-label text-primary text-xs tracking-[0.16em] uppercase">
             This session is part of
           </p>
           <p className="font-display mt-2 text-2xl leading-tight font-bold">{course.title}</p>
@@ -975,7 +976,7 @@ function LectureCodeBlock({
         <span className="text-foreground font-mono text-[13px] font-semibold">
           {sample.filename ?? sample.language}
         </span>
-        <span className="text-muted-foreground text-[11px] tracking-wide uppercase">
+        <span className="text-muted-foreground text-xs tracking-wide uppercase">
           {sample.language}
         </span>
       </figcaption>
@@ -1008,7 +1009,15 @@ function LectureFigures({
           key={figure.id}
           className="border-foreground/12 overflow-hidden rounded-lg-[12px] border"
         >
-          <img src={figure.src} alt={figure.alt} className="h-auto w-full" loading="lazy" />
+          <Image
+            src={figure.src}
+            alt={figure.alt}
+            width={1200}
+            height={750}
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="h-auto w-full"
+            loading="lazy"
+          />
           <figcaption className="text-muted-foreground px-4 py-3 text-sm leading-relaxed">
             {figure.caption}
           </figcaption>

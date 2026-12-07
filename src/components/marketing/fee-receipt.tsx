@@ -1,7 +1,7 @@
 "use client";
 
 import { Printer } from "lucide-react";
-import { formatFee } from "@/data/academy";
+import { formatFee } from "@/data/academy/catalogue";
 import { courseFamilyTheme } from "@/lib/course-families";
 import { cn } from "@/lib/utils";
 

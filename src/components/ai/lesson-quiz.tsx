@@ -82,7 +82,7 @@ export function LessonQuiz({
             <h2 className="font-display text-lg leading-tight font-semibold tracking-tight">
               {title}
             </h2>
-            <p className="text-muted-foreground font-mono text-[10px] tracking-[0.2em] uppercase">
+            <p className="text-muted-foreground font-mono text-xs tracking-[0.14em] uppercase">
               {answered}/{total} answered
             </p>
           </div>
@@ -108,7 +108,7 @@ export function LessonQuiz({
                   className="mt-0.5 inline-flex shrink-0 flex-col items-center rounded-lg border border-foreground/10 bg-muted/40 px-2 py-1"
                   title={badge.hint}
                 >
-                  <span className="font-mono text-[9px] font-semibold tracking-[0.18em] uppercase">
+                  <span className="font-mono text-xs font-semibold tracking-[0.18em] uppercase">
                     {badge.label}
                   </span>
                 </span>
@@ -143,7 +143,7 @@ export function LessonQuiz({
                         revealed && !showCorrect && !showWrong && "border-foreground/8 opacity-60",
                       )}
                     >
-                      <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-current/30 text-[10px] font-bold">
+                      <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-current/30 text-xs font-bold">
                         {showCorrect ? (
                           <Check className="size-3" aria-hidden="true" />
                         ) : showWrong ? (

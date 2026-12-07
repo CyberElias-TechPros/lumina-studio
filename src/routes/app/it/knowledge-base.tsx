@@ -68,7 +68,7 @@ function ItKnowledgeBase() {
           </label>
           <input
             id="kb_search"
-            className="placeholder:text-muted-foreground w-full bg-transparent text-sm font-medium outline-none"
+            className="placeholder:text-muted-foreground w-full bg-transparent text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder="WiFi, printer, laptop…"
           />
         </div>

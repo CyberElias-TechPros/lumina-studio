@@ -169,7 +169,7 @@ function AttendanceMarker() {
                   {createSession.error.message}
                 </p>
               )}
-              <p className="text-muted-foreground text-center text-[11px] font-semibold">
+              <p className="text-muted-foreground text-center text-xs font-semibold">
                 Project this code for students to enter in Attendance. A new code expires after 15
                 minutes.
               </p>
@@ -198,7 +198,7 @@ function AttendanceMarker() {
           <CardContent className="space-y-2">
             {roster.map((r) => (
               <div key={r.name} className="flex items-center gap-3 rounded-xl border p-3">
-                <span className="bg-gradient-brand text-primary-foreground font-display grid size-8 shrink-0 place-items-center rounded-full text-[10px] font-bold">
+                <span className="bg-gradient-brand text-primary-foreground font-display grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold">
                   {r.name
                     .split(" ")
                     .map((n) => n[0])

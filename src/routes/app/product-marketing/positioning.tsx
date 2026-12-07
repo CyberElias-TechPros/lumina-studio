@@ -138,19 +138,19 @@ function PositioningDashboard() {
                         <p className="text-sm italic">{s.statement}</p>
                         <div className="grid gap-3 sm:grid-cols-3">
                           <div className="rounded-xl border p-3">
-                            <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                            <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                               Audience
                             </p>
                             <p className="mt-1 text-xs font-semibold">{s.audience}</p>
                           </div>
                           <div className="rounded-xl border p-3">
-                            <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                            <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                               Pain point
                             </p>
                             <p className="mt-1 text-xs font-semibold">{s.pain}</p>
                           </div>
                           <div className="rounded-xl border p-3">
-                            <p className="text-muted-foreground text-[10px] font-bold tracking-wide uppercase">
+                            <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase">
                               Benefit
                             </p>
                             <p className="mt-1 text-xs font-semibold">{s.benefit}</p>

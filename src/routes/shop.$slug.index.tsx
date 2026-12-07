@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { createFileRoute } from "@/lib/next-compat/route-definition";
 import { Link, notFound } from "@/lib/next-compat/router";
 import {
@@ -88,10 +89,13 @@ function ProductPage() {
       <section className="container-page py-12 md:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div className="border-border bg-muted overflow-hidden rounded-lg border">
-            <img
+            <Image
               src={product.image}
               alt={product.imageAlt}
-              loading="eager"
+              width={1200}
+              height={900}
+              sizes="(max-width: 1024px) 100vw, 560px"
+              priority
               className="aspect-[4/3] w-full object-cover"
             />
           </div>
@@ -115,7 +119,7 @@ function ProductPage() {
               <CardContent className="p-6">
                 <div className="flex items-end justify-between gap-4">
                   <div>
-                    <p className="text-muted-foreground text-[11px] uppercase tracking-wide">
+                    <p className="text-muted-foreground text-xs uppercase tracking-wide">
                       One-time price
                     </p>
                     <p className="font-display text-3xl font-semibold tabular-nums">
@@ -242,7 +246,13 @@ function ProductPage() {
               <Card key={o.id} className="border-card shadow-soft">
                 <CardContent className="flex items-center gap-5 p-5">
                   <div className="bg-muted size-20 shrink-0 overflow-hidden rounded-lg">
-                    <img src={o.image} alt={o.imageAlt} className="size-full object-cover" />
+                    <Image
+                      src={o.image}
+                      alt={o.imageAlt}
+                      fill
+                      sizes="80px"
+                      className="object-cover"
+                    />
                   </div>
                   <div className="flex-1">
                     <p className="font-display text-base font-semibold">{o.title}</p>

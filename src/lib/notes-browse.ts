@@ -1,12 +1,12 @@
-import { blogPosts, type BlogPost } from "@/data/blog";
-import { lessonEditorial } from "@/data/editorial";
+import { blogIndex } from "@/data/blog-index.generated";
+import type { BlogIndexEntry } from "@/data/blog-meta";
 import {
   CEA_CATEGORIES,
   resolveLessonStandard,
   type CeaCategoryId,
 } from "@/data/editorial/publication-standard";
+import { lessonEditorial } from "@/data/editorial";
 import { chapterForOrder, noteChapters } from "@/data/note-chapters";
-import { bodyText, readingMinutes } from "@/lib/blog-reading-time";
 
 export type NotesSort = "lesson" | "quick" | "deep";
 
@@ -19,37 +19,18 @@ export const NOTES_SORT_OPTIONS: { value: NotesSort; label: string }[] = [
 export const NOTES_PAGE_SIZE = 12;
 
 /** Lessons in learning order. Computed once; the list is static content. */
-export const notesInLearningOrder: BlogPost[] = [...blogPosts].sort((a, b) => a.order - b.order);
+export const notesInLearningOrder: BlogIndexEntry[] = [...blogIndex].sort(
+  (a, b) => a.order - b.order,
+);
 
 type Indexed = {
-  post: BlogPost;
-  minutes: number;
+  post: BlogIndexEntry;
   categoryId: CeaCategoryId;
-  haystack: string;
 };
 
 const indexed: Indexed[] = notesInLearningOrder.map((post) => {
-  const chapter = chapterForOrder(post.order);
   const standard = resolveLessonStandard(post, lessonEditorial(post.slug));
-  return {
-    post,
-    minutes: readingMinutes(post.body),
-    categoryId: standard.category.id,
-    haystack: [
-      post.title,
-      post.seoTitle ?? "",
-      post.excerpt,
-      post.seoDescription ?? "",
-      post.series,
-      standard.category.label,
-      standard.articleType.label,
-      chapter?.title ?? "",
-      chapter?.courseLabel ?? "",
-      bodyText(post.body),
-    ]
-      .join(" ")
-      .toLowerCase(),
-  };
+  return { post, categoryId: standard.category.id };
 });
 
 export function isNoteChapter(slug: string): boolean {
@@ -65,20 +46,25 @@ export function countNotesInCategory(categoryId: CeaCategoryId): number {
 }
 
 /**
- * Filter by chapter, CEA-LPS category, and search text (matches title,
- * summary, category, chapter, course and the lesson body), then sort.
+ * Filter by chapter, CEA-LPS category, and search text, then sort.
+ *
+ * `haystackFor` supplies the full-text part of the match. The prose is no longer
+ * in the bundle, so the caller passes the corpus it fetched (see
+ * `lib/blog-search.ts`) or `null` when it wants title/excerpt matching only.
  */
 export function browseNotes({
   query,
   chapter,
   category = "all",
   sort,
+  haystackFor,
 }: {
   query: string;
   chapter: string;
   category?: string;
   sort: NotesSort;
-}): BlogPost[] {
+  haystackFor?: (slug: string) => string | undefined;
+}): BlogIndexEntry[] {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const chapterRange =
     chapter === "all" ? null : (noteChapters.find((c) => c.slug === chapter) ?? null);
@@ -91,12 +77,19 @@ export function browseNotes({
     )
       return false;
     if (activeCategory && entry.categoryId !== activeCategory) return false;
-    return terms.every((term) => entry.haystack.includes(term));
+    if (terms.length === 0) return true;
+    const hay =
+      haystackFor?.(entry.post.slug) ??
+      `${entry.post.title} ${entry.post.seoTitle ?? ""} ${entry.post.excerpt} ${
+        entry.post.seoDescription ?? ""
+      } ${entry.post.series}`.toLowerCase();
+    return terms.every((term) => hay.includes(term));
   });
 
   if (sort === "quick")
-    matched.sort((a, b) => a.minutes - b.minutes || a.post.order - b.post.order);
-  if (sort === "deep") matched.sort((a, b) => b.minutes - a.minutes || a.post.order - b.post.order);
+    matched.sort((a, b) => a.post.minutes - b.post.minutes || a.post.order - b.post.order);
+  if (sort === "deep")
+    matched.sort((a, b) => b.post.minutes - a.post.minutes || a.post.order - b.post.order);
 
   return matched.map((entry) => entry.post);
 }

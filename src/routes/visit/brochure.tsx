@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PageShell, PageHero, CTASection } from "@/components/marketing/shell";
-import { formatFee, resolvedFlyerCourses } from "@/data/academy";
+import { formatFee, resolvedFlyerCourses } from "@/data/academy/catalogue";
 import { submitContact } from "@/lib/api/marketing";
 import { getPageHead } from "@/lib/seo";
 

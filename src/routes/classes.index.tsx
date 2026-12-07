@@ -23,7 +23,7 @@ import {
   resolvedRotatingCourses,
   teachingLoop,
   type ResolvedCourse,
-} from "@/data/academy";
+} from "@/data/academy/catalogue";
 import { getPageHead } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 
@@ -194,7 +194,7 @@ function CourseGroup({
 }) {
   const categories = courseCategories.filter((cat) => courses.some((c) => c.category === cat));
   return (
-    <section id={id} className="border-foreground/10 border-b scroll-mt-24">
+    <section id={id} className="border-foreground/10 border-b">
       <div className="container-page py-16 md:py-20">
         <div className="max-w-3xl">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-balance md:text-4xl">
@@ -207,7 +207,7 @@ function CourseGroup({
           <div
             key={category}
             id={`${id ?? "core"}-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-            className="mt-12 scroll-mt-24"
+            className="mt-12"
           >
             <div className="border-foreground/10 flex items-center gap-4 border-b pb-3">
               <span className="font-mono text-primary text-xs font-semibold tracking-wider uppercase">
@@ -294,7 +294,7 @@ function HowWeTeach() {
                       {level.level}
                     </span>
                     <div>
-                      <p className="font-label text-primary text-[10px] tracking-[0.16em] uppercase">
+                      <p className="font-label text-primary text-xs tracking-[0.16em] uppercase">
                         Level {level.level}
                       </p>
                       <h3 className="font-display text-2xl font-semibold tracking-tight">
@@ -341,19 +341,19 @@ function DeliverablesTable() {
               <tr className="border-foreground/15 border-b">
                 <th
                   scope="col"
-                  className="font-label text-foreground/60 py-3 pr-6 text-[10px] tracking-[0.16em] uppercase"
+                  className="font-label text-foreground/60 py-3 pr-6 text-xs tracking-[0.16em] uppercase"
                 >
                   Course
                 </th>
                 <th
                   scope="col"
-                  className="font-label text-foreground/60 py-3 pr-6 text-[10px] tracking-[0.16em] uppercase"
+                  className="font-label text-foreground/60 py-3 pr-6 text-xs tracking-[0.16em] uppercase"
                 >
                   What you leave with
                 </th>
                 <th
                   scope="col"
-                  className="font-label text-foreground/60 py-3 text-right text-[10px] tracking-[0.16em] uppercase"
+                  className="font-label text-foreground/60 py-3 text-right text-xs tracking-[0.16em] uppercase"
                 >
                   Fee
                 </th>
@@ -370,7 +370,7 @@ function DeliverablesTable() {
                     >
                       {course.title}
                     </Link>
-                    <span className="text-foreground/55 mt-1 block text-[11px] font-normal">
+                    <span className="text-foreground/55 mt-1 block text-xs font-normal">
                       {course.weeks} weeks · {course.sessions.length} sessions
                     </span>
                   </th>
@@ -447,9 +447,9 @@ function Classes() {
           <div>
             <p
               data-hero-copy
-              className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-[#d6fe52] uppercase"
+              className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-frontier-lime uppercase"
             >
-              <span className="size-1.5 rounded-full bg-[#d6fe52]" aria-hidden="true" />
+              <span className="size-1.5 rounded-full bg-frontier-lime" aria-hidden="true" />
               CEA Catalogue · Discover &amp; Compare
             </p>
             <h1
@@ -457,7 +457,7 @@ function Classes() {
               className="font-display mt-6 max-w-4xl text-[clamp(2.6rem,5vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.045em]"
             >
               Find a practical course for the{" "}
-              <span className="font-serif font-normal text-[#d6fe52] italic">
+              <span className="font-serif font-normal text-frontier-lime italic">
                 work you want to do.
               </span>
             </h1>
@@ -482,7 +482,7 @@ function Classes() {
                   className={cn(
                     "min-h-[40px] rounded-full px-5 text-xs font-bold tracking-wider uppercase transition-colors",
                     mode === "discover"
-                      ? "bg-[#d6fe52] text-[#101214]"
+                      ? "bg-frontier-lime text-[#101214]"
                       : "text-[#c6cdd6] hover:text-white",
                   )}
                 >
@@ -496,7 +496,7 @@ function Classes() {
                   className={cn(
                     "min-h-[40px] rounded-full px-5 text-xs font-bold tracking-wider uppercase transition-colors",
                     mode === "compare"
-                      ? "bg-[#d6fe52] text-[#101214]"
+                      ? "bg-frontier-lime text-[#101214]"
                       : "text-[#c6cdd6] hover:text-white",
                   )}
                 >
@@ -513,16 +513,16 @@ function Classes() {
           </div>
           <div data-hero-art className="rounded-xl border border-[#2c333c] bg-[#181c20] p-7 sm:p-9">
             <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-xs font-semibold tracking-[0.14em] text-[#d6fe52] uppercase">
+              <span className="font-mono text-xs font-semibold tracking-[0.14em] text-frontier-lime uppercase">
                 Made for real work
               </span>
-              <span className="font-mono text-lg text-[#d6fe52]" aria-hidden="true">
+              <span className="font-mono text-lg text-frontier-lime" aria-hidden="true">
                 ↗
               </span>
             </div>
             <p className="font-display mt-10 text-[clamp(4rem,7vw,6.2rem)] leading-none font-semibold tracking-[-0.06em] text-[#f4f1e9]">
               {resolvedFlyerCourses.length}
-              <span className="font-serif ml-2 text-3xl font-normal text-[#d6fe52] italic">
+              <span className="font-serif ml-2 text-3xl font-normal text-frontier-lime italic">
                 paths
               </span>
             </p>
@@ -646,7 +646,7 @@ function Classes() {
           </p>
           <h2
             id="browse-areas"
-            className="font-display mt-3 scroll-mt-24 text-2xl font-semibold tracking-tight sm:text-3xl"
+            className="font-display mt-3 text-2xl font-semibold tracking-tight sm:text-3xl"
           >
             Choose a starting point.
           </h2>
@@ -701,7 +701,7 @@ function Classes() {
             className="group border-foreground/12 bg-muted/35 hover:border-primary/50 flex flex-col gap-3 rounded-xl border p-6 transition-colors sm:flex-row sm:items-center sm:justify-between sm:p-7"
           >
             <span>
-              <span className="text-primary text-[10px] font-semibold tracking-[0.18em] uppercase">
+              <span className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
                 Beyond the timetable
               </span>
               <span

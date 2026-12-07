@@ -144,7 +144,7 @@ function OpenCurriculumPage() {
               <p className="font-display text-4xl font-semibold tracking-tight tabular-nums sm:text-5xl">
                 {value}
               </p>
-              <p className="text-muted-foreground mx-auto mt-2 max-w-40 text-[11px] leading-snug sm:text-xs">
+              <p className="text-muted-foreground mx-auto mt-2 max-w-40 text-xs leading-snug sm:text-xs">
                 {label}
               </p>
             </div>
@@ -170,19 +170,19 @@ function OpenCurriculumPage() {
               key={level.id}
               className="border-foreground/10 bg-card flex flex-col rounded-xl border p-6"
             >
-              <p className="font-mono text-[10px] tracking-[0.24em] text-primary uppercase">
+              <p className="font-mono text-xs tracking-[0.14em] text-primary uppercase">
                 {level.short}
               </p>
               <h3 className="font-display mt-2 text-2xl font-semibold tracking-tight">
                 {level.name.split("— ")[1]}
               </h3>
-              <p className="text-muted-foreground mt-1 text-[11px] font-mono uppercase tracking-[0.18em]">
+              <p className="text-muted-foreground mt-1 text-xs font-mono uppercase tracking-[0.18em]">
                 {level.tagline}
               </p>
               <p className="text-muted-foreground mt-4 flex-1 text-sm leading-relaxed">
                 {level.body}
               </p>
-              <p className="border-foreground/10 text-muted-foreground mt-5 border-t pt-4 text-[11px] italic">
+              <p className="border-foreground/10 text-muted-foreground mt-5 border-t pt-4 text-xs italic">
                 {level.tone}
               </p>
             </div>
@@ -212,23 +212,23 @@ function OpenCurriculumPage() {
                   className="border-foreground/10 bg-card flex flex-col rounded-xl border p-5"
                 >
                   <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-mono text-[10px] tracking-[0.24em] text-muted-foreground/70">
+                    <span className="font-mono text-xs tracking-[0.24em] text-muted-foreground/70">
                       DEPT {department.id}
                     </span>
-                    <span className="text-muted-foreground font-mono text-[9px] uppercase tracking-[0.18em]">
+                    <span className="text-muted-foreground font-mono text-xs uppercase tracking-[0.18em]">
                       {department.levels}
                     </span>
                   </div>
                   <h3 className="font-display mt-2 text-xl font-semibold tracking-tight">
                     {department.title}
                   </h3>
-                  <p className="text-primary mt-0.5 text-[11px] font-mono uppercase tracking-[0.18em]">
+                  <p className="text-primary mt-0.5 text-xs font-mono uppercase tracking-[0.18em]">
                     {department.tagline}
                   </p>
                   <p className="text-muted-foreground mt-3 flex-1 text-[13px] leading-relaxed">
                     {department.description}
                   </p>
-                  <div className="border-foreground/10 mt-4 flex items-center justify-between gap-3 border-t pt-3 text-[11px]">
+                  <div className="border-foreground/10 mt-4 flex items-center justify-between gap-3 border-t pt-3 text-xs">
                     <span className="text-muted-foreground tabular-nums">
                       {count} open course{count === 1 ? "" : "s"}
                     </span>
@@ -259,7 +259,7 @@ function OpenCurriculumPage() {
       {/* ── Launch sequence ───────────────────────────────────────────── */}
       <section
         id="launch"
-        className="border-border bg-aurora-soft scroll-mt-24 bg-[#070d1d] py-16 text-[#eef2fb] md:py-24"
+        className="border-border bg-aurora-soft bg-[#070d1d] py-16 text-[#eef2fb] md:py-24"
         aria-labelledby="launch-title"
       >
         <div className="container-page relative">
@@ -293,7 +293,7 @@ function OpenCurriculumPage() {
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="leading-snug font-semibold text-white">{course.title}</span>
                     </span>
-                    <span className="mt-1 block font-mono text-[11px] uppercase tracking-[0.18em] text-[#7ea6d8]">
+                    <span className="mt-1 block font-mono text-xs uppercase tracking-[0.18em] text-[#7ea6d8]">
                       {item.weeks} · {course.ceaFormat}
                     </span>
                     <span className="mt-1.5 block text-[12px] leading-relaxed text-[#a9bcd6]">
@@ -310,7 +310,7 @@ function OpenCurriculumPage() {
       {/* ── The directory ─────────────────────────────────────────────── */}
       <section
         id="directory"
-        className="container-page scroll-mt-24 py-16 md:py-24"
+        className="container-page py-16 md:py-24"
         aria-labelledby="directory-title"
       >
         <Eyebrow>
@@ -353,7 +353,7 @@ function OpenCurriculumPage() {
           </h2>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             <div className="border-foreground/10 bg-card rounded-xl border p-6">
-              <p className="font-mono text-[10px] tracking-[0.24em] text-emerald-600 uppercase dark:text-emerald-400">
+              <p className="font-mono text-xs tracking-[0.14em] text-emerald-600 uppercase dark:text-emerald-400">
                 Green — adapt in-app
               </p>
               <h3 className="font-display mt-2 font-semibold tracking-tight">
@@ -370,7 +370,7 @@ function OpenCurriculumPage() {
               </p>
             </div>
             <div className="border-foreground/10 bg-card rounded-xl border p-6">
-              <p className="font-mono text-[10px] tracking-[0.24em] text-amber-700 uppercase dark:text-amber-400">
+              <p className="font-mono text-xs tracking-[0.14em] text-amber-700 uppercase dark:text-amber-400">
                 Amber — teach around it
               </p>
               <h3 className="font-display mt-2 font-semibold tracking-tight">
@@ -383,7 +383,7 @@ function OpenCurriculumPage() {
               </p>
             </div>
             <div className="border-foreground/10 bg-card rounded-xl border p-6">
-              <p className="font-mono text-[10px] tracking-[0.24em] text-rose-600 uppercase dark:text-rose-400">
+              <p className="font-mono text-xs tracking-[0.14em] text-rose-600 uppercase dark:text-rose-400">
                 Red — hands off
               </p>
               <h3 className="font-display mt-2 font-semibold tracking-tight">

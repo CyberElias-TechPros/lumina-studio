@@ -103,7 +103,7 @@ function AiLessonsIndexPage() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search 542 lessons…"
-                className="border-foreground/12 bg-background focus:border-primary h-12 w-full rounded-xl border pr-4 pl-11 text-sm outline-none"
+                className="border-foreground/12 bg-background focus:border-primary h-12 w-full rounded-xl border pr-4 pl-11 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </label>
             <label className="relative block">
@@ -111,7 +111,7 @@ function AiLessonsIndexPage() {
               <select
                 value={phase}
                 onChange={(event) => setPhase(event.target.value)}
-                className="border-foreground/12 bg-background focus:border-primary h-12 w-full appearance-none rounded-xl border pr-9 pl-4 text-sm outline-none"
+                className="border-foreground/12 bg-background focus:border-primary h-12 w-full appearance-none rounded-xl border pr-9 pl-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <option value="all">All 20 phases</option>
                 {aiPhases.map((p) => (
@@ -153,7 +153,7 @@ function AiLessonsIndexPage() {
                 className="group border-foreground/10 hover:border-primary/50 bg-card flex h-full items-start justify-between gap-3 rounded-xl border px-4 py-3 transition-colors"
               >
                 <span className="min-w-0">
-                  <span className="text-muted-foreground block font-mono text-[9px] tracking-[0.18em] uppercase">
+                  <span className="text-muted-foreground block font-mono text-xs tracking-[0.18em] uppercase">
                     {phaseTitle(entry.phase)}
                   </span>
                   <span className="mt-1 block leading-snug font-semibold text-balance">
@@ -162,7 +162,7 @@ function AiLessonsIndexPage() {
                 </span>
                 <span className="flex shrink-0 flex-col items-end gap-1.5 pt-0.5">
                   {entry.minutes ? (
-                    <span className="text-muted-foreground flex items-center gap-1 text-[11px] tabular-nums">
+                    <span className="text-muted-foreground flex items-center gap-1 text-xs tabular-nums">
                       <Clock className="size-3" aria-hidden="true" />
                       {entry.minutes}m
                     </span>

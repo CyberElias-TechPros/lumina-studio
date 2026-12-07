@@ -169,7 +169,7 @@ export function CookieConsent() {
                       checked={analytics}
                       onChange={setAnalytics}
                     />
-                    <p className="text-muted-foreground pt-1 text-[11px]">
+                    <p className="text-muted-foreground pt-1 text-xs">
                       Policy version {CONSENT_VERSION}. You can change this at any time from the
                       footer link <span className="font-medium">Cookie settings</span>.
                     </p>
@@ -233,7 +233,7 @@ function CategoryRow({
       <span className="text-muted-foreground mt-0.5 shrink-0">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="text-foreground block text-xs font-semibold">{title}</span>
-        <span className="text-muted-foreground mt-0.5 block text-[11px] leading-relaxed">
+        <span className="text-muted-foreground mt-0.5 block text-xs leading-relaxed">
           {description}
         </span>
       </span>
