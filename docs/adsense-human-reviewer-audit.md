@@ -18,8 +18,8 @@ The newly added **CEA Labs** (`/tools/code-studio`, `/tools/css-layout-lab`, `/t
 ## 1. What the Human Reviewer Team Sees in the First 10 Minutes
 
 ### Step 1: Ownership, Crawlability & Ad Plumbing — **PASS**
-- `public/ads.txt` resolves cleanly with `google.com, pub-1270179436380403, DIRECT, f08c47fec0942fa0`.
-- `<meta name="google-adsense-account" content="ca-pub-1270179436380403">` is present in document `<head>`, matching the served `adsbygoogle.js?client=` and `ads.txt`. Three places must agree or AdSense silently refuses to serve.
+- `public/ads.txt` resolves cleanly with `google.com, pub-9117572925263537, DIRECT, f08c47fec0942fa0`.
+- `<meta name="google-adsense-account" content="ca-pub-9117572925263537">` is present in document `<head>`, matching the served `adsbygoogle.js?client=` and `ads.txt`. Three places must agree or AdSense silently refuses to serve.
 - `public/robots.txt` allows `Googlebot` / `*` on public surfaces and blocks `/app/`, `/auth/`, `/portal/`, `/apply`.
 - Private/transactional surfaces (`/app`, `/auth`, `/portal`, `/apply`, `/partners/apply`) return `X-Robots-Tag: noindex, nofollow`.
 - **Ad placement discipline (`src/lib/ads/slots.ts` + `npm run check:ads`):** 43 tested paths confirm ads are **strictly confined** to `/blog` (except the 5 interactive beginner lessons) and `/classes/*` (end-of-course only). Zero ads appear on `/`, `/tools/*`, `/apply`, `/pay`, `/shop`, `/contact`, `/privacy`, `/terms`, or `/app/*`. One primary zone per page with `minHeightPx` reservation (250–280px) prevents CLS.
@@ -93,7 +93,7 @@ Measured directly against the running production server (`http://127.0.0.1:3000`
 - **Evidence:**
   - All 6 new routes under `/tools/*` are static-prerendered, fast (`First Load JS` 163–275 kB), ad-free, and strictly sandboxed (`sandbox="allow-scripts"` without `allow-same-origin` in Code Studio; opt-in user-click loading for external LiveCodes/Mermaid sandboxes on `/tools/open-labs`).
   - Zero copyright/licence violations (`tldraw`, `Dify`, `Stirling-PDF`, `WebContainer`, `Judge0` excluded; `LiveCodes` and `Mermaid` properly attributed under MIT).
-  - `/privacy` correctly discloses both Google AdSense (`ca-pub-1270179436380403`) and `ngadverts`, though note that **EEA/UK/CH traffic** still lacks a Google-certified CMP if you expand outside Nigeria.
+  - `/privacy` correctly discloses both Google AdSense (`ca-pub-9117572925263537`) and `ngadverts`, though note that **EEA/UK/CH traffic** still lacks a Google-certified CMP if you expand outside Nigeria.
 
 ---
 

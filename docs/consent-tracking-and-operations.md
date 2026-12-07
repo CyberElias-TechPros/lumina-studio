@@ -80,7 +80,7 @@ also required the flag, so the outcome was the same.
 |---|---|---|
 | Gatekeeper (`cmp.gatekeeperconsent.com`) | A **certified IAB TCF** consent platform | Kept in `<head>`, loading unconditionally. A CMP must load before consent is known or it can never ask. |
 | Ezoic (`sa.min.js`, `ezoicanalytics.com`) | Ad mediation + analytics | Kept; it reads the TCF string Gatekeeper writes. |
-| AdSense publisher `ca-pub-1270179436380403` | Replaces `ca-pub-9124992249317290` | Adopted everywhere: `tracking.ts`, `ads.txt`, meta tag. |
+| AdSense publisher `ca-pub-9117572925263537` | Current id; earlier values were `ca-pub-9124992249317290` then `ca-pub-1270179436380403` | Adopted everywhere: `tracking.ts`, `ads.txt`, meta tag. `check-tracking-consent` enforces the three agree. |
 
 **Ezoic's CMP is now the primary consent UI.** Running a second independent
 banner asking the same question would be both a legal and a practical defect: a

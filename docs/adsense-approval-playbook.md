@@ -46,7 +46,7 @@ Verified in the repository and against production on 25 October 2026.
 
 | Requirement | State | Evidence / gap |
 |---|---|---|
-| `ads.txt` at root, correct publisher ID | ✅ | `public/ads.txt` → `google.com, pub-1270179436380403, DIRECT, f08c47fec0942fa0` |
+| `ads.txt` at root, correct publisher ID | ✅ | `public/ads.txt` → `google.com, pub-9117572925263537, DIRECT, f08c47fec0942fa0` |
 | Site ownership / publisher meta | ✅ | `src/app/layout.tsx` → `google-adsense-account` |
 | Privacy policy disclosing ads & third-party cookies | ✅ | `/privacy` §6 "Advertising (Google AdSense)" with opt-out links |
 | Consent mechanism | ⚠️ | `src/components/marketing/cookie-consent.tsx` — localStorage banner, adequate for NG traffic, **not** a Google-certified CMP for EEA/UK/CH |

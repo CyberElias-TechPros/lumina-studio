@@ -130,10 +130,10 @@ test("prerendered HTML pages carry ordered Ezoic head scripts and unstyled, uniq
     const i4 = html.indexOf("window.ezstandalone = window.ezstandalone || {}");
     const i5 = html.indexOf('src="//ezoicanalytics.com/analytics.js"');
     const iAdsense = html.indexOf(
-      'src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1270179436380403"',
+      'src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9117572925263537"',
     );
     const iMeta = html.indexOf(
-      '<meta name="google-adsense-account" content="ca-pub-1270179436380403"/>',
+      '<meta name="google-adsense-account" content="ca-pub-9117572925263537"/>',
     );
 
     assert.ok(i1 > 0, `missing first Gatekeeper CMP script in ${file}`);

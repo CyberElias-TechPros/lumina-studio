@@ -232,7 +232,7 @@ function PrivacyPage() {
             <p className="text-muted-foreground mt-4 leading-relaxed">
               This site uses <strong>Ezoic</strong> (including the Gatekeeper Consent management
               platform and Ezoic Analytics), <strong>Google AdSense</strong> (publisher{" "}
-              <code>ca-pub-1270179436380403</code>) and <strong>ngadverts</strong> (zone 13225), a
+              <code>ca-pub-9117572925263537</code>) and <strong>ngadverts</strong> (zone 13225), a
               Nigerian ad network. Where GDPR applies, <strong>Gatekeeper</strong> is the consent
               platform that records your choices and passes them to each vendor through the IAB
               Transparency and Consent Framework; Google and Ezoic&rsquo;s demand partners may then
