@@ -190,12 +190,17 @@ export function loadGA4(measurementId: string): void {
 /**
  * Same publisher id as `ads.txt` and the `google-adsense-account` meta tag.
  *
- * Value replaced from `ca-pub-9124992249317290` when main merged the AdSense
- * configuration in PR #54. Three places must agree or AdSense silently refuses
- * to serve: this constant, `public/ads.txt`, and the meta tag emitted by
- * `src/app/layout.tsx`.
+ * Three places must agree or AdSense silently refuses to serve: this constant,
+ * `public/ads.txt`, and the meta tag emitted by `src/app/layout.tsx`.
+ * `scripts/check-tracking-consent.mjs` fails the build if they drift, and
+ * `scripts/test/ezoic-integration.test.mjs` asserts the tag survives into every
+ * prerendered page.
+ *
+ * History, so nobody "restores" an old id by accident: `ca-pub-9124992249317290`
+ * was replaced by `ca-pub-1270179436380403` in PR #54, and that in turn by the
+ * current value. Only the value below is live.
  */
-export const ADSENSE_CLIENT = "ca-pub-1270179436380403";
+export const ADSENSE_CLIENT = "ca-pub-9117572925263537";
 
 /** The tag URL, shared by the TCF head block and the consent-gated loader. */
 export const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;

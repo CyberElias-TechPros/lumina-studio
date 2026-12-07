@@ -19,7 +19,7 @@ The newly added **CEA Labs** (`/tools/code-studio`, `/tools/css-layout-lab`, `/t
 
 ### Step 1: Ownership, Crawlability & Ad Plumbing — **PASS**
 - `public/ads.txt` resolves cleanly with `google.com, pub-9117572925263537, DIRECT, f08c47fec0942fa0`.
-- `<meta name="google-adsense-account" content="ca-pub-9117572925263537">` is present in document `<head>`.
+- `<meta name="google-adsense-account" content="ca-pub-9117572925263537">` is present in document `<head>`, matching the served `adsbygoogle.js?client=` and `ads.txt`. Three places must agree or AdSense silently refuses to serve.
 - `public/robots.txt` allows `Googlebot` / `*` on public surfaces and blocks `/app/`, `/auth/`, `/portal/`, `/apply`.
 - Private/transactional surfaces (`/app`, `/auth`, `/portal`, `/apply`, `/partners/apply`) return `X-Robots-Tag: noindex, nofollow`.
 - **Ad placement discipline (`src/lib/ads/slots.ts` + `npm run check:ads`):** 43 tested paths confirm ads are **strictly confined** to `/blog` (except the 5 interactive beginner lessons) and `/classes/*` (end-of-course only). Zero ads appear on `/`, `/tools/*`, `/apply`, `/pay`, `/shop`, `/contact`, `/privacy`, `/terms`, or `/app/*`. One primary zone per page with `minHeightPx` reservation (250–280px) prevents CLS.
