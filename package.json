@@ -42,7 +42,9 @@
     "check:consent": "node scripts/check-tracking-consent.mjs && node --test scripts/test/consent-gating.test.mjs",
     "content:backlog": "node scripts/content-backlog.mjs",
     "review:lesson": "node scripts/review-lesson.mjs",
-    "review:list": "node scripts/review-lesson.mjs --list"
+    "review:list": "node scripts/review-lesson.mjs --list",
+    "audit:contrast": "node scripts/audit-contrast.mjs",
+    "test:contrast": "node --test scripts/test/contrast-audit.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

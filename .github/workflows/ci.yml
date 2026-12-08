@@ -82,6 +82,13 @@ jobs:
       # sitemap, orphans. Static — no server, no network.
       - name: Site structure audit (fails on errors)
         run: npm run audit:structure -- --strict --verbose
+      # Contrast: the check audit:a11y says it cannot do. Static, token-level.
+      # Fails on any pair below WCAG 2.2 AA, so a palette tweak cannot quietly
+      # push status text under the line.
+      - name: Contrast audit (fails on AA violations)
+        run: npm run audit:contrast -- --strict --verbose
+      - name: Contrast audit's own tests
+        run: npm run test:contrast
 
   lint:
     name: Lint
