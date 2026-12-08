@@ -5270,4 +5270,2178 @@ export const companionPosts: BlogPost[] = [
       ),
     ],
   },
+  {
+    slug: "what-free-actually-costs",
+    title: "What free actually costs",
+    seoTitle: "Free Tiers and Their Real Limits: What to Expect",
+    seoDescription:
+      "Every free plan has a ceiling, and the ceiling is usually in the terms rather than the pricing page. What to check before you build on a free tier, and when the upgrade is worth it.",
+    category: "web-development",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Free tiers fail in four ways: they pause, they cap usage, they restrict commercial use, or they change terms. Read the terms before you build on one, choose tools whose limits you could live with, and expect to pay something once real people are using the thing.",
+    excerpt:
+      "Free is a real option and a temporary one. The four ceilings to check before you build on a free tier, and the point where paying becomes the cheaper choice.",
+    learningObjectives: [
+      "Identify the four ways a free tier limits you",
+      "Read a pricing page for restrictions rather than price",
+      "Estimate which limit you will hit first",
+      "Decide when a paid plan is cheaper than the workaround",
+    ],
+    series: "Companion articles",
+    order: 1137,
+    author: AUTHOR,
+    cover: "/images/blog/money-two-accounts.jpg",
+    coverAlt: "Two accounts or budgets laid out side by side for comparison.",
+    body: [
+      p(
+        "You can build and launch a working application without paying for hosting, a database or a domain, and that is genuinely remarkable. It is also temporary, and the way it ends is worth understanding before you depend on it.",
+      ),
+      p(
+        "Free tiers are not charity. They are a customer acquisition cost, priced to convert you at the moment when switching is most expensive. Knowing that does not make them a trick; it makes them something to plan around.",
+      ),
+      h2("The four ceilings"),
+      table(
+        ["Ceiling", "How it appears", "When it bites"],
+        [
+          [
+            "Pausing",
+            "An idle database suspended after a quiet week",
+            "The morning someone finally visits",
+          ],
+          ["Caps", "A usage allowance per month", "In the middle of a busy day"],
+          ["Terms", "Personal or non-commercial use only", "When you invoice your first client"],
+          ["Change", "The plan is revised at short notice", "Whenever it suits the company"],
+        ],
+        "Four ceilings. The first looks like an outage, the third like a legal problem.",
+      ),
+      h2("Pausing is the one that embarrasses you"),
+      p(
+        "Several free databases suspend a project after a period without activity. The suspension is not a crash and it is not data loss, but to the person visiting your link it is indistinguishable from the app being broken.",
+      ),
+      p(
+        "If you are showing work to a client, a class or an employer, this matters more than the storage limit. Either keep the project awake, upgrade for the period you are showing it, or expect to explain a delay.",
+      ),
+      h2("Caps are predictable, so predict them"),
+      p(
+        "A monthly allowance is easy to reason about once you know your own numbers. A page visited a hundred times a day is three thousand visits a month; whether that fits depends on what the plan counts, which is usually requests or bandwidth rather than visits.",
+      ),
+      p(
+        "The useful habit is to write the number down before launch: this plan allows X, I expect Y, therefore I have headroom. When you exceed it you will know whether the growth is good news or a problem to solve that day.",
+      ),
+      fig(
+        "/images/blog/subscriptions-list.jpg",
+        "A list of subscriptions displayed on a screen, each with a monthly cost.",
+        "The total of the free tiers you eventually upgrade is the real cost of the stack. Add it up before you commit.",
+      ),
+      h2("The commercial-use clause"),
+      p(
+        "This is the ceiling beginners miss, because it is in the terms rather than on the pricing page. Some hosting plans are for personal projects only, which means a site that earns money is outside the plan, even if the plan technically supports it.",
+      ),
+      p(
+        "Read the section on permitted use before you take a paying client onto a free tier. It is a short read and it prevents an awkward conversation later, either with the client or with the platform.",
+      ),
+      h2("When paying is the cheaper choice"),
+      p(
+        "The upgrade is worth it when the workaround costs more than the plan. Keeping a project awake by hand, splitting a workload across two free services, or rebuilding after a limit change are all real costs, paid in the currency you have least of.",
+      ),
+      p(
+        "The other case is trust. If a client is paying you, a small monthly fee for stable hosting is not an expense; it is part of delivering what you sold. Charging for work and hosting it on something that may pause is the kind of economy that ends a relationship.",
+      ),
+      p(
+        "There is a related economy worth resisting: collecting free accounts. Each service you sign up to is a thing to maintain, a set of terms to remember and a limit you may hit at an inconvenient moment. A stack of three services you understand beats a stack of nine you are trialling.",
+      ),
+      h2("What to actually budget for"),
+      p(
+        "If you are going to spend anything on a first project, the order that returns most is a domain, then stable hosting, then anything else. A domain is the one cost that never gets cheaper by waiting, because it is the thing people share and remember, and losing it means losing every link anyone saved.",
+      ),
+      p(
+        "Everything else can wait until a specific limitation is stopping something specific. That condition is worth holding to, because the alternative is paying monthly for capability you have not yet used, which is how a side project acquires a bill before it has a user.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If your site has stopped responding and nothing changed, check the provider's dashboard before debugging the code, because a suspended project looks exactly like an application failure. If you have put client work on a personal-use plan, move it rather than hoping, and tell the client what changed. If a free tier has just been revised, work out whether you are inside or outside the new limits before deciding, since the announcement is usually about the eventual price rather than the immediate one.",
+      ),
+    ],
+  },
+  {
+    slug: "quoting-for-your-first-piece-of-work",
+    title: "Quoting for your first piece of work",
+    seoTitle: "How to Price Your First Website or App Project",
+    seoDescription:
+      "The number you quote decides the project. How to scope before pricing, what to charge for changes, and the three mistakes that turn a profitable job into unpaid overtime.",
+    category: "business-freelancing",
+    articleType: "career-guide",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Price the scope, not the hours you hope it takes. Agree in writing what is included, what a change costs, and what happens if the client adds a requirement later. A quote without those three is an open-ended promise.",
+    excerpt:
+      "Scope first, then a number. The three things a quote must contain, and why the cheapest quote in the room usually becomes the most expensive project.",
+    learningObjectives: [
+      "Scope a project before naming a price",
+      "State what changes cost and when",
+      "Recognise an underpriced job before accepting it",
+      "Put the agreement in writing without a lawyer",
+    ],
+    series: "Companion articles",
+    order: 1138,
+    author: AUTHOR,
+    cover: "/images/blog/quote-message-phone.jpg",
+    coverAlt: "A phone showing a message with a quoted price for work.",
+    body: [
+      p(
+        "The first quote is usually wrong, and it is wrong in the same direction: too low. Not because the person is bad at estimating, but because they price the work they can imagine and forget the work they cannot.",
+      ),
+      p(
+        "That forgotten work has a shape. It is the client changing their mind, the content that arrives late and incomplete, the third round of revisions nobody counted, and the deployment that reveals a problem on someone else's phone.",
+      ),
+      h2("Scope before price, always"),
+      p(
+        "A price is a statement about a defined thing. Without the definition, the number is an opinion, and the client will treat it as a ceiling while you treat it as a starting point.",
+      ),
+      p(
+        "So write the scope first: the pages or screens, the features, the content you are supplying, the content they are supplying, and how many rounds of changes are included. That list is the contract, whether or not anyone calls it one.",
+      ),
+      table(
+        ["In the quote", "Why it protects you"],
+        [
+          ["What is included, listed", "Stops the scope drifting one small favour at a time"],
+          ["What is not included", "Turns a future request into a conversation, not an argument"],
+          ["Rounds of revision", "Bounds the thing people most often want unlimited"],
+          ["Cost of a change", "Makes additions a decision rather than a resentment"],
+          ["Payment terms and dates", "Prevents the finished work becoming the leverage"],
+        ],
+        "Five lines. Each one exists because someone has been burned without it.",
+      ),
+      h2("The three mistakes"),
+      p(
+        "The first is quoting before scoping, which produces a number attached to a feeling. The second is quoting for the version you can build quickly, rather than the version that survives contact with a real user, which is usually two to three times the work.",
+      ),
+      p(
+        "The third is the one that costs most: treating changes as included because the client is nice and the changes seem small. They are small individually and enormous in aggregate, and the person who accepts them teaches the client that they are free.",
+      ),
+      fig(
+        "/images/blog/ledger-weekly.jpg",
+        "A weekly ledger with handwritten figures and totals.",
+        "Estimate in ranges, then quote at the top of the range. The difference is the work you have not imagined yet.",
+      ),
+      h2("How to name a number"),
+      p(
+        "Estimate the work in ranges rather than single figures: this part is two to three days, that part is one. Add them, then quote toward the top of the total, because the surprises are almost never pleasant ones.",
+      ),
+      p(
+        "If you have no history to estimate from, say so and price the first phase only. A paid discovery stage, even a small one, is honest: it buys you the information to quote the rest properly, and it tests whether the client is serious before you have invested a week.",
+      ),
+      h2("Getting it in writing"),
+      p(
+        "It does not need to be a contract drafted by a lawyer. A message that lists the scope, the price, the number of revisions, the cost of extra work and the payment schedule, and that the client replies to confirming, is worth more than a vague verbal agreement and costs twenty minutes.",
+      ),
+      p(
+        "The reply is the important part. An agreement that only exists on your side is easy to reinterpret later, politely and sincerely, by someone who remembers a different conversation.",
+      ),
+      p(
+        "There is one more number worth knowing: what a day of your time is worth. Not what you hope to earn per hour, but what you would need to charge to make the project worth taking instead of the other things you could be doing. Without that figure you cannot tell whether a job is small or whether it is cheap.",
+      ),
+      h2("The cheapest quote is a warning"),
+      p(
+        "When several people quote for the same work and one number is far below the rest, that number usually means the work has been underestimated rather than that it will be done efficiently. The project then either runs out of money halfway or the person absorbs a month of unpaid evenings, and both outcomes are worse than a higher price agreed at the start.",
+      ),
+      p(
+        "Saying this out loud to a client is uncomfortable and it builds the thing you actually need: a reputation for quotes that hold. A person who has been surprised once by your invoice will check every number you give them afterwards.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you have already quoted too low, the honest move is to finish what you agreed and change the process next time, unless the scope has genuinely grown, in which case say so early and in writing rather than absorbing it silently. If a client keeps adding work, refer to the quote rather than your patience. If you are regularly underpricing, record the hours every project actually takes for three projects; the gap between estimate and reality is your correction factor, and it is usually more than you think.",
+      ),
+    ],
+  },
+  {
+    slug: "invoicing-and-getting-paid",
+    title: "Invoicing, and actually getting paid",
+    seoTitle: "Freelance Invoicing Basics: Getting Paid Without Chasing",
+    seoDescription:
+      "The work is done and the money has not arrived. What an invoice must contain, why deposits exist, and the polite system that removes the need to chase anyone.",
+    category: "business-freelancing",
+    articleType: "career-guide",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Invoice the moment a milestone is met, not at the end. State what is being charged for, the amount, the due date and how to pay. Take a deposit before starting, and send a reminder on the due date rather than three weeks after it.",
+    excerpt:
+      "A polite, mechanical system for being paid: the five things an invoice needs, why a deposit is normal, and what to do when the date passes.",
+    learningObjectives: [
+      "Write an invoice that leaves no ambiguity",
+      "Use a deposit to reduce the risk of non-payment",
+      "Set terms that are easy to meet and easy to enforce",
+      "Follow up without damaging the relationship",
+    ],
+    series: "Companion articles",
+    order: 1139,
+    author: AUTHOR,
+    cover: "/images/blog/invoice-notebook-writing.jpg",
+    coverAlt: "An invoice being written by hand in a notebook beside a laptop.",
+    body: [
+      p(
+        "There is a stage in every freelance project where the work is finished, the client is delighted, and the money is somewhere else. Most of the difficulty in it is avoidable, and none of it requires being unpleasant.",
+      ),
+      h2("An invoice is a document, not a request"),
+      p(
+        "The difference matters. A request can be deferred politely. A document with a date and a reference can be processed, filed and paid, and it can be chased without embarrassment because the chasing is about the date rather than about the relationship.",
+      ),
+      table(
+        ["On the invoice", "Why"],
+        [
+          ["A unique number", "So both sides can refer to the same thing"],
+          [
+            "What is being charged for",
+            "So the person approving it can see what they are approving",
+          ],
+          ["The amount, in one currency", "Ambiguity here is where delays start"],
+          ["The due date, stated as a date", "On receipt is an opinion; a date is a date"],
+          ["How to pay, in specifics", "Account details, or a link, not a channel name"],
+        ],
+        "Five elements. A missing payment method is the most common cause of a slow payment.",
+      ),
+      h2("Take a deposit"),
+      p(
+        "A deposit is not a sign of distrust; it is standard practice, and it changes the shape of a project. It confirms the client is serious before you have spent a week, and it makes the final payment a smaller, easier conversation.",
+      ),
+      p(
+        "Half at the start and half at delivery is common for small work. For a longer project, split it by milestone, so that payment accompanies something visible rather than a calendar date.",
+      ),
+      h2("Invoice at the milestone, not at the end"),
+      p(
+        "The habit of invoicing once at the very end concentrates all the financial risk in the moment when the client has least urgency and you have least leverage. Invoicing per milestone spreads the risk and gives you an early signal: a client who pays the first invoice promptly will pay the second.",
+      ),
+      fig(
+        "/images/blog/invoice-delivery-document.jpg",
+        "A printed invoice beside a delivery document on a desk.",
+        "Send it on the day the milestone is met. An invoice that waits for a convenient moment reads as one that could have waited.",
+      ),
+      h2("On the due date, send the reminder"),
+      p(
+        "This is the part people avoid, and the avoidance is what turns a late payment into an awkward one. The remedy is to make the reminder unemotional and automatic: a short message on the due date saying the invoice is due today and asking whether anything is needed to process it.",
+      ),
+      p(
+        "Most late payments are administrative rather than hostile: the invoice went to the wrong address, the approver was away, the payment run is monthly. A reminder on the day finds that out. A reminder three weeks later does too, with resentment added.",
+      ),
+      p(
+        "There is a small administrative discipline that makes all of this work: keep the record in one place. A folder per client containing the quote, the invoice, the date it was sent, the date it was paid and the reference number. When someone asks a question about an invoice from four months ago, that folder answers it in a minute instead of an afternoon of searching messages.",
+      ),
+      h2("What to do about the awkward client"),
+      p(
+        "Some clients pay slowly, some pay when reminded, and a few need to be reminded every time. That is a fact about them rather than about your work, and the response that protects both the relationship and your income is consistency: the same terms, the same due date discipline, the same calm reminder on the day. Clients who know that the reminder always comes learn to pay before it does.",
+      ),
+      p(
+        "The relationship that genuinely needs ending is the one where the delay is being used as leverage: payment held pending further work, or a final payment mysteriously tied to an unspecified list of improvements. That is not a late payment; it is a renegotiation after delivery, and the answer is to refer to the written scope rather than to absorb it.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If a payment is badly overdue, stop doing new work for that client and say so plainly, in writing, without accusation. If a client has paid nothing and the work is delivered, you have a decision rather than a system problem, and the honest lesson is that the deposit existed to prevent exactly this. If you are uncomfortable asking for money at all, put it in the written scope at the start, because agreeing terms while everyone is enthusiastic is far easier than raising them afterwards.",
+      ),
+    ],
+  },
+  {
+    slug: "domain-names-dns-and-the-padlock",
+    title: "Domain names, DNS and the padlock",
+    seoTitle: "How Domains and HTTPS Work, in Plain Language",
+    seoDescription:
+      "What happens between someone typing your address and seeing your page. The three parts — the name, the directions, the certificate — explained without jargon.",
+    category: "networking-hardware",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "A domain is the name you rent each year. DNS is the address book that turns the name into directions to a server. HTTPS is a certificate proving the server is who it claims, and it is now free. Three separate things, three separate expiry dates.",
+    excerpt:
+      "The name, the directions and the certificate: what each one is, what it costs, and which one you must never let lapse.",
+    learningObjectives: [
+      "Explain the difference between a domain, DNS and a certificate",
+      "Point a domain at a host correctly",
+      "Recognise the failure modes of each part",
+      "Know which renewal you must never miss",
+    ],
+    series: "Companion articles",
+    order: 1140,
+    author: AUTHOR,
+    cover: "/images/blog/domain-renewal-note.jpg",
+    coverAlt: "A printed domain renewal notice beside a notebook and pen.",
+    body: [
+      p(
+        "Three things sit between someone typing your address and seeing your page, and they are routinely confused with each other. Understanding the split makes every future problem much easier to place.",
+      ),
+      h2("The name you rent"),
+      p(
+        "A domain is a name leased from a registrar, usually annually. It is not bought, and it is not permanent: if it lapses, it becomes available to anyone, and losing it means losing every link anyone has saved and every email address built on it.",
+      ),
+      p(
+        "That is why the renewal date is the single most important date in a small project's calendar. Turn on automatic renewal, keep the payment method current, and make sure the contact email is one you still read.",
+      ),
+      h2("The address book"),
+      p(
+        "DNS is what turns the name into directions. It is a set of records held in one place that say where requests for your name should go. Change the record, and the name points somewhere else.",
+      ),
+      p(
+        "The practical consequence is that moving to a new host often does not mean moving the domain. You change one record and the name follows, which is why anyone advising you to transfer a domain when you only want to change hosting is creating work.",
+      ),
+      fig(
+        "/images/blog/browser-address.jpg",
+        "A web browser with the address bar visible at the top of the window.",
+        "The address bar is the only place that tells you where you actually are. A link can say anything.",
+      ),
+      h2("The padlock"),
+      p(
+        "HTTPS means the connection is encrypted, so what passes between the browser and the server cannot be read in transit. The certificate that enables it is now free and automatic on most hosting, and its absence is a warning rather than a formality, because browsers mark unencrypted pages as not secure.",
+      ),
+      p(
+        "The common misreading is that the padlock means the site is trustworthy. It means the connection is private and the certificate matches the name. A fraudulent site can have a padlock; what it cannot have is your name.",
+      ),
+      h2("The three failures"),
+      table(
+        ["Symptom", "Which part", "Typical cause"],
+        [
+          ["Name does not resolve at all", "DNS", "Record missing, or the domain lapsed"],
+          [
+            "Site loads on the host's address, not yours",
+            "DNS",
+            "Record not pointed, or not yet propagated",
+          ],
+          ["Certificate warning appears", "Certificate", "Expired, or issued for a different name"],
+          ["Old site still shows after a move", "DNS caching", "The change has not propagated yet"],
+        ],
+        "Four symptoms and their part. Naming the part is usually the whole diagnosis.",
+      ),
+      p(
+        "Two practical habits make the whole area less alarming. Keep the registrar account in a login you control, with the recovery email current, because the most common way people lose a domain is by losing access to the account that manages it rather than by forgetting to renew. And keep a note of which records you changed and why, since DNS is the part of a project that everyone touches once and then forgets.",
+      ),
+      h2("What a domain actually costs"),
+      p(
+        "The name itself is usually the cheapest recurring cost in a project, and it is worth paying a little more at a registrar that makes transfers and renewals easy. The renewal price matters more than the first-year price, because the first year is often a discount and the following ones are not.",
+      ),
+      p(
+        "A certificate costs nothing on most hosting now, and paying for one is rarely necessary for a small site. If you are being charged for something described as an SSL certificate on a plan that already includes HTTPS, that is worth a question.",
+      ),
+      p(
+        "One myth worth retiring: that a domain needs to be hosted where it was registered. It does not. The registrar holds the name, the records point elsewhere, and hosting and registration are independent choices. Being told otherwise is usually a sign that someone is trying to keep two parts of your project under one account for their convenience rather than yours.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If a change you made to DNS has had no effect, wait before changing it again: propagation takes time, and repeatedly editing records while waiting makes it impossible to tell which change did what. If your certificate has expired, renew it and check that automatic renewal is on, because a renewal that has to be remembered will eventually be forgotten. If you have lost a domain, contact the registrar quickly; there is often a grace period, and once it passes the name may be bought by someone else within days.",
+      ),
+    ],
+  },
+  {
+    slug: "what-an-api-is",
+    title: "What an API is, and how to use one without writing code",
+    seoTitle: "APIs Explained for Non-Programmers",
+    seoDescription:
+      "An API is a defined way to ask another system for something. Once that lands, a huge amount of capability opens up. One concept, three examples, and how to read the documentation.",
+    category: "web-development",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "An API is an agreed set of requests one system accepts from another, with a defined answer for each. You send a request to a specific address with specific inputs and get a structured answer back. That is the whole idea, and it unlocks services you could never build yourself.",
+    excerpt:
+      "The concept that unlocks the most capability per hour of learning: what an API is, why it exists, and what its documentation is telling you.",
+    learningObjectives: [
+      "Explain an API as an agreed set of requests and answers",
+      "Read an endpoint description and identify its inputs",
+      "Recognise what an API key is and why it is secret",
+      "Decide when to use a service rather than build it",
+    ],
+    series: "Companion articles",
+    order: 1141,
+    author: AUTHOR,
+    cover: "/images/blog/docs-browser.jpg",
+    coverAlt: "A laptop screen showing technical documentation in a web browser.",
+    body: [
+      p(
+        "Of everything in this series, the API concept returns the most capability per hour spent learning it. It is also explained badly almost everywhere, usually with a restaurant metaphor that leaves people able to repeat the analogy and unable to do anything.",
+      ),
+      h2("The plain version"),
+      p(
+        "An API is an agreed set of requests that one system accepts from another, with a defined answer for each. That is it. Not a language, not a library, not a product. An agreement about what you may ask for and what you will get back.",
+      ),
+      p(
+        "The reason it exists is the same reason a menu exists. Without one, you would have to describe each dish to the kitchen and hope. With one, there is a fixed list, a fixed name for each item, and a predictable result.",
+      ),
+      h2("What a request looks like"),
+      p(
+        "A request has three parts: an address that names what you want, a method that says whether you are reading or writing, and sometimes inputs. The answer comes back structured, usually as text that a program can read directly.",
+      ),
+      table(
+        ["Part", "Meaning", "Example in plain words"],
+        [
+          ["Address", "Which thing you mean", "The list of orders, or one order"],
+          ["Method", "Reading or writing", "Fetch this, or create this"],
+          ["Inputs", "What you are supplying", "A search word, an amount, a date"],
+          ["Key", "Who is asking", "A secret that identifies your account"],
+          ["Answer", "What comes back", "Data, or a status saying it worked"],
+        ],
+        "Five parts. Nearly every API documentation page is describing these five things.",
+      ),
+      h2("Keys are passwords with better manners"),
+      p(
+        "Most services give you a key so they can tell who is asking and bill or limit accordingly. A key is a credential and it is treated appallingly often, pasted into code that ships to a browser, committed to a public repository, or shared in a message thread.",
+      ),
+      p(
+        "The rule is the one from every other part of security: a key that reaches the browser has been published. Keys belong on a server, or in a tool designed to hold them.",
+      ),
+      fig(
+        "/images/blog/question-post-forum.jpg",
+        "A question posted on a forum with several replies underneath.",
+        "Most API problems are answered in the documentation. Reading it first is faster than asking, and teaches you to read the next one.",
+      ),
+      h2("How to read documentation"),
+      p(
+        "Documentation is usually organised the same way, and knowing the shape makes it navigable. There is a section on authentication, which tells you how to supply the key. There is a list of endpoints, each with its address, method and expected inputs. And there is a section on errors, which is the part people skip and the part that tells you what to do when it fails.",
+      ),
+      p(
+        "Read the errors section before you build. It is short, and it converts a mysterious failure into a known response.",
+      ),
+      h2("When to use one rather than build"),
+      p(
+        "Anything you would otherwise build badly is a candidate. Payments, sending email, maps, file conversion, taking a card, verifying an identity: each is a system with years of edge cases behind it, and each is available as a request.",
+      ),
+      p(
+        "The trade-off is dependency. Using a service means someone else's limits, prices and outages become part of your product. That is usually a good trade for a small team and a bad one for something central to your business, and knowing which you are choosing is the judgement.",
+      ),
+      p(
+        "A useful habit is to treat an API as a series of questions you are allowed to ask. Before writing anything, list the questions: what are my orders, what is the status of this one, create a new one. Each of those maps to a documented endpoint, and the whole integration becomes a short list rather than a research project.",
+      ),
+      h2("Why this matters more than it sounds"),
+      p(
+        "Every app you admire is mostly other people's APIs. The map is not drawn by the app; the payment is not handled by the app; the message is not delivered by the app. What the app does is decide when to ask, what to do with the answer, and what to show when the answer is no.",
+      ),
+      p(
+        "That is a genuinely useful thing to understand if you are building with AI, because it changes what you ask for. Instead of asking for a payment system, you ask to connect to one, and the work becomes a request, a confirmation and a failure case rather than a year of compliance.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If a request fails and the message is a number in the four hundreds, you are usually being told that something about the request was wrong: a missing key, a wrong address, a required input left out. A number in the five hundreds means the service failed rather than you. If you cannot tell which input is wrong, remove them one at a time; if the response is empty rather than an error, check whether you are reading the part of the answer you think you are.",
+      ),
+    ],
+  },
+  {
+    slug: "backups-for-people-who-do-not-back-up",
+    title: "Backups for people who do not do backups",
+    seoTitle: "The Three-Copy Rule: A Backup Plan You Will Actually Follow",
+    seoDescription:
+      "Backups fail for one reason: nobody tests them. Three copies, one off-site, and a restore you have actually performed once. An hour now, against a permanent loss later.",
+    category: "computer-basics",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Keep three copies of anything you cannot recreate: the working one, a copy on a different device, and a copy somewhere else. Then restore one of them once, deliberately, because a backup you have never restored is an assumption rather than a backup.",
+    excerpt:
+      "Three copies, one off-site, one tested restore. The minimum that survives theft, a dead drive, a corrupt file and a mistake you made yourself.",
+    learningObjectives: [
+      "Apply the three-copy rule to a real project",
+      "Distinguish a sync from a backup",
+      "Perform a test restore without risking live data",
+      "Decide how often is often enough",
+    ],
+    series: "Companion articles",
+    order: 1142,
+    author: AUTHOR,
+    cover: "/images/blog/backup-drives.jpg",
+    coverAlt: "An external drive and a USB flash drive beside a laptop on a wooden desk.",
+    body: [
+      p(
+        "Almost everyone who loses data had a backup plan. What they did not have was a backup. The distinction is the same one that matters in every other part of this series: the thing you assumed works is not the thing you tested.",
+      ),
+      h2("The three copies"),
+      p(
+        "Keep three copies of anything you could not recreate. The working copy, a copy on a different device, and a copy somewhere that is not your house. Each one covers a different failure.",
+      ),
+      table(
+        ["Copy", "Survives", "Does not survive"],
+        [
+          ["Working copy", "Nothing on its own", "Disk failure, theft, deletion"],
+          [
+            "Local copy on another drive",
+            "Disk failure, accidental deletion",
+            "Theft, fire, flood",
+          ],
+          ["Off-site copy", "Theft, fire, flood, ransomware", "Your own neglect of it"],
+          ["A tested restore", "Everything above", "Nothing, if you have actually done it"],
+        ],
+        "Three copies and one test. The fourth row is the one that turns a plan into a capability.",
+      ),
+      h2("A sync is not a backup"),
+      p(
+        "This is the misunderstanding that costs people the most. A folder that mirrors your work to another device is not a backup, because deleting a file deletes it in both places within seconds. Sync protects against a broken device; it does not protect against you.",
+      ),
+      p(
+        "A backup is a version that persists after the original changed or disappeared. If the copy follows every change immediately, it will faithfully reproduce the mistake.",
+      ),
+      fig(
+        "/images/blog/external-drive-copying-laptop.jpg",
+        "An external drive connected to a laptop, copying files.",
+        "Copy, do not move. A backup you created by cutting and pasting is just a relocation.",
+      ),
+      h2("Test the restore"),
+      p(
+        "Once, deliberately, restore a file from your backup to a different folder and open it. That one action answers every question the plan leaves open: is the copy readable, is it current, does it contain the thing you think, and do you know how to get it back.",
+      ),
+      p(
+        "Do it on a copy rather than on live data, and do it now rather than during an emergency, because the emergency is not the moment to learn the interface.",
+      ),
+      h2("How often"),
+      p(
+        "As often as the amount of work you are willing to lose. If a day's work would hurt, back up daily, which for most people means automatic. The frequency matters less than the automation: a backup that depends on remembering is a backup that will stop in a busy week.",
+      ),
+      p(
+        "The same rule applies to a database, with one addition: a dump that has never been restored is a file, not a backup. Most hosted databases will produce one on a schedule, and the question worth asking is not whether it exists but whether anyone has ever opened it.",
+      ),
+      h2("What is actually worth backing up"),
+      p(
+        "Not everything. Your code should already be somewhere else, which is what a remote repository is for. What genuinely needs a copy is the data that exists nowhere else: the database, the uploaded files, the configuration that took an evening to get right, and the credentials you cannot regenerate.",
+      ),
+      p(
+        "Writing that list down is half the work, because it converts a vague anxiety into four items with locations. Most people discover, when they try, that they have three copies of the photographs and none of the thing that would actually be impossible to rebuild.",
+      ),
+      p(
+        "There is one more failure worth naming: the backup that lives only on the device it is backing up. An external drive left permanently connected to the laptop is a second copy against disk failure and no protection at all against theft, a spilled drink, or ransomware that encrypts everything it can reach.",
+      ),
+      p(
+        "Disconnecting it, or using one that copies over a network to somewhere else, is what makes the second copy do its job. It is a small habit and it is the whole difference between two copies and one.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you have lost data and have no backup, stop writing to the drive. Deleted files are often recoverable until something overwrites them, and every further save reduces the chance. If your backup turns out to be empty or corrupt, the failure was in the monitoring rather than the copying, and the fix is a scheduled check that opens a restored file rather than one that reports success. If you have only a sync, treat it as no backup at all and add a version that keeps history.",
+      ),
+    ],
+  },
+  {
+    slug: "reading-documentation-without-fear",
+    title: "Reading documentation without fear",
+    seoTitle: "How to Read Technical Documentation You Do Not Understand",
+    seoDescription:
+      "Documentation is not a book to be read in order. It is a reference with a shape, and once you know the shape you can find the one paragraph you need in a page you barely understand.",
+    category: "web-development",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Do not read documentation front to back. Find the example first, work backwards to the description of the one thing you need, and check the errors section before you build. Skim the concepts section once so the vocabulary stops being a wall.",
+    excerpt:
+      "Four moves that turn an intimidating reference page into the one paragraph you needed: find the example, work backwards, read the errors, and skim the vocabulary.",
+    learningObjectives: [
+      "Navigate a reference page by example rather than by reading",
+      "Extract the minimal usable snippet",
+      "Use the errors section before writing code",
+      "Recognise when documentation is genuinely bad and what to do",
+    ],
+    series: "Companion articles",
+    order: 1143,
+    author: AUTHOR,
+    cover: "/images/blog/docs-learner.jpg",
+    coverAlt: "A learner reading technical documentation on a laptop screen.",
+    body: [
+      p(
+        "Documentation is the most underused free resource in software. It is also the most intimidating, because a reference page looks like it expects you to already know everything on it, and the beginning is usually a page of concepts before anything can be done.",
+      ),
+      p(
+        "The mistake is reading it like a book. Documentation is not written to be read in order; it is written to be searched, and searching well is a skill with four moves.",
+      ),
+      h2("Move one: the example"),
+      p(
+        "Almost every well-written page has a code example, usually under a heading like Quickstart or Getting started. Go there first, before the prose, and copy it exactly. Getting something working teaches you more about a system in ten minutes than reading about it does in an hour.",
+      ),
+      p(
+        "Working example in hand, you now have a reference point for every sentence that follows. The paragraph about configuration only makes sense once you have a thing that runs and stops running when you change the config.",
+      ),
+      h2("Move two: work backwards"),
+      p(
+        "You rarely need the whole page. Find the one line in the example that does the thing you want, then read only the description of that line and its inputs.",
+      ),
+      p(
+        "Skimming the headings is part of this. Reference pages are usually organised by function, and a heading list tells you quickly which section you are in and how far you are from the one you want.",
+      ),
+      fig(
+        "/images/blog/docs-learner.jpg",
+        "Someone reading technical documentation on a laptop, with notes alongside.",
+        "Copy the example first. Understanding is much easier once something runs.",
+      ),
+      h2("Move three: read the errors"),
+      p(
+        "Before building, find the errors section. It is usually short and it converts every future failure from a mystery into a known response.",
+      ),
+      table(
+        ["Section", "Why it matters", "Read it when"],
+        [
+          ["Authentication", "Nothing works without it", "First, always"],
+          ["Quickstart", "The fastest path to something running", "First"],
+          ["Errors and limits", "Tells you what failure looks like", "Before you build"],
+          ["Endpoints or reference", "The detail for each request", "As you need it"],
+          [
+            "Changelog",
+            "What broke since the tutorial you followed",
+            "When something that worked stops",
+          ],
+        ],
+        "Five sections in the order a beginner should read them, which is not the order they appear.",
+      ),
+      h2("Move four: skim the vocabulary"),
+      p(
+        "One read of the concepts section, quickly, without trying to master it. The purpose is not comprehension; it is so the words stop being furniture. When you later meet the term in an error message, a single previous exposure makes it searchable.",
+      ),
+      p(
+        "There is a related skill worth building alongside this one: recognising the difference between documentation and marketing. A landing page tells you a product is simple; the reference tells you what it does. When they disagree, the second is describing reality and the first is describing ambition.",
+      ),
+      h2("The one-minute reconnaissance"),
+      p(
+        "Before reading anything, spend a minute on the navigation. Find the search box, find the version selector, and find the table of contents. A documentation site with a version selector is telling you that behaviour changes between versions, which is why a tutorial written for last year's release sometimes fails silently.",
+      ),
+      p(
+        "Then check the date on whatever you are reading. Undated references age invisibly, and a page describing a feature that has since been renamed is indistinguishable from one describing a feature that still exists.",
+      ),
+      p(
+        "None of this requires understanding the subject. It is navigation, and it is the part that most people skip before concluding that the documentation makes no sense.",
+      ),
+      p(
+        "One last thing: it is normal to read a documentation page three times and only understand it on the third, after you have broken something. That is not a sign of a bad reader; it is how reference material works. The first pass gives you vocabulary, the failure gives you a question, and the second pass answers it.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If the documentation seems to assume knowledge you do not have, it probably does, and the answer is usually one layer down: the thing you are using is built on something simpler, and the simpler documentation is more approachable. If a tutorial and the documentation disagree, believe the documentation, because tutorials age and references are maintained. If the documentation is genuinely bad, look for a working example in the project's own repository; real usage is often clearer than the prose about it.",
+      ),
+    ],
+  },
+  {
+    slug: "when-the-ai-is-confidently-wrong",
+    title: "When the AI is confidently wrong",
+    seoTitle: "Checking AI Answers: How to Spot a Confident Mistake",
+    seoDescription:
+      "Wrong answers rarely announce themselves. A fluent explanation can be entirely false. Three checks that catch a plausible mistake before it reaches your project or your writing.",
+    category: "ai-productivity",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Check three things: whether the claim can be verified in a primary source, whether the explanation has a mechanism rather than only a description, and whether the specific numbers and names are real. Fluency, confidence and length are not evidence.",
+    excerpt:
+      "Why a wrong answer sounds exactly like a right one, and the three checks that separate them: primary source, mechanism, and specifics.",
+    learningObjectives: [
+      "Explain why wrong answers are stated confidently",
+      "Verify a specific claim against a primary source",
+      "Distinguish a description from a mechanism",
+      "Know which claims must always be checked",
+    ],
+    series: "Companion articles",
+    order: 1144,
+    author: AUTHOR,
+    cover: "/images/blog/verifying-with-two-sources.jpg",
+    coverAlt: "Two sources open side by side for comparison while checking a claim.",
+    body: [
+      p(
+        "A tool that produces language is not producing knowledge. It is producing text that fits the pattern of the question, and text that fits the pattern is indistinguishable, in tone, from text that is correct. That is the whole problem in one sentence.",
+      ),
+      h2("Why the tone does not help"),
+      p(
+        "Hedging is a rhetorical choice, not a signal of uncertainty. A model has no internal alarm that fires when it is wrong, because it is not checking against anything; it is continuing a passage that reads as though it were written by someone who knew.",
+      ),
+      p(
+        "So the confidence you read is a property of the writing, not of the claim. This is why the most dangerous outputs are the plausible, detailed, well-organised ones about a topic where you cannot tell.",
+      ),
+      h2("Check one: can it be verified at the source?"),
+      p(
+        "A claim that matters must be traceable to something that exists: a specification, an official document, a statute, a manufacturer's manual. If the answer cites a source, open it. Citations are frequently invented or slightly wrong, and a reference that does not say what it is claimed to say is worse than no reference, because it looks like evidence.",
+      ),
+      p(
+        "If there is no source, the claim is an opinion with good grammar. That is fine for advice and not fine for a fact someone will act on.",
+      ),
+      h2("Check two: is there a mechanism?"),
+      p(
+        "A description says what happens. A mechanism says why. 'This makes the page faster' is a description. 'This makes it faster because it removes a request that was blocking the first paint' is a mechanism, and a mechanism can be checked.",
+      ),
+      p(
+        "The test is whether you can reason from the explanation to a case it did not mention. If the explanation only covers its own example, it is probably pattern-matching rather than understanding.",
+      ),
+      fig(
+        "/images/blog/verifying-with-two-sources.jpg",
+        "Two reference sources displayed side by side for cross-checking.",
+        "Two independent sources, not one repeated. Agreement between copies of the same claim proves nothing.",
+      ),
+      table(
+        ["Claim type", "How to check", "Risk if wrong"],
+        [
+          ["A number or price", "Primary source, dated", "High: budgets and plans"],
+          ["A name or version", "Official listing", "High: instructions fail"],
+          ["A procedure", "Try it on a copy", "High: damage or data loss"],
+          ["A definition", "Authoritative reference", "Medium: misunderstanding"],
+          ["A judgement", "Reason it out yourself", "Low, if labelled as advice"],
+        ],
+        "Numbers, names and procedures carry the most risk, and all three are the easiest things to invent.",
+      ),
+      h2("Check three: are the specifics real?"),
+      p(
+        "Invented detail concentrates in exactly the places that look most authoritative: a statistic, a quotation, a case reference, a section number, a version that never existed. These are cheap to generate and expensive to repeat.",
+      ),
+      p(
+        "So a rule worth holding: any specific number, quotation or citation that you did not verify does not go into anything you publish, and does not become the basis of a decision. Describe the shape of the finding instead, or verify it.",
+      ),
+      p(
+        "There is a second failure mode that looks like success: the answer that is correct in general and wrong for your situation. It describes how the thing usually works, in a version two releases old, on a platform that is not yours. Nothing about it is false and nothing about it applies.",
+      ),
+      h2("Where to put the check"),
+      p(
+        "The useful place for verification is not after the answer but before the action. A draft that gets checked costs a minute; a change that gets deployed on an unchecked draft costs whatever it breaks. So the rule that matters is not read carefully but verify before you act, because careful reading does not detect a well-written error.",
+      ),
+      p(
+        "For writing, the equivalent is a source for every specific: every number, name, date and quotation either has one or is removed. That single discipline would prevent most of the corrections published across the web, and it is the reason the editorial rules for this site exist.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you have published something wrong, correct it visibly rather than quietly, and say what changed, because a silent edit leaves every reader who saw the original still misinformed. If a mistake reached a live system, fix the system first and write the explanation second. If you keep being surprised by confident errors, the pattern to change is not the tool but the workflow: put a verification step between the answer and the action, and treat the answer as a draft rather than a result.",
+      ),
+    ],
+  },
+  {
+    slug: "no-code-builder-or-real-code",
+    title: "No-code, AI builder or real code",
+    seoTitle: "Choosing Between No-Code, AI Builders and Hand-Written Code",
+    seoDescription:
+      "Three ways to build, three different ceilings. The decision is not about sophistication; it is about what you will need to change later, and who will be able to change it.",
+    category: "web-development",
+    articleType: "comparison",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Choose by what happens after launch. No-code suits fixed processes and non-technical owners. An AI builder suits a first working version you intend to own and edit. Hand-written code suits unusual requirements and long-term maintenance by someone who can read it.",
+    excerpt:
+      "A decision based on maintainability rather than trend: what each approach is genuinely good at, where each one stops, and the question that settles it.",
+    learningObjectives: [
+      "Match an approach to a requirement rather than to fashion",
+      "Identify the exit cost of each option",
+      "Recognise when a platform's limits will arrive",
+      "Decide who will maintain the thing after you",
+    ],
+    series: "Companion articles",
+    order: 1145,
+    author: AUTHOR,
+    cover: "/images/blog/apps-list.jpg",
+    coverAlt: "A screen listing several applications with their icons.",
+    body: [
+      p(
+        "The argument about these three approaches is usually conducted as a question of seriousness: real code for real engineers, tools for everyone else. That framing is unhelpful, because plenty of valuable software is built in tools and plenty of hand-written code is worse than the thing a tool would have produced.",
+      ),
+      p(
+        "The useful question is not which is more advanced. It is what happens after launch, and more precisely what happens the first time something must change that the original approach did not anticipate.",
+      ),
+      h2("What each one is good at"),
+      table(
+        ["Approach", "Strong when", "Stops when"],
+        [
+          [
+            "No-code",
+            "The process is fixed and the owner is not a programmer",
+            "A requirement falls outside the tool's model",
+          ],
+          [
+            "AI builder",
+            "You need a working version you can own and edit",
+            "The behaviour needs precision the tool cannot express",
+          ],
+          [
+            "Hand-written",
+            "Requirements are unusual or long-lived",
+            "You cannot read the code and must pay for every change",
+          ],
+        ],
+        "Three strengths and three ceilings. All three are real and all three arrive eventually.",
+      ),
+      h2("The exit cost"),
+      p(
+        "Every approach has a cost to leave, and it is the number most comparisons omit. No-code platforms often hold your data and your logic together, so leaving means rebuilding rather than migrating. An AI builder that produces ordinary code has a low exit cost, because the code is the artefact. Hand-written code has a low exit cost in principle and a high one in practice if nobody else can read it.",
+      ),
+      p(
+        "So ask, before choosing: if this has to move in two years, what moves and what is left behind? An answer of the data moves and the logic does not is worth knowing on day one rather than in year two.",
+      ),
+      fig(
+        "/images/blog/website-preview-phone.jpg",
+        "A website being previewed on a phone screen held in one hand.",
+        "The prototype is the easy part. The question is who changes it in month six.",
+      ),
+      h2("Who maintains it"),
+      p(
+        "This is the question that settles most real decisions. A small business owner with a fixed booking process is well served by a tool they can adjust themselves; the same owner is badly served by hand-written code they must pay someone to touch.",
+      ),
+      p(
+        "Conversely, a product with unusual logic and paying customers needs code that a developer can read. Being unable to change your own product because nobody understands it is a worse position than paying for a platform you could leave.",
+      ),
+      h2("The combination that usually works"),
+      p(
+        "Most sensible projects start in a tool to test whether anyone wants the thing, then move once the requirements have stopped moving. Building carefully for an audience that may not exist is the most common way effort is wasted; never moving because the prototype works is the second.",
+      ),
+      p(
+        "The signal to move is specific rather than aspirational: you are paying for a workaround, you are refusing a customer because the platform cannot do it, or the tool's model no longer describes your product. Until one of those happens, the prototype is doing its job.",
+      ),
+      p(
+        "One practical test of exit cost takes ten minutes: try to export your data before you need to. If the export is a spreadsheet you can open, the risk is low. If the export is a format only the platform reads, then leaving means reconstructing your records by hand, and that number belongs in the decision.",
+      ),
+      h2("The cost nobody prices"),
+      p(
+        "There is a hidden expense in every approach that does not appear on any pricing page: the cost of the change you cannot make. In no-code it is the requirement that falls outside the model. With an AI builder it is the behaviour that needs precision the tool keeps approximating. With hand-written code it is the developer you cannot find or afford.",
+      ),
+      p(
+        "Naming that cost in advance makes the decision much less emotional. A business with a fixed process will never need the change that no-code cannot make, so the cost is zero and the platform is the right answer. A product that is likely to evolve will hit its ceiling within a year, and building there anyway is choosing to rebuild.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you are stuck in a platform that cannot do what you now need, export the data first and confirm the export is complete before you start rebuilding, because that file is the only thing that definitely survives. If you built in code and cannot maintain it, the cheapest fix is documentation of the parts that matter rather than a rewrite. If you are choosing now and genuinely cannot decide, choose the option with the lowest exit cost; it is the decision you can most easily recover from.",
+      ),
+    ],
+  },
+  {
+    slug: "testing-an-ai-tool-before-you-pay",
+    title: "Testing an AI tool before you pay for it",
+    seoTitle: "How to Evaluate an AI Coding Tool in One Hour",
+    seoDescription:
+      "Most tool comparisons are written by people who used each one for ten minutes. A one-hour test with your own real task tells you more than any review, and it costs nothing.",
+    category: "ai-productivity",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Give the tool a real task from your own project, not a demo task. Watch four things: whether it asks a question before building, whether it can modify existing code without breaking it, what happens when it is wrong, and how much you can export.",
+    excerpt:
+      "A one-hour trial with your own work rather than the tool's example. Four things to watch, and the two that predict whether you will still be using it in a month.",
+    learningObjectives: [
+      "Design a trial task that represents real work",
+      "Judge a tool by behaviour rather than by output quality alone",
+      "Assess the cost of leaving",
+      "Decide between a free tier and a paid plan honestly",
+    ],
+    series: "Companion articles",
+    order: 1146,
+    author: AUTHOR,
+    cover: "/images/blog/learn-new-tool-screen.jpg",
+    coverAlt: "A laptop screen showing a new software tool being learned.",
+    body: [
+      p(
+        "Tool reviews are mostly useless for a specific reason: they test the tool on the tool's own example. Everyone's demo works. What you need to know is what happens when you bring your own mess, because that is the situation the tool will actually meet.",
+      ),
+      p(
+        "The test below takes an hour, costs nothing, and produces a better answer than a week of reading comparisons. It also has a useful side effect: you learn what kind of tool you need, which narrows the field before you start.",
+      ),
+      h2("Use a real task"),
+      p(
+        "Pick something from your own work that you already understand and that is not a fresh start: adding a field to an existing form, fixing a layout that breaks on a phone, changing how a list is sorted. A tool that can extend working code is far more valuable than one that can generate a new project, because you will spend most of your time extending.",
+      ),
+      h2("Watch four things"),
+      ul([
+        "Does it ask before building, or produce a wall of code against a vague request?",
+        "Can it change existing code without breaking what already worked?",
+        "When it is wrong, does it diagnose or does it rewrite?",
+        "Can you take the result somewhere else, or does the work live only inside?",
+      ]),
+      p(
+        "The second and third are the ones that predict whether you will still be using it next month. Generating a first version is easy and most tools do it; changing something that already exists, and recovering from a mistake without destroying the project, is the work.",
+      ),
+      fig(
+        "/images/blog/two-laptops-one-office.jpg",
+        "Two laptops open side by side in a shared office.",
+        "Run the same task in two tools and compare. The comparison is only meaningful if the task is yours.",
+      ),
+      h2("Judge the behaviour, not the demo"),
+      table(
+        ["Behaviour", "What it predicts", "Why it matters"],
+        [
+          [
+            "Asks a clarifying question",
+            "Will not build the wrong thing at scale",
+            "Saves a rebuild",
+          ],
+          ["Reads before editing", "Can work on an existing project", "Most of your work"],
+          ["Explains a failure", "You can learn from it", "Diagnosis versus guessing"],
+          ["Exports plain code", "You can leave", "Your leverage later"],
+        ],
+        "Four behaviours. The first is the one people find annoying and later miss.",
+      ),
+      h2("The free tier is a real test"),
+      p(
+        "A free allowance is usually enough for one small project. That is genuinely sufficient to judge the four behaviours, and it is enough to find out whether the limits will annoy you: a daily message cap is fine for a weekend and intolerable for a week of steady work.",
+      ),
+      p(
+        "What a free tier cannot tell you is how the tool behaves when a project is large, because large projects exceed the free allowance before they get large. If you are planning something substantial, budget for one paid month as the real test rather than judging from the free version and being surprised.",
+      ),
+      p(
+        "There is a second test worth adding if you can: hand the tool a task it cannot do, and watch what it does. A tool that says it cannot, or that asks what you meant, is more useful than one that produces something plausible and wrong, because the first failure costs a minute and the second costs a day.",
+      ),
+      h2("What the price is really buying"),
+      p(
+        "Paid plans mostly buy three things: more messages, better models, and the ability to keep a project private. Of those, the third is the one that matters commercially, because a public project is a place where client work can leak. If you are working for anyone else, that is usually the reason to pay rather than the message limit.",
+      ),
+      p(
+        "The message limit, by contrast, is usually a reason to work differently: fewer, larger, better-briefed requests rather than many small corrections. Learning that habit is worth more than the extra allowance, because it is what makes the output usable in the first place.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you have already paid for something you do not use, cancel now and keep the export, because a subscription you have stopped using is a decision you have already made. If a tool worked well on demos and badly on your project, the difference is almost always the existing code: check whether it read the files before editing them. If two tools seem equal, choose the one whose output you could maintain by hand, because at some point you will have to.",
+      ),
+    ],
+  },
+  {
+    slug: "reviewing-code-you-did-not-write",
+    title: "Reviewing code you did not write",
+    seoTitle: "How to Review AI-Generated Code as a Beginner",
+    seoDescription:
+      "Tidy code is not correct code. What to check first in generated code, in what order, and the four questions that find the problems a passing test suite will miss.",
+    category: "web-development",
+    articleType: "checklist",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Check four things in this order: where secrets live, where permission checks run, what happens on failure, and whether the code does what you asked rather than something adjacent. Formatting and style can wait forever.",
+    excerpt:
+      "Four checks in priority order for code you did not write. None requires reading every line, and all four find problems that a happy-path test will not.",
+    learningObjectives: [
+      "Prioritise what to review in unfamiliar code",
+      "Locate credential handling and permission checks",
+      "Read error handling for silent failures",
+      "Compare the code against the request rather than against taste",
+    ],
+    series: "Companion articles",
+    order: 1147,
+    author: AUTHOR,
+    cover: "/images/blog/crossed-out-draft-paper.jpg",
+    coverAlt: "A printed page with corrections crossed out and notes written in the margin.",
+    body: [
+      p(
+        "Generated code has a quality signal that misleads: it is usually consistent, formatted and commented, which reads as care. Consistency is produced by a language model as easily as correctness, and the two are unrelated.",
+      ),
+      p(
+        "So the review needs to be aimed rather than thorough. You are not reading every line; you are checking the four things that go wrong invisibly, in an order that reflects what they would cost.",
+      ),
+      h2("One: where the secrets are"),
+      p(
+        "Search the whole project for the words key, secret, token and password. Then establish, for each hit, whether that file ships to the browser or runs on the server. Anything in the first group is public, whether or not it looks hidden.",
+      ),
+      p(
+        "This check takes two minutes and it is first because the consequence is total: a leaked service key can cost money, expose data, or both, and no amount of correct code elsewhere compensates.",
+      ),
+      h2("Two: where the permission checks run"),
+      p(
+        "Find the places that decide what a person may do. Then ask of each: does it run where the data lives, or only where the interface is drawn? If the only check is a conditional that hides a button, there is no check.",
+      ),
+      p(
+        "The code to look for is anything comparing a role or an owner near a data operation. If a request reads or writes a record and the obvious guard is somewhere else entirely, that is the finding.",
+      ),
+      fig(
+        "/images/blog/suggesting-edits.jpg",
+        "Tracked changes shown on a document with edits suggested in the margin.",
+        "Compare the code with what you asked for. Taste is not the review; the brief is.",
+      ),
+      h2("Three: what happens on failure"),
+      table(
+        ["Pattern", "What it usually means"],
+        [
+          ["An empty catch block", "The failure is invisible and the user sees nothing"],
+          ["A catch that logs and continues", "A partial write treated as success"],
+          ["An error message built from the exception", "Internal detail shown to the person"],
+          ["A fetch with no failure branch", "A spinner that never resolves"],
+          ["A write with no confirmation", "A save the user cannot verify"],
+        ],
+        "Five patterns. All of them pass a test that only exercises the successful path.",
+      ),
+      h2("Four: does it do what you asked"),
+      p(
+        "This is the check people skip because it feels like it has been done. Re-read your own request and compare it to the code, item by item. Generated code frequently solves an adjacent problem: the right feature, a slightly different rule, a default nobody asked for.",
+      ),
+      p(
+        "Those differences matter more than they look. A default sort that is not the one you specified is a product decision made by nobody, and it will be discovered by a user rather than by you.",
+      ),
+      h2("What you can ignore"),
+      p(
+        "Formatting, naming style, and comment density can wait indefinitely, because they cost readability rather than correctness. Debating them is a comfortable way to avoid the four checks above.",
+      ),
+      p(
+        "A useful reading strategy for unfamiliar code: start at the edge and work inwards. Find the entry point for the feature, follow the request through the functions it touches, and stop when you reach the database. Reading in execution order is far faster than reading file by file, and it leaves you with a mental model of the flow rather than a memory of the syntax.",
+      ),
+      h2("Ask one question of every generated block"),
+      p(
+        "For each substantial piece, ask what would have to be true for this to be wrong. It is a small prompt that produces large findings: a check that assumes a field is always present, a loop that assumes a list is never empty, a date that assumes the same timezone.",
+      ),
+      p(
+        "Those assumptions are where generated code fails in production, because the happy path was the only path in the request that produced it. You do not need to fix them all. You need to know which ones exist, so that when something breaks in a week you have a shortlist rather than a mystery.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you have merged something you cannot explain, the fastest safe response is to reproduce its behaviour deliberately: run it, change one input, see what happens. Understanding a feature by observation is legitimate and much faster than reading unfamiliar code line by line. If a review finds nothing at all, you probably checked style; go back to the first two checks, which are where the expensive findings live.",
+      ),
+    ],
+  },
+  {
+    slug: "when-to-stop-building-and-charge",
+    title: "When to stop building and start charging",
+    seoTitle: "When to Charge for Your Project Instead of Improving It",
+    seoDescription:
+      "There is a point where more building is avoidance. The four signals that you are ready to charge, and the uncomfortable truth that the first customer teaches you more than the next feature.",
+    category: "business-freelancing",
+    articleType: "career-guide",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Charge when one person can complete the main task without you explaining it, data survives a refresh, and you would be embarrassed rather than endangered if a stranger used it. Waiting for it to feel finished is waiting for a feeling that never arrives.",
+    excerpt:
+      "Four signals that the thing is ready to be sold or handed over, and why the next feature is usually a way of postponing the conversation with a customer.",
+    learningObjectives: [
+      "Judge readiness against criteria rather than confidence",
+      "Recognise building as avoidance",
+      "Set the smallest credible price",
+      "Handle the first customer's disappointment without rebuilding",
+    ],
+    series: "Companion articles",
+    order: 1148,
+    author: AUTHOR,
+    cover: "/images/blog/small-shop-owner-laptop.jpg",
+    coverAlt: "A small shop owner working at a laptop behind a counter.",
+    body: [
+      p(
+        "There is a stage in every project where the work stops being building and becomes postponement. It is comfortable, it looks like diligence, and it can last a year. The signs are specific: you are adding a fourth thing nobody asked for, polishing a screen with no users, or rewriting something that works because the code offends you.",
+      ),
+      p(
+        "The cost is not the wasted hours. It is that the only information that would make the product good is held by people who have not used it yet, and they cannot use it while you are still building.",
+      ),
+      h2("Four signals of readiness"),
+      table(
+        ["Signal", "The test"],
+        [
+          ["A stranger can finish the main task", "Hand it over and say nothing"],
+          ["Data survives", "Refresh, sign out, come back tomorrow"],
+          ["Failure is explained", "Disconnect and read what it says"],
+          ["You can recover", "You have a backup and know how to restore"],
+        ],
+        "Four signals. None is about completeness, and all four are about trust.",
+      ),
+      h2("The first one is the whole test"),
+      p(
+        "If someone in the intended audience can complete the main task without your narration, you have a product. If they cannot, you have a demo, and no amount of added features will change that, because the problem is in the explanation and the flow rather than in the feature list.",
+      ),
+      p(
+        "Running that test costs an afternoon and produces a specific list of fixes. Building for another month produces a longer feature list and no information.",
+      ),
+      fig(
+        "/images/blog/small-shop-owner-laptop.jpg",
+        "A shop owner using a laptop at the counter of a small business.",
+        "The first customer is the only reviewer whose opinion changes the product. Everyone else is guessing with you.",
+      ),
+      h2("What to charge the first time"),
+      p(
+        "The first price is rarely the right price, and it should still be a price. Something small and definite is better than free, because free attracts users who are not the customer and teaches you nothing about willingness to pay.",
+      ),
+      p(
+        "A useful structure for a first engagement is a small fixed fee for a defined outcome, with the option to continue. It is easy to say yes to, it does not require you to predict a year, and it establishes that the work has a value before the relationship has a shape.",
+      ),
+      h2("Building is a way of avoiding the conversation"),
+      p(
+        "The reason postponement feels safe is that code has no opinions. A feature either works or it does not, and you control the test. A customer has opinions, some of them about things you built carefully, and hearing them is the uncomfortable part of the work.",
+      ),
+      p(
+        "The reframe that helps: the customer's disappointment is the product specification you could not write yourself. Nobody can tell you what is wrong with an app they have never used, which is why the awkward conversation is the cheapest research available.",
+      ),
+      p(
+        "There is a version of readiness that is worth explicitly rejecting: the version where everything is finished. Nothing you build will ever feel finished, because the last ten percent of any product is a list that grows while you work through it. Waiting for that feeling is not a strategy; it is a way of never having to be judged.",
+      ),
+      h2("What the first paying customer actually buys"),
+      p(
+        "They buy the thing, and you get three things worth more than the fee. A real set of expectations, which differ from the ones you invented. A real usage pattern, which is almost always narrower and stranger than you assumed. And a reason to stop guessing, because a bug that affects someone who paid is a bug you fix today rather than next month.",
+      ),
+      p(
+        "That is why the first customer is worth chasing even at a price that feels too low. The point is not the revenue; it is that the conversation stops being hypothetical.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If the first customer is unhappy, resist the urge to rebuild immediately. Ask what they were trying to do and where it stopped, and fix that specific thing; most first complaints are about a missing explanation rather than a missing feature. If nobody will pay anything at all, that is information about the problem rather than the price, and the honest next step is to talk to the people you thought had it.",
+      ),
+    ],
+  },
+  {
+    slug: "a-spec-a-developer-can-build-from",
+    title: "A spec a developer can build from",
+    seoTitle: "How to Write a Software Spec Without a Technical Background",
+    seoDescription:
+      "Most disagreements between clients and developers are specification failures. One page covering the flow, the data, the rules and the edge cases prevents most of them.",
+    category: "business-freelancing",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Write the user's journey step by step, the data the system must remember, and the rules that must always hold. Then add a list of what happens when things go wrong. That fourth section is the one developers are usually forced to guess.",
+    excerpt:
+      "Four sections, one page, no jargon. What a developer actually needs in order to build the thing you meant rather than the thing you described.",
+    learningObjectives: [
+      "Write a user journey a developer can follow",
+      "List data and rules without technical vocabulary",
+      "Specify failure behaviour before it is built",
+      "Use the spec to settle disagreements later",
+    ],
+    series: "Companion articles",
+    order: 1149,
+    author: AUTHOR,
+    cover: "/images/blog/writing-brief-notebook-laptop.jpg",
+    coverAlt: "A notebook with a written brief beside an open laptop.",
+    body: [
+      p(
+        "When a project disappoints, the conversation afterwards is almost always about a sentence that was never written. Not a technical failure, and rarely a disagreement about quality: a gap in what was agreed, filled by whoever was building.",
+      ),
+      p(
+        "A spec closes that gap and does not require technical knowledge. It requires describing four things precisely, and the fourth is the one that is usually missing.",
+      ),
+      h2("One: the journey, step by step"),
+      p(
+        "Write what a person does, in order, in the present tense. Open the app, see a list of slots, choose one, enter a name, confirm, see a receipt. Each step is a sentence and each sentence is testable.",
+      ),
+      p(
+        "The value is in the steps you would otherwise skip. What does the person see if there are no slots? What happens between choosing and confirming? When the receipt appears, what is in it?",
+      ),
+      h2("Two: the data"),
+      p(
+        "List the things the system must remember: the people, the bookings, the payments. For each one, list what must be recorded and what must never be lost. No field types, no table design, just the nouns and their facts.",
+      ),
+      p(
+        "Add one sentence per thing about what it relates to: a booking belongs to a person and a slot. That sentence is often the difference between an afternoon and a fortnight, because relationships are the hardest thing to add later.",
+      ),
+      fig(
+        "/images/blog/writing-brief-notebook-laptop.jpg",
+        "A written project brief in a notebook beside a laptop keyboard.",
+        "One page, in your own words. If it needs jargon to make sense, it is not yet clear.",
+      ),
+      h2("Three: the rules that must always hold"),
+      p(
+        "These are the promises the system makes regardless of what anyone types. Two bookings cannot take the same slot. A booking cannot be cancelled inside two hours. Only the owner sees the full list.",
+      ),
+      p(
+        "Write them as sentences because they will be implemented as checks, and a sentence someone else can read is one they can implement correctly. This is also where security decisions live, which is why it is worth spending time here rather than on the layout.",
+      ),
+      h2("Four: what happens when it fails"),
+      table(
+        ["Failure", "What the spec should say"],
+        [
+          ["Wrong input", "The message shown, and whether entered data is kept"],
+          ["Slot taken by someone else", "How the person is told and what they can do next"],
+          ["No connection", "Whether the action queue or fails, and what is shown"],
+          ["No permission", "Whether the item is hidden or shown as locked"],
+          ["Payment declined", "What remains true afterwards, and where they go"],
+        ],
+        "Five failures. Left unspecified, each becomes a developer's guess and a client's complaint.",
+      ),
+      h2("What not to put in"),
+      p(
+        "Skip the technology, unless you have a genuine constraint such as an existing system it must talk to. Skip the colours. Skip the timeline for each item, which belongs in a plan rather than a specification.",
+      ),
+      p(
+        "Also skip the phrase make it intuitive. It means something to you and nothing to the person building, and it will be resolved by their taste rather than yours.",
+      ),
+      h2("Using it afterwards"),
+      p(
+        "The spec's second job begins when something is questioned. Refer to the section rather than to memory, and when something genuinely was not specified, say so and decide it together. A spec that turns out to be wrong in one place is far more useful than one that was never written.",
+      ),
+      p(
+        "There is one more section worth adding if the work involves other people's data: who may see what. Not the interface, the data. Two sentences covering who can read, write and delete each kind of record prevent the single most common security problem in small projects, and they belong in the specification rather than in a conversation after launch.",
+      ),
+      h2("How long it should be"),
+      p(
+        "One page for a small project, two for something substantial. Length is not the virtue; precision is. A four-page specification that describes the technology and leaves the failure states blank is less useful than a single page that does the opposite.",
+      ),
+      p(
+        "Write it before the quote rather than after, because the scope of the spec is what you are pricing. Doing it in that order also reveals the parts you had not thought about while there is still time to ask, which is the entire reason to write anything down before anyone starts.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If the build does not match what you meant, check whether the spec described the outcome or the method; methods get reinterpreted and outcomes do not. If you are the developer and the client keeps changing their mind, the missing section is usually the failure behaviour, so write it now and confirm it. If nobody can agree on what is finished, the acceptance criteria were never written, and that is the section to add.",
+      ),
+    ],
+  },
+  {
+    slug: "working-with-a-designer",
+    title: "Working with a designer when you are not one",
+    seoTitle: "Briefing a Designer: What to Ask For and What to Pay For",
+    seoDescription:
+      "A designer cannot fix an unclear product. What to bring to the conversation, what to ask for first, and the three artefacts worth paying for before you commission screens.",
+    category: "business-freelancing",
+    articleType: "career-guide",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Bring the problem, the users and the constraints, not a description of the screens. Ask for a flow and a layout before visuals. Pay for the small piece first — one screen or one flow — and only commission the whole thing once you trust the judgement.",
+    excerpt:
+      "What a designer needs from you, what to commission first, and why one paid screen teaches you more than three proposals.",
+    learningObjectives: [
+      "Brief a designer with problems rather than screens",
+      "Sequence the work from structure to surface",
+      "Judge a proposal by reasoning rather than by taste",
+      "Avoid the redesign that fixes nothing",
+    ],
+    series: "Companion articles",
+    order: 1150,
+    author: AUTHOR,
+    cover: "/images/blog/two-people-at-laptop-pointing.jpg",
+    coverAlt: "Two people at a laptop, one pointing at the screen while explaining.",
+    body: [
+      p(
+        "The commonest way a design commission disappoints is that the brief asked for screens. A designer given a list of screens produces attractive versions of the same wrong flow, and everyone concludes that design does not help.",
+      ),
+      p(
+        "Design work goes in an order, and the order is what most people get wrong. Structure before appearance, flow before layout, layout before visual style. Commissioning the last one first produces something beautiful that nobody can use.",
+      ),
+      h2("What to bring"),
+      ul([
+        "Who uses this and what they are trying to finish",
+        "What they do today instead, including the workaround",
+        "The constraints: platform, budget, content you must include",
+        "The three things that must be obvious on arrival",
+        "What already exists, including the parts you like",
+      ]),
+      p(
+        "That last item matters more than it sounds. A designer who knows what you already respect is working with your taste rather than against it, and the result is far likelier to be something you can maintain.",
+      ),
+      h2("The order to commission it in"),
+      table(
+        ["Stage", "What you get", "What it settles"],
+        [
+          ["Flow", "The steps and the decisions", "Whether the task is possible at all"],
+          [
+            "Wireframe",
+            "Structure and content placement",
+            "Whether anything belongs on the screen",
+          ],
+          ["Visual design", "Type, colour, spacing, components", "How it feels and reads"],
+          ["Specification", "States, behaviour, edge cases", "Whether it can be built as drawn"],
+        ],
+        "Four stages. Each one is cheaper than the one after it and more expensive to skip.",
+      ),
+      h2("Why a flow first"),
+      p(
+        "A flow is usually a few boxes and arrows and it costs very little. Its value is that it exposes the decisions nobody wanted to make: what happens if the person has no account, what happens if the slot is taken, where does the confirmation go.",
+      ),
+      p(
+        "Most of those questions are product questions rather than design questions, and they are much easier to answer on a page with arrows than in a finished screen with a deadline.",
+      ),
+      fig(
+        "/images/blog/portfolio-design-spread.jpg",
+        "A sketchbook showing several rough layout drawings for the same page.",
+        "Rough work first. Three sketched layouts cost less than one polished screen and answer more.",
+      ),
+      h2("Judge the reasoning"),
+      p(
+        "When you are shown work, ask why each choice was made. A good answer connects the decision to a user, a task or a constraint. A weak one refers to current practice or to how it looks.",
+      ),
+      p(
+        "You are not looking for a designer who agrees with you. You are looking for one who can explain a decision you initially disliked, because that is the person who will tell you when something you want is a mistake.",
+      ),
+      h2("What is worth paying for"),
+      p(
+        "Pay for the thinking, not the pixels. Anyone can produce a template; the value is in the structure and the states. If a proposal contains only finished screens and no flow or behaviour, you are buying decoration.",
+      ),
+      p(
+        "And commission small first. One flow or one screen, paid properly, tells you how someone works, how they respond to a note, and whether their judgement suits your product. That is a much better trial than three free proposals.",
+      ),
+      p(
+        "There is a second reason to start with the flow: it is the cheapest point at which to discover that the feature should not exist. A screen drawn for a step that turns out to be unnecessary costs a day; a flow diagram that reveals it costs ten minutes and a conversation.",
+      ),
+      h2("What to send with the brief"),
+      p(
+        "Three things make a brief usable. Examples of products whose clarity you admire, with a note about what specifically you like, since I like how this looks is not transmissible. Your real content, because placeholder text produces placeholder layouts. And the constraint that cannot move, which may be a brand colour, a platform, a form that must be filled on paper as well.",
+      ),
+      p(
+        "Send all three before the work starts rather than during the review. Every piece of information that arrives late becomes a change, and changes are where both schedules and goodwill are lost.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If the work is beautiful and hard to use, the flow was skipped; go back to that stage rather than asking for changes to screens. If you cannot get what you want from a designer, check whether your brief described the outcome or your preferred solution, because the second leaves nothing to design. If the result does not feel like your product, that is usually a tone and vocabulary problem rather than a layout one, and it is fixed by sharing examples of language you already use.",
+      ),
+    ],
+  },
+  {
+    slug: "getting-your-first-ten-users",
+    title: "Getting your first ten users",
+    seoTitle: "Finding Your First Users Without a Launch Strategy",
+    seoDescription:
+      "Ten users is not a marketing problem, it is a conversation problem. Where they come from, what to ask them, and why a launch announcement produces nothing at this stage.",
+    category: "business-freelancing",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Get them one at a time, from the group you built it for, by asking directly. Watch the first session if you can, write down where they stop, and fix that before looking for the eleventh. A launch reaches nobody at this size; a message to one person reaches them.",
+    excerpt:
+      "Direct, unglamorous and effective: where the first ten users actually come from, and what to do in the thirty minutes after they arrive.",
+    learningObjectives: [
+      "Find users one at a time rather than in a launch",
+      "Ask for use without begging for praise",
+      "Record what breaks in the first session",
+      "Decide whether ten users justify continuing",
+    ],
+    series: "Companion articles",
+    order: 1151,
+    author: AUTHOR,
+    cover: "/images/blog/referral-handshake-bench.jpg",
+    coverAlt: "Two people shaking hands on a bench outside, having been introduced.",
+    body: [
+      p(
+        "The instinct at this stage is to prepare a launch: a post, a page, an announcement. It is a comfortable activity that produces almost nothing, because a product with no users has no audience, and an announcement to nobody is a formality you perform for yourself.",
+      ),
+      p("Ten users is a conversation problem, and conversations happen one at a time."),
+      h2("Where they come from"),
+      p(
+        "The people you spoke to when you were deciding what to build. The group you described in your one-page plan. One or two people who complained about the problem in public. A message to each of them, separately, saying what you built and asking whether they would try it.",
+      ),
+      p(
+        "Not a broadcast, and not a favour. A specific request to a specific person about a problem you know they have. The reply rate to that is orders of magnitude higher than any announcement, and the quality of the feedback is different in kind.",
+      ),
+      h2("How to ask"),
+      table(
+        ["Weak ask", "Better ask"],
+        [
+          [
+            "Check out my app",
+            "You said booking slots was painful. Would you try this for one week?",
+          ],
+          ["What do you think?", "Where did you get stuck?"],
+          ["Any feedback welcome", "Did the confirmation make sense?"],
+          ["Let me know if it breaks", "Tell me what you expected to happen"],
+        ],
+        "Each question on the right produces something you can act on. The left column produces politeness.",
+      ),
+      h2("Watch the first session"),
+      p(
+        "If you can be present for the first five minutes, do. The information is not in the answers people give afterwards, because by then they have rationalised their experience. It is in where they hesitate, what they click first, and the sentence they say to themselves when something does not work.",
+      ),
+      fig(
+        "/images/blog/referring-customer-to-shop.jpg",
+        "One person pointing another toward a shop entrance.",
+        "One person telling another is the whole mechanism at this size. There is no shortcut that reaches ten people faster.",
+      ),
+      h2("Record what breaks"),
+      p(
+        "Keep a list of what stopped each person, in their words, with the date. After five or six, the list stops being five complaints and becomes three problems, and the three problems are your actual roadmap.",
+      ),
+      p(
+        "That list is also the answer to a question that will arrive soon: is this worth continuing? If the blockers are all things you can fix, yes. If the blockers are that people do not have the problem, that is a finding rather than a setback, and it is better to know at six users than at sixty.",
+      ),
+      p(
+        "There is a version of this that scales slightly better once you have five: ask each of the first five whether they know one other person with the same problem. Not a referral scheme, just a question. It produces introductions to people you could not otherwise reach, and it arrives with a small amount of borrowed trust.",
+      ),
+      h2("What ten users is for"),
+      p(
+        "Ten is not a number that matters in itself. It is enough to stop guessing: enough to see which feature nobody touches, which one everybody uses, and which step loses people. It is not enough to tell you proportions, and treating ten people's behaviour as a market signal is how a project starts optimising the wrong thing.",
+      ),
+      p(
+        "The honest use of ten users is to answer one question: does the thing solve the problem well enough that people come back without being reminded? Everything else, including growth, is a later problem and one that this answer decides.",
+      ),
+      p(
+        "And keep the ten, whoever they turn out to be. A list of people who used the thing early is the cheapest source of honest feedback you will ever have, and it is much easier to ask them a second question than to find ten new people for the next version.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If everyone says it is nice and nobody comes back, they were being kind and the product did not earn a second visit; ask what they did instead the next time the task came up. If people use it but nobody will pay, that is a different problem and worth knowing early. If you cannot find ten people who have the problem at all, the honest conclusion is that the problem was assumed rather than observed, and the next step is a conversation rather than a feature.",
+      ),
+    ],
+  },
+  {
+    slug: "maintaining-what-you-built",
+    title: "Maintaining what you built",
+    seoTitle: "After Launch: Keeping an App Alive Without Rebuilding It",
+    seoDescription:
+      "Launch is the middle, not the end. The small maintenance habits that keep a project healthy, and the specific warning signs that it is quietly rotting.",
+    category: "web-development",
+    articleType: "checklist",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Check four things monthly: that it still works, that backups restore, that dependencies have no critical holes, and that the logs show no new errors. Update security fixes promptly and everything else rarely. A working project should be boring.",
+    excerpt:
+      "The unglamorous half: what to check monthly, what to update and what to leave alone, and the four signs a working project is quietly decaying.",
+    learningObjectives: [
+      "Set a maintenance rhythm that fits a small project",
+      "Decide what to update and what to freeze",
+      "Recognise decay before users report it",
+      "Know when a rewrite is genuinely warranted",
+    ],
+    series: "Companion articles",
+    order: 1152,
+    author: AUTHOR,
+    cover: "/images/blog/support-logbook-and-phone.jpg",
+    coverAlt: "A support logbook open beside a phone on a desk.",
+    body: [
+      p(
+        "The end of a project is not the launch. It is the point where the work changes from building something to keeping something alive, and it is the part nobody teaches because it is not interesting until it fails.",
+      ),
+      p(
+        "Maintenance on a small project is genuinely small: a monthly check, prompt attention to security updates, and a record of what changed. What kills projects is not the volume of work; it is that nobody is watching.",
+      ),
+      h2("The monthly check"),
+      ul([
+        "Open the app and complete the main task yourself",
+        "Restore one file from backup and open it",
+        "Run the dependency audit and read the critical items",
+        "Look at the logs for errors you did not cause",
+        "Confirm the domain and certificate are not near expiry",
+      ]),
+      p(
+        "Fifteen minutes. Almost everything that goes wrong in a small project announces itself in one of those five places weeks before a user notices.",
+      ),
+      h2("Update what is dangerous, leave the rest"),
+      table(
+        ["Change", "When to act", "Why"],
+        [
+          ["Security fix in something you use", "Immediately", "It is exploitable now"],
+          [
+            "Bug fix in something you use",
+            "Soon, if it affects you",
+            "It solves a problem you have",
+          ],
+          ["Major version upgrade", "Rarely, deliberately", "It is a project, not a task"],
+          ["New framework release", "Almost never, on a working app", "Nothing is broken"],
+        ],
+        "Four kinds of change. The bottom two are how a stable project becomes an unfinished one.",
+      ),
+      fig(
+        "/images/blog/support-logbook-and-phone.jpg",
+        "A logbook of support notes open beside a phone.",
+        "Keep the log. Six months later it is the only record of what was already tried.",
+      ),
+      h2("The four signs of decay"),
+      p(
+        "First, no one has logged in for a month, which may mean the project is finished rather than broken, and it is worth deciding which. Second, an error appears in the logs that nobody looks at, which is the most common and the most preventable. Third, the backup has not been restored since it was set up, which is an assumption wearing the costume of a plan. Fourth, the person who understands it has stopped being available, which includes you if the code has become unfamiliar.",
+      ),
+      p(
+        "The fourth is the serious one. A project nobody understands cannot be fixed, only replaced, and the cost of replacement is much higher than the cost of a monthly check.",
+      ),
+      h2("When a rewrite is actually warranted"),
+      p(
+        "Rarely, and for specific reasons: the platform is being withdrawn, the security model is broken in a way that cannot be patched, or the requirements have changed so completely that the structure fights every change.",
+      ),
+      p(
+        "Liking newer tools is not on that list. The most expensive mistake in maintenance is rewriting a working system because the technology feels old, and discovering halfway through that the old one had accumulated a decade of decisions nobody wrote down.",
+      ),
+      p(
+        "There is one maintenance habit worth more than the rest: make small changes, one at a time, and deploy them separately. The projects that become fragile are the ones where six unrelated updates arrive together, something breaks, and nobody can tell which of the six did it. One change per deployment keeps that question answerable.",
+      ),
+      h2("Write down what you know"),
+      p(
+        "A single page, kept with the project, listing where it is hosted, where the database lives, what the environment variables are for, how to deploy, and how to restore a backup. It takes an afternoon to write and it is the difference between a project someone else can rescue and one that has to be rebuilt.",
+      ),
+      p(
+        "This is not documentation for its own sake. It is the answer to the question you will ask in six months, when you have forgotten everything and the person who needs it most is you.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If the app has broken and you do not know why, read the logs before touching code, because the answer is usually there and the instinct to start changing things destroys the evidence. If you cannot remember how something works, you are at the stage where a short written record of the system is worth an afternoon. If a dependency is dangerously out of date, patch it alone, test the main flow, and deploy that change by itself rather than bundling it with anything else.",
+      ),
+    ],
+  },
+  {
+    slug: "explaining-technical-work-to-a-client",
+    title: "Explaining technical work to someone who does not want the details",
+    seoTitle: "How to Explain Technical Work to Non-Technical Clients",
+    seoDescription:
+      "A client does not need to understand how it works. They need to know what it does, what it costs, what could go wrong, and what you need from them. Four sentences that cover it.",
+    category: "career-workplace",
+    articleType: "career-guide",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Answer four questions in plain language: what will this do for you, what does it cost in money and time, what could go wrong, and what do I need from you. Leave the mechanism out unless it changes one of those four answers.",
+    excerpt:
+      "Explain the outcome, the cost, the risk and the ask. Anything else is usually you demonstrating competence to someone who is buying a result.",
+    learningObjectives: [
+      "Explain an outcome without describing the mechanism",
+      "State a technical risk in terms of consequence",
+      "Ask for a decision rather than for understanding",
+      "Recognise when detail is reassurance-seeking",
+    ],
+    series: "Companion articles",
+    order: 1153,
+    author: AUTHOR,
+    cover: "/images/blog/older-man-listening-phone-call.jpg",
+    coverAlt: "An older person listening carefully during a phone conversation.",
+    body: [
+      p(
+        "The temptation when explaining technical work is to demonstrate that you understand it. That instinct is understandable and it is usually counterproductive, because the person across the table is not buying understanding. They are buying a result and trying to work out whether they can rely on you.",
+      ),
+      p(
+        "So the useful structure answers their questions rather than yours, and it is shorter than most explanations people give.",
+      ),
+      h2("The four sentences"),
+      table(
+        ["Question", "What to say", "What not to say"],
+        [
+          [
+            "What will this do for you?",
+            "The outcome, in their words",
+            "The stack, the architecture",
+          ],
+          ["What does it cost?", "Money and your time, with a range", "That it depends"],
+          ["What could go wrong?", "The consequence, not the cause", "Error names and mechanisms"],
+          [
+            "What do I need from you?",
+            "A specific decision or a deliverable",
+            "Your approval in principle",
+          ],
+        ],
+        "Four sentences. Anything beyond them is usually reassurance rather than information.",
+      ),
+      h2("Risks are consequences"),
+      p(
+        "A risk described technically is not a risk to the person hearing it. The database may need a migration means nothing; if we change how bookings are stored, existing bookings may disappear unless we spend an extra day moving them means everything.",
+      ),
+      p(
+        "So translate upward: from the cause to the effect, and from the effect to what they will experience. A person who understands the consequence can make a decision, and a decision is the only thing you actually need from them.",
+      ),
+      fig(
+        "/images/blog/older-man-listening-phone-call.jpg",
+        "Someone listening attentively during a phone call, taking in what is said.",
+        "Watch for the question behind the question. Usually it is whether this is safe and whether you are sure.",
+      ),
+      h2("Ask for the decision, not the agreement"),
+      p(
+        "Vague approval feels comfortable and is worth nothing. We need your sign-off means the client says yes and remembers nothing. Choose between these two options, and I need the answer by Thursday so the launch date holds means the client has to engage with the difference.",
+      ),
+      p(
+        "State what happens if the answer does not arrive, in terms of consequence rather than threat. Saying the launch moves by a week is information; saying the project is at risk is a mood.",
+      ),
+      h2("When to go into detail"),
+      p(
+        "Go deeper when the person asks a second question about the same thing, because a second question is a genuine interest. Go deeper when the detail changes a decision they are about to make. And go deeper when they are the one who will maintain it, in which case they are not really a non-technical audience.",
+      ),
+      p(
+        "Otherwise, brevity is not condescension. It is a recognition that their attention is the scarcest thing in the conversation, and spending it on the mechanism rather than on the decision is a poor trade for both of you.",
+      ),
+      p(
+        "There is a useful test for any sentence you are about to say: would it change what the person does next? If the answer is no, it is context for your own benefit rather than information for theirs, and it belongs in a document they can read later rather than in the conversation.",
+      ),
+      h2("Writing it down instead"),
+      p(
+        "Some clients want the detail and cannot absorb it verbally, which is not the same as wanting it now. Offer a short written summary they can read at their own pace, and keep the conversation for the four questions. That respects both the person who wants less and the person who wants more, without making the meeting longer.",
+      ),
+      p(
+        "The written version also has a second use: it is the record of what was agreed. A sentence in a message saying the bookings will be moved on Tuesday, with a two-hour window, is worth more than a recollection of having discussed it.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If a client keeps asking whether something is safe, they have not received a clear answer and are asking again in different words; say plainly what is protected, what is not, and what remains uncertain. If they seem disengaged, you are probably explaining rather than asking, and the fix is to end with a question they have to answer. If a misunderstanding has already caused a problem, describe the consequence first and the cause second, because that is the order in which it matters to them.",
+      ),
+    ],
+  },
+  {
+    slug: "designing-for-expensive-data",
+    title: "Designing for expensive data and old phones",
+    seoTitle: "Low-Data Design: Building for Slow Connections and Cheap Devices",
+    seoDescription:
+      "Most of the world does not use your app the way you test it. What changes when bandwidth costs money, the phone is three years old, and the connection drops mid-task.",
+    category: "graphic-ui-design",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "The page weight is the cost, and it is paid in money as well as time. Send fewer, smaller images, avoid video that plays itself, keep the interface usable before everything loads, and test on a cheap phone on a metered connection rather than your own.",
+    excerpt:
+      "Weight, not features, is the design decision that matters most to most of the world. A practical look at the constraints a fast connection hides.",
+    learningObjectives: [
+      "Estimate the real cost of a page to the person loading it",
+      "Reduce weight without losing the task",
+      "Design for a mid-range device rather than a flagship",
+      "Test under the conditions your users actually have",
+    ],
+    series: "Companion articles",
+    order: 1154,
+    author: AUTHOR,
+    cover: "/images/blog/data-saver-toggle.jpg",
+    coverAlt: "A phone settings screen showing a data saver option switched on.",
+    body: [
+      p(
+        "A large part of the world experiences the web as a metered service on a mid-range phone. Data is bought in bundles, the connection is variable, and storage fills up. A site designed on a fast connection in a well-covered city is optimised for a situation most of its potential users are not in.",
+      ),
+      p(
+        "This is not an ethical footnote. It is the practical difference between an app that gets used and one that gets abandoned at the loading screen.",
+      ),
+      h2("Weight is money"),
+      p(
+        "Every kilobyte is transferred over a connection somebody paid for. A page with three megabytes of images costs a visible fraction of a data bundle, and a person who notices that will not return, however good the content is.",
+      ),
+      p(
+        "So the first measurement is not speed but size: how much does this page download, and what is the largest single item in it. In most projects the answer is an image the browser never needed at that resolution.",
+      ),
+      h2("What to cut, in order"),
+      table(
+        ["Item", "Typical saving", "Cost to the experience"],
+        [
+          ["Oversized images", "Largest single win", "None if served at display size"],
+          ["Autoplaying video", "Multi-megabyte", "None: a poster frame works"],
+          ["Web fonts beyond two weights", "Hundreds of kilobytes", "Slight, if chosen carefully"],
+          ["Third-party scripts", "Variable, often large", "Analytics can be lighter"],
+          ["Decorative illustration", "Moderate", "Real, so choose deliberately"],
+        ],
+        "Five cuts in order of return. The top two are almost always free wins.",
+      ),
+      fig(
+        "/images/blog/data-saver-toggle.jpg",
+        "A phone settings screen with a data saving toggle switched on.",
+        "Check your own page with data saving on. It is what a careful user will do, and it is a fair test.",
+      ),
+      h2("Old phones are slower, not just smaller"),
+      p(
+        "A three-year-old mid-range phone renders the same page with much less headroom: less memory, a slower processor, an older browser. JavaScript that runs comfortably on a new device can take a visible second on an old one, and memory-heavy pages can cause the browser to discard the tab.",
+      ),
+      p(
+        "The relevant test is therefore not a narrow window on your laptop. It is the cheapest phone you can borrow, on a connection throttled to slow, with the browser cache cleared. That combination finds problems no desktop test will.",
+      ),
+      h2("Design so the task survives"),
+      p(
+        "The important principle is that the core task should be possible before everything has loaded. Text before images, the form before the illustration, the button before the font. A page that shows a placeholder until a megabyte of decoration arrives has decided that decoration is the priority.",
+      ),
+      p(
+        "This is also what makes an app usable when the connection is poor, because the same decisions that reduce weight also reduce the amount that has to arrive before anything works.",
+      ),
+      p(
+        "There is a specific habit worth forming: check the total size of a page before checking whether it looks right. Size is measurable, it has a direct effect on the people you are building for, and it is far easier to fix early than after a design has settled around large assets.",
+      ),
+      h2("The features that cost the most"),
+      p(
+        "Autoplaying video is the worst offender in ordinary use, because it downloads whether or not anybody watches. Carousels are second, since they typically load every slide to show one. And a chat widget or analytics bundle can weigh more than the entire page it sits on, which is a strange trade for a feature nobody asked to install.",
+      ),
+      p(
+        "None of these is forbidden. Each is a decision with a cost, and the useful discipline is to name the cost out loud before accepting it, because the default in a template is to include all three.",
+      ),
+      p(
+        "There is a rough number worth keeping in mind: a page that stays under about a megabyte is comfortable for most people on most connections, and one that reaches several megabytes is asking for a meaningful fraction of a prepaid bundle. That figure is not a standard, but it is a useful ceiling to design against when the alternative is arguing about kilobytes.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If your analytics show people leaving immediately, measure the page size before assuming a design problem, because a slow first load looks exactly like disinterest in the data. If images are the cause, resize them at the source rather than trusting the browser to do it. If the app works for you and not for a colleague on a cheaper phone, that device is your test device from now on, and testing there will find more in an hour than a month of desktop work.",
+      ),
+    ],
+  },
+  {
+    slug: "when-the-connection-drops",
+    title: "When the connection drops",
+    seoTitle: "Offline-First Basics for Unreliable Networks",
+    seoDescription:
+      "Mobile networks fail in the middle of a task, not before it. What to design so a dropped connection costs a retry rather than a lost afternoon.",
+    category: "web-development",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Save what the person typed before sending it, keep it until the server confirms, retry automatically when the request fails for a temporary reason, and never show success for something the server did not acknowledge.",
+    excerpt:
+      "Three questions for every form: can it be retried, can it be resumed, and can the person tell what happened. Most apps answer none of them.",
+    learningObjectives: [
+      "Design a form that survives a dropped connection",
+      "Distinguish retryable failures from real ones",
+      "Preserve entered data across failures",
+      "Tell the person the truth about what was saved",
+    ],
+    series: "Companion articles",
+    order: 1155,
+    author: AUTHOR,
+    cover: "/images/blog/airplane-mode.jpg",
+    coverAlt: "A phone in airplane mode, showing the connectivity icon in the status bar.",
+    body: [
+      p(
+        "Connections do not fail politely before you start. They fail in the middle, after eight fields have been filled and just before the button was pressed. The difference between an app that handles this and one that does not is the difference between a retry and a lost afternoon.",
+      ),
+      h2("Three questions for every form"),
+      ul([
+        "If the request fails, can the person try again without retyping?",
+        "If the app is closed, is what they typed still there?",
+        "Can they tell whether it was saved, not saved, or unknown?",
+      ]),
+      p(
+        "The third is the one that causes the most damage, because unknown is the state that produces duplicate submissions: the person taps again because they cannot tell, and now there are two records.",
+      ),
+      h2("Keep the draft until the server agrees"),
+      p(
+        "The pattern is simple and it is worth building into every form with more than three fields: store what has been entered locally as it is typed, send it when submitted, clear the local copy only when the server confirms, and keep it if anything else happens.",
+      ),
+      p(
+        "Local storage of a draft is not a substitute for a database and should never be presented as one. It is a safety net for the ninety seconds between typing and confirmation.",
+      ),
+      fig(
+        "/images/blog/airplane-mode.jpg",
+        "A phone showing airplane mode enabled in its settings.",
+        "Turn the connection off deliberately and try your own flow. Everything you discover is a real defect, not an edge case.",
+      ),
+      h2("Which failures are worth retrying"),
+      table(
+        ["Situation", "What to do"],
+        [
+          ["No connection at all", "Keep the draft, say so plainly, offer to retry"],
+          ["Timeout", "Retry once automatically, then ask"],
+          ["Server error", "Retry with a delay, then show a message"],
+          ["Rejected input", "Do not retry; show what to fix"],
+          ["Refused by permission", "Do not retry; say what is needed"],
+        ],
+        "Five situations. Retrying the bottom two makes things worse and hides the real cause.",
+      ),
+      h2("Tell the truth about what happened"),
+      p(
+        "An optimistic interface shows success before the server has answered, which feels fast and lies when the request fails. A pessimistic one waits, which is honest and slow. The reasonable middle is to show that the action is being sent, then confirm or correct when the answer arrives.",
+      ),
+      p(
+        "What matters is that the final state is accurate. A person who is told their booking was saved, and later finds it absent, has lost something more valuable than the booking.",
+      ),
+      p(
+        "There is one more case worth handling explicitly: the person who submits, loses connection, and closes the app. When they return, they should be able to see what happened to their action rather than guess. A short list of recent submissions with their state is cheap to build and removes the ambiguity that causes duplicates.",
+      ),
+      h2("Test it by breaking it"),
+      p(
+        "The way to find out how your app behaves is not to reason about it but to switch the connection off in the middle of a flow and watch. Do it on a real phone, on mobile data rather than wifi, and do it twice: once while typing and once after pressing the button.",
+      ),
+      p(
+        "Almost everything you find will be a missing sentence rather than a missing feature. The architecture is often fine; it simply does not tell the person what happened, and an unexplained failure is experienced as a lost action.",
+      ),
+      p(
+        "The last thing worth saying is that none of this requires building an offline application. Full offline support is a large piece of work and it is rarely what a first project needs. What most projects need is far smaller: a form that does not lose its contents, a retry that is safe, and a sentence that tells the person the truth.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you have duplicate records from retried submissions, the fix is on the server: make the operation safe to repeat so a second identical request does not create a second record. If people report losing long forms, the draft was only in memory and a page reload erased it. If the app shows errors during brief outages, distinguish temporary failures from real ones and stop treating a lost packet as a rejected form.",
+      ),
+    ],
+  },
+  {
+    slug: "handling-other-peoples-data",
+    title: "Handling other people's data",
+    seoTitle: "Data Protection Basics for Small Apps and Websites",
+    seoDescription:
+      "If you collect a name, a phone number or a payment, you have obligations. What data protection law generally asks of a small app, in plain language, and where to check the current rules.",
+    category: "cybersecurity",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "If you store something that identifies a person, you are handling personal data and you have obligations. The four habits that satisfy most of them: collect only what you need, say plainly why, protect it, and delete it when it is no longer needed.",
+    excerpt:
+      "Collect less, say why, keep it safe, delete it when done. The four habits most data protection rules come down to, and where to read the actual requirements.",
+    learningObjectives: [
+      "Identify when you are handling personal data",
+      "Apply data minimisation to a real form",
+      "Write a plain explanation of what you collect and why",
+      "Know where to check the current legal requirements",
+    ],
+    series: "Companion articles",
+    order: 1156,
+    author: AUTHOR,
+    cover: "/images/blog/nda-signing-desk.jpg",
+    coverAlt: "A confidentiality agreement being signed at a desk with a pen.",
+    body: [
+      p(
+        "The moment your app stores a name, a phone number, an address or a payment reference, you are holding information about a person, and nearly every jurisdiction now has rules about that. This article explains the shape of those rules. It is not legal advice, and the specific requirements for your situation should be checked against your regulator's current guidance.",
+      ),
+      h2("When this applies to you"),
+      p(
+        "Sooner than most people assume. It is not only banks and hospitals. A booking form that takes a name and a phone number qualifies. So does a staff list, a mailing list, a comments section, and an app that logs an IP address.",
+      ),
+      p(
+        "The useful test is whether a record could be connected to a real person, alone or with one other piece of information. If it could, the rules about personal data apply to it.",
+      ),
+      h2("Four habits"),
+      table(
+        ["Habit", "What it means in practice"],
+        [
+          ["Collect less", "Remove every field you do not act on"],
+          ["Say why", "A plain sentence at the point of collection"],
+          ["Protect it", "Limited access, encrypted in transit, not in logs"],
+          ["Delete it", "A defined point at which records go"],
+        ],
+        "Four habits. Most of the detailed rules are elaborations of these.",
+      ),
+      h2("Collect less is the strongest move"),
+      p(
+        "Every field you do not collect is a field you cannot lose, leak, or be asked to explain. A date of birth collected because a form had space for it becomes a liability with no benefit, and the honest question for each field is what decision it changes.",
+      ),
+      p(
+        "The same logic applies to retention. Records kept indefinitely because deleting them felt like losing something are the most common source of unnecessary risk in small systems, and they usually have no owner.",
+      ),
+      fig(
+        "/images/blog/nda-signing-desk.jpg",
+        "A confidentiality document being signed with a pen at a desk.",
+        "Write down what you hold and why. Most of the obligations become obvious once the list exists.",
+      ),
+      h2("Saying why, plainly"),
+      p(
+        "People are entitled to a clear explanation of what is collected and what it is for, and most privacy notices fail by being long rather than by being dishonest. A short, specific paragraph is both more compliant in spirit and more likely to be read.",
+      ),
+      p(
+        "If you share data with anyone else — a payment provider, an email service, an analytics tool — that belongs in the explanation too, because the person is entitled to know where their information goes.",
+      ),
+      h2("Protecting it, practically"),
+      p(
+        "Three things cover most of it: restrict who can read the data to those who need it, ensure it travels encrypted, and keep it out of logs. That last one is broken constantly by well-meaning debugging, because the fastest way to find a problem is to print the request, and the request contains the person's details.",
+      ),
+      h2("Where to check the actual rules"),
+      p(
+        "For a Nigerian context, the Nigeria Data Protection Commission publishes guidance for organisations of different sizes, and the Nigeria Data Protection Act sets out the principles. Elsewhere, the equivalent regulator publishes its own. Read the version for small organisations if one exists, because the requirements are often scaled.",
+      ),
+      p(
+        "If you handle payments, health information or children's data, get proper advice rather than relying on a summary like this one. The consequences are not only regulatory; they are the loss of trust of people who gave you something personal.",
+      ),
+      p(
+        "There is a practical exercise worth doing once: write down every place personal data exists in your project. The database, the backups, the logs, your own inbox, a spreadsheet someone exported, a message thread where a customer sent their details. The list is usually longer than expected, and each item is somewhere the rules apply.",
+      ),
+      h2("Passwords and payment details"),
+      p(
+        "Two categories deserve special care because the consequences are severe. Passwords should never be stored in a form you can read; use a system that stores a one-way transformation instead, which is what an authentication service does for you. And card details should never touch your own server at all; a payment provider exists precisely so that they do not.",
+      ),
+      p(
+        "If you have built either of these by hand, that is the highest-value thing to change in the whole project, ahead of any feature.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you discover that personal data has been exposed, close the exposure first, then find out what was taken, then tell the affected people clearly and quickly; most rules also require notifying the regulator within a set period. If you have been keeping records you do not need, delete them deliberately and note that you did. If you cannot tell whether your app collects personal data, look at the database schema and read the field names; the answer is in the columns.",
+      ),
+    ],
+  },
+  {
+    slug: "taking-payments-in-nigeria",
+    title: "Taking payments as a small builder",
+    seoTitle: "Accepting Payments for a Small App: What to Compare",
+    seoDescription:
+      "The options a small builder in Nigeria actually has for taking money online, what each one costs you in effort, and the questions to ask a provider before integrating.",
+    category: "business-freelancing",
+    articleType: "comparison",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Choose by how your customers actually pay, not by which integration looks modern. Cards suit some buyers, bank transfers suit others, and a manual confirmation suits a small business at low volume. Whatever you choose, design the failed-payment path first.",
+    excerpt:
+      "Card, transfer, USSD, and cash on delivery, compared by effort rather than by fee. Plus the five questions to ask a provider before you write any code.",
+    learningObjectives: [
+      "Compare payment options by integration effort",
+      "Ask a provider the questions that matter before building",
+      "Design a flow that survives a failed payment",
+      "Recognise the reconciliation work nobody budgets for",
+    ],
+    series: "Companion articles",
+    order: 1157,
+    author: AUTHOR,
+    cover: "/images/blog/bank-app-confirm.jpg",
+    coverAlt: "A banking application on a phone showing a payment confirmation screen.",
+    body: [
+      p(
+        "Payment choice is usually discussed as a fee comparison, which is the least important part at small scale. The differences that matter are who your customers are, how much integration work each option costs you, and how much manual reconciliation you are willing to do.",
+      ),
+      p(
+        "This is a map of the decision rather than a recommendation, because the right answer depends on whether you are selling to businesses or individuals, and whether your volume justifies an integration.",
+      ),
+      h2("The options, by effort"),
+      table(
+        ["Option", "Effort", "Suits"],
+        [
+          ["Manual transfer and confirmation", "Nearly none", "Low volume, trusted customers"],
+          ["Payment link from a provider", "A link, not code", "Simple products, quick start"],
+          ["Hosted checkout in your app", "A day or two", "A proper storefront"],
+          ["Direct API integration", "A week or more", "Subscriptions, complex orders"],
+          ["Cash on delivery", "Logistics rather than code", "Physical goods, local delivery"],
+        ],
+        "Five options. The first two are legitimate for a long time and are often skipped in favour of the last two.",
+      ),
+      h2("Start with what your customer does"),
+      p(
+        "A small business selling to people who already know it can take a transfer and confirm by message, and this is not a failure of ambition. It is a working system with no integration risk, and it teaches you what your customers actually need before you spend a week on a checkout.",
+      ),
+      p(
+        "A storefront selling to strangers cannot work that way, because trust is the problem the hosted checkout solves. The provider's brand on the payment page is doing work for you, and that is worth the fee.",
+      ),
+      h2("Five questions before you integrate"),
+      ul([
+        "What happens to a payment that succeeds but never reaches my app?",
+        "Can I verify a payment server-side rather than trusting the page?",
+        "What are the settlement times and the refund process?",
+        "What is the minimum, and is there a monthly charge as well as a fee?",
+        "What does the failure message say, and can I test it?",
+      ]),
+      p(
+        "The first and second are the ones that matter technically. A payment confirmation that arrives in the browser can be forged or lost; the reliable pattern is to receive notification from the provider on your server and check it against their records before marking anything as paid.",
+      ),
+      fig(
+        "/images/blog/verify-payment-seller.jpg",
+        "A seller checking a payment confirmation before releasing goods.",
+        "Verify before you fulfil. A confirmation shown in the browser is a claim, not proof.",
+      ),
+      h2("Design the failure path first"),
+      p(
+        "Most payment integrations are built for the successful case and then surprised by everything else: a card declined, a transfer that arrives a day later, a payment made twice, a customer who abandons after paying. Each of these needs a defined behaviour, and each is cheaper to decide now than to discover later.",
+      ),
+      p(
+        "The most important rule is that your record of what was paid should never depend on the customer's browser telling you so. The provider's notification, verified server-side, is the authority; the browser is a prompt to check it.",
+      ),
+      p(
+        "One more consideration that is easy to miss: the record you keep. Whatever the provider, you will eventually need to match a payment to an order, and the identifier that works is the provider's reference rather than a customer's name or a screenshot. Store it at the moment of payment and the reconciliation problem mostly disappears.",
+      ),
+      h2("Fees are the least interesting difference"),
+      p(
+        "Fees matter once volume exists, and every provider publishes them, so comparing them is the easy part. What is harder to compare is support when a payment is stuck, the clarity of the documentation, and whether the sandbox behaves like the live system. Those three decide whether integration takes a day or a fortnight.",
+      ),
+      p(
+        "A useful habit before committing: ask a provider's support a real question during evaluation, and note how long the answer takes and whether it is specific. You are testing the relationship at the moment you have the most leverage, which is before you have integrated.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you have taken a payment and cannot find the order, look for the provider's reference rather than the customer's name, because that is the only identifier both systems share. If customers are paying twice, the retry button is firing after a successful payment; make the action safe to repeat and show the outcome. If reconciliation is consuming hours a week, that is the signal that manual confirmation has reached its limit, and it is a better reason to integrate than any comparison table.",
+      ),
+    ],
+  },
+  {
+    slug: "a-twelve-week-plan-that-works",
+    title: "A twelve-week plan you will actually follow",
+    seoTitle: "How to Structure 12 Weeks of Learning to Build Apps",
+    seoDescription:
+      "A week-by-week plan built around finished work rather than watched hours, with what to skip, what to repeat, and how to tell at week six whether it is working.",
+    category: "career-workplace",
+    articleType: "career-guide",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Four blocks of three weeks, each ending in something finished and shown to one person. Weeks 1-3 a page, 4-6 a small app that saves data, 7-9 accounts and permissions, 10-12 a deployed project with a real user. Check at week six rather than week twelve.",
+    excerpt:
+      "Twelve weeks, four finished things, and a checkpoint at week six. Built for one to two hours a day by someone with a job.",
+    learningObjectives: [
+      "Sequence learning around shipped work",
+      "Set a weekly finish line rather than a topic list",
+      "Use a mid-point check to change course",
+      "Decide what to deliberately skip",
+    ],
+    series: "Companion articles",
+    order: 1158,
+    author: AUTHOR,
+    cover: "/images/blog/study-plan-on-wall-chart.jpg",
+    coverAlt: "A study plan chart pinned to a wall with a weekly schedule.",
+    body: [
+      p(
+        "Most learning plans are lists of topics with dates attached, and they fail for the same reason most diets fail: the unit of progress is invisible. Nobody can tell whether they are on schedule, so the plan quietly stops being consulted.",
+      ),
+      p(
+        "The plan below has a different unit. Each block of three weeks ends in something finished, shown to one other person, and the week is done when that thing exists rather than when the topic has been covered.",
+      ),
+      h2("The four blocks"),
+      table(
+        ["Weeks", "What you finish", "What it teaches"],
+        [
+          ["1 to 3", "A page about something you know", "Layout, text, publishing, finishing"],
+          ["4 to 6", "A small app that saves something", "Forms, data, states, debugging"],
+          ["7 to 9", "The same app with accounts", "Identity, permissions, testing"],
+          ["10 to 12", "A deployed project with one user", "Deployment, launch checks, feedback"],
+        ],
+        "Four blocks. Each ends in an artefact rather than a topic.",
+      ),
+      h2("How a week actually runs"),
+      p(
+        "One to two hours a day, five days. Monday is for the next small thing and the reading it needs. Tuesday to Thursday is building. Friday is for the part everyone skips: testing it, fixing one thing, saving a version, and writing three lines about what happened.",
+      ),
+      p(
+        "The Friday habit is what makes the twelve weeks work. Without it, weeks blur and progress becomes a feeling rather than a record.",
+      ),
+      fig(
+        "/images/blog/study-plan-on-wall-chart.jpg",
+        "A wall chart showing a study plan with weeks marked and progress noted.",
+        "Put the finish line on the wall. A plan whose progress is invisible stops being consulted within a month.",
+      ),
+      h2("What to skip"),
+      p(
+        "Do not learn a second language or framework in these twelve weeks. Do not read about architecture. Do not do algorithm exercises. Do not start a fifth project. None of these is worthless; all of them displace the thing that produces capability, which is finishing.",
+      ),
+      p(
+        "Do learn to read an error message, use version control, and test a permission rule. Those three appear in every block and are the ones that compound.",
+      ),
+      h2("The week six check"),
+      p(
+        "At the end of week six ask three questions. Did I finish two things? Did anyone else see them? Do I understand what I built well enough to change it?\n\nTwo yeses means continue. One yes means the blocks are too large, so halve the next one. No yeses means the plan has become watching rather than building, and the fix is to shrink the next artefact until it could be finished in three days.",
+      ),
+      p(
+        "One structural note: the four blocks are deliberately the same project getting harder rather than four unrelated projects. Continuity is what turns a set of exercises into a body of work you can show someone, and it means the boring parts, hosting and deployment, only have to be learned once.",
+      ),
+      h2("Why the weeks are uneven on purpose"),
+      p(
+        "The first block is easier than the second, and the second is harder than people expect. That is intentional, because the first three weeks exist to prove to yourself that you finish things, and finishing is a separate skill from building.",
+      ),
+      p(
+        "If you find the first block trivially easy, do not skip ahead into the third. Do the first block faster and use the spare week to make the second one better, because the second block is where the real learning is and it benefits from extra time.",
+      ),
+      p(
+        "And keep the four artefacts. At the end of twelve weeks you will have a page, an app, a version of that app with accounts, and a deployed project someone used. That is a portfolio, and it is the only kind that survives a question beginning with why did you do it that way.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you are on week nine with nothing finished, the scope was set for an audience rather than for your actual hours; cut the current block to a single screen and finish that. If you finish everything and still feel unskilled, you are probably repeating the same kind of project, so change the problem rather than the tool. If you miss a week, do not restart the plan; continue from where you are, because a plan that punishes interruption is a plan that will be abandoned.",
+      ),
+    ],
+  },
+  {
+    slug: "four-headings-in-a-notebook",
+    title: "Four headings in a notebook",
+    seoTitle: "Keeping a Project Log That Actually Helps You",
+    seoDescription:
+      "Decisions, working features, known issues, next task. Four headings, three minutes a session, and a record that turns your own mistakes into a map of what to learn next.",
+    category: "career-workplace",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "At the end of each session, write four headings: what I decided, what works, what is broken, what is next. Three minutes. The third heading is the one that keeps a project honest, and the fourth is the one that lets a tired person start again tomorrow.",
+    excerpt:
+      "The cheapest habit in this series. Four headings that save twenty minutes a session and turn a year of work into a list of your own repeated mistakes.",
+    learningObjectives: [
+      "Keep a log that is fast enough to survive a busy week",
+      "Separate what is verified from what is merely built",
+      "Use known issues as a working list rather than a worry",
+      "Read a month of logs for patterns",
+    ],
+    series: "Companion articles",
+    order: 1159,
+    author: AUTHOR,
+    cover: "/images/blog/notebook-job-notes-handwriting.jpg",
+    coverAlt: "Handwritten work notes in a notebook with dated entries.",
+    body: [
+      p(
+        "This is the smallest habit in the whole series and it returns more per minute than anything else here. It costs three minutes at the end of a session, and it prevents the twenty-minute reorientation at the start of the next one, which is a good trade before counting what it does over a year.",
+      ),
+      p(
+        "It is also the thing that turns scattered experience into knowledge, because a log is the only place your own mistakes become visible as a pattern rather than as bad luck.",
+      ),
+      h2("The four headings"),
+      table(
+        ["Heading", "What goes there", "Why"],
+        [
+          [
+            "Decided",
+            "A choice and the reason for it",
+            "So you can revisit the reason, not just the choice",
+          ],
+          [
+            "Works",
+            "What you verified, on a device, by doing it",
+            "So you can tell progress from activity",
+          ],
+          [
+            "Broken",
+            "Known issues, including ones you are avoiding",
+            "So nothing is lost by forgetting",
+          ],
+          ["Next", "The one thing to start with", "So a tired person can begin"],
+        ],
+        "Four headings. Three of them take one line each; the fourth decides tomorrow.",
+      ),
+      h2("Decided, with the reason"),
+      p(
+        "Write the reason, not just the decision. Chose a hosted database because managing a server was more than I wanted to run is useful in six months; chose a hosted database is not, because it does not tell you what would have to change for a different answer.",
+      ),
+      p(
+        "Reasons age differently from decisions. A decision made for a good reason may still be right when the reason has changed, and reading old reasoning is the fastest way to notice that it has not.",
+      ),
+      h2("Works, and what verified means"),
+      p(
+        "The distinction that makes this heading useful is between built and verified. Built means the code exists. Verified means you did the thing on a device and it behaved. Writing verified next to a feature is a claim you are making to your future self, and it should be true.",
+      ),
+      fig(
+        "/images/blog/four-part-note-card.jpg",
+        "A card divided into four sections with handwritten notes in each.",
+        "Four headings, one page. The point is speed, not completeness.",
+      ),
+      h2("Broken, including what you are avoiding"),
+      p(
+        "Most people keep a list of things they know are wrong, and it lives in their head, which means it works as a low-level worry rather than a task list. Writing it down does two things: it stops the worry consuming attention, and it makes the avoidance visible.",
+      ),
+      p(
+        "The avoided item is worth marking. A noted issue that has survived four sessions is telling you something: it is harder than you thought, or you do not know how to start, or it is not actually important. All three are useful to know.",
+      ),
+      h2("Next, written for a tired person"),
+      p(
+        "The last line decides the next session. Today I will continue the booking work is useless at nine in the evening. Open the booking form and add the empty state is a thing you can start in thirty seconds, and starting is the hard part.",
+      ),
+      p(
+        "This line is also a natural place to record a question you cannot answer yet, because a written question is far easier to return to than a remembered one.",
+      ),
+      h2("Reading a month of it"),
+      p(
+        "Once a month, read the log rather than adding to it. Look for issues that recur, decisions you reversed, and things you verified that later broke. That reading is where the log stops being a diary and becomes a diagnosis, and it is usually more informative than any course you could take that month.",
+      ),
+      p(
+        "Where it lives matters less than you would think. A text file in the project folder is better than a system, because it travels with the work, it is searchable, and it cannot be lost by a service being discontinued. Several separate documents is worse than one, since the value comes from reading them in sequence.",
+      ),
+      h2("Two mistakes worth avoiding"),
+      p(
+        "The first is writing it as a diary, full of how the session felt. Feelings are real but they do not help in six months, and a page of them makes the useful lines hard to find. Keep the entry to four short lines and put anything longer in a separate file.",
+      ),
+      p(
+        "The second is treating the log as a promise. An entry saying next I will fix the login does not oblige you to fix the login; it obliges you to start there. The distinction matters, because a log that produces guilt will be abandoned within a fortnight.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If the log has stopped, it is too long; reduce it to one line per heading and keep it beside where you work. If it is full of entries but nothing gets finished, the Next line is too vague. If you keep re-reading the same broken item, that item has become the project's real blocker and deserves a session of its own rather than another mention.",
+      ),
+    ],
+  },
+  {
+    slug: "learning-in-public-without-performing",
+    title: "Learning in public without performing",
+    seoTitle: "Documenting Your Work Honestly as You Learn",
+    seoDescription:
+      "Writing about what you are learning works best when it is for you first. What to record, what to leave out, and why an honest note-age beats a polished thread.",
+    category: "career-workplace",
+    articleType: "career-guide",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Write short notes about what you did, what broke and what you would do differently, dated, for yourself first. Publish the ones that would have helped you a month ago. Failure notes are more useful than success notes, and both are more useful than a summary written afterwards.",
+    excerpt:
+      "A practice that helps you learn and happens to build a record others can use, without turning study into content production.",
+    learningObjectives: [
+      "Write a working note that helps you more than an audience",
+      "Record failures as well as results",
+      "Keep an honest record of what you verified",
+      "Decide what is worth publishing and what is not",
+    ],
+    series: "Companion articles",
+    order: 1160,
+    author: AUTHOR,
+    cover: "/images/blog/portfolio-printed-works.jpg",
+    coverAlt: "Printed examples of work laid out for review on a table.",
+    body: [
+      p(
+        "There are two versions of learning in public. One is content production: a performance of progress, written for an audience, where the interesting parts are omitted because they are not flattering. The other is a working record, kept for yourself, which happens to be useful to other people.",
+      ),
+      p(
+        "The second is worth doing. It is also much less work and much more honest, and the honesty is what makes it valuable rather than merely present.",
+      ),
+      h2("What to write"),
+      ul([
+        "What I was trying to do, in one sentence",
+        "What I did, including the thing that did not work",
+        "What broke, and what the error actually said",
+        "What I would do differently",
+        "What I verified, and how",
+      ]),
+      p(
+        "Five lines is enough. The value is in the specificity: the actual error message, the actual version, the actual device. A note that says I fixed a database problem is worth nothing in a month, to you or anyone.",
+      ),
+      h2("Write it while it is still annoying"),
+      p(
+        "The best time to write is the moment after the problem is solved, because that is when you still remember what you thought was wrong. A day later you will describe the solution as though it were obvious, and the description will help nobody, including yourself.",
+      ),
+      fig(
+        "/images/blog/portfolio-printed-works.jpg",
+        "Several printed pieces of work laid out side by side for review.",
+        "A body of dated notes is a portfolio of judgement. Nobody can fake having been confused in March.",
+      ),
+      h2("Failure notes earn their place"),
+      p(
+        "Success notes attract attention and teach little, because the path that worked is usually one of several and the reader cannot tell which parts mattered. Failure notes are specific, memorable and rare, and they are the ones people return to.",
+      ),
+      p(
+        "There is a limit worth respecting: do not publish anything that embarrasses a client, exposes their data, or identifies a person who did not agree. Describe the situation in a form that teaches without disclosing.",
+      ),
+      h2("Deciding what to publish"),
+      p(
+        "A reasonable filter: would this have helped me a month ago? If yes, it will help someone behind you, and it is already written. If no, it is a diary entry and it can stay private without any loss.",
+      ),
+      p(
+        "That filter also removes most of the pressure. You are not producing content on a schedule; you are documenting work you were doing anyway, and publishing the subset that passes a simple test.",
+      ),
+      h2("What it does over a year"),
+      p(
+        "It produces a dated record of things you actually did, which is a far stronger answer to what have you built than any list. It shows judgement, because the decisions and the reversals are both visible. And it shows the thing employers and clients find hardest to assess, which is how you behave when something does not work.",
+      ),
+      p(
+        "Two practical formats work well. A dated note of a few hundred words, published as it is, and a short explanation of one concept written for someone a step behind you. The second is the better test of understanding, and it is the format most likely to be read by someone who needs it.",
+      ),
+      h2("The version that is not for an audience"),
+      p(
+        "There is a case for keeping all of it private and treating the practice purely as a study method, which is enough reason to do it. The public version adds two things that are hard to get otherwise: a record that survives your own forgetting, and the occasional message from someone who found it useful.",
+      ),
+      p(
+        "What it does not need is a publishing schedule, a personal brand, or a following. Those turn a study habit into a job, and the moment the notes are written for an audience they stop containing the parts that would have helped you.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If writing has become the work, cut it to five lines and stop publishing for a month; the practice is meant to support building rather than replace it. If you cannot bring yourself to publish anything, keep the notes private for now, since the private version has most of the value. If a note turns out to be wrong, correct it visibly and say what changed, because a public record that quietly revises itself is worth less than one that admits the error.",
+      ),
+    ],
+  },
 ];

@@ -25,6 +25,16 @@
       "precision": "exact",
       "note": "Companion article on commissioning written work from an AI tool, with the standard/brief separation."
     },
+    "a-spec-a-developer-can-build-from": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on writing a one-page specification, including failure behaviour and who may see what."
+    },
+    "a-twelve-week-plan-that-works": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article giving a twelve-week learning plan built around four finished artefacts."
+    },
     "accounts-and-what-they-are-allowed-to-do": {
       "publishedAt": "2026-12-05",
       "precision": "exact",
@@ -39,6 +49,11 @@
       "publishedAt": "2026-11-25",
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release. Written in response to the Search Console export; not reviewed against a live system yet."
+    },
+    "backups-for-people-who-do-not-back-up": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on the three-copy rule and test restores."
     },
     "before-you-publish-your-app": {
       "publishedAt": "2026-12-05",
@@ -70,6 +85,11 @@
       "precision": "exact",
       "note": "Companion article on touch targets and Android conventions. 44px and 48dp are the widely published platform figures."
     },
+    "designing-for-expensive-data": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on page weight and mid-range devices. The one-megabyte figure is a working ceiling, not a standard."
+    },
     "designing-screens-people-can-use": {
       "publishedAt": "2026-12-05",
       "precision": "exact",
@@ -79,6 +99,16 @@
       "publishedAt": "2026-11-25",
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release, from the same Search Console export."
+    },
+    "domain-names-dns-and-the-padlock": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on domains, DNS and HTTPS. Explains the parts, not any particular registrar's pricing."
+    },
+    "explaining-technical-work-to-a-client": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on explaining by consequence rather than mechanism."
     },
     "first-90-days-in-a-soc": {
       "publishedAt": "2026-11-25",
@@ -90,10 +120,25 @@
       "precision": "exact",
       "note": "Companion article on form abandonment. Guidance follows the GOV.UK pattern of visible labels over placeholders."
     },
+    "four-headings-in-a-notebook": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on keeping a four-heading project log."
+    },
     "free-tools-to-build-your-first-app": {
       "publishedAt": "2026-12-05",
       "precision": "exact",
       "note": "Companion article on free and low-cost app-building tools. Tool free tiers change; verify limits before relying on them."
+    },
+    "getting-your-first-ten-users": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on recruiting first users one at a time. No growth figures claimed."
+    },
+    "handling-other-peoples-data": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on data protection for small apps. Deliberately explicit that it is not legal advice and that the regulator's current guidance governs."
     },
     "how-to-get-into-cybersecurity-without-a-degree": {
       "publishedAt": "2026-11-25",
@@ -115,15 +160,30 @@
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release."
     },
+    "invoicing-and-getting-paid": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on invoicing and payment follow-up. General practice, not jurisdiction-specific advice."
+    },
     "keep-a-working-version-with-git": {
       "publishedAt": "2026-12-05",
       "precision": "exact",
       "note": "Companion article introducing only the Git commands a solo beginner needs."
     },
+    "learning-in-public-without-performing": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on documenting work honestly rather than producing content."
+    },
     "learning-to-build-apps-with-ai": {
       "publishedAt": "2026-12-05",
       "precision": "exact",
       "note": "Companion article opening the vibe-coding series, built from the Complete Vibe Coding Roadmap. Not reviewed against a live build yet."
+    },
+    "maintaining-what-you-built": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on small-project maintenance rhythm and the signs of decay."
     },
     "making-a-form-save-somewhere": {
       "publishedAt": "2026-12-05",
@@ -140,6 +200,11 @@
       "precision": "exact",
       "note": "Companion article on data modelling: things, fields, relationships and rules, before a database exists."
     },
+    "no-code-builder-or-real-code": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article comparing build approaches by exit cost and maintenance rather than by sophistication."
+    },
     "planning-an-app-before-you-build-it": {
       "publishedAt": "2026-12-05",
       "precision": "exact",
@@ -150,10 +215,25 @@
       "precision": "exact",
       "note": "Companion article on prompt structure for code generation, drawn from the roadmap's master prompt template."
     },
+    "quoting-for-your-first-piece-of-work": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on scoping and pricing a first project. No specific rates quoted, deliberately."
+    },
+    "reading-documentation-without-fear": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on navigating reference material by example."
+    },
     "research-before-you-design": {
       "publishedAt": "2026-12-05",
       "precision": "exact",
       "note": "Companion article on lightweight user research, from the design guide's discovery section."
+    },
+    "reviewing-code-you-did-not-write": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on reviewing generated code, ordered by what a failure would cost."
     },
     "signed-or-just-a-picture": {
       "publishedAt": "2026-11-25",
@@ -175,10 +255,20 @@
       "precision": "exact",
       "note": "Companion article on evidence-informed study methods. Claims rest on the well-replicated retrieval and spacing literature; no specific effect sizes are quoted."
     },
+    "taking-payments-in-nigeria": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article comparing payment options by integration effort. No fees quoted, because they change."
+    },
     "test-it-on-someone-who-has-not-seen-it": {
       "publishedAt": "2026-12-05",
       "precision": "exact",
       "note": "Companion article on first-time-user testing of written material. Method follows standard moderated usability practice; sample-size claims kept qualitative."
+    },
+    "testing-an-ai-tool-before-you-pay": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article proposing a one-hour evaluation of an AI tool using the reader's own task."
     },
     "the-design-that-needs-you-to-lose": {
       "publishedAt": "2026-12-05",
@@ -240,6 +330,16 @@
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release."
     },
+    "what-an-api-is": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article explaining APIs to non-programmers without the restaurant analogy."
+    },
+    "what-free-actually-costs": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on free-tier limits. Provider limits change; re-check any specific figure before reuse."
+    },
     "what-happens-when-someone-taps-the-button": {
       "publishedAt": "2026-12-05",
       "precision": "exact",
@@ -260,6 +360,21 @@
       "precision": "exact",
       "note": "Companion article on the debugging routine. Method is tool-independent; the specific sequence counts are illustrative."
     },
+    "when-the-ai-is-confidently-wrong": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on verifying AI claims: primary source, mechanism, specifics."
+    },
+    "when-the-connection-drops": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on surviving a dropped connection mid-task."
+    },
+    "when-to-stop-building-and-charge": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on readiness to charge, with criteria instead of a feeling."
+    },
     "where-your-files-actually-are": {
       "publishedAt": "2026-11-25",
       "precision": "exact",
@@ -269,6 +384,11 @@
       "publishedAt": "2026-12-05",
       "precision": "exact",
       "note": "Companion article on interface copy: button labels, errors, empty states, confirmations."
+    },
+    "working-with-a-designer": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on briefing a designer, sequenced structure before surface."
     },
     "zero-trust-in-plain-words": {
       "publishedAt": "2026-11-25",

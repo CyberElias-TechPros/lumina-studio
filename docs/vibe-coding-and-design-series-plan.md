@@ -20,7 +20,7 @@ Verification status is marked `[v]` for links this repository checked live, and 
 
 ## 1. The series at a glance
 
-Thirty-six topics across three strands. All thirty-six are published in `src/data/companion-posts.ts` (orders 1101–1136).
+Thirty-six topics across three strands, plus twenty-four beyond the source documents — sixty in total. All thirty-six are published in `src/data/companion-posts.ts` (orders 1101–1136). The twenty-four additional topics in §4 are published as orders 1137–1160.
 
 ### Strand A — Build an app with AI
 
@@ -75,7 +75,7 @@ Thirty-six topics across three strands. All thirty-six are published in `src/dat
 
 ### Strand D — Additional topics not in the source documents
 
-See §4. Twenty-four topics, all listed with a goal statement and a resource pack.
+See §4. Twenty-four topics. All are now published as orders 1137–1160.
 
 ---
 

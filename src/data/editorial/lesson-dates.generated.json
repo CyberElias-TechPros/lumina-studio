@@ -7,11 +7,11 @@
   "reviewPolicyStarted": "2026-10-26",
   "shallowHistory": true,
   "totals": {
-    "lessons": 263,
-    "exactPublicationDates": 53,
+    "lessons": 287,
+    "exactPublicationDates": 77,
     "estimatedDates": 210,
     "reviewed": 0,
-    "unreviewed": 263,
+    "unreviewed": 287,
     "unresolvedPublishedAt": 0
   },
   "lessons": {
@@ -2381,6 +2381,222 @@
       "reviewer": null,
       "reviewDueAt": "2027-04-24",
       "note": "Companion article on a sustainable learning practice for a fast-moving field."
+    },
+    "what-free-actually-costs": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-10",
+      "note": "Companion article on free-tier limits. Provider limits change; re-check any specific figure before reuse."
+    },
+    "quoting-for-your-first-piece-of-work": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-10",
+      "note": "Companion article on scoping and pricing a first project. No specific rates quoted, deliberately."
+    },
+    "invoicing-and-getting-paid": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-11",
+      "note": "Companion article on invoicing and payment follow-up. General practice, not jurisdiction-specific advice."
+    },
+    "domain-names-dns-and-the-padlock": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-11",
+      "note": "Companion article on domains, DNS and HTTPS. Explains the parts, not any particular registrar's pricing."
+    },
+    "what-an-api-is": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-12",
+      "note": "Companion article explaining APIs to non-programmers without the restaurant analogy."
+    },
+    "backups-for-people-who-do-not-back-up": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-13",
+      "note": "Companion article on the three-copy rule and test restores."
+    },
+    "reading-documentation-without-fear": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-13",
+      "note": "Companion article on navigating reference material by example."
+    },
+    "when-the-ai-is-confidently-wrong": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-14",
+      "note": "Companion article on verifying AI claims: primary source, mechanism, specifics."
+    },
+    "no-code-builder-or-real-code": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-15",
+      "note": "Companion article comparing build approaches by exit cost and maintenance rather than by sophistication."
+    },
+    "testing-an-ai-tool-before-you-pay": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-15",
+      "note": "Companion article proposing a one-hour evaluation of an AI tool using the reader's own task."
+    },
+    "reviewing-code-you-did-not-write": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-16",
+      "note": "Companion article on reviewing generated code, ordered by what a failure would cost."
+    },
+    "when-to-stop-building-and-charge": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-16",
+      "note": "Companion article on readiness to charge, with criteria instead of a feeling."
+    },
+    "a-spec-a-developer-can-build-from": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-17",
+      "note": "Companion article on writing a one-page specification, including failure behaviour and who may see what."
+    },
+    "working-with-a-designer": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-18",
+      "note": "Companion article on briefing a designer, sequenced structure before surface."
+    },
+    "getting-your-first-ten-users": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-18",
+      "note": "Companion article on recruiting first users one at a time. No growth figures claimed."
+    },
+    "maintaining-what-you-built": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-19",
+      "note": "Companion article on small-project maintenance rhythm and the signs of decay."
+    },
+    "explaining-technical-work-to-a-client": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-20",
+      "note": "Companion article on explaining by consequence rather than mechanism."
+    },
+    "designing-for-expensive-data": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-20",
+      "note": "Companion article on page weight and mid-range devices. The one-megabyte figure is a working ceiling, not a standard."
+    },
+    "when-the-connection-drops": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-21",
+      "note": "Companion article on surviving a dropped connection mid-task."
+    },
+    "handling-other-peoples-data": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-21",
+      "note": "Companion article on data protection for small apps. Deliberately explicit that it is not legal advice and that the regulator's current guidance governs."
+    },
+    "taking-payments-in-nigeria": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-22",
+      "note": "Companion article comparing payment options by integration effort. No fees quoted, because they change."
+    },
+    "a-twelve-week-plan-that-works": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-23",
+      "note": "Companion article giving a twelve-week learning plan built around four finished artefacts."
+    },
+    "four-headings-in-a-notebook": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-23",
+      "note": "Companion article on keeping a four-heading project log."
+    },
+    "learning-in-public-without-performing": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-24",
+      "note": "Companion article on documenting work honestly rather than producing content."
     }
   }
 }
