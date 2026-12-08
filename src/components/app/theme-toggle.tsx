@@ -1,36 +1,48 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Contrast, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  applyTheme,
+  nextTheme,
+  readAccessible,
+  themeLabel,
+  themeName,
+  type ThemeChoice,
+} from "@/lib/theme";
 
-const STORAGE_KEY = "cea-theme";
-
-function getInitialTheme(): boolean {
-  if (typeof window === "undefined") return false;
-  const stored = window.localStorage.getItem(STORAGE_KEY);
+function getInitialTheme(): ThemeChoice {
+  if (typeof window === "undefined") return "dark";
+  if (readAccessible()) return "accessible";
   // Dark-first workspace: only an explicit "light" opts out.
-  return stored !== "light";
+  return window.localStorage.getItem("cea-theme") !== "light" ? "dark" : "light";
 }
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(getInitialTheme);
+  const [choice, setChoice] = useState<ThemeChoice>(getInitialTheme);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-    window.localStorage.setItem(STORAGE_KEY, dark ? "dark" : "light");
-  }, [dark]);
+    applyTheme(choice, "workspace");
+  }, [choice]);
 
-  const toggle = useCallback(() => setDark((d) => !d), []);
+  const advance = useCallback(() => setChoice((c) => nextTheme(c)), []);
 
   return (
     <Button
       variant="ghost"
       size="icon"
-      onClick={toggle}
-      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+      onClick={advance}
+      aria-label={`${themeLabel(choice)} (currently ${themeName(choice)})`}
+      title={`Theme: ${themeName(choice)} — click for ${themeName(nextTheme(choice))}`}
     >
-      {dark ? <Sun className="size-5" /> : <Moon className="size-5" />}
+      {choice === "dark" ? (
+        <Sun className="size-5" />
+      ) : choice === "accessible" ? (
+        <Contrast className="size-5" />
+      ) : (
+        <Moon className="size-5" />
+      )}
     </Button>
   );
 }

@@ -44,7 +44,8 @@
     "review:lesson": "node scripts/review-lesson.mjs",
     "review:list": "node scripts/review-lesson.mjs --list",
     "audit:contrast": "node scripts/audit-contrast.mjs",
-    "test:contrast": "node --test scripts/test/contrast-audit.test.mjs"
+    "test:contrast": "node --test scripts/test/contrast-audit.test.mjs",
+    "test:theme": "node --test scripts/test/accessible-theme.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

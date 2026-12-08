@@ -89,6 +89,8 @@ jobs:
         run: npm run audit:contrast -- --strict --verbose
       - name: Contrast audit's own tests
         run: npm run test:contrast
+      - name: Accessible theme contract
+        run: npm run test:theme
 
   lint:
     name: Lint
