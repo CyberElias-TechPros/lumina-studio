@@ -7,11 +7,11 @@
   "reviewPolicyStarted": "2026-10-26",
   "shallowHistory": true,
   "totals": {
-    "lessons": 249,
-    "exactPublicationDates": 39,
+    "lessons": 263,
+    "exactPublicationDates": 53,
     "estimatedDates": 210,
     "reviewed": 0,
-    "unreviewed": 249,
+    "unreviewed": 263,
     "unresolvedPublishedAt": 0
   },
   "lessons": {
@@ -2255,6 +2255,132 @@
       "reviewer": null,
       "reviewDueAt": "2027-04-24",
       "note": "Companion article tracing one request through frontend, request, backend and database. Foundation article for the strand."
+    },
+    "a-lesson-that-actually-teaches": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-15",
+      "note": "Companion article on lesson design: testable outcomes, dependency ordering, mid-lesson checks. First of the teaching strand."
+    },
+    "the-order-in-which-people-understand": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-16",
+      "note": "Companion article on the eight-step explanation sequence. The steps are a synthesis of established instructional-design practice, not a single cited model."
+    },
+    "study-methods-that-survive-forgetting": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-16",
+      "note": "Companion article on evidence-informed study methods. Claims rest on the well-replicated retrieval and spacing literature; no specific effect sizes are quoted."
+    },
+    "the-sixteen-point-check-for-any-explanation": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-17",
+      "note": "Companion article presenting a sixteen-criterion quality rubric for educational content. Internal standard, not an external accreditation."
+    },
+    "a-prompt-that-produces-good-writing": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-18",
+      "note": "Companion article on commissioning written work from an AI tool, with the standard/brief separation."
+    },
+    "test-it-on-someone-who-has-not-seen-it": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-19",
+      "note": "Companion article on first-time-user testing of written material. Method follows standard moderated usability practice; sample-size claims kept qualitative."
+    },
+    "words-that-do-the-work": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-19",
+      "note": "Companion article on interface copy: button labels, errors, empty states, confirmations."
+    },
+    "watch-five-people-use-it": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-20",
+      "note": "Companion article on running a usability test with five participants, including the limits of that sample."
+    },
+    "the-design-that-needs-you-to-lose": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-21",
+      "note": "Companion article on manipulative design patterns and the fairness test. Pattern names are descriptive, not legal terms."
+    },
+    "speed-is-part-of-the-design": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-21",
+      "note": "Companion article on Core Web Vitals. Thresholds quoted as current published guidance and should be re-checked before reuse."
+    },
+    "a-colour-system-that-means-something": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-22",
+      "note": "Companion article on semantic colour tokens and colour-only meaning."
+    },
+    "designed-for-a-thumb": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-23",
+      "note": "Companion article on touch targets and Android conventions. 44px and 48dp are the widely published platform figures."
+    },
+    "the-security-checks-that-matter-first": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-23",
+      "note": "Companion article listing seven first-pass security checks for AI-built apps. Explicitly not a security audit; the article says so."
+    },
+    "how-to-keep-getting-better": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-24",
+      "note": "Companion article on a sustainable learning practice for a fast-moving field."
     }
   }
 }

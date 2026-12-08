@@ -20,7 +20,7 @@ Verification status is marked `[v]` for links this repository checked live, and 
 
 ## 1. The series at a glance
 
-Thirty-six topics across three strands. Twenty-two are already published in `src/data/companion-posts.ts` (orders 1101–1122).
+Thirty-six topics across three strands. All thirty-six are published in `src/data/companion-posts.ts` (orders 1101–1136).
 
 ### Strand A — Build an app with AI
 
@@ -39,9 +39,9 @@ Thirty-six topics across three strands. Twenty-two are already published in `src
 | A11 | Accounts, logins and permissions | Doc 1, M10 | **Published 1117** |
 | A12 | Connecting the frontend to the backend | Doc 1, M11 | **Published 1112** |
 | A13 | Testing what you actually built | Doc 1, M13 | **Published 1118** |
-| A14 | Security for apps built by AI | Doc 1, M14 | Planned |
+| A14 | Security for apps built by AI | Doc 1, M14 | **Published 1135** |
 | A15 | Fourteen things to check before you publish | Doc 1, §9, M15 | **Published 1109** |
-| A16 | Advanced workflows and staying current | Doc 1, M16 | Planned |
+| A16 | Advanced workflows and staying current | Doc 1, M16 | **Published 1136** |
 
 ### Strand B — Design that works
 
@@ -52,26 +52,26 @@ Thirty-six topics across three strands. Twenty-two are already published in `src
 | B3 | Colour contrast before anyone complains | Doc 2, §13, §20 | **Published 1106** |
 | B4 | Layout, spacing and alignment on a grid | Doc 2, §14–15, §18, §23 | **Published 1114** |
 | B5 | Typography that people can read | Doc 2, §21 | **Published 1120** |
-| B6 | A colour system with meaning, not decoration | Doc 2, §20, §24 | Planned |
+| B6 | A colour system with meaning, not decoration | Doc 2, §20, §24 | **Published 1133** |
 | B7 | Forms that people finish | Doc 2, §28 | **Published 1119** |
 | B8 | Empty, loading, error and success states | Doc 2, §32 | **Published 1113** |
-| B9 | Touch targets, thumbs and Android conventions | Doc 2, §34 | Planned |
+| B9 | Touch targets, thumbs and Android conventions | Doc 2, §34 | **Published 1134** |
 | B10 | Accessibility as a basic requirement | Doc 2, §36–37 | **Published 1121** |
-| B11 | Writing interface words that help | Doc 2, §10 | Planned |
-| B12 | Usability testing with five people | Doc 2, §47 | Planned |
-| B13 | Dark patterns and the ethics of interface | Doc 2, §41 | Planned |
-| B14 | Speed as a design feature | Doc 2, §42 | Planned |
+| B11 | Writing interface words that help | Doc 2, §10 | **Published 1129** |
+| B12 | Usability testing with five people | Doc 2, §47 | **Published 1130** |
+| B13 | Dark patterns and the ethics of interface | Doc 2, §41 | **Published 1131** |
+| B14 | Speed as a design feature | Doc 2, §42 | **Published 1132** |
 
 ### Strand C — Teaching and producing content
 
 | # | Topic | Source | Status |
 |---|---|---|---|
-| C1 | Writing a lesson that actually teaches | Doc 3, §3 | Planned |
-| C2 | The explanation sequence, explained | Doc 3, §3 | Planned |
-| C3 | What learning science says about your notes | Doc 3, §4 | Planned |
-| C4 | The 16-point quality check for any content | Doc 3, §9 | Planned |
-| C5 | The universal prompt for producing knowledge work | Doc 3, §10 | Planned |
-| C6 | Testing your material on a first-time user | Doc 3, §13 | Planned |
+| C1 | Writing a lesson that actually teaches | Doc 3, §3 | **Published 1123** |
+| C2 | The explanation sequence, explained | Doc 3, §3 | **Published 1124** |
+| C3 | What learning science says about your notes | Doc 3, §4 | **Published 1125** |
+| C4 | The 16-point quality check for any content | Doc 3, §9 | **Published 1126** |
+| C5 | The universal prompt for producing knowledge work | Doc 3, §10 | **Published 1127** |
+| C6 | Testing your material on a first-time user | Doc 3, §13 | **Published 1128** |
 
 ### Strand D — Additional topics not in the source documents
 

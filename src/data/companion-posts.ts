@@ -4005,4 +4005,1269 @@ export const companionPosts: BlogPost[] = [
       ),
     ],
   },
+  {
+    slug: "a-lesson-that-actually-teaches",
+    title: "A lesson that actually teaches",
+    seoTitle: "How to Write a Lesson That Actually Teaches",
+    seoDescription:
+      "A lesson is not a topic explained. It is a change in what someone can do. How to set an outcome you can check, order the material so it lands, and tell whether it worked.",
+    category: "career-workplace",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Start from what the learner should be able to do afterwards, in a sentence you could test. Sequence the material so nothing depends on something not yet explained, check understanding partway rather than at the end, and finish with a task they complete without you.",
+    excerpt:
+      "Most lessons are topics covered, not capabilities built. The outcome sentence, the ordering rule, and the mid-lesson check that tells you whether to continue or go back.",
+    learningObjectives: [
+      "Write an outcome a learner can be observed achieving",
+      "Order material so nothing depends on an unexplained idea",
+      "Place checks at the points where understanding actually breaks",
+      "Judge a lesson by what learners do, not by what you said",
+    ],
+    series: "Companion articles",
+    order: 1123,
+    author: AUTHOR,
+    cover: "/images/blog/table-learner.jpg",
+    coverAlt: "A learner working through exercises at a table with a notebook open.",
+    body: [
+      p(
+        "Almost everyone who teaches for the first time writes a lesson the same way: they list the things they know about a topic, arrange them in an order that feels logical, and explain each one. The result is usually accurate, well organised, and does not teach.",
+      ),
+      p(
+        "It does not teach because it is organised around the subject rather than the learner. A subject has a natural structure; a person acquiring it does not follow that structure, because understanding is built from what is already there.",
+      ),
+      h2("Begin with a sentence you could test"),
+      p(
+        "Before any content, write one sentence: by the end of this lesson, the learner can do a specific thing. Not 'understand' and not 'know about', because neither can be observed.",
+      ),
+      p(
+        "Compare 'understand file permissions' with 'explain why a colleague cannot open a shared folder, and what to change so they can'. The second names a task you could watch someone complete, or fail.",
+      ),
+      table(
+        ["Weak outcome", "Why it fails", "Testable version"],
+        [
+          [
+            "Understand spreadsheets",
+            "Nothing to observe",
+            "Total a column and explain why one total is wrong",
+          ],
+          [
+            "Learn about networks",
+            "A topic, not a capability",
+            "Diagnose why one laptop has no internet and another does",
+          ],
+          [
+            "Know the security basics",
+            "Unmeasurable",
+            "Spot three unsafe practices in a sample email exchange",
+          ],
+          [
+            "Be introduced to databases",
+            "Describes your activity, not theirs",
+            "Build a two-table record and query it",
+          ],
+        ],
+        "The right-hand column can be failed. That is what makes it useful.",
+      ),
+      h2("Then order by dependency, not by logic"),
+      p(
+        "The instinct is to order material the way the subject is usually presented: foundations first, then applications. That is close to right, but the test is sharper than 'logical'.",
+      ),
+      p(
+        "Ask of every section: does anything here depend on something I have not yet explained? If yes, the section is in the wrong place, no matter how elegant the sequence looks.",
+      ),
+      p(
+        "The common failure is a term used before it is defined. A lesson on databases that mentions a join in the second paragraph, before explaining that a record can reference another record, has not ordered by dependency. The learner will read the rest while quietly lost and will not say so.",
+      ),
+      h2("Explain less, demonstrate sooner"),
+      p(
+        "A beginner cannot hold a description of a process in mind while also imagining the process. They need to see it done. So a demonstration earns its place earlier than most lesson plans put it.",
+      ),
+      p(
+        "The order that works for practical subjects is: what this is and why it matters, one worked example done slowly, then a task where they repeat it with support, then a task where they do it alone. Explanation fills in as the work raises questions.",
+      ),
+      fig(
+        "/images/blog/table-learner.jpg",
+        "A person studying at a table with a notebook, pen and printed pages.",
+        "The lesson is finished when the learner has done the thing, not when you have described it.",
+      ),
+      h2("Check in the middle"),
+      p(
+        "The habit that separates a lesson from a lecture is checking before the end. A check at the end tells you what you already suspect; a check in the middle lets you change what you do next.",
+      ),
+      p(
+        "The check should require production, not recognition. 'Does that make sense?' produces a nod. 'Show me how you would do the second step on this example' produces information.",
+      ),
+      p(
+        "When the check fails, the useful response is not to repeat the explanation more loudly. It is to find the earlier idea the learner is missing, because a later step is usually blocked by an earlier gap rather than by the step itself.",
+      ),
+      h2("Finish with something they do alone"),
+      p(
+        "Every lesson needs a task completed without help. That is not assessment for its own sake; it is the only evidence that the understanding transferred out of the conversation.",
+      ),
+      p(
+        "Make it close enough to the worked example that it is clearly the same skill, and different enough that it cannot be copied. If the task is the example with different numbers, a learner can succeed without understanding anything.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If learners nod through the lesson and then cannot do the task, the gap is almost always between demonstration and independence: there was no supported practice step, so the jump was too large. Add a task where they repeat the move with the steps visible and you beside them. If one learner is lost and the rest are fine, the lesson is not the problem; check what they missed earlier.",
+      ),
+    ],
+  },
+  {
+    slug: "the-order-in-which-people-understand",
+    title: "The order in which people understand",
+    seoTitle: "The Eight-Step Explanation Sequence for Difficult Concepts",
+    seoDescription:
+      "Connect, name, explain, illustrate, demonstrate, practise, check, transfer. A sequence for introducing any concept so that it lands, including what to do when a learner is lost halfway.",
+    category: "career-workplace",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Introduce a new idea by connecting it to something already known, naming it, explaining how it works, showing it concretely, letting the learner try it with support, checking, and finally applying it somewhere new. Skipping the first and last steps is why explanations feel clear and leave nothing behind.",
+    excerpt:
+      "Eight moves for introducing an idea so it sticks, in order, with the two that get skipped and the reason each one matters.",
+    learningObjectives: [
+      "Name the eight steps of an explanation sequence",
+      "Diagnose which step was skipped when a learner is lost",
+      "Use an analogy without letting it replace the explanation",
+      "Design a transfer task that tests real understanding",
+    ],
+    series: "Companion articles",
+    order: 1124,
+    author: AUTHOR,
+    cover: "/images/blog/learn-new-tool-screen.jpg",
+    coverAlt: "A person watching an instructional video on a laptop screen.",
+    body: [
+      p(
+        "There is a reliable sequence for introducing a concept, and it is not the order most people use. Most people start at step three, explaining, because that is the part that feels like teaching.",
+      ),
+      h2("The sequence"),
+      table(
+        ["Step", "What you do", "What it prevents"],
+        [
+          [
+            "Connect",
+            "Relate it to something they already know",
+            "A new idea with nothing to attach to",
+          ],
+          ["Name", "Give the formal term and a plain definition", "Using a word nobody can define"],
+          ["Explain", "Say how it works and why", "Memorising a description without a mechanism"],
+          ["Illustrate", "Show a concrete case", "An abstraction that never becomes an example"],
+          ["Demonstrate", "Do it while they watch", "Copying steps without seeing the whole"],
+          ["Practise", "They do it with your support", "The leap from watching to doing alone"],
+          ["Check", "They do it without your support", "A confident nod that hides a gap"],
+          [
+            "Transfer",
+            "They apply it somewhere unfamiliar",
+            "A skill that only works on your example",
+          ],
+        ],
+        "Eight steps. The two most often skipped are the first and the last.",
+      ),
+      h2("Connect, because nothing lands on nothing"),
+      p(
+        "Understanding is built from what is already present. A new idea with no connection is stored as an isolated fact, which is why it can be repeated back and still be unusable.",
+      ),
+      p(
+        "Connecting is not decoration. 'You already know that a folder holds files; a permission is a note on the folder saying who is allowed to open it' does real work: it tells the learner where to put the new thing.",
+      ),
+      h2("Explain the mechanism, not the behaviour"),
+      p(
+        "'A password manager stores your passwords' describes behaviour. 'A password manager encrypts each password with a key derived from one master password, so the file is useless without it' explains the mechanism, and the mechanism is what lets someone reason about a new situation.",
+      ),
+      p(
+        "A learner who knows only the behaviour cannot answer 'is it safe to keep the file in cloud storage?' A learner who knows the mechanism can.",
+      ),
+      h2("Use the analogy, then put it down"),
+      p(
+        "Analogies are excellent for introducing an idea and dangerous if left in place. Every analogy is wrong somewhere, and a learner who keeps it will eventually reason confidently to a false conclusion.",
+      ),
+      p(
+        "The habit that avoids this: give the analogy, say where it stops being accurate, then give the real explanation. 'The database index is like a book's index, except it is maintained automatically and costs storage' takes one sentence and prevents a misconception that can last years.",
+      ),
+      fig(
+        "/images/blog/learn-new-tool-screen.jpg",
+        "A laptop screen showing a tutorial video with a person presenting.",
+        "Watching is step five. It is not the whole sequence, and it is not a substitute for steps six and seven.",
+      ),
+      h2("Practise with support, then without"),
+      p(
+        "The gap between watching and doing alone is where most learning fails, and it fails quietly because the learner is not yet aware they cannot do it.",
+      ),
+      p(
+        "Supported practice means the steps remain visible, the example is close, and you are present to correct. Independent practice means the steps are gone and the example is different. Do both, in that order, and the failure rate drops sharply.",
+      ),
+      h2("Transfer is the real test"),
+      p(
+        "Someone who can repeat your example has learned your example. Someone who can apply the idea to an unfamiliar situation has learned the idea. The second is the only useful outcome, and it is only visible if you design for it.",
+      ),
+      p(
+        "So the final task should not resemble your demonstration closely. If you taught file permissions with a shared folder, the transfer task should be a printer, or a shared calendar, or a photograph album. Same idea, different surface.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "When a learner gets lost, the useful question is which step was missing rather than which explanation was unclear. Confusion at the transfer stage means the practice was too close to the example. Confusion at practice means the demonstration went too fast or the support was withdrawn too early. Confusion at the explanation usually means the connection step was skipped, so there was nothing for the new idea to attach to.",
+      ),
+    ],
+  },
+  {
+    slug: "study-methods-that-survive-forgetting",
+    title: "Study methods that survive forgetting",
+    seoTitle: "What Learning Science Says About Studying: Six Methods",
+    seoDescription:
+      "Re-reading and highlighting feel productive and barely work. Retrieval, spacing, interleaving, worked examples, elaboration and reflection cost more effort and last far longer.",
+    category: "career-workplace",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "The methods that work feel harder: recalling without notes, spacing the review over days, mixing problem types, explaining why something works. The methods that feel easy — re-reading, highlighting, copying notes — create a feeling of familiarity that is not memory.",
+    excerpt:
+      "Why highlighting feels like studying and is not, plus the six methods that cost more effort per hour and repay it across months.",
+    learningObjectives: [
+      "Distinguish familiarity from recall",
+      "Apply retrieval practice to your own notes",
+      "Schedule reviews across days rather than one session",
+      "Explain why mixing problem types beats blocking them",
+    ],
+    series: "Companion articles",
+    order: 1125,
+    author: AUTHOR,
+    cover: "/images/blog/exam-study-desk.jpg",
+    coverAlt: "A hand writing notes in an open notebook beside a laptop.",
+    body: [
+      p(
+        "There is a reliable pattern in how people study: the methods that feel most productive produce the least learning, and the methods that feel worst produce the most. This is not a paradox. It is the difference between feeling familiar with something and being able to produce it.",
+      ),
+      h2("The illusion you have to break"),
+      p(
+        "Re-reading a page makes the material feel easier with each pass. That growing ease is interpreted as learning. What has actually happened is that the text has become recognisable.",
+      ),
+      p(
+        "Recognition is not recall. In the exam or at the keyboard, nobody shows you the page and asks whether you have seen it. You have to produce the thing from nothing, and that is a different act with a different failure mode.",
+      ),
+      p(
+        "Highlighting makes this worse, because it feels like work and leaves a record of having worked. The pages are marked, the material is no better known.",
+      ),
+      h2("One: retrieval"),
+      p(
+        "Close the notes and write, or say, everything you can remember. Then open them and find what you missed. The missed parts are your study plan for the next session, and they are specific in a way that re-reading never is.",
+      ),
+      p(
+        "This feels uncomfortable, and the discomfort is the mechanism. Each act of pulling something out strengthens it more than another pass of putting it in.",
+      ),
+      table(
+        ["Method", "What it feels like", "What it does"],
+        [
+          ["Re-reading", "Productive, comfortable", "Builds recognition only"],
+          ["Highlighting", "Active, satisfying", "Mostly a record of activity"],
+          ["Retrieval practice", "Uncomfortable, exposing", "Builds durable recall"],
+          ["Spacing", "Slow, like going backwards", "Slows the forgetting curve"],
+          ["Interleaving", "Confusing, error-prone", "Teaches which method applies"],
+          ["Elaboration", "Effortful, rambling", "Connects the idea to what you know"],
+        ],
+        "The discomfort column is not incidental. It is a good sign you are doing the thing that works.",
+      ),
+      h2("Two: spacing"),
+      p(
+        "Reviewing something once a day for four days beats reviewing it four times in one sitting, even though the total time is identical. Forgetting between sessions is what makes the remembering effortful, and the effort is what consolidates.",
+      ),
+      p(
+        "The practical version: study today, again in two days, again in a week. The gaps are doing the work that repetition cannot.",
+      ),
+      h2("Three: interleaving"),
+      p(
+        "Blocked practice means doing twenty of the same kind of problem. Interleaved practice means mixing kinds, so the first decision is which method to use rather than how to apply a method you already know is right.",
+      ),
+      p(
+        "Real situations arrive unlabelled. A spreadsheet error does not announce itself as a formula problem rather than a formatting problem, and a bug does not say which layer it lives in. Interleaving trains the recognition that blocked practice removes.",
+      ),
+      fig(
+        "/images/blog/exam-study-desk.jpg",
+        "A hand writing in a notebook beside an open laptop.",
+        "Notes are a starting point for retrieval, not a record to be re-read.",
+      ),
+      h2("Four: worked examples, then fading"),
+      p(
+        "Novices do better seeing a complete solution than attempting one blind. That is not laziness; it is that a beginner cannot yet tell which parts of a problem matter.",
+      ),
+      p(
+        "The method is to study a worked example, then solve one that is almost identical, then one that differs in a small way, then one that is only recognisably related. Support is removed in steps, and each step is small enough to succeed.",
+      ),
+      h2("Five: elaboration"),
+      p(
+        "Ask why the thing works and connect it to something you already know. 'Why does a password need to be long rather than complicated?' produces a better understanding than memorising the recommendation, because you can then reason about a recommendation you have not seen.",
+      ),
+      p(
+        "Writing the explanation in your own words is the cheapest version of this, and the places where you cannot find words are exactly the places you do not understand.",
+      ),
+      h2("Six: reflection"),
+      p(
+        "After a task, ask three questions: what do I now understand, where did I struggle, what would I do differently. Two minutes, written. It converts an experience into something you can use next time, and it catches the case where you succeeded by accident.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you can recall material in the session and lose it by the next day, the problem is spacing rather than encoding: add a review the following day and another a week later. If you can recall definitions but cannot solve problems, you practised recall of facts rather than selection of method, and interleaving is the missing piece. If studying feels comfortable throughout, you are probably re-reading.",
+      ),
+    ],
+  },
+  {
+    slug: "the-sixteen-point-check-for-any-explanation",
+    title: "The sixteen-point check for anything you publish",
+    seoTitle: "A Quality Checklist for Educational Content",
+    seoDescription:
+      "Sixteen criteria to score any lesson, article or manual against before it goes out. Purpose, accuracy, clarity, examples, practical value, accessibility — with the three that fail most often.",
+    category: "career-workplace",
+    articleType: "checklist",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Score the work 1 to 5 on sixteen criteria and refuse to treat an unassessed item as a pass. Purpose, accuracy, clarity, examples and practical value carry most of the weight; version control and accessibility are the two most often skipped.",
+    excerpt:
+      "Sixteen questions that turn 'it reads well' into a number you can act on. Includes the three criteria that fail most often and how to fail them less.",
+    learningObjectives: [
+      "Score a draft against sixteen criteria",
+      "Distinguish accuracy from completeness",
+      "Recognise the criteria most often left unassessed",
+      "Use the score to decide whether to publish or revise",
+    ],
+    series: "Companion articles",
+    order: 1126,
+    author: AUTHOR,
+    cover: "/images/blog/checklist-notebook-pen.jpg",
+    coverAlt: "A notebook with a handwritten checklist beside a pen on a wooden desk.",
+    body: [
+      p(
+        "Every writer has the same problem at the end of a draft: it reads well, and reading well is not the same as working. A scoring rubric does not make the judgement objective, but it does stop you from skipping the aspects you find boring.",
+      ),
+      h2("The rule that makes it useful"),
+      p(
+        "Score each criterion from one to five, and treat an unassessed item as a zero rather than a pass. The temptation is to look at a draft, feel it is broadly fine, and mentally tick everything. That produces a score sheet that records your mood.",
+      ),
+      p(
+        "The honest procedure is to score what you actually checked and mark the rest as unassessed. A rubric reading 'eleven of sixteen assessed, average 4.1' tells you something. One reading 'all sixteen at four' tells you nothing.",
+      ),
+      h2("The sixteen"),
+      table(
+        ["Criterion", "The question it asks"],
+        [
+          ["1. Purpose", "Does it solve the problem it exists for?"],
+          ["2. Audience", "Is it right for the level and context of the reader?"],
+          ["3. Accuracy", "Are facts, definitions and procedures correct?"],
+          ["4. Research", "Are the important claims properly supported?"],
+          ["5. Completeness", "Are the essential areas covered?"],
+          ["6. Structure", "Does the material progress naturally?"],
+          ["7. Clarity", "Can the intended reader understand it?"],
+          ["8. Explanation", "Are difficult ideas actually unpacked?"],
+          ["9. Examples", "Are they accurate and relevant?"],
+          ["10. Practical value", "Can the reader apply the knowledge?"],
+          ["11. Learning design", "Is there practice, feedback and checking?"],
+          ["12. Visuals", "Do they genuinely improve understanding?"],
+          ["13. Accessibility", "Can people with different needs use it?"],
+          ["14. Consistency", "Are terms, formatting and style uniform?"],
+          ["15. Review", "Have instructions, grammar and links been checked?"],
+          ["16. Version", "Can a reader identify the edition and its currency?"],
+        ],
+        "Sixteen criteria. Six of them cannot be assessed without another person or a tool.",
+      ),
+      h2("The three that fail most often"),
+      p(
+        "Purpose, because most drafts were written because a topic was interesting rather than because a reader had a problem. The test is the reader's: what can they do after this that they could not do before? If the answer is vague, the article is a topic rather than a solution.",
+      ),
+      p(
+        "Accuracy, because it is the hardest to check and the easiest to be confident about. A draft can be fluent, well-structured and wrong in one sentence, and that sentence may be the one every reader acts on.",
+      ),
+      p(
+        "Practical value, because writing about something is more comfortable than testing whether anyone can do it. The honest test is to give the draft to one person from the audience and watch them try.",
+      ),
+      fig(
+        "/images/blog/checklist-notebook-pen.jpg",
+        "A handwritten checklist in a notebook with several items already ticked.",
+        "Score what you checked. Mark the rest as unassessed rather than assuming it passed.",
+      ),
+      h2("What a score does and does not mean"),
+      p(
+        "It does not mean the work is good. It means nothing on the list was skipped, which is different and still worth having.",
+      ),
+      p(
+        "It does mean a weak area is visible rather than forgotten. A draft scoring four almost everywhere and two on examples is not a draft that needs rewriting; it needs three better examples, which is an afternoon.",
+      ),
+      p(
+        "The single most useful habit is to score your weakest criterion honestly and then act on that one only. Most revisions fail because someone tries to improve everything at once and changes nothing.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If everything scores four or five, the scoring is not being done honestly, and the fastest fix is to have someone else score it blind and compare. If a criterion is consistently unassessed, it is probably one you cannot check alone: research, accessibility and learning design all need a second look or a tool. Build that step into the process rather than continuing to skip it.",
+      ),
+    ],
+  },
+  {
+    slug: "a-prompt-that-produces-good-writing",
+    title: "A prompt that produces writing worth publishing",
+    seoTitle: "How to Write a Prompt That Produces Usable Content",
+    seoDescription:
+      "A prompt that produces publishable work specifies role, audience, outcome, constraints, format and a test of success. Without those it produces fluent text in the shape of whatever it read most.",
+    category: "ai-productivity",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Name the role, the reader, the outcome, the constraints, the format and how success will be judged. Then separate your prompt into a stable standard and a per-task brief, so every piece comes out consistent without repeating yourself.",
+    excerpt:
+      "The six parts of a prompt that produces work you would sign your name to, plus the module system that stops every output sounding the same.",
+    learningObjectives: [
+      "Write a prompt with an explicit definition of done",
+      "Separate a standing standard from a task brief",
+      "Add a format module so articles and lessons differ",
+      "Judge output against the brief rather than for fluency",
+    ],
+    series: "Companion articles",
+    order: 1127,
+    author: AUTHOR,
+    cover: "/images/blog/chat-window-laptop-evening.jpg",
+    coverAlt: "A laptop showing a chat window in a dim room in the evening.",
+    body: [
+      p(
+        "Ask a tool to write about a topic and you get something fluent, confident and almost always useless. Not because the writing is bad, but because the request contained no information about who it is for or what it must achieve, so the tool produced the average of everything it has read.",
+      ),
+      p("Fluent is the easy part. The prompt's job is to supply everything fluency cannot."),
+      h2("Six things a working prompt contains"),
+      table(
+        ["Part", "What it says", "What happens without it"],
+        [
+          ["Role", "What kind of expert is answering", "A general answer with no depth"],
+          ["Reader", "Who it is for and what they know", "Material pitched at nobody"],
+          [
+            "Outcome",
+            "What the reader can do afterwards",
+            "A topic described rather than a task solved",
+          ],
+          ["Constraints", "Length, tone, what to avoid", "Whatever length and tone it defaults to"],
+          ["Format", "Structure the output must follow", "Walls of prose, or arbitrary headings"],
+          ["Definition of done", "How you will judge it", "No way to tell whether it worked"],
+        ],
+        "Six parts. The last is the one that changes the output most and the one most prompts omit.",
+      ),
+      h2("Write the definition of done first"),
+      p(
+        "Before describing the task, decide how you will know it succeeded. 'The reader can complete the steps without asking a question' is a definition of done. 'A good explanation' is not.",
+      ),
+      p(
+        "This single sentence does more work than any amount of instruction about style, because it converts your taste into something the output can be checked against. It also gives you a way to reject a draft without arguing about whether it feels right.",
+      ),
+      h2("Separate the standard from the brief"),
+      p(
+        "There are two things you are telling the tool, and mixing them is why people rewrite the same instructions every time. One is stable: your standard for accuracy, clarity, audience, examples and honesty. The other changes per task: this topic, this format, this length.",
+      ),
+      p(
+        "Keep the standard as a standing instruction and write a short brief per piece. Consistency then comes from the standard rather than from your memory, and the brief stays short enough to think about properly.",
+      ),
+      h2("Add a module for the format"),
+      p(
+        "A prompt without a format instruction produces the same register whatever you asked for. A lesson, a blog article, a manual and a checklist are different objects with different obligations, and telling the tool which one it is writing changes almost everything about the result.",
+      ),
+      ul([
+        "A tutorial needs a starting state, steps, expected output and common errors.",
+        "An explainer needs a mechanism, not just a description of behaviour.",
+        "A checklist needs items that can be assessed as pass or fail.",
+        "A manual needs version, prerequisites, warnings and troubleshooting.",
+        "A lesson needs outcomes, practice, checks and a task done alone.",
+      ]),
+      fig(
+        "/images/blog/chat-window-laptop-evening.jpg",
+        "A laptop in a dim room showing a chat conversation window.",
+        "A prompt is a brief. If it reads like a wish, the output will read like a guess.",
+      ),
+      h2("Judge against the brief, not the fluency"),
+      p(
+        "The failure mode is reading a draft, finding it pleasant, and publishing it. Fluency is persuasive and unrelated to whether the piece does its job.",
+      ),
+      p(
+        "The correction is mechanical: re-read your own definition of done and check the draft against it line by line. Most rejected drafts fail on one specific promise — no examples, no definition of the terms, a conclusion that summarises instead of directing.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If every output sounds the same, the format module is missing or too vague. If the output is accurate but unusable, the reader and outcome were never specified. If you keep rejecting drafts for the same reason, that reason belongs in the standing standard; a prompt that has to be corrected identically three times is a prompt describing the wrong standard.",
+      ),
+    ],
+  },
+  {
+    slug: "test-it-on-someone-who-has-not-seen-it",
+    title: "Test it on someone who has not seen it",
+    seoTitle: "First-Time User Testing: Does Your Material Actually Work?",
+    seoDescription:
+      "Reading your own work cannot tell you whether it works. Give it to one person from the intended audience, say nothing, and watch where they stop. That is the only real quality check.",
+    category: "career-workplace",
+    articleType: "workshop",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Give the material to someone in the intended audience, ask them to use it, and resist explaining anything. Every question they ask is a gap in the material. Then fix the material rather than answering the question.",
+    excerpt:
+      "The five-user test, run on a lesson or a manual. What to watch, how to avoid rescuing the reader, and why answering their question is the one thing you must not do.",
+    learningObjectives: [
+      "Run a first-time user test without teaching during it",
+      "Record confusion as evidence rather than opinion",
+      "Distinguish a material problem from a reader problem",
+      "Revise against what was observed, not what was suggested",
+    ],
+    series: "Companion articles",
+    order: 1128,
+    author: AUTHOR,
+    cover: "/images/blog/asking-help.jpg",
+    coverAlt: "Two people at a table, one working while the other observes and takes notes.",
+    body: [
+      p(
+        "You cannot test your own explanation. You know what you meant, so the gaps fill themselves as you read, and the material appears complete. This is not a character flaw; it is what knowing something does to your ability to see it.",
+      ),
+      p("The replacement is crude and effective: give the material to one person and say nothing."),
+      h2("The setup"),
+      p(
+        "Choose someone in the intended audience, which usually means someone who does not already know the subject. Give them the material, give them the task, and then stop talking.",
+      ),
+      p(
+        "The hardest part is the stopping. Every instinct says to explain the ambiguous sentence, point at the right paragraph, or answer the question they are about to ask. Each of those rescues is information destroyed: you have just learned that the material needed you, and then removed the evidence.",
+      ),
+      p(
+        "So brief them once, at the start: I am testing this material, not you. If something is unclear, that is the material's fault. Please think aloud, ask questions as they occur to you, and do not ask me for help.",
+      ),
+      h2("What to watch"),
+      table(
+        ["Behaviour", "What it tells you"],
+        [
+          ["Re-reads the same sentence twice", "The sentence is too long or the idea is new"],
+          ["Asks what a word means", "That term was used before it was defined"],
+          ["Skips a section", "It was obviously optional, or obviously not for them"],
+          ["Does a step in the wrong order", "The ordering rule was not stated"],
+          [
+            "Finishes but cannot say what they did",
+            "The steps worked and the understanding did not",
+          ],
+          ["Asks you a question", "A gap. Write it down verbatim"],
+        ],
+        "Six behaviours. Each one maps to a specific fix in the material.",
+      ),
+      h2("Record the words, not your summary"),
+      p(
+        "Write down what they said, in their words. 'Where does it say which one to pick?' is evidence. 'They were confused about selection' is your interpretation, and interpretations are hard to act on because they do not point anywhere.",
+      ),
+      p(
+        "Fixing the material is then mechanical: find the sentence that should have answered their question and check whether it exists, whether it is where they looked, and whether it says what you thought it said.",
+      ),
+      fig(
+        "/images/blog/asking-help.jpg",
+        "Two people at a table, one working through a document while the other observes.",
+        "The observer's job is to write, not to help. The moment you help, the test is over.",
+      ),
+      h2("Do not implement their solution"),
+      p(
+        "There is a second discipline after the test. When someone says 'you should add a video here', they have diagnosed a symptom and prescribed a treatment you did not ask for. The symptom is real — something was unclear — and the treatment may be wrong, expensive, or solve a problem the next reader will not have.",
+      ),
+      p(
+        "So record the problem, not the proposal. Then decide. Most of the time the fix is a sentence, and the requested video would have papered over a missing definition.",
+      ),
+      h2("One person is enough to start"),
+      p(
+        "Five people find most problems and the first one finds the largest. Do not wait until you can run a study; watch one person this week and fix what stops them. Then watch a second, because the fix will have introduced something.",
+      ),
+      p(
+        "The pattern across readers is what matters, not any single reaction. If three people stop in the same place, that place is wrong. If one person stops and two do not, that person may have arrived with a gap the material is entitled to assume.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If nobody you tested had any difficulty, you probably guided them without noticing, or tested someone too close to your own knowledge. If every reader failed at a different point, the material may be trying to serve two audiences and should be split. If a reader completed everything and could not explain what they had done, the material has good instructions and no teaching: it needs an explanation of why each step matters, not more steps.",
+      ),
+    ],
+  },
+  {
+    slug: "words-that-do-the-work",
+    title: "The words that do the work",
+    seoTitle: "UX Writing: Labels, Errors and Empty States That Help",
+    seoDescription:
+      "Interface copy is not decoration. A button label decides whether someone consents, and an error message decides whether they can recover. Four places the words matter most.",
+    category: "graphic-ui-design",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Name what will happen, not what the system does. Buttons say the outcome, errors say the cause and the fix, empty states say what to do next, and confirmations name the consequence. Four places, one rule: say what the person needs to know to decide.",
+    excerpt:
+      "Four places where a sentence decides whether someone finishes: the button, the error, the empty state, and the confirmation. With the rewrite for each.",
+    learningObjectives: [
+      "Rewrite a button label to name its outcome",
+      "Write an error message that contains a recovery action",
+      "Turn an empty state into a next step",
+      "Make a confirmation specific enough to be useful",
+    ],
+    series: "Companion articles",
+    order: 1129,
+    author: AUTHOR,
+    cover: "/images/blog/account-form.jpg",
+    coverAlt: "A laptop screen showing an account settings form with labelled fields.",
+    body: [
+      p(
+        "Words are the cheapest part of an interface to change and among the most consequential. A button labelled 'Submit' asks for trust; 'Create account' tells the person what they are about to get. The code is identical.",
+      ),
+      p(
+        "Four places carry most of the weight, and each has the same rule: say what the person needs in order to decide or to act.",
+      ),
+      h2("One: the button"),
+      p(
+        "A label should name the result, in the person's terms. 'Submit' describes a form. 'Book this slot' describes what happens next. The second can be consented to, because the person knows what they are agreeing to.",
+      ),
+      table(
+        ["Before", "After", "What changed"],
+        [
+          ["Submit", "Create my account", "The outcome replaces the mechanism"],
+          ["OK", "Delete this file", "The consequence is named"],
+          ["Continue", "Continue to payment", "The next screen is disclosed"],
+          ["Cancel", "Keep my changes", "The safe option is described positively"],
+          ["Send", "Send to 12 people", "The scope is visible before acting"],
+        ],
+        "Each rewrite answers a question the person was going to ask anyway.",
+      ),
+      h2("Two: the error"),
+      p(
+        "An error has to do two things: say what happened, and say what to do. Most do the first and stop, which turns a recoverable situation into a dead end.",
+      ),
+      p(
+        "The distinction worth preserving is who can fix it. A validation error is the person's to solve, so the message must name the fix specifically. A system error is not, so the message must offer an alternative and a way to report it.",
+      ),
+      ul([
+        "'Invalid input' names nothing. 'Enter an email address with an @ in it' names the fix.",
+        "'Something went wrong' implies the person did something. 'We could not load your orders' does not.",
+        "Never show a raw error code alone. Put it in a log, and give the person a sentence.",
+        "Say whether their work was saved. Silence on that point is the most anxious part of failure.",
+      ]),
+      h2("Three: the empty state"),
+      p(
+        "An empty screen is either a beginning or a dead end, and the words decide which. 'No items' is a statement about the system. 'No bookings yet — add your first' is an instruction to the person.",
+      ),
+      p(
+        "Different kinds of empty need different words. A new account, a search that found nothing, a filter that excluded everything, and a permission that hides content are four different situations, and one generic message serves none of them.",
+      ),
+      fig(
+        "/images/blog/account-form.jpg",
+        "An account settings form displayed on a laptop screen.",
+        "Labels, errors and confirmations all live on the same screen. Fixing the words costs an hour and changes the experience more than a redesign.",
+      ),
+      h2("Four: the confirmation"),
+      p(
+        "Confirmations fail in two directions. Too vague and they do not reassure: 'Success' answers nothing. Too frequent and they train people to dismiss them, which is worse, because the one that mattered gets dismissed too.",
+      ),
+      p(
+        "The rule is to confirm what is not visible. A save on a settings page needs 'Changes saved' because nothing else shows it worked. A deletion that visibly removes the row needs nothing at all.",
+      ),
+      p(
+        "For anything irreversible, the confirmation is not a courtesy but the decision point: 'Delete this project and its 12 files? This cannot be undone' tells the person what they are choosing between. 'Are you sure?' tells them nothing and is answered reflexively.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If support keeps answering the same question, the interface is answering it badly somewhere and the words need to move into the screen. If people repeatedly confirm destructive actions by accident, the problem is the pattern rather than the sentence: replace the confirmation with an undo, which is faster for the careful and recoverable for the hasty. If nobody reads your error messages, they are probably long; put the action first and the explanation after.",
+      ),
+    ],
+  },
+  {
+    slug: "watch-five-people-use-it",
+    title: "Watch five people use it and say nothing",
+    seoTitle: "Usability Testing: How to Run It With Five People",
+    seoDescription:
+      "A usability test needs no lab, no software and no budget. One person, one task, silence, and a notebook. Here's the script and the discipline that keeps the results honest.",
+    category: "graphic-ui-design",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Give someone a realistic task, ask them to think aloud, and do not help. Write down where they hesitate and what they ask. Five people find most problems; the first one finds the biggest. Then fix the interface, not the person.",
+    excerpt:
+      "The script, the silence and the note-taking. Why the most useful thing you can say during a usability test is nothing at all.",
+    learningObjectives: [
+      "Write a task that does not give away the solution",
+      "Run a session without leading or rescuing the participant",
+      "Record observations separately from interpretations",
+      "Decide what to fix from five sessions",
+    ],
+    series: "Companion articles",
+    order: 1130,
+    author: AUTHOR,
+    cover: "/images/blog/listening-to-customer-notebook.jpg",
+    coverAlt: "A person listening to someone while taking notes in a notebook.",
+    body: [
+      p(
+        "There is a version of usability testing that requires a lab, a budget and a specialist. There is also the version that produces most of the value for none of the cost, and it needs one person, twenty minutes and the willingness to keep quiet.",
+      ),
+      h2("The task, not the tour"),
+      p(
+        "A test is a task with a goal and no route. 'Find out whether your booking for Thursday is confirmed' is a task. 'Click on Bookings, then look at the status column' is a guided tour, and it tests whether the person can follow instructions rather than whether the interface works.",
+      ),
+      p(
+        "Good tasks come from real reasons people use the product. If you cannot name a real reason, that is itself worth knowing before you build more of it.",
+      ),
+      h2("The script, short enough to memorise"),
+      ul([
+        "I am testing the interface, not you. Nothing you do here can be wrong.",
+        "Please think aloud: say what you are looking for and what you expect.",
+        "Ask me anything, but I may not answer, because I need to see what the interface does.",
+        "Start when you are ready, and tell me when you think you have finished.",
+      ]),
+      p(
+        "That last sentence matters. Without it, people stop early and say they are done, and you lose the most informative part: whether they knew they had succeeded.",
+      ),
+      h2("The discipline of silence"),
+      p(
+        "The urge to help arrives within thirty seconds. Someone hovers over the wrong link and you want to say 'no, the other one'. If you do, you have learned that the interface needed you, and then removed the evidence.",
+      ),
+      p(
+        "The exception is a genuine dead end where the person freezes and apologises. Then you may say 'what would you do if I were not here?' and nothing more. Even that is a nudge, so prefer it to a rescue rather than to silence.",
+      ),
+      fig(
+        "/images/blog/listening-to-customer-notebook.jpg",
+        "A researcher taking notes while a participant speaks across a table.",
+        "Write the behaviour and the words. Your interpretation can wait until after the session.",
+      ),
+      h2("Two columns in the notebook"),
+      p(
+        "Keep observations and interpretations apart, because they carry different weight. An observation is 'she clicked Settings twice, then went back to the home page'. An interpretation is 'she could not find the account option'.",
+      ),
+      p(
+        "The observation is durable and checkable. The interpretation may be wrong — she may have been checking whether settings persisted — and a fix built on a wrong interpretation makes the interface worse in a way nobody can explain.",
+      ),
+      p(
+        "So record the behaviour and the participant's own words, then interpret later, with all five sessions in front of you.",
+      ),
+      h2("Five is enough, and the first is the most valuable"),
+      p(
+        "Five participants from the intended audience will surface most of the serious problems, and the same few will recur. The first session typically reveals the largest one, which is why waiting until you can run a proper study is usually the expensive choice.",
+      ),
+      p(
+        "What five cannot do is tell you proportions. If three of five hesitate at the same place, you have found a problem; you have not learned that sixty percent of users will hit it. That distinction keeps you honest when you report the result.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If every participant completed everything easily, you probably tested people too close to your own knowledge, or your task gave the route away. If participants failed in five different places, the interface may be internally inconsistent rather than specifically broken: check whether the same action is labelled and placed the same way throughout. If you left each session with strong opinions and no notes, run the next one with a second person observing and writing.",
+      ),
+    ],
+  },
+  {
+    slug: "the-design-that-needs-you-to-lose",
+    title: "The design that needs you to lose",
+    seoTitle: "Dark Patterns: How to Spot Manipulation in Your Own Product",
+    seoDescription:
+      "Some interfaces are built to make leaving harder than joining. The seven patterns to expect, how to audit your own flows for them, and the question that settles the argument.",
+    category: "graphic-ui-design",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "A dark pattern is a design that works against the person's interest while appearing to work for it. The test: would the person still consider this fair if they understood exactly how it was designed to influence them? Most cancellation flows fail it.",
+    excerpt:
+      "Seven patterns that cost users money or time without their informed consent, plus the audit that finds the ones you built without meaning to.",
+    learningObjectives: [
+      "Name the seven common manipulative patterns",
+      "Audit your own flow for each",
+      "Distinguish a persuasive design from a coercive one",
+      "Apply the fairness test to a real decision",
+    ],
+    series: "Companion articles",
+    order: 1131,
+    author: AUTHOR,
+    cover: "/images/blog/dispute-documents-table.jpg",
+    coverAlt: "Documents spread across a table beside a pen and a pair of glasses.",
+    body: [
+      p(
+        "Manipulative interface design is rarely the work of someone deciding to be dishonest. It is usually the accumulation of small choices, each made to improve one number, none examined as a whole. That is why auditing your own product finds more than auditing someone else's.",
+      ),
+      h2("The test that settles it"),
+      p(
+        "Would the person still consider this interaction fair if they understood exactly how it was designed to influence them? Not whether it works, and not whether it is legal. Fair.",
+      ),
+      p(
+        "Most dark patterns are not illegal. That is why the question has to be about fairness rather than compliance, and why a compliance checklist will pass an interface that people resent.",
+      ),
+      h2("Seven to look for"),
+      table(
+        ["Pattern", "What it looks like", "The cost"],
+        [
+          ["Roach motel", "Joining takes one screen; leaving takes five", "Time and money"],
+          ["Hidden cost", "Fees appear at the last step", "Money, after commitment"],
+          ["Confirmshaming", "'No thanks, I prefer losing money'", "Dignity, and informed choice"],
+          ["Preselection", "Add-ons ticked by default", "Money for the inattentive"],
+          ["False urgency", "A countdown that resets", "A decision made under pressure"],
+          ["Obstruction", "Cancellation by phone only", "Time, deliberately"],
+          ["Privacy maze", "Ten toggles, all on, deeply buried", "Control over personal data"],
+        ],
+        "Seven patterns. Each one converts a person's inattention into a benefit for the business.",
+      ),
+      h2("The cancellation flow is the honest test"),
+      p(
+        "If you want to know an organisation's real position on this, cancel something. A flow that requires a phone call, during office hours, with a retention offer at each step, tells you what the sign-up page was really for.",
+      ),
+      p(
+        "The symmetry rule is a good starting policy: leaving should cost no more effort than joining. Not identical screens, but comparable effort. If joining is two clicks and leaving is a phone call, the difference is the business model.",
+      ),
+      fig(
+        "/images/blog/dispute-documents-table.jpg",
+        "Paperwork spread across a table beside glasses and a pen.",
+        "Fairness is easier to check on paper than in a working product. Draw the whole flow, including the exit.",
+      ),
+      h2("Auditing your own product"),
+      p(
+        "Draw one flow end to end: the decision, the commitment, the use, and the exit. Then check four things at each step.",
+      ),
+      ul([
+        "Is the default option the one that benefits the person, or the one that benefits you?",
+        "Is every cost visible before the commitment, in the same currency and the same unit?",
+        "Is the declining option phrased neutrally, or is it made to feel like a mistake?",
+        "Can the person undo this later, with the same effort it took to do?",
+      ]),
+      p(
+        "The fourth is the one that finds the most. Reversibility is what separates a product people recommend from one they warn others about, and it is rarely designed deliberately — it is simply the thing nobody thought about.",
+      ),
+      h2("Persuasion is not the problem"),
+      p(
+        "There is a real difference between making a good thing attractive and making a bad choice hard to avoid. Recommending a product you believe in, ordering information so the useful option is easy to find, or explaining a benefit clearly are all legitimate.",
+      ),
+      p(
+        "The distinction is whether the person ends up with an accurate understanding of what they agreed to. A design that leaves them surprised later, when they check their statement, has failed that test regardless of how it was justified internally.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you have shipped something you now consider unfair, fix the flow before you write an apology, and say what changed rather than explaining the intention behind it. If a growth experiment improved a metric and made the exit harder, re-run it with effort-to-leave as a guardrail metric; the improvement usually disappears. If you cannot tell whether a pattern is manipulative, describe it out loud to someone outside the company and watch their face.",
+      ),
+    ],
+  },
+  {
+    slug: "speed-is-part-of-the-design",
+    title: "Speed is part of the design",
+    seoTitle: "Core Web Vitals: Measuring and Fixing a Slow Page",
+    seoDescription:
+      "A beautiful page that takes eight seconds to appear is a bad page. LCP, INP and CLS, what each one measures, and the three fixes that usually win on a first project.",
+    category: "graphic-ui-design",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Measure three things on a real phone: how long until the main content appears, how quickly it responds to a tap, and whether the layout jumps while loading. Good is under 2.5 seconds, under 200 milliseconds, and under 0.1. Images and fonts are almost always the first fix.",
+    excerpt:
+      "What Core Web Vitals actually measure, how to read them on your own site, and why images are usually the whole problem.",
+    learningObjectives: [
+      "Explain what LCP, INP and CLS each measure",
+      "Measure a page on a phone rather than a laptop",
+      "Fix the three most common causes of slowness",
+      "Set a budget rather than pursuing speed in general",
+    ],
+    series: "Companion articles",
+    order: 1132,
+    author: AUTHOR,
+    cover: "/images/blog/analyst-monitor-grid.jpg",
+    coverAlt: "A monitor showing a dashboard of charts and performance indicators.",
+    body: [
+      p(
+        "'Make it faster' is not actionable. A page is a collection of separate delays, and most of them are invisible from the desk where you built it. Three numbers turn the vague complaint into a list.",
+      ),
+      h2("The three numbers"),
+      table(
+        ["Metric", "What it measures", "Good"],
+        [
+          ["LCP", "How long until the main content is visible", "2.5 seconds or less"],
+          ["INP", "How long the page takes to respond to a tap", "200 milliseconds or less"],
+          ["CLS", "How much the layout shifts while loading", "0.1 or less"],
+        ],
+        "Three numbers, three different complaints a user would make: it took forever, it ignored me, and it moved as I tapped.",
+      ),
+      p(
+        "They are measured on real visits, at the seventy-fifth percentile, not on your machine. That distinction matters: your phone on your wifi is not the situation these thresholds describe.",
+      ),
+      h2("LCP: the image that arrives last"),
+      p(
+        "The largest element in the first screenful is usually a heading or a hero image, and the metric measures when it finishes appearing. On most slow sites the cause is an image far larger than it is displayed.",
+      ),
+      p(
+        "A photograph resized to 400 pixels wide by the browser after downloading 4000 pixels of it is the single most common performance problem on the web. Serving a correctly sized image, and telling the browser the dimensions before it loads, fixes more than any code change.",
+      ),
+      ul([
+        "Serve images at the size they are displayed, not the size they were photographed.",
+        "Say how wide and tall each image is, so the space is reserved before it arrives.",
+        "Load the first-screen image immediately and everything below it later.",
+        "Compress photographs; a quality setting around eighty is usually invisible.",
+      ]),
+      h2("INP: the tap that does nothing"),
+      p(
+        "Interaction to Next Paint measures the delay between a tap and the screen changing. A page can load quickly and still feel broken, because the tap is waiting behind work the browser is doing.",
+      ),
+      p(
+        "The usual cause is too much happening at once: a long script running on load, an enormous list rendered in full, or an event handler doing synchronous work that could wait. The fix is to do less at the moment of the tap, and to show something immediately so the person knows they were heard.",
+      ),
+      fig(
+        "/images/blog/analyst-monitor-grid.jpg",
+        "A monitor displaying multiple panels of charts and status figures.",
+        "Measure on a phone, on a real connection. A laptop on office wifi measures a situation your users are not in.",
+      ),
+      h2("CLS: the page that moves"),
+      p(
+        "Layout shift is measured by how far visible elements move unexpectedly. The experience is familiar: you go to tap a link and the page reflows, so you tap something else.",
+      ),
+      p(
+        "Almost every cause is content that arrived after the space for it was decided. An image without dimensions, a web font that swaps and changes the width of every line, or a banner injected above the content. Reserve the space and the shifting stops.",
+      ),
+      h2("Set a budget"),
+      p(
+        "Pursuing speed in general never ends. Deciding that the home page must load in under two and a half seconds on a mid-range phone, and that no image may exceed a stated size, gives you something to fail.",
+      ),
+      p(
+        "A budget also changes design conversations. When the hero image must be under a certain weight, the decision becomes which image rather than whether to optimise it, and that is a decision made once, early, instead of an argument after launch.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If your desktop score is good and your phone score is bad, the difference is usually payload: the same page downloads more than a mobile connection can carry quickly. If the page scores well and still feels slow, the numbers are averaged across visits and your own connection is worse than the average, so test with the network throttled. If a fix improves one metric and worsens another, it is usually an image moved rather than resized, which trades loading time for layout stability.",
+      ),
+    ],
+  },
+  {
+    slug: "a-colour-system-that-means-something",
+    title: "A colour system that means something",
+    seoTitle: "Semantic Colour Tokens: Naming Colours by Role, Not Hue",
+    seoDescription:
+      "Six buttons in six slightly different blues is what happens without tokens. Name colours by what they do, not what shade they are, and light and dark themes come almost free.",
+    category: "graphic-ui-design",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Name colours by role — primary action, surface, border, success, warning, error — not by hue. Each role points at a value, and light and dark themes become two sets of values for the same names. Never use colour alone to carry meaning.",
+    excerpt:
+      "Why 'blue-500' is a worse name than 'action-primary', how themes fall out of the naming, and the colour-only failures that catch most beginners.",
+    learningObjectives: [
+      "Name colour tokens by role rather than hue",
+      "Build light and dark themes from one token set",
+      "Identify colour-only meaning in your own interface",
+      "Assign status colours consistently across a product",
+    ],
+    series: "Companion articles",
+    order: 1133,
+    author: AUTHOR,
+    cover: "/images/blog/designer-colour-swatches.jpg",
+    coverAlt: "Printed colour swatches fanned out beside a notebook and pen.",
+    body: [
+      p(
+        "Most first projects accumulate colours the way drawers accumulate cables. A blue for the header, a slightly different blue for the button because the header blue looked wrong there, a third for a link, and by month three nobody can say which blue is the brand.",
+      ),
+      p(
+        "The cause is naming. When a colour is called something like 'blue-500', every new use is a judgement call about whether to reuse it. When it is called 'action-primary', reuse is the obvious choice.",
+      ),
+      h2("Roles, not shades"),
+      table(
+        ["Role", "What it is for"],
+        [
+          ["primary action", "The one thing you most want done on a screen"],
+          ["surface", "Cards, panels, sheets — anything layered"],
+          ["border", "Separation that does not need a shadow"],
+          ["text primary", "Reading, at the size and weight it appears"],
+          ["text secondary", "Supporting information, captions"],
+          ["success, warning, error", "Status, assigned consistently and never decorative"],
+        ],
+        "Six roles cover most interfaces. Each is a promise about meaning, not a description of a shade.",
+      ),
+      h2("Two sets of values, one set of names"),
+      p(
+        "This naming produces themes almost accidentally. A dark theme is not a second design; it is a second column of values for the same names. Everything that refers to 'surface' changes at once, and nothing that refers to 'surface' needs to know which theme is active.",
+      ),
+      p(
+        "The reason to do this early is that retrofitting it later is a large, mechanical, error-prone job. The reason to do it at all is consistency: buttons that disagree about their blue make a product feel assembled from parts.",
+      ),
+      h2("The contrast trap, again"),
+      p(
+        "Semantic naming makes the contrast failure easier to see and easier to fix. A status badge is usually a pale tint of a colour with text in that same colour, and the tint pulls the background towards white while the text stays where it was.",
+      ),
+      p(
+        "The fix belongs in the token rather than in each badge. Define a separate text value for use on a tint, darken it until it passes, and every badge inherits the correction. That is what a design system buys you: one decision, everywhere.",
+      ),
+      fig(
+        "/images/blog/designer-colour-swatches.jpg",
+        "Colour swatches arranged on a desk with a notebook nearby.",
+        "A palette is a set of decisions about meaning. If two colours mean the same thing, one of them is a mistake.",
+      ),
+      h2("Never rely on colour alone"),
+      p(
+        "Roughly one in twelve men has some form of colour-vision difference, and far more people will view your interface in bright sunlight or on a screen with a badly calibrated display. A red dot and a green dot are the same dot to a meaningful number of people.",
+      ),
+      p(
+        "So status needs a second channel: a word, an icon, a shape, a position. 'Overdue' as text is unambiguous; 'overdue' as a red dot is a guess.",
+      ),
+      ul([
+        "Pair every status colour with a label.",
+        "Do not use colour as the only sign that a field has an error.",
+        "Do not rely on a coloured underline to show which tab is active.",
+        "Check a chart in greyscale; if the series are indistinguishable, the chart needs more than colour.",
+      ]),
+      h2("How many colours you actually need"),
+      p(
+        "Fewer than you think. A usable interface often needs one accent for action, a background, a surface, two text values, a border, and three status colours. Everything else is a tint or a shade of one of those.",
+      ),
+      p(
+        "The discipline that helps is refusing to add a colour until you can say which role it plays. 'It needed to stand out more' is not a role; it is a hierarchy problem, and the fix is usually size, weight or space rather than another hue.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If your interface has drifted into inconsistent colours, do not repaint it by hand. List every colour in use, group them by the job they do, pick the best value in each group, and then replace. If a success colour and a primary action colour are nearly identical, users will read one as the other; make the status colours distinct from the brand colour or move status onto an icon and a word instead.",
+      ),
+    ],
+  },
+  {
+    slug: "designed-for-a-thumb",
+    title: "Designed for a thumb, not a mouse",
+    seoTitle: "Touch Targets and Android Conventions: What Changes on Mobile",
+    seoDescription:
+      "A mouse aims precisely; a thumb does not. What changes when the primary input is a finger — target size, placement, keyboard behaviour, and the Back button everyone forgets.",
+    category: "graphic-ui-design",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Make every touch target at least 44 pixels on the web and 48 density-independent pixels on Android, put frequent actions within thumb reach, keep the keyboard from covering the field being typed in, and make the system Back button behave the way people expect.",
+    excerpt:
+      "Four differences that break a desktop design on a phone: target size, reach, the keyboard, and the Back button. Each has a specific fix.",
+    learningObjectives: [
+      "Measure and correct touch target size",
+      "Place frequent actions within one-handed reach",
+      "Handle the on-screen keyboard without hiding the field",
+      "Make system Back behave predictably",
+    ],
+    series: "Companion articles",
+    order: 1134,
+    author: AUTHOR,
+    cover: "/images/blog/customer-pointing-phone-camera-at-screen.jpg",
+    coverAlt: "A person holding a phone and pointing a finger at the screen.",
+    body: [
+      p(
+        "A design made on a laptop and squeezed onto a phone keeps the layout and loses the interaction. A mouse moves a cursor with precision and a finger is an oval that covers whatever it touches, so a control that was easy to hit becomes a test of aim.",
+      ),
+      h2("One: size the target, not the icon"),
+      p(
+        "The instruction is about the target, not the glyph. A twenty-pixel icon can sit inside a forty-eight pixel touch area, and that is usually the right answer: the icon stays visually light, the thing you can hit is generous.",
+      ),
+      p(
+        "The failures are almost never the main button. They are the close icon in a corner, the delete action on a list row, the secondary link beside a primary one, and anything placed close enough to its neighbour that a slight miss triggers the wrong thing.",
+      ),
+      ul([
+        "At least 44 pixels on the web, 48 density-independent pixels on Android.",
+        "Leave space between adjacent targets; two large targets touching are still one ambiguous area.",
+        "Extend a small icon's hit area with padding rather than making the icon bigger.",
+        "Check the row actions in a list, where targets are smallest and closest.",
+      ]),
+      h2("Two: reach, not just size"),
+      p(
+        "A phone is mostly held in one hand, and the thumb sweeps an arc from the bottom corner. The top of the screen is the hardest place to reach and the bottom is the easiest, which is why frequent navigation sits at the bottom on Android and rarely at the top.",
+      ),
+      p(
+        "The test costs nothing: use your own app one-handed, standing up, holding something in the other hand. Controls you could reach at a desk become a stretch, and the ones in the top corners become a two-handed operation.",
+      ),
+      fig(
+        "/images/blog/customer-pointing-phone-camera-at-screen.jpg",
+        "A hand holding a phone with a finger reaching toward the screen.",
+        "The thumb covers what it touches. Size and spacing are about accuracy, not appearance.",
+      ),
+      h2("Three: the keyboard covers half the screen"),
+      p(
+        "When someone taps a field near the bottom of a form, the on-screen keyboard rises and covers it. If the page does not adjust, they type blind, guessing at what they have entered.",
+      ),
+      p(
+        "The fix is to keep the focused field visible: scroll it into view above the keyboard, and do not use a fixed footer that sits under the keyboard and swallows the field. Test it on a real phone, because the keyboard height differs by device and by language.",
+      ),
+      h2("Four: Back is a system control"),
+      p(
+        "On Android, Back is part of the operating system, not your app. People press it without looking, and they expect it to undo the last navigation. If your app intercepts it, or if it exits when the person expected to go back one screen, that is a bug in their hands even if it is correct in your code.",
+      ),
+      p(
+        "The two reliable rules: Back should return to the previous screen, and Back from the first screen should exit. Any exception needs a strong reason, such as an unsaved form, and even then it should ask rather than decide silently.",
+      ),
+      p(
+        "There is a related habit worth adopting on the web: preserve scroll position and entered data when someone goes back, because a form that empties itself on Back is worse than one that never loaded.",
+      ),
+      h2("The check that finds all four"),
+      p(
+        "Install your own app on a cheap Android phone with a large system font setting, use it one-handed, with the keyboard open, and press Back repeatedly. Almost every mobile-specific problem appears in that five minutes, and none of them appear on a desktop browser window narrowed to phone width.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If people tap the wrong row action, the targets are too close together and the risky one should move rather than shrink. If a form seems to submit empty fields, the keyboard is probably covering the field and the person is typing into nothing; scroll the focused field into view. If users say the app exits unexpectedly, Back is being intercepted. If everything feels cramped, the layout was designed for a wider screen and the spacing scale has not been adapted for touch.",
+      ),
+    ],
+  },
+  {
+    slug: "the-security-checks-that-matter-first",
+    title: "The security checks that matter first",
+    seoTitle: "Security for AI-Built Apps: Seven Checks Worth Doing Today",
+    seoDescription:
+      "AI tools optimise for a working demo, which is not the same as a safe one. Seven checks that catch the failures common in generated projects, in the order worth doing them.",
+    category: "cybersecurity",
+    articleType: "checklist",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Check seven things: secrets in shipped code, permission checks on the server, dependencies with known flaws, error messages that leak internals, input that reaches a query, rate limits on anything costly, and whether you can recover from a breach. None of them requires being a security specialist.",
+    excerpt:
+      "Seven checks, ordered by what they would cost you. Written for someone who built an app with AI and needs to know which risks are real and which can wait.",
+    learningObjectives: [
+      "Find secrets accidentally shipped to the browser",
+      "Confirm a permission check runs server-side",
+      "Read a dependency vulnerability report",
+      "Decide which security work cannot wait",
+    ],
+    series: "Companion articles",
+    order: 1135,
+    author: AUTHOR,
+    cover: "/images/blog/backup-codes-paper.jpg",
+    coverAlt: "Recovery codes printed on a piece of paper beside a laptop.",
+    body: [
+      p(
+        "A tool optimising for a working demo makes different choices than a tool optimising for a safe one. The demo needs to appear finished; the safe version needs to hold when someone tries to break it. Those are not the same objective, and the gap between them is where most incidents begin.",
+      ),
+      p(
+        "This is not a security audit and cannot replace one. It is the seven checks that catch the failures common enough to be worth looking for on any app, in the order that reflects what they would cost you.",
+      ),
+      h2("One: secrets in the code that ships"),
+      p(
+        "Anything in the code sent to the browser is public. That includes a key written into a file that the bundler includes, an environment variable whose name begins in a way that makes it available to the client, and a credential pasted into a component.",
+      ),
+      p(
+        "The test is quick. Open your live site, view the page source and the script bundles, and search for 'key', 'secret', 'token' and 'password'. Anything you find is already published. Then rotate it, because deleting it is not enough if it has been live.",
+      ),
+      h2("Two: permissions enforced where the data lives"),
+      p(
+        "A hidden button is an interface decision. If the request it would send is unguarded, anyone can send that request. The test is the two-account test: sign in as one, note a record's address, sign in as the other, request it directly.",
+      ),
+      h2("Three: dependencies with known flaws"),
+      p(
+        "Modern projects install hundreds of packages, each with its own history. Automated tools compare your list against published vulnerabilities and tell you which are affected, which saves reading release notes by hand.",
+      ),
+      p(
+        "Treat the report by severity and by reachability. A flaw in something you never call is a lower priority than one in the code that reads user input. Update the ones that matter this week; schedule the rest.",
+      ),
+      table(
+        ["Check", "What it prevents", "Time"],
+        [
+          ["Secrets in shipped code", "Full compromise of a service", "30 minutes"],
+          ["Server-side permissions", "One user reading another's data", "1 hour"],
+          ["Dependency review", "Exploits that already have a patch", "20 minutes"],
+          ["Error message review", "Leaking table names and file paths", "20 minutes"],
+          ["Input handling", "Injected queries and scripts", "1 hour"],
+          ["Rate limits", "Costs and account enumeration", "30 minutes"],
+          ["Recovery plan", "An incident becoming a permanent loss", "1 hour"],
+        ],
+        "Seven checks, ordered by cost. The top two are the ones that appear in real incidents.",
+      ),
+      h2("Four: error messages that leak"),
+      p(
+        "A raw database error on a public page tells an attacker the table names, the query shape and often the exact failure. It tells a normal user nothing useful.",
+      ),
+      p(
+        "So error text should differ by audience: the person gets a sentence about what happened and what to do, and the detail goes to your logs. That is a change in one place, usually, and it fixes both the leak and the usability problem.",
+      ),
+      fig(
+        "/images/blog/backup-codes-paper.jpg",
+        "Printed recovery codes on paper beside a laptop keyboard.",
+        "Recovery is part of security. A breach you can reverse is an incident; one you cannot is an ending.",
+      ),
+      h2("Five: input that reaches a query"),
+      p(
+        "The failure is old and still common: text from a form concatenated into a database query, so the text becomes part of the instruction. The defence is equally old: parameterised queries, which treat input as a value and never as code.",
+      ),
+      p(
+        "You do not need to write these by hand if you use a database library, because it does this by default. You do need to check that generated code has not bypassed the library by building a query string itself.",
+      ),
+      h2("Six: rate limits on anything costly"),
+      p(
+        "Anything that costs money, sends a message, creates an account or can be tried repeatedly needs a limit. Without one, a login form becomes a place to test a list of passwords, and a sign-up form becomes a way to send a thousand emails on your account.",
+      ),
+      h2("Seven: a recovery plan you have tested"),
+      p(
+        "Decide what you would do if a credential leaked and whether you can restore data from yesterday. Then test the restore once, on a copy, because a backup nobody has restored is a hope rather than a capability.",
+      ),
+      h2("What this does not cover"),
+      p(
+        "Anything handling payments, health information or identity needs a proper review by someone who does that work. Passing these seven checks and a test suite is not evidence of security; it is evidence that the common mistakes have been looked for.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you find a live secret, rotate it before investigating how it leaked, and check the service's logs for use you did not make. If a user can see another user's data, take the feature down rather than patching it in place, and tell the affected people honestly rather than waiting for certainty about the scope. If a dependency exploit is reported in something you use, the fastest safe move is usually to update, not to reason about whether you are affected.",
+      ),
+    ],
+  },
+  {
+    slug: "how-to-keep-getting-better",
+    title: "How to keep getting better without chasing every tool",
+    seoDescription:
+      "The field moves weekly and most of it does not concern you. A sustainable learning practice: one project, one log, one person to explain it to, and a quarterly review of what to ignore.",
+    category: "career-workplace",
+    articleType: "career-guide",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Improvement comes from finishing harder projects, not from watching more tutorials. Keep a log of decisions and failures, rebuild one old project each quarter, explain what you learned to one person, and ignore every tool you cannot yet justify needing.",
+    excerpt:
+      "A learning practice that survives a busy month: finish projects, write down what broke, teach one thing, and review what to ignore.",
+    learningObjectives: [
+      "Choose practice that builds capability rather than familiarity",
+      "Keep a project log that is actually useful",
+      "Evaluate a new tool against a need you can name",
+      "Diagnose a plateau in your own progress",
+    ],
+    series: "Companion articles",
+    order: 1136,
+    author: AUTHOR,
+    cover: "/images/blog/brightness-learner.jpg",
+    coverAlt: "A learner adjusting the brightness of a laptop screen while reading.",
+    body: [
+      p(
+        "There is a trap that catches most people who learn to build things: the field produces new tools faster than anyone can learn them, so learning starts to feel like keeping up. Following every announcement is a full-time activity that produces nothing you can show anyone.",
+      ),
+      p(
+        "The alternative is unglamorous and works. Finish projects that are harder than the last one, write down what went wrong, explain it to someone, and review what you are deliberately ignoring.",
+      ),
+      h2("Capability comes from completed work"),
+      p(
+        "Watching someone build an app teaches you that it can be built. Building one teaches you where the difficulty actually is, and the difficulty is almost never in the part the tutorial spends time on.",
+      ),
+      p(
+        "So the useful unit of practice is a finished, working thing that someone other than you has used. That constraint does more work than any curriculum, because it forces you to handle the unglamorous parts: the error nobody anticipated, the edge case, the deployment that fails at the moment you want to show someone.",
+      ),
+      h2("Keep a log"),
+      p(
+        "Four headings, written at the end of a session: what I decided, what works, what is broken, what is next. It takes three minutes and it saves the twenty-minute re-orientation at the start of the next session.",
+      ),
+      p(
+        "It also accumulates into something more useful than memory. After a few months the log is a record of the mistakes you make repeatedly, which is the most actionable thing you can know about your own work.",
+      ),
+      table(
+        ["Heading", "What goes there"],
+        [
+          ["Decided", "Choices and the reason, so you can revisit the reason"],
+          ["Works", "What you verified, not what you built"],
+          ["Broken", "Known issues, including the ones you are avoiding"],
+          ["Next", "The one thing to start with, written for a tired person"],
+        ],
+        "Four headings. The third is the one people omit, and it is the one that keeps a project honest.",
+      ),
+      h2("Explaining is the test"),
+      p(
+        "Write a short explanation of something you learned, addressed to someone a step behind you. The places where the sentences will not form are the places the understanding is thin, and you will find them faster in writing than in conversation.",
+      ),
+      p(
+        "It does not need an audience. The value is in the attempt, and consistency matters more than reach.",
+      ),
+      fig(
+        "/images/blog/brightness-learner.jpg",
+        "A person adjusting a laptop screen while reading from it.",
+        "The tool is the least interesting variable. What you finish, and what you notice while finishing it, is the part that compounds.",
+      ),
+      h2("Judge a new tool against a need"),
+      p(
+        "Before adopting anything, finish the sentence: I need this because my current approach fails at a specific thing. If the sentence will not finish, the tool is entertainment, which is fine as long as it is not disguised as progress.",
+      ),
+      p(
+        "The hedonic version of this is a useful discipline: pick one tool per category and revisit the choice quarterly rather than weekly. The category stays, the tool can change, and you stop re-learning the same layer of your stack every month.",
+      ),
+      h2("When progress stops"),
+      p(
+        "A plateau usually has one of three causes. You are doing work you can already do, in which case the next project needs to be harder rather than bigger. You are learning without producing, in which case the next thing should be finished and shown to someone. Or you are avoiding the part you find unpleasant, which is usually deployment, permissions or testing, and the avoidance is the ceiling.",
+      ),
+      p(
+        "Rebuilding an old project is the cheapest diagnostic. It shows you what you now know that you did not, and it is often surprising in both directions.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you have been learning for months and have nothing you can show, the projects are too large to finish; halve the scope until something ships. If you finish things and still feel unskilled, you may be building the same kind of project repeatedly, so change the problem rather than the tool. If you cannot remember why a decision was made, the log is the missing piece, and starting one today is enough.",
+      ),
+    ],
+  },
 ];
