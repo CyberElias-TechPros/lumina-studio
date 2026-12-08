@@ -19560,5 +19560,585 @@ export const externalLinkItems: LibraryItem[] = [
     "driveFileId": "",
     "url": "https://drive.google.com/drive/u/0/folders/1CgN7DE3pNRNh_4BA_zrrMLqWz6KquwuD",
     "isProtected": false
+  },
+  {
+    "id": "lib-ext-1956",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "freeCodeCamp — free curriculum and certifications",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/freeCodeCamp/freeCodeCamp",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1957",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "The Odin Project — full open curriculum, project-led",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/TheOdinProject/curriculum",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1958",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "Web Development for Beginners — Microsoft",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/microsoft/Web-Dev-For-Beginners",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1959",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "Open Source Society University — free CS degree path",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/ossu/computer-science",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1960",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "MDN Learning Area — HTML, CSS, JavaScript examples",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/mdn/learning-area",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1961",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "App Ideas — graded project briefs to practise on",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/florinpop17/app-ideas",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1962",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "Developer Roadmaps (source repository)",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/nilbuild/developer-roadmap",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1963",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "free-programming-books — thousands of free books",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/EbookFoundation/free-programming-books",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1964",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "You Don't Know JS Yet — full book series, free",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/getify/You-Dont-Know-JS",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1965",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "33 JavaScript Concepts every developer should know",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/leonardomso/33-js-concepts",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1966",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "JavaScript30 — 30 free vanilla JS build exercises",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/wesbos/JavaScript30",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1967",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "30 Days of JavaScript — structured daily lessons",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/Asabeneh/30-Days-Of-JavaScript",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1968",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "30 Days of React — structured daily lessons",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/Asabeneh/30-Days-Of-React",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1969",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "Awesome lists — curated free resources by topic",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/sindresorhus/awesome",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1970",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "Awesome Design Patterns — architecture vocabulary",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/DovAmir/awesome-design-patterns",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1971",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "Git Flight Rules — what to do when Git goes wrong",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/k88hudson/git-flight-rules",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1972",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "GitHub Git Guides — short practical Git lessons",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/git-guides",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1973",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "First Contributions — practise a pull request safely",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/firstcontributions/first-contributions",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1974",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "Public APIs — free APIs to build against",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/public-apis/public-apis",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1975",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "Supabase — free-tier database, auth and storage",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/supabase/supabase",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1976",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "supabase-js client library and documentation",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/supabase/supabase-js",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1977",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "Next.js — the framework most AI builders generate",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/vercel/next.js",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1978",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "Vercel examples — working full-stack reference apps",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/vercel/examples",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1979",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "Tailwind CSS — utility styling used by AI builders",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/tailwindlabs/tailwindcss",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1980",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "System Design Primer — how apps are put together",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/donnemartin/system-design-primer",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1981",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "Node.js Best Practices — server-side conventions",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/goldbergyoni/nodebestpractices",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1982",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "OWASP Cheat Sheet Series — security rules per topic",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/OWASP/CheatSheetSeries",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1983",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "Project Guidelines — conventions for a codebase",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/elsewhencode/project-guidelines",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1984",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "JavaScript Testing Best Practices",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/goldbergyoni/javascript-testing-best-practices",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1985",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "Playwright — free browser automation and end-to-end tests",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/microsoft/playwright",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1986",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "Vitest — fast free test runner",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/vitest-dev/vitest",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1987",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "Front-End Checklist — pre-launch verification list",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/thedaviddias/Front-End-Checklist",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1988",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "Front-End Performance Checklist",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/thedaviddias/Front-End-Performance-Checklist",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1989",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "web-vitals — measure LCP, INP and CLS",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/GoogleChrome/web-vitals",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1990",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Vibe Coding & App Building",
+    "name": "Front-end interview questions — gaps in your knowledge",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/h5bp/Front-end-Developer-Interview-Questions",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1991",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "The A11y Project — plain-language accessibility guidance",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/a11yproject/a11yproject.com",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1992",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "axe-core — free automated accessibility testing",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/dequelabs/axe-core",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1993",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "MDN content source — authoritative web platform reference",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/mdn/content",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1994",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "Lucide — free open-source icon set",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/lucide-icons/lucide",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1995",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "Heroicons — free open-source icon set",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/tailwindlabs/heroicons",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1996",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "Design Resources for Developers — free assets and tools",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://github.com/bradtraversy/design-resources-for-developers",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1997",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "MDN Web Docs — the reference for HTML, CSS and JS",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://developer.mozilla.org",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1998",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "freeCodeCamp — interactive lessons in the browser",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://www.freecodecamp.org",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-1999",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "The Odin Project — project-based full-stack path",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://www.theodinproject.com",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2000",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "roadmap.sh — visual learning paths by role",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://roadmap.sh",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2001",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "Full Stack Open — free university-grade full-stack course",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://fullstackopen.com",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2002",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "CS50x — Harvard's introduction to computer science, free",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://cs50.harvard.edu/x/",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2003",
+    "sourceKey": "external",
+    "folderPath": "External Resources / Learn to Code — Free Curricula",
+    "name": "Exercism — free mentored coding exercises",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://exercism.org",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2004",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "Nielsen Norman Group — evidence-based UX articles",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://www.nngroup.com/articles/",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2005",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "Laws of UX — psychological principles, illustrated",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://lawsofux.com",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2006",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "Material Design 3 — official Android design system",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://m3.material.io",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2007",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "Android design and UI guidance",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://developer.android.com/design",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2008",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "W3C Web Accessibility Initiative — WCAG and techniques",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://www.w3.org/WAI/",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2009",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "WebAIM Contrast Checker — test any two colours",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://webaim.org/resources/contrastchecker/",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2010",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "web.dev — performance, accessibility and Core Web Vitals",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://web.dev",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2011",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "Can I Use — browser support for any feature",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://caniuse.com",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2012",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "Figma — free tier for interface design",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://www.figma.com",
+    "isProtected": false
+  },
+  {
+    "id": "lib-ext-2013",
+    "sourceKey": "external",
+    "folderPath": "External Resources / UI/UX Design & Accessibility",
+    "name": "Google Fonts — free licensed typefaces",
+    "kind": "link",
+    "driveFileId": "",
+    "url": "https://fonts.google.com",
+    "isProtected": false
   }
 ];
