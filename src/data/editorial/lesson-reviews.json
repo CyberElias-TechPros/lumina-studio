@@ -20,10 +20,30 @@
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release. Written in response to the Search Console export; not reviewed against a live system yet."
     },
+    "before-you-publish-your-app": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on pre-launch checks. It is a review aid, not a security audit; the article says so."
+    },
+    "build-an-app-on-your-phone": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on building without a computer. Device-specific steps need re-checking as mobile tooling changes."
+    },
+    "checking-contrast-before-you-ship": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on WCAG AA contrast. Ratios are from WCAG 2.2; re-check against the current recommendation before reuse."
+    },
     "cybersecurity-jobs-and-what-they-pay": {
       "publishedAt": "2026-11-25",
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release."
+    },
+    "designing-screens-people-can-use": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article condensing the screen audit from the UI/UX design guide into five checks."
     },
     "digital-vs-electronic-signature": {
       "publishedAt": "2026-11-25",
@@ -35,6 +55,11 @@
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release, from the same Search Console export."
     },
+    "free-tools-to-build-your-first-app": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on free and low-cost app-building tools. Tool free tiers change; verify limits before relying on them."
+    },
     "how-to-get-into-cybersecurity-without-a-degree": {
       "publishedAt": "2026-11-25",
       "precision": "exact",
@@ -45,15 +70,55 @@
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release."
     },
+    "keep-a-working-version-with-git": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article introducing only the Git commands a solo beginner needs."
+    },
+    "learning-to-build-apps-with-ai": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article opening the vibe-coding series, built from the Complete Vibe Coding Roadmap. Not reviewed against a live build yet."
+    },
+    "making-a-form-save-somewhere": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article tracing the full chain from form field to stored record."
+    },
     "micro-segmentation-explained": {
       "publishedAt": "2026-11-25",
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release, from the same Search Console export."
     },
+    "planning-an-app-before-you-build-it": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on one-page app planning, from the roadmap's build sequence."
+    },
+    "prompts-that-produce-working-code": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on prompt structure for code generation, drawn from the roadmap's master prompt template."
+    },
+    "research-before-you-design": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on lightweight user research, from the design guide's discovery section."
+    },
     "signed-or-just-a-picture": {
       "publishedAt": "2026-11-25",
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release. Written in response to the Search Console export; not reviewed against a live system yet."
+    },
+    "spacing-and-alignment-basics": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on spacing scales and alignment as the fastest layout improvement."
+    },
+    "the-four-states-every-screen-needs": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on empty, loading, error and success states, from the design guide's state section."
     },
     "understanding-cvss-scores": {
       "publishedAt": "2026-11-25",
@@ -84,6 +149,11 @@
       "publishedAt": "2026-11-25",
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release."
+    },
+    "when-ai-code-stops-working": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on the debugging routine. Method is tool-independent; the specific sequence counts are illustrative."
     },
     "where-your-files-actually-are": {
       "publishedAt": "2026-11-25",

@@ -1912,4 +1912,1366 @@ export const companionPosts: BlogPost[] = [
       ),
     ],
   },
+  /* ================================================================
+   * Vibe coding series 1. The method, before the tools.
+   * ================================================================ */
+  {
+    slug: "learning-to-build-apps-with-ai",
+    title: "How to build an app with AI without becoming a programmer first",
+    seoTitle: "Vibe Coding: How to Build an App With AI as a Beginner",
+    seoDescription:
+      "Vibe coding means directing, checking and fixing AI-written code rather than typing every line. The four parts of an app, the process that works, and the habit that keeps you unstuck.",
+    category: "web-development",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "You build an app with AI by describing what you want clearly, letting the tool write the code, then testing whether it actually works. The skill is not typing code. It is planning the smallest useful version, asking for one piece at a time, and checking each piece before starting the next.",
+    excerpt:
+      "Vibe coding is a real method, not a shortcut. What the four parts of every app do, why one giant prompt fails, and the loop that gets a beginner to a working app.",
+    learningObjectives: [
+      "Name the four parts of every application and say what each one does",
+      "Explain why building in small pieces produces better results than one large prompt",
+      "Run the plan, build, test, save loop on a first project",
+      "Tell the difference between an app that looks finished and one that works",
+    ],
+    series: SERIES,
+    order: 1101,
+    author: AUTHOR,
+    cover: "/images/blog/app-idea-notebook.jpg",
+    coverAlt: "An open notebook with rough app sketches beside a laptop keyboard.",
+    body: [
+      p(
+        "You can get a working application running this month without learning to write code by hand. What you cannot skip is understanding what you are building, and checking whether it works. Those two things are the job. The code is the part you delegate.",
+      ),
+      p(
+        "This is usually called vibe coding. The name makes it sound like you type a wish and receive an app, and that version does not survive contact with a real project. What actually happens is a loop: you decide what the app should do, the AI writes a piece of it, you test that piece, and you fix what broke before moving on. People who treat it as a method get working software. People who treat it as a slot machine get a demo that falls apart the moment someone tries to use it properly.",
+      ),
+      h2("The four parts of every app"),
+      p(
+        "Almost every misunderstanding between a beginner and an AI tool comes from not knowing these four parts. Once you can name them, you can tell the AI which one you are working on, and you can tell where a bug is likely to live.",
+      ),
+      table(
+        ["Part", "What it does", "Everyday example"],
+        [
+          [
+            "Frontend",
+            "What the person sees and taps",
+            "The sign-up form, the buttons, the list of items",
+          ],
+          [
+            "Backend",
+            "The rules and decisions",
+            "Checking this user is allowed to delete that record",
+          ],
+          ["Database", "What is remembered", "The accounts, the orders, the messages"],
+          ["The connection", "How the parts talk", "The form sending the password to be checked"],
+        ],
+        "Four parts, four jobs. When something is wrong, name the part first.",
+      ),
+      p(
+        "A page that looks beautiful but forgets your order the moment you refresh has a working frontend and a broken database. A form that saves data but lets anyone see everyone else's records has a working database and a broken backend. Naming the part is most of the diagnosis.",
+      ),
+      h2("What the AI is actually good at"),
+      p(
+        "AI tools are unusually good at writing a page that looks finished, and unusually bad at knowing whether your project is secure or whether the feature you asked for makes sense. That split decides how you should use them.",
+      ),
+      ul([
+        "Ask for layout, styling, and wording freely. This is the strongest part.",
+        "Ask for one feature at a time, described in plain language, with what should happen when it works.",
+        "Ask it to explain anything you do not understand before accepting it.",
+        "Never accept a claim that something works. Test the thing yourself.",
+        "Never let it touch accounts, payments, or other people's data without checking permissions on the server.",
+      ]),
+      h2("Why one giant prompt fails"),
+      p(
+        "The instinct is to describe the whole app in one message and let the tool build it. That produces a large amount of code at once, which means a large number of places for mistakes to hide, and no way to tell which of your instructions caused which problem.",
+      ),
+      p(
+        "Ask for the plan in one message, then build it one piece at a time. Each piece is small enough to test on its own, so when something breaks, you know exactly what changed since it last worked.",
+      ),
+      fig(
+        "/images/blog/frontend-code-screen.jpg",
+        "A laptop screen showing a column of code beside an open browser window.",
+        "The AI writes this. Your job is the browser window beside it, and the test you run before believing it.",
+      ),
+      h2("The loop that actually works"),
+      p(
+        "Run these five steps for every feature, no matter how small. It takes a few minutes and saves hours.",
+      ),
+      ul([
+        "Say what the feature should do, and what should happen when it goes wrong.",
+        "Ask for the smallest change that does it, not the whole app again.",
+        "Test the success case yourself, then test one silly input and one empty one.",
+        "If it broke, say what you expected, what happened, and the exact error — then ask for the cause before the fix.",
+        "Once it works, save a version you can come back to.",
+      ]),
+      p(
+        "The fourth step is the one beginners skip. Pasting the error and saying 'it doesn't work' invites a rewrite. Describing expected against actual invites a diagnosis, and a diagnosis is what teaches you something.",
+      ),
+      h2("An honest first project"),
+      p(
+        "A personal web page that lists what you do and has a contact form is a genuinely good first build. It exercises layout, wording, a form, and getting the thing online. It will not teach you databases or accounts, and it should not: those are the next two projects, in that order.",
+      ),
+      p(
+        "The trap is starting with the app you actually want, the one with logins, payments and three kinds of user. Every beginner who does that spends a month in a half-built system they cannot debug, and concludes they are bad at this. They are not. They started at project five.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If your project has become a mess you cannot reason about, the fix is not a bigger prompt asking the AI to clean it up. Start a fresh project, rebuild only the screen you can currently describe, and keep the old one open beside it as a reference. Rebuilding a small thing you understand takes less time than debugging a large thing you do not, every single time.",
+      ),
+    ],
+  },
+  {
+    slug: "free-tools-to-build-your-first-app",
+    title: "The free tools you actually need to build your first app",
+    seoTitle: "Free Tools to Build Your First App (No Budget Needed)",
+    seoDescription:
+      "Five categories of tool get a beginner from an idea to a live app, all free to start. What each one does, what the free tier really covers, and the order to adopt them.",
+    category: "web-development",
+    articleType: "resource-collection",
+    difficulty: "Beginner",
+    quickAnswer:
+      "You need five things: somewhere to describe and generate the app, an editor to read the code, a database with accounts, version control so you can undo, and hosting. Every category has a free tier that is genuinely enough to finish a first project. Adopt one per category, in that order, and only when your current project needs it.",
+    excerpt:
+      "Five tool categories, five solid free tiers, and the rule that stops beginners drowning in setup: adopt one per category, only when the project needs it.",
+    learningObjectives: [
+      "Name the five tool categories and what each one is for",
+      "Explain what a free tier usually does and does not include",
+      "Choose a starting stack appropriate to the device you have",
+      "Recognise when adding another tool is slowing you down",
+    ],
+    series: SERIES,
+    order: 1102,
+    author: AUTHOR,
+    cover: "/images/blog/chat-window-laptop-evening.jpg",
+    coverAlt: "A laptop in the evening with a chat window open beside a code editor.",
+    body: [
+      p(
+        "Every article about building apps opens with a different list of tools, which makes it feel like you need all of them. You do not. There are five categories, each does one job, and each has a free option that will carry a first project all the way to a live link you can send to somebody.",
+      ),
+      p(
+        "The mistake is not picking the wrong tool. It is adopting five at once, spending two evenings on setup, and losing the idea you were excited about.",
+      ),
+      h2("The five categories"),
+      table(
+        ["Job", "What it does", "Free option that works"],
+        [
+          ["Build", "Turns a description into a working app", "A browser-based AI builder"],
+          ["Read", "Lets you see and change the code", "Visual Studio Code, free"],
+          ["Remember", "Stores accounts and data", "A managed database's free tier"],
+          ["Undo", "Keeps a history of every change", "GitHub, free for private work"],
+          ["Publish", "Puts it on the internet", "A static or hobby hosting tier"],
+        ],
+        "One tool per category is the whole setup. Anything beyond this is a project that has outgrown a first app.",
+      ),
+      h2("The builder: where you start"),
+      p(
+        "A browser-based AI builder is the right first tool because it removes installation entirely. You describe a screen, it produces a screen, and you see the result in the same window. On a modest laptop, or even a tablet, this is the only category you can start with today.",
+      ),
+      p(
+        "What the free tier usually gives you is a limited number of messages per day and a preview link. What it does not reliably give you is a permanent home for real user data, or a way to keep working after you have used the day's allowance. Expect the free tier to be enough for a personal site or a small tool, and to run out during an ambitious project.",
+      ),
+      ul([
+        "Start here if you have never written code and want to see something on screen today.",
+        "Use the preview link as your test environment before anything else exists.",
+        "Do not judge the tool by how pretty the first screen is. Judge it by whether you can get back to a working version after you break something.",
+      ]),
+      h2("The editor: when you need to look inside"),
+      p(
+        "Eventually the builder will produce something you cannot fix by describing it. That is when you install an editor. Visual Studio Code is free, runs on Windows, macOS and Linux, and is what most of the tutorials you will find assume you are using.",
+      ),
+      p(
+        "You do not need to understand the code to benefit from an editor. You need it to find the one line the AI got wrong, and to see what actually changed after a request. Reading code you did not write is a separate and more useful skill than writing it.",
+      ),
+      h2("The database: when the app must remember"),
+      p(
+        "A page that forgets everything on refresh does not need a database. The moment you want accounts, saved records, or anything a second person can see, you do. Managed services provide this with a free tier that is small but real, and importantly they handle the security work that beginners get wrong.",
+      ),
+      p(
+        "The free tier limit to understand is not storage. It is usually paused projects after a period of inactivity. A project that goes quiet for a week and then refuses to load is almost always this, not a bug you introduced.",
+      ),
+      h2("Version control: the one you must not skip"),
+      p(
+        "If you take one piece of advice from this article, take this: put the project on GitHub before it gets complicated, not after. Version control is what turns a disaster into a five-minute recovery. Without it, the standard beginner outcome is a broken project and no way back.",
+      ),
+      p(
+        "You need three commands to start using it honestly: one to save a snapshot, one to send it up, and one to pull it back. That is genuinely enough for months of solo work. Everything else about branches and pull requests can wait until you collaborate.",
+      ),
+      h2("Hosting: when there is something worth publishing"),
+      p(
+        "Hosting is the last category to adopt, because a preview link from your builder already works while you are building. You move to proper hosting when you want a custom domain, or when the app needs to stay up without you.",
+      ),
+      p(
+        "Free hosting tiers are generous for small projects and almost always include automatic deployment from your GitHub repository. That connection is worth having early: it means saving your work and publishing it become the same action.",
+      ),
+      fig(
+        "/images/blog/deploy-pipeline-screen.jpg",
+        "A screen showing a deployment pipeline with stages marked as complete.",
+        "The useful part of hosted deployment is the automatic link to your repository, not the dashboard.",
+      ),
+      h2("What the free tiers do not cover"),
+      p(
+        "Free tiers are free because you are the person who notices when something breaks. There is no support line, no guaranteed uptime, and often no backup. For a first project that is a fair trade. For anything that takes money or holds other people's information, it is not.",
+      ),
+      p(
+        "The specific things to check before you rely on a free tier: whether the project sleeps, whether there is a spending cap, whether backups exist, and whether you can export your data if you leave. Those four answers matter more than the storage number on the pricing page.",
+      ),
+      h2("The order to adopt them"),
+      ul([
+        "Week one: a builder only. Make one page, publish the preview link.",
+        "Week two: add version control. Save before every change you are unsure about.",
+        "Week three: add an editor. Read the code the builder wrote.",
+        "Week four, only if the app must remember something: add the database.",
+        "When you have something you would send to a stranger: add hosting.",
+      ]),
+      p(
+        "This order is deliberately slow. Each addition arrives when you feel the lack of it, which means you learn what it is for by needing it, rather than by reading about it.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you have spent more time configuring tools than building, delete what you have not used yet and go back to the builder. If your free database has paused and the app looks broken, that is the cause and not your code: open the dashboard, resume the project, and load the page again before you change a single line.",
+      ),
+    ],
+  },
+  {
+    slug: "build-an-app-on-your-phone",
+    title: "Building an app when your only device is a phone",
+    seoTitle: "How to Build an App on a Phone Only (No Laptop Needed)",
+    seoDescription:
+      "You can learn app building on an Android phone. What works in a mobile browser, what genuinely does not, how to avoid losing work, and the setup that makes it bearable.",
+    category: "web-development",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "A phone can run a browser-based AI builder, open GitHub in the browser, and preview your site. What it cannot do comfortably is read long code or manage a terminal. Work in short sessions, keep everything in the cloud rather than the phone, and use a physical keyboard if you have one.",
+    excerpt:
+      "A phone-only path to a first working app: what the browser really supports, why cloud storage matters more than processor speed, and the habits that prevent lost work.",
+    learningObjectives: [
+      "Set up a phone-only build workflow that survives interruptions",
+      "Identify which tasks are realistic on a touch screen and which are not",
+      "Keep work recoverable when the phone is the only device",
+      "Decide when a borrowed laptop is genuinely worth the trouble",
+    ],
+    series: SERIES,
+    order: 1103,
+    author: AUTHOR,
+    cover: "/images/blog/notes-app-phone.jpg",
+    coverAlt: "A phone screen showing a notes app with a list of short written entries.",
+    body: [
+      p(
+        "Most guides assume a laptop with two windows side by side. Plenty of people who want to learn this do not have that, and telling them to come back when they do is not useful. A phone is a real place to start, with real limits, and it helps to know which ones you are working against.",
+      ),
+      h2("What genuinely works"),
+      p(
+        "The modern mobile browser is far more capable than the phone in your pocket gets credit for. Anything that runs in a browser tab and saves to the cloud will work. That covers more of this than you would expect.",
+      ),
+      ul([
+        "Describing what you want and getting a page back, in an AI builder's web interface.",
+        "Previewing the result, then checking it on the same screen your users will use.",
+        "Saving your work to GitHub through the browser, including reading diffs.",
+        "Writing and editing small files where a change is a one-line fix.",
+        "Reading documentation, watching a tutorial, and taking notes.",
+      ]),
+      h2("What is painful but possible"),
+      p(
+        "Reading a long file on a narrow screen is slow, not impossible. Rotating the phone and using the browser's reader mode or the editor's wrap setting helps more than it sounds. Fixing a typo is easy. Understanding a file you did not write is where a phone costs you real time.",
+      ),
+      p(
+        "Installing packages and running build commands needs a terminal, and a mobile terminal is a hard way to learn. If a tutorial's first step is a command you cannot run, that tutorial is for a computer. Find another one rather than fighting the tooling.",
+      ),
+      h2("The setup that makes it bearable"),
+      ul([
+        "Keep the app builder open in one browser tab and your notes in another.",
+        "Turn on your browser's desktop site mode only when a form refuses to work; it makes text tiny elsewhere.",
+        "Save to GitHub after every working change. A phone is dropped, lost and wiped far more often than a laptop.",
+        "Use a notes app for the project log: what works, what is broken, what you were doing next.",
+        "Plug in a cheap Bluetooth keyboard if you can. It changes the experience more than any app will.",
+      ]),
+      fig(
+        "/images/blog/phone-and-desktop-layout.jpg",
+        "A phone and a laptop side by side showing the same page at different sizes.",
+        "Testing on the phone you actually own is an advantage, not a handicap. Most paying users are on a phone too.",
+      ),
+      h2("Why cloud beats local on a phone"),
+      p(
+        "On a laptop you can work offline from a folder. On a phone that model breaks, because the phone is the thing most likely to be stolen, wiped or run out of space. Anything you care about should live somewhere you can reach from a borrowed device in a cyber cafe.",
+      ),
+      p(
+        "That means the work lives in the builder or in your repository, and the phone is only a window onto it. If losing the phone would cost you the project, the project is in the wrong place.",
+      ),
+      h2("Session length, not session quality"),
+      p(
+        "The realistic constraint on a phone is not capability, it is attention. Twenty minutes of focused work in a queue or on a bus is a fair way to make progress. Three hours on a phone is not, and trying produces the kind of tired mistakes that cost you the next session.",
+      ),
+      p(
+        "Set a small goal per session: one screen, one fix, one paragraph of documentation. Save it. Stop. Over two weeks that is a finished first project, which is more than most people with a laptop achieve.",
+      ),
+      h2("When to borrow a laptop"),
+      p(
+        "There is a point where the phone stops being a constraint and starts being a tax. The signal is specific: you are spending more time scrolling to find code than thinking about it, or the tutorial you need cannot be followed at all. At that point an hour on a borrowed or shared machine is worth more than a week of phone sessions.",
+      ),
+      p(
+        "Prepare for that hour before you get it. Write down the three things you want to do while you have a keyboard. People who arrive with a written list get more done in one borrowed hour than in a fortnight without a plan.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If your work has vanished because the browser closed, check the builder's project list before you rebuild anything — most keep history that is not obvious from the main screen. If the page has stopped loading entirely and the builder itself looks fine, check whether your data connection has dropped rather than assuming the code broke.",
+      ),
+    ],
+  },
+  {
+    slug: "prompts-that-produce-working-code",
+    title: "The prompt structure that makes AI produce working code",
+    seoTitle: "AI Coding Prompts That Actually Work: A Reusable Structure",
+    seoDescription:
+      "Six parts turn a vague request into an instruction an AI can follow: purpose, features, data rules, constraints, working style and a definition of done. With a template you can reuse.",
+    category: "web-development",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "A prompt that produces working code names the purpose, the users, the features, the data and rules, the constraints, and how success will be checked. Vague prompts get plausible code. Specific prompts get code you can test, and the difference is almost entirely the definition of done.",
+    excerpt:
+      "Why 'build me an app' fails and what to say instead. The six-part prompt structure, the one part beginners always leave out, and how to ask for one piece at a time.",
+    learningObjectives: [
+      "Write a prompt that specifies purpose, scope and a definition of done",
+      "Ask for an implementation plan before any code is written",
+      "Request one testable piece at a time instead of a whole app",
+      "Recognise the prompt patterns that invite invented features",
+    ],
+    series: SERIES,
+    order: 1104,
+    author: AUTHOR,
+    cover: "/images/blog/verify-ai-claims.jpg",
+    coverAlt: "A person comparing something shown on a laptop screen against a handwritten note.",
+    body: [
+      p(
+        "The single most useful thing to understand about AI coding tools is that they are obedient. They will attempt whatever you ask, including things that cannot work, and they will sound confident while doing it. The prompt is where you decide how much room there is to guess.",
+      ),
+      p(
+        "A vague prompt is not a shortcut. It moves the decisions from you to the tool, which makes them invisible, and invisible decisions are the ones you spend a weekend debugging.",
+      ),
+      h2("The six parts"),
+      table(
+        ["Part", "The question it answers", "Why it matters"],
+        [
+          [
+            "Purpose",
+            "What is this for and who uses it?",
+            "Stops the tool inventing features you did not ask for",
+          ],
+          ["Features", "What must a user be able to do?", "Turns a feeling into a testable list"],
+          [
+            "Data and rules",
+            "What is stored, and what is not allowed?",
+            "This is where permissions and safety live",
+          ],
+          [
+            "Constraints",
+            "What must you not change or add?",
+            "Protects the parts that already work",
+          ],
+          [
+            "Working style",
+            "How should you work with me?",
+            "Sets one piece at a time, explanation first",
+          ],
+          [
+            "Definition of done",
+            "How will we know it works?",
+            "The part beginners always leave out",
+          ],
+        ],
+        "Six parts. The last one is the difference between a demo and a feature.",
+      ),
+      h2("Why the definition of done matters most"),
+      p(
+        "If you do not say how success will be checked, the tool decides for you, and its idea of success is usually that the page renders. Rendering is not the same as working. A sign-up form that renders but stores the password in plain text has rendered perfectly.",
+      ),
+      p(
+        "So write the check yourself, in the same sentence as the request. 'The form works when I can submit invalid input and see a specific message, and when a valid submission appears in the database after a refresh.' That sentence is what turns a plausible answer into a verifiable one.",
+      ),
+      h2("Ask for the plan first, and nothing else"),
+      p(
+        "Before any code, ask for a plan: the pages, the data, the rules, and the parts the tool is unsure about. This costs one message and saves several, because it surfaces the misunderstandings while they are still cheap to correct.",
+      ),
+      p(
+        "Use that message to look for two things. First, did it invent features you did not ask for? Second, did it skip something you did ask for? Both are common, and both are much easier to fix in a list than in code.",
+      ),
+      fig(
+        "/images/blog/app-idea-notebook.jpg",
+        "An open notebook with rough layout sketches and a list of features beside a keyboard.",
+        "The plan belongs on paper as well as in the chat. You will read it more often than the transcript.",
+      ),
+      h2("One piece at a time"),
+      p(
+        "Once the plan is agreed, take the first screen only. Then the next. Then one feature that connects them. Each request should be small enough that you can describe what it should do in two sentences, and test it in one minute.",
+      ),
+      ul([
+        "Good: 'Add a search box above the list that filters by name as I type. It is done when typing a letter hides the rows that do not match.'",
+        "Bad: 'Make the app better.'",
+        "Good: 'The delete button removes the row but the page does not update until I refresh. Make the list update immediately.'",
+        "Bad: 'Fix the list.'",
+      ]),
+      h2("The constraints that protect your work"),
+      p(
+        "Every request after the first should carry a line about what must not change. Without it, a request to fix a button can quietly restructure a file, and you will not notice until something unrelated stops working.",
+      ),
+      p(
+        "Say it plainly: do not change the layout, do not rename existing fields, do not add a dependency, do not touch the working form. A tool that has been told what to preserve will usually preserve it.",
+      ),
+      h2("Asking for explanations on purpose"),
+      p(
+        "You are allowed to ask why. In fact the fastest way to learn what you are building is to require a short explanation after every change: what changed, where, and what could break. Reading those explanations is how most people move from copying code to understanding it.",
+      ),
+      p(
+        "This is also a cheap test of the tool's honesty. An explanation that contradicts what you can see in the browser is a warning that the code was not tested.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If the tool has ignored your instructions twice, do not repeat them a third time. Start a new conversation, paste the current plan, and restate only the constraint it broke. Long conversations accumulate contradictory instructions, and a fresh start with a clean plan usually succeeds where a repeated correction fails.",
+      ),
+    ],
+  },
+  {
+    slug: "when-ai-code-stops-working",
+    title: "What to do when the AI's code stops working",
+    seoTitle: "Debugging AI-Written Code: A Beginner's Method",
+    seoDescription:
+      "When something breaks, the instinct is to ask for a rebuild. Five steps — observe, investigate, fix the cause, retest, save — recover a project without destroying what already worked.",
+    category: "web-development",
+    articleType: "troubleshooting",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Write down what you expected, what happened, and the exact error before you ask for anything. Then ask for the cause before the fix. Rebuilding the app is what turns a small bug into a lost project, and it is almost always unnecessary.",
+    excerpt:
+      "The rebuild reflex costs beginners weeks. A five-step method for finding the actual cause, plus the exact words that get a diagnosis instead of a rewrite.",
+    learningObjectives: [
+      "Describe a defect in a way that produces a diagnosis rather than a rewrite",
+      "Distinguish a frontend symptom from a backend or data cause",
+      "Use the error message and the network tab as evidence",
+      "Recover to a working version without losing completed work",
+    ],
+    series: SERIES,
+    order: 1105,
+    author: AUTHOR,
+    cover: "/images/blog/cell-error.jpg",
+    coverAlt: "A close-up of a screen showing an error message in a browser.",
+    body: [
+      p(
+        "Something will break. It is not a sign that you are doing this wrong; it is the normal state of building software. What separates people who finish from people who give up is what they do in the ten minutes after the breakage.",
+      ),
+      p(
+        "The reflex is to tell the AI it is broken and ask it to start again. That feels decisive and it is almost always the wrong move, because it throws away working code along with the broken part, and it gives you no information about what caused the failure in the first place.",
+      ),
+      h2("Step one: observe, without touching anything"),
+      p(
+        "Before you ask for a fix, write three sentences. Not in your head, in a note, because you will need them to describe the problem and you will otherwise describe it vaguely.",
+      ),
+      ul([
+        "What I expected to happen.",
+        "What actually happened.",
+        "The exact error message, copied, not summarised.",
+      ]),
+      p(
+        "That third one matters more than beginners expect. 'It doesn't work' is not information. A line beginning with a file name and a number is a location, and a location narrows the search enormously.",
+      ),
+      h2("Step two: work out which part is failing"),
+      p(
+        "Go back to the four parts. A screen that renders but does not save is a connection or database problem, not a styling problem. A page that saves but shows the wrong person's data is a backend problem, and a serious one.",
+      ),
+      p(
+        "The network tab in your browser's developer tools answers this quickly. Every request the page makes appears there with a status. A request that returns an error, or fails to appear at all when you click the button, tells you the frontend is not even asking.",
+      ),
+      table(
+        ["What you see", "Where the fault usually is"],
+        [
+          ["Page loads, button does nothing", "Frontend: no event, or a broken handler"],
+          ["Request appears and returns an error", "Backend: rejected it, or the database refused"],
+          [
+            "Saves, then gone after refresh",
+            "Data: never actually written, or written to a place nobody reads",
+          ],
+          ["Works for you, not for another user", "Permissions: the check is missing or wrong"],
+        ],
+        "Four symptoms, four different parts. Guessing which one you have wastes the most time.",
+      ),
+      h2("Step three: ask for the cause, not the fix"),
+      p(
+        "This is the sentence that changes the outcome. Ask the tool to investigate and explain before changing anything, and to make the smallest safe change. Then read the explanation. If it does not mention the thing you observed, it has not found your problem.",
+      ),
+      p(
+        "A useful wording: here is what I expected, here is what happened, here is the error. Investigate the root cause before you change code. Explain it in plain language, then make the smallest fix, then tell me exactly how to check it. Keep everything that currently works.",
+      ),
+      h2("Step four: retest the thing, then its neighbours"),
+      p(
+        "Repeat the action that failed. Then try the action next to it. Most fixes that break something else break the feature that shared the same code, and you will not notice for a day if you only test the one you were looking at.",
+      ),
+      fig(
+        "/images/blog/web-form.jpg",
+        "A form displayed in a browser window on a laptop screen.",
+        "A form is the best place to practise this: it has a success case, an invalid case, an empty case, and a connection failure.",
+      ),
+      h2("Step five: save the working version"),
+      p(
+        "The moment it works, save it. A working version you can return to is the only thing that makes experimenting safe, and experimenting is how you learn. Without a saved version, every change is a gamble.",
+      ),
+      p(
+        "Save more often than feels necessary. The habit to build is saving before you try something you are not sure about, not after it fails.",
+      ),
+      h2("When rebuilding is actually correct"),
+      p(
+        "Occasionally it is. If the project is small, the tool has contradicted itself repeatedly, and you can describe what you want more clearly than you could when you started, a fresh build with a better prompt can be faster than untangling the old one.",
+      ),
+      p(
+        "The distinction is whether you can still explain what the code is doing. If you can, fix it. If nobody in the conversation can, start again, and this time keep the plan on paper.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If your project no longer starts at all and you saved a working version recently, go back to it first and reapply only the change you were making. If you did not save one, ask the tool to list the last few changes it made and revert the most recent, rather than asking it to repair the whole project at once.",
+      ),
+    ],
+  },
+  {
+    slug: "checking-contrast-before-you-ship",
+    title: "How to check your colour contrast before anyone complains",
+    seoTitle: "Colour Contrast Check: How to Meet WCAG AA on Real Pages",
+    seoDescription:
+      "Light grey text on white is the most common accessibility failure on the web. What 4.5:1 actually means, the three pairs to check first, and how to fix a palette without repainting it.",
+    category: "graphic-ui-design",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Contrast is measured as a ratio between text and its background. Normal text needs at least 4.5:1 under WCAG AA, and large text at least 3:1. The pair most commonly failing on real sites is coloured status text sitting on a light tint of the same colour.",
+    excerpt:
+      "What 4.5:1 means in practice, why coloured text on its own tint fails so often, and the method for fixing a palette that nobody has to repaint.",
+    learningObjectives: [
+      "Explain what a contrast ratio measures",
+      "Identify the three text-background pairs most likely to fail",
+      "Test a colour pair without a design tool",
+      "Fix a failing palette without changing the brand colour everywhere",
+    ],
+    series: SERIES,
+    order: 1106,
+    author: AUTHOR,
+    cover: "/images/blog/designer-colour-swatches.jpg",
+    coverAlt: "A spread of printed colour swatches laid out on a table beside a notebook.",
+    body: [
+      p(
+        "A pale grey caption on a white background looks tasteful on the designer's monitor and disappears on a phone held outdoors. That gap is not a matter of opinion, and it is measurable before you publish.",
+      ),
+      h2("What the ratio actually measures"),
+      p(
+        "Contrast is a number comparing the brightness of text against the brightness of what sits behind it. It runs from 1:1, where the two are identical, to 21:1, black on white. The scale is not linear: the difference between 3:1 and 4.5:1 is far more visible than the difference between 15:1 and 21:1.",
+      ),
+      p(
+        "The published requirement most teams target is WCAG AA. It asks for 4.5:1 for normal text and 3:1 for large text, which means roughly 24 pixels, or 19 pixels when bold. The lower number for large text is not a loophole; bigger letters genuinely need less separation to be legible.",
+      ),
+      table(
+        ["What you are checking", "Minimum ratio", "Typical failure"],
+        [
+          ["Body text on the page", "4.5:1", "Grey that looked elegant on a bright screen"],
+          ["Small bold labels and badges", "4.5:1", "Coloured status text on a pale tint"],
+          ["Headings over 24px", "3:1", "Usually passes, rarely the problem"],
+          ["Icons that carry meaning", "3:1", "A thin outline on a similar background"],
+          ["Focus outline", "3:1", "An outline in the brand colour that vanishes"],
+        ],
+        "Almost every real failure is in the top two rows. Start there.",
+      ),
+      h2("The failure beginners ship most"),
+      p(
+        "A status badge is usually built the same way everywhere: a pale background tint of a colour, with text in that same colour. Green on pale green, amber on pale amber. It looks coherent, and it is where the contrast goes.",
+      ),
+      p(
+        "The reason is arithmetic. Tinting a background towards white makes the background lighter. Using the colour itself as the text keeps the text at its original brightness. If the original colour was already mid-toned, the two end up closer together than either was to white.",
+      ),
+      p(
+        "A warning amber that reads fine as an icon on a dark panel can be about 2:1 as small text on a 10 percent tint of itself. It will look acceptable in a mockup and be unreadable on a phone in daylight.",
+      ),
+      fig(
+        "/images/blog/designer-colour-swatches.jpg",
+        "Printed colour swatches showing a range of tints and shades of the same hues.",
+        "The tint you choose for a background changes the requirement for the text on top of it.",
+      ),
+      h2("How to test a pair without a tool"),
+      p(
+        "You do not need special software for a first check. Put the two colours next to each other in a blank page, and look at them through squinted eyes or from across the room. If the text disappears before the shape does, the pair is weak. That is a rough test, not a measurement.",
+      ),
+      p(
+        "For the actual number, any free contrast checker will take two colour values and return the ratio. What matters is that you check the pair as it is rendered, not the colours in your design file, because tints, overlays and images behind text all change the result.",
+      ),
+      h2("Fixing it without repainting everything"),
+      p(
+        "The instinct is to choose a whole new palette. That is the largest possible change and it usually loses the brand. There is almost always a smaller fix.",
+      ),
+      ul([
+        "Darken the text colour, not the background. The tint can stay exactly as it is.",
+        "Keep the hue and reduce the lightness until the ratio passes, so the colour still reads as green or amber.",
+        "If the colour is also used as a large fill elsewhere, define a separate text version rather than compromising both.",
+        "Check the pair against every background it sits on, not just the main one. Text on a card is a different pair from text on the page.",
+      ]),
+      p(
+        "That last point catches people out. If a tint is layered over a card, the effective background is the tint over the card, which is lighter than the tint over the page. A pair that passes on the page can fail by a small margin on a card.",
+      ),
+      h2("Dark mode is a separate check"),
+      p(
+        "A palette that passes in light mode tells you nothing about dark mode, because the backgrounds invert and the accents usually do too. Many systems pass in dark and fail in light, which is the opposite of the assumption most designers make.",
+      ),
+      p(
+        "Test both, and write down the numbers. A short table of your pairs and their ratios is worth more than a memory of having checked.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If a pair passes a checker but still feels hard to read, look at the size and weight before you touch the colour again. Twelve-pixel text at a 4.6:1 ratio is technically compliant and genuinely tiring; sixteen pixels of the same colour is comfortable. Contrast is the floor, not the goal.",
+      ),
+    ],
+  },
+  {
+    slug: "designing-screens-people-can-use",
+    title: "Designing a screen people can actually use",
+    seoTitle: "Screen Design Checklist for Beginners: 5 Things That Matter",
+    seoDescription:
+      "Most unusable screens fail for five reasons: no clear purpose, no hierarchy, missing states, tiny tap targets, and unclear words. A short review you can run on your own page today.",
+    category: "graphic-ui-design",
+    articleType: "checklist",
+    difficulty: "Beginner",
+    quickAnswer:
+      "A screen works when a first-time user can tell what it is for, what to do next, and what happened after they did it. Check five things: one clear purpose, an obvious primary action, the empty and error states, tap targets big enough for a thumb, and words that describe actions instead of processes.",
+    excerpt:
+      "Five checks that catch most of what makes a screen fail. Written for someone building their own app, not for a design team with a research budget.",
+    learningObjectives: [
+      "Name the five questions every screen must answer",
+      "Design the empty, loading and error states before the perfect one",
+      "Size and place tap targets for real thumbs",
+      "Rewrite interface copy so a beginner knows what will happen",
+    ],
+    series: SERIES,
+    order: 1107,
+    author: AUTHOR,
+    cover: "/images/blog/portfolio-design-spread.jpg",
+    coverAlt: "An open sketchbook showing several rough page layouts drawn by hand.",
+    body: [
+      p(
+        "You do not need to be a designer to build a screen that works. You need to check a short list, honestly, on a real phone, before you decide it is finished. Most bad interfaces are not badly drawn; they are missing something specific that nobody looked for.",
+      ),
+      h2("One: can a stranger say what this is for"),
+      p(
+        "Show your screen to someone for five seconds and take it away. If they cannot say what the page is for, the heading is doing the wrong job. This is not about being clever or memorable. It is about the largest text on the page naming the thing.",
+      ),
+      p(
+        "The common failure is a hero section whose biggest words are a slogan. Slogans are fine after the reader knows where they are. They are useless on arrival.",
+      ),
+      h2("Two: is there one obvious next action"),
+      p(
+        "Every screen should have one thing it most wants the reader to do. When three buttons compete at equal weight, the reader does none of them, because choosing costs more than leaving.",
+      ),
+      p(
+        "Make one action visually dominant and demote the rest. A quiet link is not worse than a loud button; it is a different job. What breaks is four loud buttons in a row.",
+      ),
+      fig(
+        "/images/blog/portfolio-design-spread.jpg",
+        "A sketchbook page with several alternative layout drawings for the same page.",
+        "Sketch three versions before building one. Ruling out a layout on paper takes a minute.",
+      ),
+      h2("Three: did you design the boring states"),
+      p(
+        "The screen you design first is the one where everything worked. That is the state a user sees least. The states that decide whether an app feels broken are the others, and they are almost always forgotten.",
+      ),
+      table(
+        ["State", "The question it answers"],
+        [
+          ["Empty", "What do I do when there is nothing here yet?"],
+          ["Loading", "Is it working, or has it frozen?"],
+          ["Error", "What went wrong, and can I try again?"],
+          ["Success", "Did that actually save?"],
+          ["Denied", "Why can I not see this?"],
+        ],
+        "Five states. If you designed only the happy path, you designed a picture of an app.",
+      ),
+      p(
+        "An empty state that says 'No items' is a dead end. One that says 'No items yet — add your first' is a next step. The words do the work, not the illustration.",
+      ),
+      h2("Four: can a thumb hit it"),
+      p(
+        "A control should be comfortable to hit without aiming. The widely used guideline is about 44 pixels on the web and 48 density-independent pixels on Android, which is larger than most beginners assume.",
+      ),
+      p(
+        "The failure is not usually a big button. It is the small one beside it: the close icon, the copy link, the row's delete action. Test by using your own app one-handed, standing up. Things that are easy on a desktop with a mouse become a different problem entirely.",
+      ),
+      h2("Five: do the words describe the outcome"),
+      p(
+        "Buttons should name what will happen. 'Submit' describes a form's mechanics. 'Create account' describes what the reader gets. The second is easier to consent to, because they can tell what they are agreeing to.",
+      ),
+      p(
+        "Errors follow the same rule. 'Something went wrong' tells the reader nothing and implicitly blames them. 'Your payment could not be completed — the card was declined' tells them what happened and what to do next. Both are one line of text; only one is useful.",
+      ),
+      ul([
+        "Replace 'Submit' with the action: Save, Send, Create, Book.",
+        "Replace 'Invalid input' with the fix: Enter an email address with an @ in it.",
+        "'Are you sure?' is not a question until it names the consequence: Delete this project and its 12 files?",
+        "Say what will happen before it happens, especially for anything that cannot be undone.",
+      ]),
+      h2("The review that takes ten minutes"),
+      ul([
+        "Open the page on your own phone, not a desktop window narrowed down.",
+        "Cover the heading and ask whether the page still explains itself.",
+        "Break the data deliberately: empty the list, disconnect, submit nonsense.",
+        "Try to use it with one thumb, in a hurry.",
+        "Read every button label out loud. If it describes a process instead of a result, rewrite it.",
+      ]),
+      h2("If this went wrong"),
+      p(
+        "If your page tested well with you and badly with everyone else, the likely cause is that you were testing with the data you created. Hand the phone to someone with an empty account and watch where they stop. The place they stop is the thing to fix, and it is rarely the thing you were polishing.",
+      ),
+    ],
+  },
+  {
+    slug: "planning-an-app-before-you-build-it",
+    title: "Planning an app on one page, before you build anything",
+    seoTitle: "How to Plan an App Before Building: A One-Page Method",
+    seoDescription:
+      "Most abandoned apps were never planned, just started. One page — problem, users, the smallest useful version, the data, and what is out of scope — prevents the month of rebuilding.",
+    category: "web-development",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Plan on one page: who has the problem, what they do now instead, the smallest version that helps, what data it must store, and what you are deliberately not building. If you cannot fill that page, the app is not ready to build and no prompt will fix that.",
+    excerpt:
+      "One page, five questions, filled in before the first prompt. The difference between a project that ships and one that becomes a folder of half-built screens.",
+    learningObjectives: [
+      "Write a problem statement specific enough to test",
+      "Define the smallest version that is genuinely useful",
+      "List the data and rules a first version actually needs",
+      "Name what is deliberately out of scope",
+    ],
+    series: SERIES,
+    order: 1108,
+    author: AUTHOR,
+    cover: "/images/blog/checklist-notebook-pen.jpg",
+    coverAlt: "A notebook with a handwritten checklist beside a pen on a desk.",
+    body: [
+      p(
+        "The projects that get abandoned are rarely abandoned because the coding was too hard. They are abandoned because the person kept discovering what the app needed while building it, so the shape kept moving and nothing ever reached a state worth showing anyone.",
+      ),
+      p(
+        "One page of planning prevents most of that. It takes an hour, and it is the hour that decides whether the next month produces something.",
+      ),
+      h2("The five questions"),
+      table(
+        ["Question", "What a bad answer looks like"],
+        [
+          ["Who has the problem?", "Everyone. Businesses. Students."],
+          ["What do they do today instead?", "Nothing. They cope."],
+          ["What is the smallest version that helps?", "Full platform with logins and payments"],
+          ["What must it store?", "Whatever is needed"],
+          ["What are you not building?", "Silence"],
+        ],
+        "Every one of these answers is a decision deferred to later, which is where they become expensive.",
+      ),
+      h2("Who, specifically"),
+      p(
+        "A useful answer names a person you could find. 'Parents of primary school children in Port Harcourt who pay lesson fees in cash' is a group you could go and speak to. 'Everyone' is not, which means you cannot check whether you got it right.",
+      ),
+      p(
+        "Narrow is not a limitation, it is a test. A version built for one specific group is easy to evaluate: ask three of them to use it. A version built for everyone has no way to fail informatively.",
+      ),
+      h2("What they do now"),
+      p(
+        "If the honest answer is that they use a notebook, a WhatsApp group or nothing at all, write that down. A new app does not compete with the ideal; it competes with the notebook. If your version is not clearly less annoying than the notebook, it will not be used, however good it looks.",
+      ),
+      p(
+        "This question also tells you what to keep familiar. If people already track orders in a numbered list, a numbered list is the interface they will understand on day one.",
+      ),
+      h2("The smallest version that helps"),
+      p(
+        "Not the smallest version that runs. The smallest version that would make one person stop using the notebook. That is a higher bar and a much clearer target.",
+      ),
+      p(
+        "For a booking app, the smallest useful version may be a single page that lists available slots and records a name against one, with the owner able to see the list. No accounts, no payments, no reminders. If that already beats the notebook, everything else is an improvement on something that works.",
+      ),
+      fig(
+        "/images/blog/checklist-notebook-pen.jpg",
+        "A handwritten checklist in a notebook with several items already ticked.",
+        "The plan is one page. If it needs two, the scope is already too large.",
+      ),
+      h2("What it must store"),
+      p(
+        "List the things, not the fields. Things, then notes about how they relate. A booking relates to a person and a time. A payment relates to a booking. Getting this list right before building saves you from the most expensive kind of change, which is discovering that two things need a relationship you did not model.",
+      ),
+      p(
+        "Then write the rules: what is not allowed. Two bookings cannot take the same slot. A person cannot cancel inside two hours. Only the owner sees the full list. Rules written here become the checks you ask for later, and they are also the security decisions.",
+      ),
+      h2("What you are not building"),
+      p(
+        "This is the most valuable line on the page and the one people leave blank. Write it explicitly: no payments yet, no mobile app, no notifications, one language, one currency. Out of scope is a decision, and an unwritten decision gets made accidentally by whatever you type next.",
+      ),
+      h2("When the plan changes"),
+      p(
+        "It will, and that is fine. The point is not to predict the final app, it is to know what you are changing from. When someone asks for a feature during the build, you check it against the page: does this belong in the smallest version, or does it wait? Having a version to consult turns a negotiation into a decision.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you cannot fill in the page, that is a finding rather than a failure. It usually means you have an idea about a category rather than a specific problem. Go and ask three people in the group what they do today and what annoys them about it. The page tends to fill itself in afterwards, and often not with the app you started with.",
+      ),
+    ],
+  },
+  {
+    slug: "before-you-publish-your-app",
+    title: "Fourteen things to check before you publish an app",
+    seoTitle: "App Launch Checklist: What to Check Before Going Live",
+    seoDescription:
+      "A launch checklist for a first app: what must work, what must never be exposed, what will break on a slow phone, and the three checks that catch most embarrassing mistakes.",
+    category: "web-development",
+    articleType: "checklist",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Before publishing, verify four groups: that the main actions work and data survives a refresh, that users can only reach their own data, that it is usable on a slow phone, and that you can recover if something breaks. A beautiful demo is not evidence of any of these.",
+    excerpt:
+      "What to verify before the link goes out. Grouped into functionality, security, usability and recovery, with the specific failures each check catches.",
+    learningObjectives: [
+      "Verify a first app against a checklist rather than an impression",
+      "Identify the credential leaks common in AI-generated projects",
+      "Test the app under the conditions real users have",
+      "Plan a recovery path before launch rather than after an incident",
+    ],
+    series: SERIES,
+    order: 1109,
+    author: AUTHOR,
+    cover: "/images/blog/deploy-pipeline-screen.jpg",
+    coverAlt: "A laptop screen showing a deployment pipeline with completed stages.",
+    body: [
+      p(
+        "Publishing is not the last step of building, it is the first time other people can find your mistakes. That is worth a couple of hours of checking, done deliberately, with a list, on the worst device you can find.",
+      ),
+      p(
+        "The checklist below is for a first app, not a bank. It will not make an app secure. It will catch the failures that are common, embarrassing, and entirely preventable.",
+      ),
+      h2("Functionality"),
+      ul([
+        "Every main button does something visible when pressed.",
+        "A save survives a refresh, and survives signing out and back in.",
+        "Submitting the same form twice does not create two records.",
+        "An empty list shows a next step rather than a blank area.",
+        "A wrong input shows a specific message, not a generic one.",
+      ]),
+      p(
+        "The double-submission check is the one people skip and the one users trigger by accident on a slow connection. If a double tap creates two orders, you have a refund problem rather than a bug.",
+      ),
+      h2("Data and security"),
+      p(
+        "This group matters more than all the others, and it is the group AI tools are most likely to get wrong, because a tool optimising for a working demo will often put the check in the browser instead of on the server.",
+      ),
+      ul([
+        "A signed-in user cannot reach another user's records by changing an address in the browser.",
+        "Every rule that matters is enforced where the data lives, not in the page.",
+        "No private keys, admin passwords or service credentials appear in the code that ships to the browser.",
+        "Deleted or hidden items are actually unreachable, not just invisible in the interface.",
+        "You know what happens to the data if an account is deleted.",
+      ]),
+      p(
+        "The third one has a specific test. Open your live site, view the page source, and search it for the words 'key', 'secret' and 'password'. Anything you find there is public, regardless of how hidden it looks in the interface.",
+      ),
+      fig(
+        "/images/blog/verify-ai-claims.jpg",
+        "A person holding a printed note beside a laptop, checking one against the other.",
+        "Check the live site, not the preview. They can differ in exactly the configuration that matters.",
+      ),
+      h2("Usability under real conditions"),
+      p(
+        "Your app is used on a three-year-old Android phone, on a data connection, by someone holding it one-handed. Testing on a modern laptop over fast wifi tests a situation almost none of your users are in.",
+      ),
+      ul([
+        "The layout works on a narrow screen without sideways scrolling.",
+        "The main task can be completed with one thumb.",
+        "It is usable before images have loaded.",
+        "It says something useful when the connection drops.",
+        "Text is readable in daylight, not only in a dim room.",
+      ]),
+      h2("Recovery"),
+      p(
+        "Something will go wrong on a day you are not watching. The only question is whether you can find out and undo it.",
+      ),
+      ul([
+        "You have a saved version you can return to.",
+        "You can see errors that happen to other people, not just to you.",
+        "You know how to take the site down if you have to.",
+        "You know where the data lives and how to export it.",
+        "You have tested the recovery once, on a copy.",
+      ]),
+      p(
+        "Untested recovery is a plan, not a capability. Restoring a backup you have never restored is the most common way a small outage becomes a permanent loss.",
+      ),
+      h2("The three checks worth doing twice"),
+      p(
+        "If you only do three things, do these. Log in as a second account and try to see the first account's data. Open the page source and look for anything secret. Turn off your data and see what the app tells you.",
+      ),
+      p(
+        "Each takes about five minutes and each catches a category of failure that is otherwise invisible from the inside.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you have already published and found a credential exposed, treat it as compromised rather than hidden: revoke it in the service that issued it, issue a new one, and publish again. Deleting the line is not enough, because it may already have been copied. If a user can see another user's data, take the feature down until the check is enforced on the server, not merely hidden in the page.",
+      ),
+    ],
+  },
+  {
+    slug: "research-before-you-design",
+    title: "You cannot design for users you have not spoken to",
+    seoTitle: "Why User Research Beats Guesswork (Even With 5 People)",
+    seoDescription:
+      "Five conversations will teach you more than a month of guessing. How to run a short interview without leading the answers, what to write down, and how to turn it into decisions.",
+    category: "graphic-ui-design",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Talk to five people who do the task you are designing for. Ask what they did last time and what annoyed them, not what they would want. Write down their words. Design decisions that quote a real person are easier to defend and much more likely to be right.",
+    excerpt:
+      "What to ask, what never to ask, and how five short conversations change a design more than any amount of staring at a blank canvas.",
+    learningObjectives: [
+      "Run a short user interview that produces usable evidence",
+      "Avoid the questions that produce polite guesses instead of facts",
+      "Turn notes into specific design decisions",
+      "Know when research is genuinely unnecessary",
+    ],
+    series: SERIES,
+    order: 1110,
+    author: AUTHOR,
+    cover: "/images/blog/asking-help.jpg",
+    coverAlt: "Two people talking across a table with a laptop and notebook between them.",
+    body: [
+      p(
+        "The most expensive sentence in design is 'I think users will want'. It sounds like a decision and it is a guess. The fix is unglamorous and takes an afternoon: speak to five people who actually do the thing.",
+      ),
+      p(
+        "Five is not a statistical sample and it does not need to be. You are not measuring, you are looking for the problems you have not thought of. Those tend to appear in the first few conversations and repeat after that.",
+      ),
+      h2("Ask about the past, not the future"),
+      p(
+        "People are unreliable narrators of their own future behaviour and reliable reporters of their last week. So ask what happened, not what would happen.",
+      ),
+      table(
+        ["Instead of", "Ask"],
+        [
+          ["Would you use an app that...?", "How did you handle this the last time it came up?"],
+          ["What features would you want?", "What was the most annoying part of that?"],
+          ["Do you like this design?", "Walk me through what you would do here."],
+          ["Is this clear?", "What do you think this button does?"],
+        ],
+        "Every question on the left invites a polite guess. Every one on the right invites a fact.",
+      ),
+      p(
+        "The trap with 'would you use this' is that people are kind. They will say yes to be encouraging, and you will build for a yes that was never a decision.",
+      ),
+      h2("Watch the hands"),
+      p(
+        "If you can, watch someone do the task rather than describe it. Where they hesitate, what they write on paper first, what they check twice: those are the real requirements. A person describing their process leaves out the workarounds because those feel like normal life to them.",
+      ),
+      fig(
+        "/images/blog/asking-help.jpg",
+        "Two people at a table, one explaining a process while the other takes notes.",
+        "The useful data is in the workarounds people have stopped noticing.",
+      ),
+      h2("Write down their words"),
+      p(
+        "Not your interpretation of their words. Their sentences. 'I write it in a book and hope I remember' is evidence. 'User needs a better tracking system' is your conclusion, and conclusions this early are hard to argue with because nobody can check them.",
+      ),
+      p(
+        "Good notes look like this: what they did, in order; what they said about it; what they reached for instead. Three conversations give you a page, and that page is more design guidance than most first projects ever get.",
+      ),
+      h2("Turning notes into decisions"),
+      p(
+        "Read the notes back and look for repetition. If three of five people mention checking the same thing twice, the interface should show that thing clearly rather than making them check. If everyone keeps a paper copy, digital is not replacing the paper yet and the app should probably print or export.",
+      ),
+      p(
+        "Write each decision with the evidence beside it. 'Show the total on every screen — three of five people said they re-add it by hand.' A decision with a reason survives a disagreement. A decision without one becomes a matter of taste, and taste arguments are unwinnable.",
+      ),
+      h2("When you can skip this"),
+      p(
+        "If you are the user, building for yourself alone, you have a valid sample of one and you are allowed to design from your own irritation. Be honest about that, though, because it stops being valid the moment a second person uses it.",
+      ),
+      p(
+        "Similarly, if the task is fully prescribed by a rule or a form that cannot change, research adds little. The requirement is already written down; your job is to follow it.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If everyone you asked said the app was a great idea and nobody has used it since, the conversations were encouraging rather than informative. That happens when you ask for opinions instead of asking what they did. Go back and ask two people to show you the last time they did the task, without offering your idea at all.",
+      ),
+    ],
+  },
+  {
+    slug: "keep-a-working-version-with-git",
+    title: "Keeping a working version you can go back to",
+    seoTitle: "Git for Beginners: Save a Version You Can Return To",
+    seoDescription:
+      "You do not need to learn Git. You need three habits and four commands so that a broken change is never permanent. A short, practical introduction for people building with AI.",
+    category: "web-development",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Learn four things: check what changed, save a snapshot with a message, send it to a remote copy, and return to an earlier snapshot. Everything else in Git can wait until you need it. The point is that no mistake is permanent.",
+    excerpt:
+      "Four commands and three habits, enough to make every mistake reversible. No branching diagrams, no team workflow, nothing you will not use this month.",
+    learningObjectives: [
+      "Save a snapshot with a message that will still make sense later",
+      "Inspect what changed before saving it",
+      "Return to an earlier snapshot without losing your work",
+      "Recognise the one situation where asking for help is faster",
+    ],
+    series: SERIES,
+    order: 1111,
+    author: AUTHOR,
+    cover: "/images/blog/frontend-code-screen.jpg",
+    coverAlt: "A code editor showing a project with several files open in tabs.",
+    body: [
+      p(
+        "Version control has an unearned reputation for being complicated. Most of that reputation comes from team workflows: branches, reviews, merge conflicts. You are one person building something. You need a fraction of that, and the fraction is genuinely simple.",
+      ),
+      p(
+        "The purpose of all of it is one sentence: no mistake should be permanent. If you can always return to yesterday's working version, you can experiment freely, and experimenting is how you learn.",
+      ),
+      h2("The four things worth learning first"),
+      table(
+        ["What you want", "The command", "When you use it"],
+        [
+          ["See what changed", "status and diff", "Before every save"],
+          ["Save a snapshot", "add then commit", "Every time something works"],
+          ["Copy it somewhere safe", "push", "End of each session"],
+          ["Go back to a snapshot", "checkout or restore", "When a change made things worse"],
+        ],
+        "Four verbs. The rest of Git exists for situations you do not have yet.",
+      ),
+      h2("Save when it works, not when it is finished"),
+      p(
+        "Beginners save at the end. That is the habit that makes version control useless, because the end is exactly when you have the most unverified changes stacked on top of each other.",
+      ),
+      p(
+        "Save when something works. A button that finally submits correctly is a snapshot worth keeping, even if the rest of the page is half-built. Later, when the layout change breaks the form, you can see precisely which files moved between the two states.",
+      ),
+      h2("Write messages for a stranger"),
+      p(
+        "The message is for the version of you who opens this in three weeks and cannot remember any of it. 'Fixed it' tells that person nothing. 'Form now saves to the database and shows a confirmation' tells them what the code was supposed to do.",
+      ),
+      ul([
+        "Describe the change, not the effort: 'Add email validation to signup', not 'worked on signup'.",
+        "One change per save. If you did three unrelated things, that is three saves.",
+        "If you cannot describe it in one line, the change is too large to review later.",
+      ]),
+      fig(
+        "/images/blog/frontend-code-screen.jpg",
+        "A developer's code editor with a file tree on the left and several open files.",
+        "Before you save, read the diff. It is the cheapest review you will ever do.",
+      ),
+      h2("Read the diff before you save"),
+      p(
+        "The habit that catches the most mistakes is looking at what changed before committing it. It takes thirty seconds and it surfaces two very expensive categories of problem: something you did not mean to change, and something you meant to change but forgot.",
+      ),
+      p(
+        "It also catches secrets. A key pasted into a config file, then committed, is now in your history even if you delete it in the next commit. Reading the diff is how you notice before that happens.",
+      ),
+      h2("Push, so the copy is somewhere else"),
+      p(
+        "A snapshot on your own machine protects you from your own mistakes. It does not protect you from a lost laptop, a dead disk or a wiped folder. Sending the snapshots to a remote copy is what makes them durable.",
+      ),
+      p(
+        "Do it at the end of each session rather than after every save. It is a small habit with an outsized payoff on the one day it matters.",
+      ),
+      h2("Going back without losing work"),
+      p(
+        "There are two different intentions and they need different actions. If you want to look at an old version and leave your current work alone, you are inspecting. If you want to discard the current mess and return to how things were, you are restoring. Confusing the two is where beginners lose an afternoon.",
+      ),
+      p(
+        "Before you restore, save what you have. Even a broken state is worth a snapshot if you are about to throw it away, because you may want to look at why it broke.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you have committed something you should not have, do not start deleting files. Almost everything in Git is recoverable while the repository still exists, and deleting things by hand is how people turn a fixable problem into a lost project. Ask for the specific situation, not for a general repair, and quote the exact message Git printed.",
+      ),
+    ],
+  },
+  {
+    slug: "making-a-form-save-somewhere",
+    title: "Making a form that actually saves somewhere",
+    seoTitle: "Connect a Form to a Database: The Whole Chain Explained",
+    seoDescription:
+      "A form that looks right and stores nothing is the most common half-built feature. Follow the chain from field to table, including the three places it usually breaks.",
+    category: "web-development",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "A saving form needs five links: a field with a name, a handler that collects the values, a request that carries them, a table that accepts them, and a read that shows they came back. Test each link separately; the one that fails tells you where the break is.",
+    excerpt:
+      "Five links in the chain from typing to saving. Where each one breaks, and how to test them one at a time instead of guessing.",
+    learningObjectives: [
+      "Trace a submitted form from field to stored record",
+      "Test each link in the chain independently",
+      "Diagnose the difference between a validation rejection and a permission rejection",
+      "Handle the duplicate-submission problem",
+    ],
+    series: SERIES,
+    order: 1112,
+    author: AUTHOR,
+    cover: "/images/blog/web-form.jpg",
+    coverAlt: "A web form displayed in a browser on a laptop screen.",
+    body: [
+      p(
+        "This is the moment a project stops being a picture of an app. A form that stores what the user typed, survives a refresh, and appears on another device is the difference between a design and a product.",
+      ),
+      p(
+        "It is also where beginners get stuck for days, usually because they treat the whole chain as one thing. It is not one thing. It is five links, and a failure at any of them produces a similar-looking symptom: nothing happened.",
+      ),
+      h2("The chain"),
+      table(
+        ["Link", "What it does", "How a break looks"],
+        [
+          ["The field", "Carries a value with a name", "The value arrives empty"],
+          ["The handler", "Runs when the form is submitted", "The page reloads and nothing else"],
+          ["The request", "Sends the values to the backend", "Nothing appears in the network tab"],
+          [
+            "The table",
+            "Accepts and validates the record",
+            "A request appears and returns an error",
+          ],
+          ["The read", "Fetches stored records back", "Saved, but the list stays empty"],
+        ],
+        "Five links. The symptom points at one of them; guessing points at none.",
+      ),
+      h2("Link one: the field has a name"),
+      p(
+        "A text input without a name carries no identity. The user types into it and the browser has nothing to send. This is the single most common cause of 'the form submits but the name is empty', and it is invisible in the design.",
+      ),
+      p(
+        "Check by looking at what the request actually carried, not by looking at the field. The values are in the request, and if the field name is missing, the key will be missing too.",
+      ),
+      h2("Link two: the handler runs"),
+      p(
+        "A form's default behaviour is to navigate. If nothing stops it, the page reloads, all state is lost, and it looks like nothing happened. You will see the page flash and the fields empty, which reads as a failure but is actually a missing instruction.",
+      ),
+      p(
+        "This is worth knowing because it teaches a general lesson: confirm that your code ran before you conclude that your code was wrong. A single log line at the top of the handler answers it instantly.",
+      ),
+      h2("Link three: the request leaves"),
+      p(
+        "Open the network tab and submit. If nothing appears, the request was never made, and the problem is in the page. If something appears with an error status, the request left and was refused, and the problem is on the other side.",
+      ),
+      p(
+        "That one observation splits the whole chain in half. It is the most efficient diagnostic step available and the one beginners skip most often.",
+      ),
+      fig(
+        "/images/blog/web-form.jpg",
+        "A form on a laptop screen with empty fields ready for input.",
+        "Submit the form with the network tab open. One glance tells you which half of the chain to investigate.",
+      ),
+      h2("Link four: the table accepts it"),
+      p(
+        "An error here is usually one of three things, and the message says which. A required field was missing or empty. A type was wrong, such as text sent to a numeric column. Or a permission rule refused the write.",
+      ),
+      p(
+        "The third one deserves attention, because it is the one that looks like a bug and is actually a security feature working. If your table has a rule saying a row can only be created by a signed-in user, an anonymous submission will be refused, correctly. The fix is to sign in, not to relax the rule.",
+      ),
+      h2("Link five: you can read it back"),
+      p(
+        "Saving without reading back is not verification. The record can be written to a table nobody queries, or filtered out by a rule, or written and then silently discarded by a transaction.",
+      ),
+      p(
+        "The test that catches all of this is to refresh the page and see the item in a list. If it appears after refresh but not before, your read is missing. If it disappears after refresh, it was never stored, only displayed.",
+      ),
+      h2("The duplicate problem"),
+      p(
+        "On a slow connection, a user taps submit twice because nothing appeared to happen. If both taps create records, you have a data problem, not a display problem, and it will appear in production rather than in testing.",
+      ),
+      p(
+        "Two fixes, and you want both: disable the button while the request is in flight so the second tap does nothing, and make the operation safe to repeat so a duplicate submission cannot create a duplicate record. The interface fix covers honest users; the data fix covers everything else.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If the form saves for you and not for anyone else, the difference is almost always authentication or permissions rather than code. Check what is different about your session: you are probably signed in, and they are not. If the record saves and then vanishes, suspect that the read is filtered by a rule that does not match the row you wrote, and check both the write rule and the read rule against the same record.",
+      ),
+    ],
+  },
+  {
+    slug: "the-four-states-every-screen-needs",
+    title: "The four states every screen needs and nobody designs",
+    seoTitle: "Empty, Loading, Error and Success States: Why They Matter",
+    seoDescription:
+      "You designed the screen where everything worked. Your users mostly see the other four. How to design empty, loading, error and success states that behave like a working product.",
+    category: "graphic-ui-design",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Every data-driven screen has five states: content, empty, loading, error and success. You build the first and ship the rest as accidents. Design all five deliberately, because the last four are what users see when something is slow, new or broken.",
+    excerpt:
+      "The state you design is the one users see least. A practical look at empty, loading, error and success, including what each must say to be useful.",
+    learningObjectives: [
+      "Identify the five states of any data-driven screen",
+      "Write an empty state that offers a next step",
+      "Distinguish useful progress from fake progress",
+      "Explain why an error message must contain an action",
+    ],
+    series: SERIES,
+    order: 1113,
+    author: AUTHOR,
+    cover: "/images/blog/phone-and-desktop-layout.jpg",
+    coverAlt: "A phone and a laptop side by side showing the same page at different sizes.",
+    body: [
+      p(
+        "The screen you design first is the one where the data loaded, the user is signed in, and everything worked. It is also the screen a real user sees least, because on their first visit there is no data, on a slow connection there is no content yet, and on a bad day there is an error.",
+      ),
+      p(
+        "The gap between the designed screen and the shipped one is where an app feels broken. Five states, not one, and the other four take about twenty minutes each.",
+      ),
+      h2("State one: content, the one you already designed"),
+      p(
+        "Worth naming only because it sets the standard the others are judged against. If this state is the only one with thought in it, the app's quality is decided by whichever state the user happens to land in.",
+      ),
+      h2("State two: empty"),
+      p(
+        "There are two kinds of empty and they need different words. A new account has nothing yet, which is normal and deserves encouragement. A search has no results, which is a different message entirely.",
+      ),
+      p(
+        "'No items' covers neither. The new user needs to know this is expected and what to do first. The searching user needs to know the search ran and found nothing, and how to widen it.",
+      ),
+      table(
+        ["Situation", "A message that helps"],
+        [
+          ["Nothing created yet", "No projects yet. Create your first to get started."],
+          ["Search found nothing", "No matches for that word. Try a shorter search."],
+          ["Filtered to nothing", "No items match these filters. Clear them to see all."],
+          ["Not permitted", "You do not have access to this. Ask an admin for permission."],
+        ],
+        "Four kinds of nothing. Each one needs a different next step, so one generic message cannot serve all four.",
+      ),
+      h2("State three: loading"),
+      p(
+        "Loading exists to answer one question: is this working, or has it frozen? Everything else is decoration. A spinner answers it; a skeleton that matches the eventual layout answers it better, because the page does not jump when the content arrives.",
+      ),
+      p(
+        "What loading must not do is lie. A progress bar that fills on a timer regardless of actual progress teaches users to distrust every progress bar you show them. If you do not know how long something will take, show indeterminate activity rather than an invented percentage.",
+      ),
+      p(
+        "Loading also needs an ending. If the request never resolves, the spinner is permanent and the user has no way out. Every loading state needs a timeout that turns into an error state.",
+      ),
+      fig(
+        "/images/blog/phone-and-desktop-layout.jpg",
+        "The same interface shown on a phone and a laptop screen.",
+        "States have to work at every size. An empty state designed on a wide screen often breaks on a phone.",
+      ),
+      h2("State four: error"),
+      p(
+        "An error message has one job: tell the person what happened and what they can do. Most fail at the second half, which turns a recoverable problem into a dead end.",
+      ),
+      ul([
+        "Say what failed, in the user's terms: 'We could not load your orders.'",
+        "Say whether it is their fault or not, because those need different reactions.",
+        "Offer the action: retry, go back, contact support, sign in again.",
+        "Never show a raw technical message alone. A stack trace is for your logs.",
+        "Never blame the person. 'Invalid user' is an insult dressed as a status.",
+      ]),
+      p(
+        "There is a distinction worth preserving: a validation error means the person can fix it themselves, and the message must say how. A system error means they cannot, and the message must offer an alternative and a way to tell you.",
+      ),
+      h2("State five: success"),
+      p(
+        "The most neglected. A save that produces no visible change leaves the user unsure, so they press the button again. That is how duplicate records get created by people who did nothing wrong.",
+      ),
+      p(
+        "Success needs to confirm and, where relevant, say what happens next. 'Changes saved' is adequate for a settings page. 'Order placed, arriving Tuesday' is what a checkout needs.",
+      ),
+      h2("The test that finds all of them"),
+      p(
+        "Use your own app for ten minutes with the network throttled to slow, on a device with an empty account. Every place you feel uncertain is a missing state. That feeling is exactly what your users will experience, and it is fixable in an afternoon.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If users keep submitting forms twice, the cause is usually a success state that is too quiet rather than a discipline problem. If a screen sometimes renders nothing at all with no message, there is no empty state, only a conditional that returns nothing. If an error screen offers no button, add one before you do anything else; a dead end costs more trust than the original failure.",
+      ),
+    ],
+  },
+  {
+    slug: "spacing-and-alignment-basics",
+    title: "Why your layout looks wrong, and the spacing fix",
+    seoTitle: "Spacing and Alignment: The Fastest Layout Improvement",
+    seoDescription:
+      "Most layouts that feel off are not badly designed, they are inconsistently spaced. One spacing scale and one alignment rule fix more than any new font or colour.",
+    category: "graphic-ui-design",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Pick a spacing scale, use only values from it, and make related things closer than unrelated things. Most of the visual improvement in a beginner's layout comes from those two decisions, before any change of colour or typeface.",
+    excerpt:
+      "Two rules that fix most amateur-looking layouts: a fixed spacing scale, and distance that encodes relationship. No new tools required.",
+    learningObjectives: [
+      "Apply a spacing scale consistently across a page",
+      "Use distance to express which elements belong together",
+      "Align elements to a small number of edges",
+      "Recognise the spacing mistakes that read as carelessness",
+    ],
+    series: SERIES,
+    order: 1114,
+    author: AUTHOR,
+    cover: "/images/blog/designer-colour-swatches.jpg",
+    coverAlt: "A designer's desk with printed layout references and colour samples.",
+    body: [
+      p(
+        "A layout that feels wrong usually is not suffering from a bad idea. It is suffering from forty small inconsistencies that the viewer cannot name but can feel. The gaps are 14, 18, 20 and 22 pixels because each was nudged by eye at a different moment.",
+      ),
+      p("The fix is not more design talent. It is a rule that removes the decision."),
+      h2("Pick a scale and never leave it"),
+      p(
+        "Choose a small set of spacing values and use only those. Four, eight, twelve, sixteen, twenty-four, thirty-two, forty-eight works well. The specific numbers matter less than the commitment: when you need a gap, you pick from the list rather than dragging until it looks right.",
+      ),
+      p(
+        "Two things happen immediately. The page becomes consistent, because every gap comes from the same vocabulary. And it becomes easier to build, because you stop making the same judgement call forty times.",
+      ),
+      table(
+        ["Relationship", "Typical gap", "Example"],
+        [
+          ["Label and its field", "4 to 8", "Tighter than anything else on the page"],
+          ["Items in a list", "12 to 16", "Consistent rhythm down the page"],
+          ["Between sections", "32 to 48", "Clearly larger than inside a section"],
+          ["Page margins", "16 on phone, 24+ on desktop", "Never zero on small screens"],
+        ],
+        "A working set. The important part is that each relationship always gets the same value.",
+      ),
+      h2("Distance means relationship"),
+      p(
+        "This is the principle that does the most work and is the least understood. Things that are close together are read as belonging together. Things that are far apart are read as separate. The viewer does this instantly, without deciding to.",
+      ),
+      p(
+        "So when a heading sits equidistant between the section above and the text below, it belongs to neither and the page reads as a list of unrelated blocks. Move it closer to its own content and the structure appears with no other change.",
+      ),
+      fig(
+        "/images/blog/designer-colour-swatches.jpg",
+        "Printed design references and colour samples arranged on a desk.",
+        "Spacing before decoration. Most layouts improve more from consistent gaps than from a new palette.",
+      ),
+      h2("Align to few edges"),
+      p(
+        "Every element should align to something. Left edges of text, the top of a card, the centre of a column: pick a small number of alignment lines and hold them.",
+      ),
+      p(
+        "The common failure is a mixture. A heading centred, the paragraph left-aligned, the button centred, and a card offset by a few pixels because it was positioned rather than placed. Each choice is defensible alone; together they read as untidy.",
+      ),
+      p(
+        "Centre alignment is not wrong, but it is harder to hold: the ragged left edge of centred paragraphs makes reading slower, which is why long text is nearly always left-aligned in left-to-right languages.",
+      ),
+      h2("Whitespace is not wasted space"),
+      p(
+        "Beginners compress, because empty space feels like unfinished work. The result is dense, tiring and harder to scan. Space is what makes grouping visible, and grouping is how a page becomes readable.",
+      ),
+      p(
+        "The opposite failure is equally real: a landing page with so much air that every element floats alone. The test is whether the density suits the task. A dashboard wants density; a signup screen wants room.",
+      ),
+      h2("The ten-minute fix"),
+      ul([
+        "Replace every arbitrary gap with a value from one scale.",
+        "Check that each heading is closer to its own content than to the section above.",
+        "Count the alignment lines on the page. If it is more than three, reduce them.",
+        "Look at the narrowest screen, where inconsistency is most visible.",
+        "Squint. The groupings should still be obvious when the text is unreadable.",
+      ]),
+      h2("If this went wrong"),
+      p(
+        "If the page still feels off after the spacing is consistent, the problem is probably hierarchy rather than layout: too many elements are the same size and weight, so nothing leads. That is a separate fix, and it is about what should be noticed first rather than where things sit.",
+      ),
+    ],
+  },
 ];

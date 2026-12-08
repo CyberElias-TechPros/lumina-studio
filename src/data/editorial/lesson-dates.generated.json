@@ -7,11 +7,11 @@
   "reviewPolicyStarted": "2026-10-26",
   "shallowHistory": true,
   "totals": {
-    "lessons": 227,
-    "exactPublicationDates": 17,
+    "lessons": 241,
+    "exactPublicationDates": 31,
     "estimatedDates": 210,
     "reviewed": 0,
-    "unreviewed": 227,
+    "unreviewed": 241,
     "unresolvedPublishedAt": 0
   },
   "lessons": {
@@ -2057,6 +2057,132 @@
       "reviewer": null,
       "reviewDueAt": "2027-04-24",
       "note": "Companion article published with the November 2026 content release."
+    },
+    "learning-to-build-apps-with-ai": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-14",
+      "note": "Companion article opening the vibe-coding series, built from the Complete Vibe Coding Roadmap. Not reviewed against a live build yet."
+    },
+    "free-tools-to-build-your-first-app": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-15",
+      "note": "Companion article on free and low-cost app-building tools. Tool free tiers change; verify limits before relying on them."
+    },
+    "build-an-app-on-your-phone": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-16",
+      "note": "Companion article on building without a computer. Device-specific steps need re-checking as mobile tooling changes."
+    },
+    "prompts-that-produce-working-code": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-17",
+      "note": "Companion article on prompt structure for code generation, drawn from the roadmap's master prompt template."
+    },
+    "when-ai-code-stops-working": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-17",
+      "note": "Companion article on the debugging routine. Method is tool-independent; the specific sequence counts are illustrative."
+    },
+    "checking-contrast-before-you-ship": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-18",
+      "note": "Companion article on WCAG AA contrast. Ratios are from WCAG 2.2; re-check against the current recommendation before reuse."
+    },
+    "designing-screens-people-can-use": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-19",
+      "note": "Companion article condensing the screen audit from the UI/UX design guide into five checks."
+    },
+    "planning-an-app-before-you-build-it": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-20",
+      "note": "Companion article on one-page app planning, from the roadmap's build sequence."
+    },
+    "before-you-publish-your-app": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-20",
+      "note": "Companion article on pre-launch checks. It is a review aid, not a security audit; the article says so."
+    },
+    "research-before-you-design": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-21",
+      "note": "Companion article on lightweight user research, from the design guide's discovery section."
+    },
+    "keep-a-working-version-with-git": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-22",
+      "note": "Companion article introducing only the Git commands a solo beginner needs."
+    },
+    "making-a-form-save-somewhere": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-23",
+      "note": "Companion article tracing the full chain from form field to stored record."
+    },
+    "the-four-states-every-screen-needs": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-23",
+      "note": "Companion article on empty, loading, error and success states, from the design guide's state section."
+    },
+    "spacing-and-alignment-basics": {
+      "publishedAt": "2026-12-05",
+      "publishedAtSource": "editorial-record",
+      "precision": "exact",
+      "reviewedAt": null,
+      "reviewer": null,
+      "reviewDueAt": "2027-04-24",
+      "note": "Companion article on spacing scales and alignment as the fastest layout improvement."
     }
   }
 }
