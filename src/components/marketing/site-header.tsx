@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@/lib/next-compat/router";
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Contrast, Menu, Moon, Sun, X } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { GlobalSearchTrigger } from "@/components/marketing/global-search";
 import { cn } from "@/lib/utils";
+import { applyTheme, nextTheme, themeLabel, themeName, type ThemeChoice } from "@/lib/theme";
 
 /** Primary navigation: what most visitors come for. */
 const nav = [
@@ -118,27 +119,43 @@ export function BrandMark({ className }: { className?: string }) {
 }
 
 export function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const [choice, setChoice] = useState<ThemeChoice>("light");
   useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"));
+    // Read back what the inline head script already applied, so the control
+    // starts on the theme the visitor is actually looking at.
+    const root = document.documentElement;
+    setChoice(
+      root.classList.contains("dark")
+        ? "dark"
+        : root.classList.contains("is-accessible")
+          ? "accessible"
+          : "light",
+    );
   }, []);
+
+  const advance = () => {
+    const next = nextTheme(choice);
+    setChoice(next);
+    applyTheme(next, "marketing");
+  };
+
   return (
     <button
       type="button"
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      onClick={() => {
-        const next = !dark;
-        setDark(next);
-        document.documentElement.classList.toggle("dark", next);
-        try {
-          localStorage.setItem("cea-marketing-theme", next ? "dark" : "light");
-        } catch {
-          /* ignore */
-        }
-      }}
+      // The label names what the NEXT press does, and which theme is showing,
+      // so a screen-reader user is never guessing which of three states is on.
+      aria-label={`${themeLabel(choice)} (currently ${themeName(choice)})`}
+      title={`Theme: ${themeName(choice)} — click for ${themeName(nextTheme(choice))}`}
+      onClick={advance}
       className="border-foreground/12 bg-foreground/[0.04] hover:bg-foreground/[0.09] grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border backdrop-blur-sm transition-colors"
     >
-      {dark ? <Moon className="size-4" /> : <Sun className="size-4" />}
+      {choice === "dark" ? (
+        <Moon className="size-4" />
+      ) : choice === "accessible" ? (
+        <Contrast className="size-4" />
+      ) : (
+        <Sun className="size-4" />
+      )}
     </button>
   );
 }

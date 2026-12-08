@@ -36,3 +36,42 @@
    - Viewport top progress hairline, sticky lesson progress counter (`Lesson XX / 210 · XX% read`), and one-click **"Print notes"** worksheet button across all **210 `/blog/[slug]` lessons**.
 5. **Authenticated Portal Polish (`src/components/app/app-shell.tsx`):**
    - Replaced emoji UI icons (`🔒`) with crisp `lucide-react` vector icons and raised sidebar micro-labels to readable `12px`.
+
+---
+
+## 3. The accessible light theme (opt-in)
+
+A third theme sits alongside light and dark. It exists because the default
+light palette could not be made AA-compliant without repainting the brand
+accents, so the accessible version is offered rather than imposed.
+
+**What was measured.** `scripts/audit-contrast.mjs` converts the palette from
+OKLCH to sRGB the way a browser does, composites alpha in gamma space, and
+measures WCAG 2.2 AA. It found the default light theme failing 13 of 34 pairs.
+The worst were the status accents used as 12px text on a 10% tint of
+themselves — the `bg-<status>/10 text-<status>` pattern, ~1,700 occurrences:
+
+| Token | Default | On its own 10% tint | Accessible theme | Ratio |
+| --- | --- | --- | --- | --- |
+| `--warning` | `#e89d00` | 1.88:1 | `#975100` | 4.65:1 |
+| `--career` | `#ec940d` | 1.96:1 | `#9e4c00` | 4.65:1 |
+| `--erp` | `#00ac7c` | 2.33:1 | `#007146` | 4.65:1 |
+| `--success` | `#00a062` | 2.69:1 | `#007238` | 4.65:1 |
+| `--learning` | `#0096d3` | 2.64:1 | `#0067a1` | 4.65:1 |
+
+The dark theme already passed all 34 pairs and is unchanged.
+
+**How it is applied.** `data-theme="accessible"` plus `.is-accessible` on
+`<html>`, set by the inline `THEME_SCRIPT` in `src/app/layout.tsx` *before
+first paint* — applying it in an effect would flash the vivid palette at
+exactly the people who cannot read it. `ThemeSync` restores it across route
+changes; the choice is stored in `cea-accessible`.
+
+It is a **light** theme and never stacks with `.dark`. The three-state model
+lives in `src/lib/theme.ts`, and both theme controls cycle light → dark →
+accessible, announcing the current theme as well as the next one.
+
+**Guard.** `npm run audit:contrast -- --strict` is scoped to the themes that
+promise AA (accessible and dark). The default light palette's failures are a
+named, owned debt in that script; it reports them without failing the build
+until the default palette is brought up to AA.

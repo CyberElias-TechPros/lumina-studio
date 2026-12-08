@@ -460,6 +460,71 @@
     0 18px 60px -16px color-mix(in oklab, var(--primary-glow) 45%, transparent);
 }
 
+/* --------------------------------------------------------------------------
+   LUMINA accessible light — the same site, on the same warm-paper ground,
+   with every status accent darkened until it clears WCAG 2.2 AA in all of
+   the roles it is actually used in.
+
+   Why this exists: `--success`, `--warning` and friends are used two ways —
+   as 12px text on a 10% tint of themselves (~1,700 occurrences of
+   `bg-<status>/10 text-<status>`), and as small text directly on paper or a
+   card. Measured, the original accents failed that: warning on its own tint
+   was 1.88:1 against a 4.5:1 floor. Rather than dull the brand palette for
+   everyone, this theme is opt-in and the default keeps its vivid hues.
+
+   Every value below is derived, not eyeballed: each accent keeps its hue and
+   chroma and is darkened only as far as it needs, then checked against ALL
+   five grounds it can land on — paper, card, muted, and the 10% tint over
+   both — so a single token works in both of its roles. The `*-foreground`
+   labels are the side of the fill (light or dark) that actually reads; for
+   these mid-dark fills that is light, where the original theme used a near-
+   white that measured 3.29:1 on `--success`.
+
+   Guards: `npm run audit:contrast -- --strict` measures every pair here.
+   -------------------------------------------------------------------------- */
+/*
+ * Scope: `data-theme="accessible"` on <html>, which is only ever set on a light
+ * theme (the toggle clears it when the visitor flips to dark). Selectors are
+ * written so they win against both `:root` and `.marketing-shell` by matching
+ * the same elements with a higher-specificity attribute test, rather than
+ * relying on source order.
+ */
+[data-theme="accessible"] .marketing-shell,
+[data-theme="accessible"],
+.marketing-shell.is-accessible,
+.is-accessible {
+  color-scheme: light;
+
+  /* Status and section accents. Each keeps its hue and chroma and is darkened
+     only as far as it must be; the ratio quoted is the WORST of the five
+     grounds it can sit on (paper, card, muted, and the 10% tint over both),
+     so one token serves every role. Held at 4.65:1 rather than 4.50 so the
+     float boundary is never the thing standing between text and AA. */
+  --success: #007238; /* 4.65:1 */
+  --warning: #975100; /* 4.65:1 */
+  --error: #c30013; /* 4.65:1 */
+  --info: #0066aa; /* 4.65:1 */
+
+  --learning: #0067a1; /* 4.65:1 */
+  --career: #9e4c00; /* 4.65:1 */
+  --services: #7741d2; /* 4.65:1 */
+  --erp: #007146; /* 4.65:1 */
+  --community: #bf1049; /* 4.65:1 */
+
+  /* Labels on those fills. Light, because the fills are mid-dark: the original
+     near-white measured 3.29:1 on --success, which this corrects. */
+  --success-foreground: #fdfcf9;
+  --warning-foreground: #fdfcf9;
+  --error-foreground: #fdfcf9;
+  --info-foreground: #fdfcf9;
+
+  /* `destructive` keeps its hue but moves just off the 4.59:1 edge the default
+     palette sits on, so the colour with the worst margin in the system has room. */
+  --destructive: #c01620;
+  --destructive-foreground: #fdfcf9;
+}
+
+
 @layer base {
   * {
     border-color: var(--color-border);

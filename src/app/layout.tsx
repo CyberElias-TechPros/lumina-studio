@@ -12,11 +12,19 @@ ezstandalone.cmd = ezstandalone.cmd || [];`;
 
 const THEME_SCRIPT = `(function(){try{
   var workspace = /^\\/(app|portal|auth)(\\/|$)/.test(location.pathname);
+  var root = document.documentElement;
+  // The high-contrast light theme is opt-in and only meaningful on paper, so it
+  // is applied first and suppresses the dark class. Doing this before paint is
+  // the whole point: applying it in an effect means a visitor who needs the
+  // readable theme gets a flash of the one they cannot read.
+  var accessible = localStorage.getItem("cea-accessible") === "true";
+  if (accessible) root.classList.add("is-accessible");
   if (workspace) {
-    if (localStorage.getItem("cea-theme") !== "light") document.documentElement.classList.add("dark");
+    if (!accessible && localStorage.getItem("cea-theme") !== "light") root.classList.add("dark");
   } else {
-    if (localStorage.getItem("cea-marketing-theme") === "dark") document.documentElement.classList.add("dark");
+    if (!accessible && localStorage.getItem("cea-marketing-theme") === "dark") root.classList.add("dark");
   }
+  if (root.classList.contains("is-accessible")) root.setAttribute("data-theme", "accessible");
 } catch (e) { /* keep light default on marketing pages */ }})();`;
 
 export const metadata: Metadata = {
