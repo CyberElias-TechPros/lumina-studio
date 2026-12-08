@@ -10,6 +10,11 @@
   ],
   "seriesPublishedAt": null,
   "lessons": {
+    "accounts-and-what-they-are-allowed-to-do": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article separating authentication from authorisation, with the two-account test that proves a rule holds."
+    },
     "agile-vs-scrum-which-is-worth-learning": {
       "publishedAt": "2026-11-25",
       "precision": "exact",
@@ -29,6 +34,11 @@
       "publishedAt": "2026-12-05",
       "precision": "exact",
       "note": "Companion article on building without a computer. Device-specific steps need re-checking as mobile tooling changes."
+    },
+    "can-someone-use-it-without-a-mouse": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on keyboard and screen-reader testing with free tools. Not a substitute for a full WCAG audit."
     },
     "checking-contrast-before-you-ship": {
       "publishedAt": "2026-12-05",
@@ -55,6 +65,11 @@
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release, from the same Search Console export."
     },
+    "forms-people-finish": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on form abandonment. Guidance follows the GOV.UK pattern of visible labels over placeholders."
+    },
     "free-tools-to-build-your-first-app": {
       "publishedAt": "2026-12-05",
       "precision": "exact",
@@ -64,6 +79,11 @@
       "publishedAt": "2026-11-25",
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release, from the same Search Console export."
+    },
+    "how-to-tell-it-still-works": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article proposing three tests for a first project: calculation, main flow, permission rule."
     },
     "how-to-type-the-naira-sign": {
       "publishedAt": "2026-11-25",
@@ -89,6 +109,11 @@
       "publishedAt": "2026-11-25",
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release, from the same Search Console export."
+    },
+    "modelling-data-before-you-build": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on data modelling: things, fields, relationships and rules, before a database exists."
     },
     "planning-an-app-before-you-build-it": {
       "publishedAt": "2026-12-05",
@@ -120,6 +145,16 @@
       "precision": "exact",
       "note": "Companion article on empty, loading, error and success states, from the design guide's state section."
     },
+    "the-part-of-the-app-users-never-see": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on what a backend is for and why a permission check in the page is not a restriction."
+    },
+    "type-that-people-can-read": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article on type size, line length and text scaling. Sizes are common working defaults, not fixed requirements."
+    },
     "understanding-cvss-scores": {
       "publishedAt": "2026-11-25",
       "precision": "exact",
@@ -139,6 +174,11 @@
       "publishedAt": "2026-11-25",
       "precision": "exact",
       "note": "Companion article published with the November 2026 content release."
+    },
+    "what-happens-when-someone-taps-the-button": {
+      "publishedAt": "2026-12-05",
+      "precision": "exact",
+      "note": "Companion article tracing one request through frontend, request, backend and database. Foundation article for the strand."
     },
     "what-is-an-ai-agent-in-plain-words": {
       "publishedAt": "2026-11-25",

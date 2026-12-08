@@ -3274,4 +3274,735 @@ export const companionPosts: BlogPost[] = [
       ),
     ],
   },
+  {
+    slug: "the-part-of-the-app-users-never-see",
+    title: "The part of the app users never see",
+    seoTitle: "What a Backend Does: Rules, Permissions, and Why It Is Not Optional",
+    seoDescription:
+      "The backend is where the rules live. If a check runs in the page instead of on the server, it is a suggestion rather than a restriction. What belongs there, and how to tell.",
+    category: "web-development",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "The backend is the code that runs where the data lives. It exists because the browser belongs to the user, who can change it. Any rule enforced in the page can be removed by whoever is looking at the page, so permissions, validation and calculations all belong on the server.",
+    excerpt:
+      "Why the browser cannot be trusted with a rule, what belongs on the server, and how to tell whether your AI put a permission check in the wrong place.",
+    learningObjectives: [
+      "Explain why a check in the browser is not a restriction",
+      "Name the four kinds of work that belong on the server",
+      "Recognise the common shape of a misplaced permission check",
+      "Test whether a rule is enforced where the data lives",
+    ],
+    series: "Companion articles",
+    order: 1115,
+    author: AUTHOR,
+    cover: "/images/blog/sql-query-screen.jpg",
+    coverAlt: "A laptop screen showing a database query editor with a results table.",
+    body: [
+      p(
+        "The frontend is the part you can see. The backend is the part that decides. Beginners often treat the second as an implementation detail, the place where the database happens to sit. It is better understood as the place where anything that must be true actually gets enforced.",
+      ),
+      h2("Why it has to be separate"),
+      p(
+        "The browser belongs to the user. Your page is a set of instructions your app sends to a machine you do not control, running code the owner can pause, edit, replay or replace. That is not a criticism of browsers; it is what a browser is.",
+      ),
+      p(
+        "The consequence is blunt. A rule written in the page is a request the person can decline. Anything that must be true whether or not the person cooperates has to live somewhere they cannot reach.",
+      ),
+      p(
+        "The server is not magic either, but it is yours. Requests arrive from anyone, so the server has to check who is asking and what they may do, every time, without assuming the page already checked.",
+      ),
+      h2("The four things that belong there"),
+      table(
+        ["Work", "Why it cannot live in the page"],
+        [
+          ["Permissions", "The page can hide a button; it cannot stop the request"],
+          ["Validation", "A hidden form field is still submitted and editable"],
+          [
+            "Calculations that matter",
+            "A total computed in the page can be altered before sending",
+          ],
+          ["Secrets", "Anything in the page has been published to every visitor"],
+        ],
+        "All four share one property: they must hold even when the user is not cooperating.",
+      ),
+      h2("The misplaced check, in its usual form"),
+      p(
+        "An AI tool building for a demo will often produce something like: fetch the user, compare their role, and if they are not an admin, hide the delete button. Then the delete request goes to an endpoint that deletes whatever it is given.",
+      ),
+      p(
+        "The demo looks right. Logged in as staff, no delete button. Logged in as an admin, the button appears. That reads as a working permission system and it is not one, because the request can be sent without the button.",
+      ),
+      p(
+        "This is the single most common security failure in AI-generated projects, and it is invisible from the interface. The fix is not to hide the button more thoroughly; it is to check the role on the server, on every request, from the identity the server can verify.",
+      ),
+      fig(
+        "/images/blog/sql-query-screen.jpg",
+        "A database query tool showing a SELECT statement and its result rows.",
+        "The endpoint that reads the data is the place to ask who is allowed to read it.",
+      ),
+      h2("How to tell where a check runs"),
+      p(
+        "Read the code and ask one question: at the moment the data is touched, is the caller's identity checked? If the answer is only 'the button was not shown', the check is in the wrong place.",
+      ),
+      p(
+        "There is a practical test too. Find the request the button would send, and send it yourself as an account that should not be allowed. If it works, the rule was decoration. Doing this to your own app once teaches more than a page of explanation.",
+      ),
+      h2("You do not have to write it"),
+      p(
+        "This is where a managed backend earns its keep. Services that host the database and the authentication together let you write the rule once, next to the data, in a form the service enforces for every request. You are not maintaining a server; you are stating a rule in the place that cannot skip it.",
+      ),
+      p(
+        "A rule of that kind reads like a sentence: a row belongs to a user, so a user may read rows where the owner is themselves. Learn to state your rules that way and the implementation becomes much less mysterious.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If two users can see each other's data, stop and fix it before anything else; that is a trust problem, not a bug. If the fix is to hide interface elements, it is not a fix. Re-test by signing in as the wrong user and attempting the request directly. If the app still needs to show different things to different roles, that is presentation and it belongs in the page as well, but the page version is convenience, never the restriction.",
+      ),
+    ],
+  },
+  {
+    slug: "modelling-data-before-you-build",
+    title: "The things, the fields and the rules",
+    seoTitle: "Data Modelling for Beginners: Things, Fields and Relationships",
+    seoDescription:
+      "Most expensive rebuilds came from a data model that was never thought about. How to list your things, give them the right fields, and write the rules down before the database exists.",
+    category: "web-development",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "List the things your app keeps (people, bookings, payments). For each, list only the fields one record needs. Then write how the things relate: a booking belongs to a person and a slot. Get that on paper first, because changing it later means migrating real data.",
+    excerpt:
+      "Things, fields, relationships and rules — the four decisions that are cheap on paper and expensive in a database. Written for a first project, not an exam.",
+    learningObjectives: [
+      "Identify the things an app must store",
+      "Separate a thing's own fields from another thing's",
+      "Describe relationships in both directions",
+      "Write constraints that make bad data impossible",
+    ],
+    series: "Companion articles",
+    order: 1116,
+    author: AUTHOR,
+    cover: "/images/blog/spreadsheet-grid.jpg",
+    coverAlt: "A laptop screen showing a simple spreadsheet with names, items and amounts.",
+    body: [
+      p(
+        "Of everything in this series, the data model is the decision most likely to cost you a rebuild. Not because it is difficult, but because it is cheap to skip and expensive to change once there are real rows in it.",
+      ),
+      p(
+        "The good news is that you can do most of the work on paper, in about twenty minutes, with no technical vocabulary.",
+      ),
+      h2("Start with the things, not the screens"),
+      p(
+        "Screens change constantly. Things change rarely. A booking screen might become three screens over a month, but a booking is still a booking. So list the things your app keeps, and ignore the pages for now.",
+      ),
+      p(
+        "Most small apps have between two and five. A lesson-booking app has students, lessons and bookings. A shop has products, orders and customers. If you find yourself with fifteen, you are probably listing screens or features rather than things.",
+      ),
+      h2("Then the fields a single record needs"),
+      p(
+        "For each thing, ask what one record must know to be useful on its own. A student has a name and a phone number. A booking has a time and a status.",
+      ),
+      p(
+        "Then the discipline that prevents most bad models: a thing does not hold another thing's fields. A booking does not store the student's name, because the name already lives on the student and would then need updating in two places, which is how records disagree with each other.",
+      ),
+      p(
+        "The exception is real and worth knowing. Sometimes you deliberately copy a value because it must not change later: the price on an order should record what the customer was actually charged, even if the product price changes tomorrow. Copying is a decision with a reason, not an accident.",
+      ),
+      fig(
+        "/images/blog/spreadsheet-grid.jpg",
+        "A spreadsheet grid showing rows of names and amounts with a total at the bottom.",
+        "A spreadsheet is a fine place to sketch a data model. Columns are fields, rows are records.",
+      ),
+      h2("Relationships, said in both directions"),
+      p(
+        "Every relationship has two sentences and beginners usually write only one. A booking belongs to one student. A student has many bookings. Write both, because the second tells you what a student's screen will need to show, and the first tells you what a booking must store.",
+      ),
+      table(
+        ["One side", "Other side", "What it means in practice"],
+        [
+          [
+            "A booking has one student",
+            "A student has many bookings",
+            "Booking stores the student's identifier",
+          ],
+          [
+            "An order has many items",
+            "An item belongs to one order",
+            "Each item stores which order it is on",
+          ],
+          ["A teacher has many lessons", "A lesson has one teacher", "Lesson stores the teacher"],
+          [
+            "A product has many categories",
+            "A category has many products",
+            "The last one needs a third table",
+          ],
+        ],
+        "The fourth row is the one that catches people out. Many-to-many cannot be stored in a single field.",
+      ),
+      h2("The rules are the valuable part"),
+      p(
+        "A list of fields is a description. The rules are what make it a system, and they are the things you will later ask to be enforced.",
+      ),
+      ul([
+        "Two bookings must not occupy the same slot at the same time.",
+        "A booking cannot be cancelled within two hours of its start.",
+        "A payment must be attached to a booking that exists.",
+        "A student's phone number must be present and look like a phone number.",
+        "A record cannot be deleted while something else refers to it.",
+      ]),
+      p(
+        "Write these as sentences first, exactly as you would say them to a person. Each one later becomes a check in a specific place: some belong in the database as constraints, some in server validation, some as both.",
+      ),
+      p(
+        "The first rule on that list is worth pausing on. 'Two bookings must not overlap' is not the same as 'check before inserting', because two people can check simultaneously and both find the slot free. The rule has to be enforced in a way that cannot be true twice at once, which is exactly the kind of detail that separates a demo from a booking system.",
+      ),
+      h2("When you should not model at all"),
+      p(
+        "If you are still deciding whether anyone wants the app, do not model it. Build the version with a single table and see whether people use it. A data model is worth the thought when the shape of the data is settled; before that it is speculation in a rigid format.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you already have real rows and the model is wrong, do not delete them. Add the new field, copy the values across with a query, check that the copy is right, and only then remove the old field. Deleting first and rebuilding after is how people lose the only data they had. If two tables now disagree about the same fact, decide which one is the authority and make the other derive from it.",
+      ),
+    ],
+  },
+  {
+    slug: "accounts-and-what-they-are-allowed-to-do",
+    title: "Accounts, and what each one is allowed to do",
+    seoTitle: "Authentication vs Authorization: Logins and Permissions Explained",
+    seoDescription:
+      "Logging someone in and deciding what they may do are two different problems. Why the second is harder, where it goes wrong, and the test that proves your app enforces it.",
+    category: "web-development",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Logging in answers who you are. Permissions answer what you may do. The first is a solved problem you should not build yourself; the second is specific to your app and is where access-control failures happen. Enforce it where the data lives.",
+    excerpt:
+      "Two problems that look like one. Why you should never build a login system, why permissions are still yours to design, and how to prove they hold under a request you send yourself.",
+    learningObjectives: [
+      "Separate identification from authorisation",
+      "Write permission rules as sentences about data",
+      "Recognise the role-check that only hides a button",
+      "Test permissions by sending a request the interface would not",
+    ],
+    series: "Companion articles",
+    order: 1117,
+    author: AUTHOR,
+    cover: "/images/blog/lock-screen.jpg",
+    coverAlt: "A laptop displaying a lock screen with a password field.",
+    body: [
+      p(
+        "There are two questions in this area and they get conflated constantly, which is why so much advice about it is unhelpful.",
+      ),
+      p(
+        "The first is: who is this? The second is: what may they do? The first is a well-solved problem with libraries and managed services behind it. The second is entirely specific to your app, and it is where the failures happen.",
+      ),
+      h2("Do not build the first one"),
+      p(
+        "Password storage, session handling, reset flows, email verification, rate limiting on login attempts: each is a small project, and getting any of them subtly wrong is a real security incident rather than a bug.",
+      ),
+      p(
+        "There is no prize for writing your own. Use a service or a well-used library, and spend the time you save on the second question, which nobody can answer for you.",
+      ),
+      h2("Roles are where the thinking goes"),
+      p(
+        "Start from what people may do, not from what they are called. 'Admin', 'staff' and 'customer' are labels; the rules are the substance. When the label becomes the rule, you end up with an 'admin' who can do everything because nobody wrote down what everything was.",
+      ),
+      table(
+        ["Sentence about data", "What it becomes"],
+        [
+          ["A person may read their own bookings", "A rule on the bookings table"],
+          [
+            "A staff member may read all bookings for their school",
+            "A rule that joins to the school",
+          ],
+          ["Only an owner may delete a school", "A rule checked on delete, not on the button"],
+          [
+            "Anyone may read published lessons",
+            "A public read rule, explicit rather than implicit",
+          ],
+        ],
+        "Written as sentences, these can be checked by someone who does not read code. That is the point.",
+      ),
+      h2("The three failures to expect"),
+      p(
+        "The first is a check that only hides interface. The button is gone, the request is not guarded. This is the most common and the most serious.",
+      ),
+      p(
+        "The second is a check against the wrong identity. The server asks 'is this a valid session' and stops there, without asking whether this particular session may read this particular record. Any signed-in user can then read everything, which is one account away from a data breach.",
+      ),
+      p(
+        "The third is a check that trusts the request. The page sends the user's identifier along with the request, and the server believes it. Anyone can send a different identifier. The server must derive identity from the session it issued, never from a value the client supplied.",
+      ),
+      h2("Testing that it actually holds"),
+      p(
+        "Create two accounts. Sign in as the first, note the address of a record that belongs to it, then sign in as the second and request that address directly. If you see the first account's data, the app leaks, regardless of what the interface showed.",
+      ),
+      fig(
+        "/images/blog/lock-screen.jpg",
+        "A laptop showing a password prompt on a lock screen.",
+        "Signing in is the easy half. Deciding what the signed-in person may reach is the part that has to be designed.",
+      ),
+      p(
+        "Then repeat it for each kind of thing you store: the records, the files, the exports. Each is a separate door and each needs its own lock, because a permission on the record does not automatically protect a file attached to it.",
+      ),
+      h2("Convenience is a separate layer"),
+      p(
+        "Showing different interfaces to different roles is good design. A staff member should not see an admin menu. Just do not mistake that for security, and do not skip the server check because the menu is already conditional.",
+      ),
+      p(
+        "Think of it as two systems that happen to agree: the interface decides what is worth offering, the server decides what is allowed. When they disagree, the server is right, and a user who gets an error after clicking something they were shown is reporting a design bug, not a security hole.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you suspect users can reach data that is not theirs, take the feature down first and investigate second. A worked exploit is not something to leave running while you read documentation. Then add the rule where the data lives, re-run the two-account test, and check the logs for whether anyone already found it.",
+      ),
+    ],
+  },
+  {
+    slug: "how-to-tell-it-still-works",
+    title: "How to tell it still works after you changed it",
+    seoTitle: "Testing Your App: The Checks That Catch Regressions",
+    seoDescription:
+      "Every change can break something you were not looking at. A small, honest set of tests — one function, one flow, one permission check — that keeps a project from quietly rotting.",
+    category: "web-development",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Test three things and stop: the function that does your arithmetic, the flow a user completes to get value, and the rule that stops one user reaching another's data. Those catch most regressions, and all three can be written in an afternoon.",
+    excerpt:
+      "A starting test suite small enough that you will actually keep it running. What to test, what to skip, and why a red test is not an inconvenience.",
+    learningObjectives: [
+      "Choose the three highest-value tests for a first project",
+      "Distinguish a unit test from an end-to-end test by what it can catch",
+      "Reproduce a bug in a test before fixing it",
+      "Decide when a test suite has become a burden",
+    ],
+    series: "Companion articles",
+    order: 1118,
+    author: AUTHOR,
+    cover: "/images/blog/analyst-monitor-grid.jpg",
+    coverAlt: "A monitor showing a grid of data panels and status indicators.",
+    body: [
+      p(
+        "You changed one thing. It was a small change and you checked it. Two days later someone reports that the button next to it stopped working, and you have no idea when that happened, because you only ever check the thing you just touched.",
+      ),
+      p(
+        "That is the whole reason tests exist. Not to prove your code is good, but to tell you when a change broke something you were not looking at.",
+      ),
+      h2("Three tests, chosen for what they catch"),
+      p(
+        "A first project does not need a suite. It needs three tests, and they should be the three whose failure would matter most.",
+      ),
+      table(
+        ["Test", "What it catches", "Cost to write"],
+        [
+          ["The calculation", "Wrong totals, rounding, currency errors", "Twenty minutes"],
+          ["The main flow", "A form that stopped saving, a page that stopped loading", "An hour"],
+          ["The permission rule", "One user reaching another's data", "Half an hour"],
+        ],
+        "Three tests. The third is the one almost nobody writes and the only one that is a security control.",
+      ),
+      h2("The calculation"),
+      p(
+        "Whatever your app computes, it computes something: a total, a duration, a fee, a remaining balance. This is the easiest thing to test and the most damaging to get wrong, because arithmetic errors look like normal numbers.",
+      ),
+      p(
+        "Test it with the cases that break arithmetic: zero, a very large number, a negative, a value with more decimal places than you expect. Currency is worth a specific look, since floating-point arithmetic turns some sums into values that are off by a fraction nobody notices until an accountant does.",
+      ),
+      h2("The main flow"),
+      p(
+        "One test that behaves like a user: open the page, fill the form, submit, and confirm the record appears. It is slower to write than a unit test and it catches a completely different class of problem, because it exercises the wiring between the parts rather than the parts themselves.",
+      ),
+      p(
+        "This is the test that tells you a change broke the submit button, which is exactly the failure that reached production in the story above.",
+      ),
+      fig(
+        "/images/blog/deploy-pipeline-screen.jpg",
+        "A deployment pipeline display showing stages marked as passed.",
+        "A test that runs on every save only helps if it is fast enough that you leave it on.",
+      ),
+      h2("The permission rule"),
+      p(
+        "This one is not really a test of your code; it is evidence about your security. Create two accounts, sign in as the first, and assert that the second cannot read the first's record. If that assertion ever passes by accident, you want to know immediately and loudly.",
+      ),
+      p(
+        "Write it as a positive and a negative: the owner can see it, and the other account cannot. Half-written permission tests only ever assert the allowed case, which stays green even when the restriction disappears.",
+      ),
+      h2("Reproduce before you fix"),
+      p(
+        "When a bug arrives, the first move is a test that fails for the reason the bug fails. Then fix it, and watch the test pass. The test is now the evidence that the fix worked, and the guard against it returning.",
+      ),
+      p(
+        "Skipping this step is why the same bug reappears three weeks later. Fixing without a reproducing test means nobody knows what the fix actually addressed.",
+      ),
+      h2("When tests become a burden"),
+      p(
+        "They can. A suite that takes twenty minutes to run stops being run. Tests that assert the exact wording of every paragraph break whenever anyone edits a comma, and people learn to update the test rather than read it.",
+      ),
+      p(
+        "The corrective is not fewer tests but better-chosen ones: assert behaviour that matters, not incidental detail. If a test has to change every time the design changes, it is testing the design.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If a test fails and you cannot tell whether the code or the test is wrong, assume the test is describing old behaviour and read it to find out what changed. If a test passes when it should not, it is probably not exercising what you think: check that it fails when you deliberately break the feature. A test that has never failed has never been verified.",
+      ),
+    ],
+  },
+  {
+    slug: "forms-people-finish",
+    title: "Forms people finish instead of abandoning",
+    seoTitle: "Form Design: The Fixes That Reduce Abandonment",
+    seoDescription:
+      "Most abandoned forms fail for five reasons: a placeholder used as a label, the wrong keyboard, errors that appear too late, a lost entry after a mistake, and a submit button that hides its outcome.",
+    category: "graphic-ui-design",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Give every field a visible label, choose the input type that brings the right keyboard, validate as the person leaves the field rather than as they type, keep what they entered when something fails, and make the button name its outcome. Those five changes fix most abandonment.",
+    excerpt:
+      "Five specific fixes, in order of impact, for the form that looks fine and loses half its visitors. Includes the validation timing that annoys people least.",
+    learningObjectives: [
+      "Give a field a visible label without wasting vertical space",
+      "Pick input types that reduce typing on a phone",
+      "Choose when validation should fire",
+      "Preserve entered data when a submission fails",
+    ],
+    series: "Companion articles",
+    order: 1119,
+    author: AUTHOR,
+    cover: "/images/blog/web-form.jpg",
+    coverAlt: "A web form displayed in a browser on a laptop screen.",
+    body: [
+      p(
+        "A form is the point where a person has decided to give you something and you have to not lose them. Small frictions that would be invisible elsewhere cost you the whole task here, because the person is already doing work.",
+      ),
+      p("These five fixes are ordered by how much they tend to matter. None requires a redesign."),
+      h2("One: a label, not a placeholder"),
+      p(
+        "A placeholder is the grey text inside an empty field. It disappears the moment someone types, which means the person filling in the third field can no longer check what the first one asked, and anyone using a screen reader may never hear it at all.",
+      ),
+      p(
+        "A visible label above the field costs one line of height and removes an entire category of mistake. Placeholders are for examples, and an example is genuinely useful: a phone number field showing the expected format prevents a wrong entry before it happens.",
+      ),
+      ul([
+        "Label above or beside the field, always visible.",
+        "Placeholder for format examples, never for the name of the field.",
+        "Required fields marked in words, not only with an asterisk.",
+        "Group related fields so the form reads as sections rather than a wall.",
+      ]),
+      h2("Two: the right keyboard"),
+      p(
+        "On a phone, an email field that opens the alphabetic keyboard forces the person to switch layouts to type the at sign. A number field that opens the full keyboard requires the same. Both are avoidable by declaring the input type correctly, and on a form with six fields it is the difference between thirty seconds and two minutes.",
+      ),
+      table(
+        ["Content", "Input type", "What it buys"],
+        [
+          ["Email address", "email", "The at sign on the primary keyboard"],
+          ["Phone number", "tel", "A number pad"],
+          ["Amount, quantity", "number or decimal", "Numeric entry and validation"],
+          ["Password", "password with a show toggle", "Masking, plus a way to check"],
+          ["Long message", "multiline text", "Room to see what is being written"],
+        ],
+        "Small declarations. Each one removes typing the person did not want to do.",
+      ),
+      h2("Three: validate at the right moment"),
+      p(
+        "There are three possible moments and they produce very different experiences. Validating as the person types means telling them their email is wrong while they are halfway through typing it, which is why it annoys people. Validating only on submit means they discover five mistakes at once, after doing all the work.",
+      ),
+      p(
+        "The middle option is nearly always best: wait until they leave the field, then check it. They have finished, so the message is not interrupting, and they can still fix it before moving on.",
+      ),
+      p(
+        "Use submit-time validation only as the final gate, and when it fires, take them to the first problem rather than making them hunt. On a long form, scroll to the field and focus it.",
+      ),
+      fig(
+        "/images/blog/gov-portal-form.jpg",
+        "A government-style online form with labelled fields and guidance text.",
+        "Labels above fields, examples inside them. The pattern is unglamorous and it works.",
+      ),
+      h2("Four: keep what they entered"),
+      p(
+        "A form that clears itself after a failed submission is one of the most damaging small mistakes in software. The person has typed eight fields, missed one, and now starts again, or leaves.",
+      ),
+      p(
+        "Preserve every value except the ones that must not be preserved, such as a password. When the failure was not their fault, say so explicitly, because people assume it was.",
+      ),
+      h2("Five: the button names the outcome"),
+      p(
+        "'Submit' describes the machinery. 'Create account', 'Book this slot', 'Send message' describe the result, and the person can tell what they are agreeing to.",
+      ),
+      p(
+        "Then confirm it happened. A button that appears to do nothing gets pressed again, and the second press is how duplicate records are created by careful people. Disable it while the request runs and show what happened when it finishes.",
+      ),
+      h2("The test worth doing"),
+      p(
+        "Fill in your own form on a phone, with the data wrong in three different ways, and count how many times you have to start over. Then hand the phone to someone who has not seen the form and say nothing. The places they hesitate are the fixes, and they are rarely the ones you expected.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If people abandon the form at a specific field, that field is asking for something they do not have or do not want to give. Check whether it is genuinely required before you improve the wording. If you cannot measure abandonment, watch five people fill it in; five is enough to find the field that stops them.",
+      ),
+    ],
+  },
+  {
+    slug: "type-that-people-can-read",
+    title: "Type that people can read, at the size they set",
+    seoTitle: "Web Typography Basics: Size, Line Length and Text Scaling",
+    seoDescription:
+      "Readable text is three decisions: a size large enough for the device, a line length short enough to track, and spacing that survives someone enlarging the text. Everything else is taste.",
+    category: "graphic-ui-design",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Set body text around 16 to 18 pixels, keep lines to roughly 45 to 75 characters, and give paragraphs a line height near 1.5. Then check the page at 200 percent zoom, because a layout that breaks when text is enlarged has not really been designed.",
+    excerpt:
+      "Size, line length and line height — the three numbers that decide whether text is comfortable. Plus the zoom test that exposes layouts which only work at the designer's settings.",
+    learningObjectives: [
+      "Choose a body size and line height that suit a real device",
+      "Measure and correct line length",
+      "Build a type scale with a small number of steps",
+      "Verify a layout survives text enlargement",
+    ],
+    series: "Companion articles",
+    order: 1120,
+    author: AUTHOR,
+    cover: "/images/blog/slide-big-font.jpg",
+    coverAlt: "A presentation slide displayed with very large, readable text.",
+    body: [
+      p(
+        "Typography has a reputation for being a matter of taste. Most of what decides whether text is readable is not: it is size, line length and spacing, and each has a range that works.",
+      ),
+      h2("Size"),
+      p(
+        "Sixteen pixels is the usual floor for body text on the web, and eighteen is more comfortable for long reading. Smaller is defensible for a caption or a label and indefensible for a paragraph, because the person reading it may be holding the phone at arm's length on a bus.",
+      ),
+      p(
+        "The size that looks right on your monitor is not the size that works on a phone. If you design at your desk and check on a phone later, you will almost always need to increase the size.",
+      ),
+      p(
+        "For Android, text is measured in scalable units that follow the person's system font setting. That is not a detail to work around; it is the setting someone adjusted because the default was too small for them.",
+      ),
+      h2("Line length"),
+      p(
+        "A line that is too long is hard to read because the eye loses its place on the way back to the next line. A line that is too short breaks the sentence into fragments and makes the eye jump constantly.",
+      ),
+      p(
+        "The comfortable range is roughly 45 to 75 characters, and the practical way to hit it is to limit the width of a text column rather than to fight with font size. A paragraph spanning a wide monitor is legible in theory and exhausting in practice.",
+      ),
+      table(
+        ["Setting", "A working default"],
+        [
+          ["Body text size", "16 to 18 pixels"],
+          ["Line height", "About 1.5 times the size"],
+          ["Line length", "45 to 75 characters"],
+          ["Paragraph spacing", "Roughly one blank line"],
+          ["Maximum text width", "Around 65 characters on wide screens"],
+        ],
+        "Starting values, not laws. Every one of them is measured against a reader, not a ruler.",
+      ),
+      h2("Line height, and why tight is the common error"),
+      p(
+        "Default line spacing in many designs is too tight, because tight text looks tidy in a mockup. As soon as there are three lines, tight text becomes a block the eye cannot enter. Around 1.5 for body text is comfortable; headings can be tighter because they are short and large.",
+      ),
+      fig(
+        "/images/blog/slide-big-font.jpg",
+        "A screen showing a slide with oversized bold text filling the frame.",
+        "Large type is not automatically good type. The useful question is whether the reader can track a line.",
+      ),
+      h2("A scale, not a series of guesses"),
+      p(
+        "Pick five or six sizes and use only those: something for captions, something for body, two headings, a page title. The purpose is to stop the fourth size appearing because a particular heading felt slightly too big.",
+      ),
+      p(
+        "Hierarchy comes from contrast between steps, not from the number of steps. Two sizes that differ by a pixel read as a mistake; two that differ by a third read as a decision.",
+      ),
+      h2("The zoom test"),
+      p(
+        "Set your browser to 200 percent and read the page. Text should grow without overlapping, without disappearing behind a fixed header, and without a horizontal scrollbar. Then try it on a phone with the system font size increased.",
+      ),
+      p(
+        "This is not an accessibility nicety. It is the same check that tells you whether your layout is built from flexible pieces or from fixed positions, and layouts built from fixed positions break in many other ways too.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If text overlaps a container when enlarged, a height is fixed somewhere it should be flexible. If the page gains a horizontal scrollbar, something has a fixed width wider than the screen. If headings collide with the text below them, the line height and the margin are fighting each other; remove the margin and let the spacing come from one place.",
+      ),
+    ],
+  },
+  {
+    slug: "can-someone-use-it-without-a-mouse",
+    title: "Can someone use it without a mouse?",
+    seoTitle: "Keyboard and Screen Reader Testing: A Beginner's Walkthrough",
+    seoDescription:
+      "Accessibility is testable in an afternoon without specialist tools. Tab through your own page, watch the focus, then try your main task with a screen reader and count where you get stuck.",
+    category: "graphic-ui-design",
+    articleType: "tutorial",
+    difficulty: "Beginner",
+    quickAnswer:
+      "Press Tab and complete your main task without touching the mouse. Then do it with a free screen reader running. Every place you cannot proceed is a defect, and those two tests find most real problems far faster than a checklist of guidelines.",
+    excerpt:
+      "Two tests that need no tools: keyboard only, then a screen reader. What each one exposes, and the five failures you are most likely to find in your own app.",
+    learningObjectives: [
+      "Complete a task with the keyboard alone",
+      "Read a focus indicator and know when it is missing",
+      "Run a screen reader test without specialist training",
+      "Recognise the five most common structural failures",
+    ],
+    series: "Companion articles",
+    order: 1121,
+    author: AUTHOR,
+    cover: "/images/blog/online-keyboard-tester-grid.jpg",
+    coverAlt: "A screen showing a grid of keyboard keys used for typing tests.",
+    body: [
+      p(
+        "Accessibility has a reputation for being an expert discipline. The two most informative tests require no expertise at all, no plugins, and about twenty minutes.",
+      ),
+      p(
+        "They also find problems that automated checkers cannot see, because a checker can confirm that a button has a name but not that the tab order makes sense.",
+      ),
+      h2("Test one: the keyboard"),
+      p(
+        "Put the mouse away. Reload the page and press Tab. What you are watching for is a visible outline moving through the interface, and whether it moves in an order that matches the way the page reads.",
+      ),
+      p(
+        "Then complete your main task using only Tab, Shift-Tab, Enter and the space bar. This is not a theoretical exercise: many people use a keyboard because of a motor impairment, and several more use one out of preference.",
+      ),
+      p("The failures are predictable and each has a cause."),
+      ul([
+        "No visible outline: someone removed it because it looked untidy. Never remove it; restyle it.",
+        "Nothing receives focus: the clickable thing is a div, not a button.",
+        "Focus jumps somewhere unexpected: the markup order does not match the visual order.",
+        "Focus disappears off-screen: a hidden element is taking focus.",
+        "You cannot escape a section: a focus trap, usually in a dialog.",
+      ]),
+      h2("Test two: the screen reader"),
+      p(
+        "Turn on the free screen reader for your platform, close your eyes if you can bear it, and complete the task. You are not testing whether the machine reads correctly in general; you are testing whether your page makes sense when it is the only channel.",
+      ),
+      p(
+        "What you hear tells you a great deal. A button announced as 'button' with no name is a label missing. A heading announced as text is a heading that was styled rather than marked up. An image announced as 'image' is an alt that says nothing.",
+      ),
+      table(
+        ["What you hear", "What it usually means"],
+        [
+          ["'Button' with no name", "An icon-only control with no accessible label"],
+          ["'Link' repeated six times", "Several links whose text is only 'read more'"],
+          ["'Image' with no description", "An empty or missing alternative text"],
+          ["Your whole page read as one paragraph", "Headings were styled, not marked up"],
+          ["'Edit text' with no label", "A placeholder used instead of a label"],
+        ],
+        "Five announcements that identify five fixes. None of them requires reading a specification.",
+      ),
+      fig(
+        "/images/blog/online-keyboard-tester-grid.jpg",
+        "A grid of keyboard keys displayed on a screen.",
+        "Put the mouse away. Everything you find in the next ten minutes is a real defect.",
+      ),
+      h2("Automated checks are a floor, not a ceiling"),
+      p(
+        "An automated checker will find a missing alternative text and an unlabelled control. It will not find a tab order that makes no sense, an error message that never gets announced, or a form that is technically labelled and impossible to understand.",
+      ),
+      p(
+        "Run the checker first, because it is instant and it clears the trivial problems. Then do the two manual tests, because they cover the rest.",
+      ),
+      h2("The fixes that usually follow"),
+      p(
+        "In most first projects the same five things come up: a focus outline that was removed, icon buttons with no label, headings chosen for their size rather than their role, colour used as the only signal, and an error message that appears visually without being announced.",
+      ),
+      p(
+        "The last one is the least obvious. When a form fails, a sighted user sees the message appear; a screen reader user hears nothing, because nothing moved focus and nothing was announced. The fix is to mark the message as a live status so it is spoken when it appears.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If the keyboard test leaves you unable to reach a control at all, you are probably missing a native element: use a button rather than a clickable div, and the keyboard behaviour comes with it. If focus goes somewhere invisible, a hidden element is still in the tab order and should be removed from it. If the screen reader reads your page as an undifferentiated wall of text, add real headings in a sensible order and most of the structure returns at once.",
+      ),
+    ],
+  },
+  {
+    slug: "what-happens-when-someone-taps-the-button",
+    title: "What actually happens when someone taps the button",
+    seoTitle: "Frontend, Backend and Database: What Each One Does",
+    seoDescription:
+      "Four layers, one request. Follow a single tap from the screen to the database and back, and learn to name which layer failed when something goes wrong.",
+    category: "web-development",
+    articleType: "explainer",
+    difficulty: "Beginner",
+    quickAnswer:
+      "A tap runs code in the page, which sends a request to a server, which reads or writes a database, which returns data the page redraws. Four layers. Naming which one failed is most of debugging, and explaining the four in your own words is the foundation for everything else.",
+    excerpt:
+      "The whole architecture of an app, traced through one tap. What each layer is for, and the vocabulary you need before any of the rest of this makes sense.",
+    learningObjectives: [
+      "Name the four layers of an application and what each is for",
+      "Trace a single user action through all four",
+      "Identify which layer a symptom points at",
+      "Explain why a beautiful page is not an application",
+    ],
+    series: "Companion articles",
+    order: 1122,
+    author: AUTHOR,
+    cover: "/images/blog/phone-and-desktop-layout.jpg",
+    coverAlt: "A phone and a laptop displaying the same interface side by side.",
+    body: [
+      p(
+        "Before any of the rest of this series makes sense, one idea has to land: an app is not a picture of screens. It is four layers that pass a message between them, and everything you will build or debug lives in one of those layers.",
+      ),
+      h2("Follow one tap"),
+      p("Picture a booking app. Someone taps 'Book this slot'."),
+      p(
+        "In the page, code gathers what was chosen, checks the obvious problems, and sends a request. That is the frontend doing its job.",
+      ),
+      p(
+        "The request arrives at a server, which asks who is making it and whether they may. It checks that the slot is still free, because the page's opinion about that is two seconds out of date. That is the backend.",
+      ),
+      p(
+        "The server writes a row and reads back what it wrote, or it refuses. The database holds the record and enforces the rules that must never be false.",
+      ),
+      p(
+        "Then the answer travels back, and the page redraws to show a confirmation. Four layers, one tap, roughly a second.",
+      ),
+      table(
+        ["Layer", "Its job", "It is the problem when"],
+        [
+          ["Frontend", "Show, collect, respond", "The page does not react at all"],
+          ["Request", "Carry the data between layers", "Nothing appears in the network tab"],
+          ["Backend", "Decide, check, calculate", "A request arrives and is refused"],
+          ["Database", "Store and constrain", "The data is wrong or missing"],
+        ],
+        "Four rows. Every symptom you will meet fits one of them, and naming the row is halfway to the fix.",
+      ),
+      h2("Why the layers exist at all"),
+      p(
+        "It is tempting to think the split is a historical accident. It is not. Each layer exists because something about it cannot be trusted or cannot be reached from the others.",
+      ),
+      p(
+        "The page runs on a machine you do not control, so nothing there can be a rule. The database is slow to query in the wrong way and awkward to reach directly, so the backend sits in front of it to check, cache and shape what comes out. The database exists because memory does not survive a restart and files do not answer questions.",
+      ),
+      fig(
+        "/images/blog/frontend-code-screen.jpg",
+        "A code editor showing application source files in a project tree.",
+        "The layer you can read is the frontend. The layers you reason about are the other three.",
+      ),
+      h2("The test of understanding"),
+      p(
+        "You understand the model when you can look at a broken app and say which layer is at fault without opening any code, using only what the interface did.",
+      ),
+      p(
+        "A button that does nothing is the frontend. A spinner that never ends is the request or the backend behind it, refusing to answer. A record that saves and disappears is the database or the read that follows it. Data one person can see and another cannot is the backend's permission check.",
+      ),
+      p("That list is short and it covers most of what you will meet."),
+      h2("Why the demo is not the application"),
+      p(
+        "A demo can be entirely frontend: a working page with data written into it. It will look finished. It will not remember anything, will not survive a refresh, and cannot tell one person from another.",
+      ),
+      p(
+        "This is the distinction that matters when you are evaluating your own progress. A page that saves nothing is a design. An application stores something, decides something, and lets the right people back in tomorrow.",
+      ),
+      h2("If this went wrong"),
+      p(
+        "If you cannot place a symptom in the table, start at the request. Open the network tab and repeat the action: a request that never appears is a frontend problem, and a request that appears with an error is everything behind it. That single observation turns an unbounded problem into half a problem, which is why it is the first thing to check.",
+      ),
+    ],
+  },
 ];

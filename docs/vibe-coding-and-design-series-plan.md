@@ -20,13 +20,13 @@ Verification status is marked `[v]` for links this repository checked live, and 
 
 ## 1. The series at a glance
 
-Twenty-eight topics across three strands. Fourteen are already published in `src/data/companion-posts.ts` (orders 1101–1114).
+Thirty-six topics across three strands. Twenty-two are already published in `src/data/companion-posts.ts` (orders 1101–1122).
 
 ### Strand A — Build an app with AI
 
 | # | Topic | Source | Status |
 |---|---|---|---|
-| A1 | What an app actually is: frontend, backend, database | Doc 1, M1 | Planned |
+| A1 | What an app actually is: frontend, backend, database | Doc 1, M1 | **Published 1122** |
 | A2 | Learning to build apps with AI | Doc 1, M1 | **Published 1101** |
 | A3 | Free tools to build your first app | Doc 1, §3 | **Published 1102** |
 | A4 | Building an app on a phone | Doc 1, §12 | **Published 1103** |
@@ -34,11 +34,11 @@ Twenty-eight topics across three strands. Fourteen are already published in `src
 | A6 | Planning an app on one page | Doc 1, M4, §5 | **Published 1108** |
 | A7 | What to do when the AI's code stops working | Doc 1, §7 | **Published 1105** |
 | A8 | Git and version control without the fear | Doc 1, M7 | **Published 1111** |
-| A9 | Backend fundamentals: the part you cannot see | Doc 1, M8 | Planned |
-| A10 | Databases and data modelling for beginners | Doc 1, M9 | Planned |
-| A11 | Accounts, logins and permissions | Doc 1, M10 | Planned |
+| A9 | Backend fundamentals: the part you cannot see | Doc 1, M8 | **Published 1115** |
+| A10 | Databases and data modelling for beginners | Doc 1, M9 | **Published 1116** |
+| A11 | Accounts, logins and permissions | Doc 1, M10 | **Published 1117** |
 | A12 | Connecting the frontend to the backend | Doc 1, M11 | **Published 1112** |
-| A13 | Testing what you actually built | Doc 1, M13 | Planned |
+| A13 | Testing what you actually built | Doc 1, M13 | **Published 1118** |
 | A14 | Security for apps built by AI | Doc 1, M14 | Planned |
 | A15 | Fourteen things to check before you publish | Doc 1, §9, M15 | **Published 1109** |
 | A16 | Advanced workflows and staying current | Doc 1, M16 | Planned |
@@ -51,12 +51,12 @@ Twenty-eight topics across three strands. Fourteen are already published in `src
 | B2 | Designing a screen people can actually use | Doc 2, Part XII | **Published 1107** |
 | B3 | Colour contrast before anyone complains | Doc 2, §13, §20 | **Published 1106** |
 | B4 | Layout, spacing and alignment on a grid | Doc 2, §14–15, §18, §23 | **Published 1114** |
-| B5 | Typography that people can read | Doc 2, §21 | Planned |
+| B5 | Typography that people can read | Doc 2, §21 | **Published 1120** |
 | B6 | A colour system with meaning, not decoration | Doc 2, §20, §24 | Planned |
-| B7 | Forms that people finish | Doc 2, §28 | Planned |
+| B7 | Forms that people finish | Doc 2, §28 | **Published 1119** |
 | B8 | Empty, loading, error and success states | Doc 2, §32 | **Published 1113** |
 | B9 | Touch targets, thumbs and Android conventions | Doc 2, §34 | Planned |
-| B10 | Accessibility as a basic requirement | Doc 2, §36–37 | Planned |
+| B10 | Accessibility as a basic requirement | Doc 2, §36–37 | **Published 1121** |
 | B11 | Writing interface words that help | Doc 2, §10 | Planned |
 | B12 | Usability testing with five people | Doc 2, §47 | Planned |
 | B13 | Dark patterns and the ethics of interface | Doc 2, §41 | Planned |
