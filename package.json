@@ -8,6 +8,7 @@
     "predev": "node scripts/generate-blog-index.mjs && node scripts/generate-academy-index.mjs && node scripts/generate-lesson-editorial.mjs && node scripts/generate-ai-lessons.mjs && node scripts/generate-next-routes.mjs",
     "prebuild": "node scripts/check-production-env.mjs && node scripts/generate-blog-index.mjs && node scripts/generate-academy-index.mjs && node scripts/generate-lesson-editorial.mjs && node scripts/generate-ai-lessons.mjs && node scripts/generate-library-data.mjs && node scripts/generate-merchant-feeds.mjs && node scripts/generate-sitemap.mjs && node scripts/generate-next-routes.mjs",
     "build": "next build",
+    "postbuild": "node scripts/audit-legacy-css.mjs",
     "build:dev": "next build",
     "start": "next start --hostname 0.0.0.0",
     "preview": "next start --hostname 0.0.0.0",
