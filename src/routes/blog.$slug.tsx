@@ -196,7 +196,12 @@ function Block({ block }: { block: BlogBlock }) {
  * Interactive pieces inside it (`ReadingSpine`, the ad slots, the challenge card)
  * are separate client components.
  */
-function Article({ slug }: { slug: string }) {
+function Article({ params }: { params: { slug: string } }) {
+  // The generated page passes `params` (see `route-content-server.tsx`), not a
+  // flat `slug` prop. Destructuring `slug` here left it undefined, which made
+  // `blogPosts.find(...)` miss and the fallback render the first lesson for
+  // every URL — correct <title>, wrong article body.
+  const { slug } = params;
   const post = blogPosts.find((p) => p.slug === slug) ?? blogPosts[0];
   const { prev, next } = adjacentNotes(post);
   const chapter = chapterForOrder(post.order);
