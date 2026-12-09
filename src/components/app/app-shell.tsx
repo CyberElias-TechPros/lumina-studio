@@ -1333,7 +1333,7 @@ export function AppShell({
 
   return (
     <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
-      <div className="cea-workspace bg-muted/30 flex min-h-screen">
+      <div className="cea-workspace bg-muted/30 flex min-h-screen-safe">
         <a
           href="#app-main"
           className="bg-primary text-primary-foreground focus-visible:ring-ring fixed top-3 left-1/2 z-[100] -translate-x-1/2 -translate-y-28 rounded-lg px-4 py-2 text-sm font-medium transition-transform focus-visible:translate-y-0 focus-visible:ring-2"

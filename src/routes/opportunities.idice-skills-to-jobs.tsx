@@ -213,7 +213,7 @@ export const Route = createFileRoute("/opportunities/idice-skills-to-jobs")({
 
 function ApplyButton({ label = "Apply on the official form" }: { label?: string }) {
   return (
-    <Button asChild size="lg">
+    <Button asChild size="lg" className="h-auto min-h-12 px-5 py-3 text-center whitespace-normal">
       <a href={OFFICIAL_LINK} target="_blank" rel="noopener noreferrer">
         {label} <ExternalLink className="ml-1 size-4" />
       </a>

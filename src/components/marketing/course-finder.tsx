@@ -323,7 +323,10 @@ export function CourseFinder({ id = "course-finder" }: { id?: string }) {
                   style={{ width: `${completed * 25}%` }}
                 />
               </div>
-              <ol aria-label="Assessment checkpoints" className="mt-5 grid grid-cols-4 gap-2">
+              <ol
+                aria-label="Assessment checkpoints"
+                className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4"
+              >
                 {(["Interest", "Goal", "Try one", "Try two"] as const).map((label, index) => (
                   <li
                     key={label}

@@ -202,7 +202,7 @@ function AskPanel() {
         )}
 
         {!ask.data && !ask.isPending && !ask.isError && (
-          <div className="text-muted-foreground mt-4 grid grid-cols-3 gap-2">
+          <div className="text-muted-foreground mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
             {["Explain JOINs simply", "Plan my week to catch up", "Quiz me on indexes"].map(
               (suggestion) => (
                 <button

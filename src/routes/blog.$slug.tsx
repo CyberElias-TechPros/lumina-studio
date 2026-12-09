@@ -530,11 +530,17 @@ function Article({ params }: { params: { slug: string } }) {
                     covers these lessons, two sessions a week.
                   </p>
                 </div>
-                <Button asChild className="shrink-0">
-                  <Link to="/classes/$courseSlug" params={{ courseSlug: chapter.courseSlug }}>
-                    View {chapter.courseLabel}
-                  </Link>
-                </Button>
+                {/* A hand-rolled CTA rather than <Button>: the shared button is
+                    `whitespace-nowrap`, and "View Computer Hardware & Repairs"
+                    is wider than a 320px screen leaves. This one centres, wraps
+                    to two lines and goes full width on a phone. */}
+                <Link
+                  to="/classes/$courseSlug"
+                  params={{ courseSlug: chapter.courseSlug }}
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-full px-5 py-3 text-center text-sm font-semibold transition-colors sm:w-auto sm:whitespace-nowrap"
+                >
+                  View {chapter.courseLabel}
+                </Link>
               </div>
             )}
           </div>
