@@ -54,7 +54,11 @@ export const Route = createFileRoute("/")({
     };
     return getPageHead({
       title: "Cyber Elias Academy — A Digital Learning Universe in Port Harcourt",
-      description: `Learn, practise and create with Cyber Elias Academy: practical short courses from ₦20,000, 15 interactive browser labs, ${blogIndex.length} free Notes lessons, and Digital Solutions in Port Harcourt.`,
+      description: // A plain literal on purpose: `generate-next-routes.mjs` extracts this into the
+        // static metadata manifest and cannot evaluate a template expression. When the
+        // library grows past 287, update the number here and in the body copy below it
+        // will follow, because the body reads `blogIndex.length` at render time.
+        "Learn, practise and create with Cyber Elias Academy: practical short courses from ₦20,000, 15 interactive browser labs, 287 free Notes lessons, and Digital Solutions in Port Harcourt.",
       path: "/",
       structuredData: faqSchema,
     });
