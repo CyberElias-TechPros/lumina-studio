@@ -11,7 +11,7 @@
  */
 import { blogIndex } from "@/data/blog-index.generated";
 import type { BlogIndexEntry } from "@/data/blog-meta";
-import { chapterForOrder, type NoteChapter } from "@/data/note-chapters";
+import { chapterContains, chapterForOrder, type NoteChapter } from "@/data/note-chapters";
 
 /** Every lesson in reading order. Computed once; the list is static. */
 const byOrder: BlogIndexEntry[] = [...blogIndex].sort((a, b) => a.order - b.order);
@@ -21,7 +21,7 @@ export function notesInOrder(): BlogIndexEntry[] {
 }
 
 export function notesInChapter(chapter: NoteChapter): BlogIndexEntry[] {
-  return byOrder.filter((p) => p.order >= chapter.from && p.order <= chapter.to);
+  return byOrder.filter((p) => chapterContains(chapter, p.order));
 }
 
 export function adjacentNotes(post: { slug: string }): {

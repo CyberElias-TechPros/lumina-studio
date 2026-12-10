@@ -36,6 +36,7 @@ import { courseFamilyTheme } from "@/lib/course-families";
 import { cn } from "@/lib/utils";
 import { faqs } from "@/data/site";
 import { blogIndex } from "@/data/blog-index.generated";
+import { noteChapters } from "@/data/note-chapters";
 import { CEA_BUILT_IN_LABS } from "@/data/cea-lab-registry";
 import { flyerCourses, formatFee, teachingLoop } from "@/data/academy/catalogue";
 import { getPageHead } from "@/lib/seo";
@@ -51,10 +52,15 @@ export const Route = createFileRoute("/")({
         acceptedAnswer: { "@type": "Answer", text: f.a },
       })),
     };
+    // The description is a plain literal on purpose: `generate-next-routes.mjs`
+    // extracts it into the static metadata manifest and cannot evaluate a template
+    // expression. A template there makes the generator fall back to the generic site
+    // description. When the library grows past 287, update the number here; the body
+    // copy below reads `blogIndex.length` at render time and follows on its own.
     return getPageHead({
       title: "Cyber Elias Academy — A Digital Learning Universe in Port Harcourt",
       description:
-        "Learn, practise and create with Cyber Elias Academy: practical short courses from ₦20,000, 15 interactive browser labs, 227 free Notes lessons, and Digital Solutions in Port Harcourt.",
+        "Learn, practise and create with Cyber Elias Academy: practical short courses from ₦20,000, 15 interactive browser labs, 287 free Notes lessons, and Digital Solutions in Port Harcourt.",
       path: "/",
       structuredData: faqSchema,
     });
@@ -645,8 +651,9 @@ function Home() {
               Knowledge should not have a gate.
             </h2>
             <p className="text-muted-foreground mt-3 max-w-xl leading-relaxed">
-              {blogIndex.length} free self-paced lessons across 21 chapters: files, email, office
-              work, phones, spreadsheets, and safer browsing.
+              {blogIndex.length} free self-paced lessons across {noteChapters.length} chapters:
+              files, email, office work, phones, spreadsheets, safer browsing — plus series on
+              building an app with AI, design, and the business of shipping software.
             </p>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">

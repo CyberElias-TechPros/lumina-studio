@@ -12,7 +12,7 @@ import { BlogIndexAd } from "@/components/marketing/ad-slots";
 import { EzoicMidContentAd, EzoicUnderTitleAd } from "@/components/ezoic/ezoic-ads";
 import { blogIndex } from "@/data/blog-index.generated";
 import { CEA_CATEGORIES } from "@/data/editorial/publication-standard";
-import { noteChapters } from "@/data/note-chapters";
+import { chapterContains, noteChapters, type NoteChapter } from "@/data/note-chapters";
 import { notesInChapter } from "@/lib/note-navigation";
 import { loadSearchCorpus } from "@/lib/blog-search";
 import {
@@ -43,6 +43,17 @@ const ALL = "all";
 
 function Blog() {
   const [query, setQuery] = useState("");
+  // Chapters whose posts are not part of the numbered course. Counted from the
+  // index so the number on the card is the number the filter will show.
+  const strandChapters = useMemo(
+    () =>
+      ["build-with-ai", "design-that-works", "teaching-that-lands", "shipping-and-money"]
+        .map((slug) => noteChapters.find((c) => c.slug === slug))
+        .filter((c): c is NoteChapter => Boolean(c))
+        .map((c) => ({ ...c, count: blogIndex.filter((p) => chapterContains(c, p.order)).length })),
+    [],
+  );
+
   const [chapter, setChapter] = useState<string>(ALL);
   const [category, setCategory] = useState<string>(ALL);
   const [sort, setSort] = useState<NotesSort>("lesson");
@@ -200,6 +211,34 @@ function Blog() {
                 How we maintain the notes
               </Link>
             </div>
+          </div>
+
+          {/* The four strands that sit outside the 1-210 learning path. Without
+              this row they exist only behind a chapter chip, which is how sixty
+              published articles became hard to find. */}
+          <div className="mt-10">
+            <p className="text-muted-foreground font-mono text-xs font-semibold tracking-[0.14em] uppercase">
+              Series, outside the learning path
+            </p>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {strandChapters.map((ch) => (
+                <li key={ch.slug}>
+                  <Link
+                    to="/blog"
+                    search={{ chapter: ch.slug }}
+                    className="border-border bg-card hover:border-foreground/25 flex h-full flex-col rounded-xl border p-4 transition-colors"
+                  >
+                    <span className="text-foreground text-sm font-semibold">{ch.title}</span>
+                    <span className="text-muted-foreground mt-1 text-xs leading-relaxed">
+                      {ch.blurb}
+                    </span>
+                    <span className="text-primary mt-2 inline-flex items-center gap-1 text-xs font-semibold">
+                      {ch.count} articles <ArrowRight className="size-3" />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="relative mt-10 max-w-2xl">

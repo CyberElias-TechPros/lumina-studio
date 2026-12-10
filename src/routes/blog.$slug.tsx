@@ -518,7 +518,7 @@ function Article({ params }: { params: { slug: string } }) {
                 </ul>
               </>
             )}
-            {chapter && (
+            {chapter?.courseSlug && (
               <div className="border-border bg-card mt-12 flex flex-col gap-5 rounded-xl border p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
                 <div>
                   <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">

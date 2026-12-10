@@ -6,7 +6,7 @@ import {
   type CeaCategoryId,
 } from "@/data/editorial/publication-standard";
 import { lessonEditorial } from "@/data/editorial";
-import { chapterForOrder, noteChapters } from "@/data/note-chapters";
+import { chapterContains, noteChapters } from "@/data/note-chapters";
 
 export type NotesSort = "lesson" | "quick" | "deep";
 
@@ -71,11 +71,7 @@ export function browseNotes({
   const activeCategory = category !== "all" && isCeaCategory(category) ? category : null;
 
   const matched = indexed.filter((entry) => {
-    if (
-      chapterRange &&
-      (entry.post.order < chapterRange.from || entry.post.order > chapterRange.to)
-    )
-      return false;
+    if (chapterRange && !chapterContains(chapterRange, entry.post.order)) return false;
     if (activeCategory && entry.categoryId !== activeCategory) return false;
     if (terms.length === 0) return true;
     const hay =
