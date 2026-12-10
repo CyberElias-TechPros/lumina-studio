@@ -20,6 +20,23 @@ Verification status is marked `[v]` for links this repository checked live, and 
 
 ## 1. The series at a glance
 
+> **Where these live on the site.** All sixty are published at `/blog/<slug>` and
+> grouped into four chapters of the Notes library, so they are browsable rather
+> than only linkable:
+>
+> | Strand | Chapter URL | Posts |
+> |---|---|---|
+> | A — Build an app with AI | `/blog?chapter=build-with-ai` | 16 |
+> | B — Design that works | `/blog?chapter=design-that-works` | 14 |
+> | C — Teaching and producing content | `/blog?chapter=teaching-that-lands` | 6 |
+> | D — Additional topics | `/blog?chapter=shipping-and-money` | 24 |
+>
+> Strand membership does not follow reading order (A and B alternate between
+> 1101 and 1136), so each chapter carries an explicit `orders` list in
+> `src/data/note-chapters.ts` rather than a range. `/blog` surfaces the four
+> chapters above the search box, and every article names its strand in the
+> chapter line under the title.
+
 Thirty-six topics across three strands, plus twenty-four beyond the source documents — sixty in total. All thirty-six are published in `src/data/companion-posts.ts` (orders 1101–1136). The twenty-four additional topics in §4 are published as orders 1137–1160.
 
 ### Strand A — Build an app with AI

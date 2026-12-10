@@ -2,11 +2,18 @@ export type NoteChapter = {
   slug: string;
   title: string;
   blurb: string;
+  /** Range membership, used by the numbered chapters of the learning path. */
   from: number;
   to: number;
+  /**
+   * Explicit membership for chapters whose posts are not contiguous in reading
+   * order. When present this wins over `from`/`to`, because a strand assembles
+   * posts from across the series rather than a slice of it.
+   */
+  orders?: readonly number[];
   /** Course a reader can take if they want this taught in the room. */
-  courseSlug: string;
-  courseLabel: string;
+  courseSlug?: string;
+  courseLabel?: string;
 };
 
 /** Twenty-one chapters of ten. The series is one line; the chapters are how a person finds their place. */
@@ -220,15 +227,69 @@ export const noteChapters: NoteChapter[] = [
     blurb:
       "Longer pieces outside the learning path: the security terms the search data showed people are looking for, the careers they lead to, and the questions the series answers only in passing.",
     from: 1001,
-    to: 1999,
+    to: 1099,
     courseSlug: "cybersecurity-foundations",
     courseLabel: "Cybersecurity",
+  },
+  /* ---- The sixty companion articles, grouped the way they were written ----
+   *
+   * These four strands were filed under a single "Companion articles" chapter
+   * when they shipped, which meant the only place a reader could find "how to
+   * build an app with AI" was a chapter whose title never mentioned AI, apps or
+   * design. Strand membership does not follow reading order — Strand A and
+   * Strand B alternate between 1101 and 1136 — so the chapters carry explicit
+   * `orders` instead of a range.
+   */
+  {
+    slug: "build-with-ai",
+    title: "Build an app with AI",
+    blurb:
+      "What an app really is, prompts that produce working code, the backend and database you cannot see, logins and permissions, testing, security, and the list to run before you publish.",
+    from: 1101,
+    to: 1136,
+    orders: [
+      1101, 1102, 1103, 1104, 1105, 1108, 1109, 1111, 1112, 1115, 1116, 1117, 1118, 1122, 1135,
+      1136,
+    ],
+  },
+  {
+    slug: "design-that-works",
+    title: "Design that works",
+    blurb:
+      "Contrast, layout and spacing, type, colour, forms, the empty and error states, touch targets, accessibility, and testing the result with five real people.",
+    from: 1106,
+    to: 1134,
+    orders: [1106, 1107, 1110, 1113, 1114, 1119, 1120, 1121, 1129, 1130, 1131, 1132, 1133, 1134],
+  },
+  {
+    slug: "teaching-that-lands",
+    title: "Teaching that lands",
+    blurb:
+      "Writing a lesson that actually teaches, the explanation sequence, what learning science says about notes, a sixteen-point check for any explanation, and testing material on a first-time reader.",
+    from: 1123,
+    to: 1128,
+    orders: [1123, 1124, 1125, 1126, 1127, 1128],
+  },
+  {
+    slug: "shipping-and-money",
+    title: "Shipping, money and the long game",
+    blurb:
+      "No-code or real code, testing a tool before you pay, reviewing code you did not write, pricing, clients, taking payments in Nigeria, and a twelve-week plan built around finished work.",
+    from: 1137,
+    to: 1160,
+    courseSlug: "business-freelancing",
+    courseLabel: "Business & Freelancing",
   },
 ];
 
 /** Chapter for a lesson order, or undefined for companion articles (1000+). */
+export function chapterContains(chapter: NoteChapter, order: number): boolean {
+  if (chapter.orders) return chapter.orders.includes(order);
+  return order >= chapter.from && order <= chapter.to;
+}
+
 export function chapterForOrder(order: number): NoteChapter | undefined {
-  return noteChapters.find((c) => order >= c.from && order <= c.to);
+  return noteChapters.find((c) => chapterContains(c, order));
 }
 
 /**
