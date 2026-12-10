@@ -52,12 +52,14 @@ export const Route = createFileRoute("/")({
         acceptedAnswer: { "@type": "Answer", text: f.a },
       })),
     };
+    // The description is a plain literal on purpose: `generate-next-routes.mjs`
+    // extracts it into the static metadata manifest and cannot evaluate a template
+    // expression. A template there makes the generator fall back to the generic site
+    // description. When the library grows past 287, update the number here; the body
+    // copy below reads `blogIndex.length` at render time and follows on its own.
     return getPageHead({
       title: "Cyber Elias Academy — A Digital Learning Universe in Port Harcourt",
-      description: // A plain literal on purpose: `generate-next-routes.mjs` extracts this into the
-        // static metadata manifest and cannot evaluate a template expression. When the
-        // library grows past 287, update the number here and in the body copy below it
-        // will follow, because the body reads `blogIndex.length` at render time.
+      description:
         "Learn, practise and create with Cyber Elias Academy: practical short courses from ₦20,000, 15 interactive browser labs, 287 free Notes lessons, and Digital Solutions in Port Harcourt.",
       path: "/",
       structuredData: faqSchema,
