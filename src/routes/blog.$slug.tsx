@@ -196,7 +196,12 @@ function Block({ block }: { block: BlogBlock }) {
  * Interactive pieces inside it (`ReadingSpine`, the ad slots, the challenge card)
  * are separate client components.
  */
-function Article({ slug }: { slug: string }) {
+function Article({ params }: { params: { slug: string } }) {
+  // The generated page passes `params` (see `route-content-server.tsx`), not a
+  // flat `slug` prop. Destructuring `slug` here left it undefined, which made
+  // `blogPosts.find(...)` miss and the fallback render the first lesson for
+  // every URL — correct <title>, wrong article body.
+  const { slug } = params;
   const post = blogPosts.find((p) => p.slug === slug) ?? blogPosts[0];
   const { prev, next } = adjacentNotes(post);
   const chapter = chapterForOrder(post.order);
@@ -525,11 +530,17 @@ function Article({ slug }: { slug: string }) {
                     covers these lessons, two sessions a week.
                   </p>
                 </div>
-                <Button asChild className="shrink-0">
-                  <Link to="/classes/$courseSlug" params={{ courseSlug: chapter.courseSlug }}>
-                    View {chapter.courseLabel}
-                  </Link>
-                </Button>
+                {/* A hand-rolled CTA rather than <Button>: the shared button is
+                    `whitespace-nowrap`, and "View Computer Hardware & Repairs"
+                    is wider than a 320px screen leaves. This one centres, wraps
+                    to two lines and goes full width on a phone. */}
+                <Link
+                  to="/classes/$courseSlug"
+                  params={{ courseSlug: chapter.courseSlug }}
+                  className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-full px-5 py-3 text-center text-sm font-semibold transition-colors sm:w-auto sm:whitespace-nowrap"
+                >
+                  View {chapter.courseLabel}
+                </Link>
               </div>
             )}
           </div>

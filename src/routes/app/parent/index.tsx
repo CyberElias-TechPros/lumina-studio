@@ -292,7 +292,12 @@ function ParentDashboard() {
                 </div>
               ))
             )}
-            <Button asChild variant="outline" size="sm" className="w-full font-semibold">
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="h-auto min-h-9 w-full py-2 font-semibold whitespace-normal"
+            >
               <Link to="/app/messages">
                 <MessageSquare className="size-3.5" /> Message instructors &amp; admissions
               </Link>

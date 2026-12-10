@@ -524,10 +524,28 @@
   --destructive-foreground: #fdfcf9;
 }
 
-
 @layer base {
   * {
     border-color: var(--color-border);
+  }
+
+  /* A URL, an email address or a long identifier is the one piece of text that
+     has no space to wrap at — and prose is exactly where they turn up. On a
+     320px screen one of them is wider than the column and drags the whole page
+     into a horizontal scroll. `break-word` only splits a word when there is no
+     other way to fit it, so ordinary sentences are unaffected. */
+  p,
+  li,
+  dd,
+  td,
+  blockquote,
+  figcaption,
+  a,
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
   }
 
   html {
@@ -638,13 +656,24 @@ html.cursor-off * {
   width: 100%;
   margin-inline: auto;
   max-width: 88rem;
-  padding-inline: 1.25rem;
+  /* 16px on a 320px phone, 20px from roughly 400px up. The old flat 20px
+     cost 12.5% of the line length on the narrowest screens in the catalogue. */
+  padding-inline: clamp(1rem, 4.2vw, 1.25rem);
   @media (min-width: 768px) {
     padding-inline: 2.5rem;
   }
   @media (min-width: 1280px) {
     padding-inline: 3.5rem;
   }
+}
+
+/* 100vh on a phone is measured with the address bar hidden, so a
+   `min-h-screen` page is taller than the visible area and the footer sits
+   under the chrome. 100dvh tracks the bar; older browsers keep 100vh because
+   the second declaration is the one they cannot parse. */
+@utility min-h-screen-safe {
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 @utility text-gradient {

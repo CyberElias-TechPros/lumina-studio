@@ -21,7 +21,7 @@ export function PageShell({
   hideAssistant?: boolean;
 }) {
   return (
-    <div className="marketing-shell bg-background text-foreground relative flex min-h-screen flex-col overflow-x-clip">
+    <div className="marketing-shell bg-background text-foreground relative flex min-h-screen-safe flex-col overflow-x-clip">
       <ThemeSync />
       <ScrollExperience />
       <a
