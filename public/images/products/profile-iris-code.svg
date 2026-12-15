@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<rect width="1000" height="560" fill="#092b24"/>
+<rect x="28" y="28" width="944" height="504" rx="22" fill="none" stroke="#9affcd" stroke-opacity=".4"/>
+<path d="M28 110h944M28 465h944M518 110v355" stroke="#9affcd" stroke-opacity=".25"/>
+<g fill="#9affcd" font-family="system-ui,sans-serif">
+<text x="78" y="81" font-size="18" letter-spacing="4">CHANGE REVIEW</text>
+<text x="78" y="216" font-size="39" font-weight="650">Ready to review</text>
+<text x="78" y="301" font-size="23">01   Project rules</text><text x="78" y="344" font-size="23">02   Changed files</text><text x="78" y="387" font-size="23">03   Verification checks</text>
+<text x="78" y="506" font-size="15" letter-spacing="3">CODE QUALITY</text>
+</g><g color="#9affcd" font-family="system-ui,sans-serif"><path d="m650 230-70 70 70 70m160-140 70 70-70 70m-60-155-40 170" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round"/></g></svg>

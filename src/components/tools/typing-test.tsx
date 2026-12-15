@@ -902,7 +902,7 @@ function DonePanel({
     <div className="grid gap-6 py-4 md:grid-cols-[auto_1fr] md:items-center">
       <div className="flex flex-col items-center text-center md:w-64">
         <p className="font-mono text-xs tracking-[0.14em] text-[#7fb5ff] uppercase">Your speed</p>
-        <p className="font-display mt-2 bg-gradient-to-br from-[#f2f6ff] via-[#8ec4ff] to-[#5b9dff] bg-clip-text text-8xl font-semibold tracking-[-0.05em] text-transparent tabular-nums">
+        <p className="font-display mt-2 text-8xl font-semibold tracking-[-0.05em] text-current tabular-nums">
           {score?.wpm ?? 0}
         </p>
         <p className="font-mono text-xs tracking-[0.14em] text-[#8ba3c7] uppercase">wpm</p>
@@ -936,7 +936,7 @@ function DonePanel({
           <button
             type="button"
             onClick={onRestart}
-            className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#f2f6ff] px-6 text-sm font-semibold text-[#0a1120] transition-all hover:-translate-y-0.5"
+            className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#f2f6ff] px-6 text-sm font-semibold text-[#0a1120] transition-colors motion-safe:transition-[color,background-color,transform] motion-safe:hover:-translate-y-0.5"
           >
             <RotateCcw className="size-4" /> Test again · Enter
           </button>

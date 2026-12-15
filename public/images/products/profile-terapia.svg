@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<rect width="1000" height="560" fill="#1b3b42"/>
+<rect x="28" y="28" width="944" height="504" rx="22" fill="none" stroke="#b9edf0" stroke-opacity=".4"/>
+<path d="M28 110h944M28 465h944M518 110v355" stroke="#b9edf0" stroke-opacity=".25"/>
+<g fill="#b9edf0" font-family="system-ui,sans-serif">
+<text x="78" y="81" font-size="18" letter-spacing="4">PROJECT NOTICE</text>
+<text x="78" y="216" font-size="39" font-weight="650">Terapia</text>
+<text x="78" y="301" font-size="23">Coming soon</text>
+<text x="78" y="506" font-size="15" letter-spacing="3">LAUNCH PREVIEW</text>
+</g><g color="#b9edf0" font-family="system-ui,sans-serif"><circle cx="740" cy="300" r="115" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="740" cy="300" r="82" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="740" cy="300" r="48" fill="none" stroke="currentColor" stroke-width="3"/></g></svg>

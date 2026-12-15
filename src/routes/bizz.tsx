@@ -99,7 +99,7 @@ export const Route = createFileRoute("/bizz")({
               name: "Is Bizz free?",
               acceptedAnswer: {
                 "@type": "Answer",
-                text: "Listing is free during launch, and Bizz takes no commission on a sale. There is no listing fee and no subscription. Optional promotion — floating a product to the top of the feed — is paid for with points earned in the app or a one-off Paystack payment, and never as a percentage of anything sold.",
+                text: "Bizz offers a free Starter plan and takes no commission on a sale. Optional paid plans and listing boosts are separate from the price agreed with a buyer.",
               },
             },
             {
@@ -459,6 +459,7 @@ function BizzPage() {
         <div className="container-page py-14 md:py-20">
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
+              <a href="/products" className="text-muted-foreground mb-5 inline-block text-sm underline underline-offset-4">All product profiles</a>
               <Eyebrow>CEA product · Bizz</Eyebrow>
               {/* `text-4xl` on the smallest screens is deliberate: at 320px the
                   longest word still fits, and the clamp-free size keeps the

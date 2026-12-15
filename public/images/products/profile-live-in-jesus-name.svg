@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<rect width="1000" height="560" fill="#38223d"/>
+<rect x="28" y="28" width="944" height="504" rx="22" fill="none" stroke="#f3c6fa" stroke-opacity=".4"/>
+<path d="M28 110h944M28 465h944M518 110v355" stroke="#f3c6fa" stroke-opacity=".25"/>
+<g fill="#f3c6fa" font-family="system-ui,sans-serif">
+<text x="78" y="81" font-size="18" letter-spacing="4">THE READING ROOM</text>
+<text x="78" y="216" font-size="39" font-weight="650">Read. Reflect. Return.</text>
+<text x="78" y="301" font-size="23">01   Start with Scripture</text><text x="78" y="344" font-size="23">02   Follow the context</text><text x="78" y="387" font-size="23">03   Read or listen</text>
+<text x="78" y="506" font-size="15" letter-spacing="3">SCRIPTURE STUDY</text>
+</g><g color="#f3c6fa" font-family="system-ui,sans-serif"><path d="M740 390q-75-55-150-15V215q75-40 150 15 75-55 150-15v160q-75-40-150 15V230m-106 30q45-10 75 8m-75 45q45-10 75 8m65-53q35-18 70-8m-70 61q35-18 70-8" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></g></svg>

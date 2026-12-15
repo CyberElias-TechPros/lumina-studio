@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<rect width="1000" height="560" fill="#112857"/>
+<rect x="28" y="28" width="944" height="504" rx="22" fill="none" stroke="#a2ccff" stroke-opacity=".4"/>
+<path d="M28 110h944M28 465h944M518 110v355" stroke="#a2ccff" stroke-opacity=".25"/>
+<g fill="#a2ccff" font-family="system-ui,sans-serif">
+<text x="78" y="81" font-size="18" letter-spacing="4">MATCHDAY GUIDE</text>
+<text x="78" y="216" font-size="39" font-weight="650">Before. During. After.</text>
+<text x="78" y="301" font-size="23">01   Upcoming fixtures</text><text x="78" y="344" font-size="23">02   Live updates</text><text x="78" y="387" font-size="23">03   Results and reporting</text>
+<text x="78" y="506" font-size="15" letter-spacing="3">SPORTS DESK</text>
+</g><g color="#a2ccff" font-family="system-ui,sans-serif"><rect x="590" y="215" width="300" height="170" rx="16" fill="none" stroke="currentColor" stroke-width="7"/><path d="M740 215v170m-150-135h50v100h-50m300-100h-50v100h50" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="740" cy="300" r="32" fill="none" stroke="currentColor" stroke-width="7"/></g></svg>
