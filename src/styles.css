@@ -1748,10 +1748,8 @@ html.cursor-off * {
   box-shadow: var(--shadow-glow);
 }
 .cea-metric-numeral {
-  background: linear-gradient(135deg, var(--foreground) 20%, var(--primary-glow) 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
 }
 .cea-kicker {
   font-family: var(--font-mono);

@@ -50,7 +50,34 @@ function headingAnchors(text) {
 }
 
 test("the pinned collection contains all 25 discoverable skills and the upstream license", () => {
-  assert.equal(skills.length, 25);
+  const pinned = [
+    "api-and-interface-design",
+    "browser-testing-with-devtools",
+    "ci-cd-and-automation",
+    "code-review-and-quality",
+    "code-simplification",
+    "constraint-driven-development",
+    "context-engineering",
+    "debugging-and-error-recovery",
+    "deprecation-and-migration",
+    "documentation-and-adrs",
+    "doubt-driven-development",
+    "frontend-ui-engineering",
+    "git-workflow-and-versioning",
+    "idea-refine",
+    "incremental-implementation",
+    "interview-me",
+    "observability-and-instrumentation",
+    "performance-optimization",
+    "planning-and-task-breakdown",
+    "security-and-hardening",
+    "shipping-and-launch",
+    "source-driven-development",
+    "spec-driven-development",
+    "test-driven-development",
+    "using-agent-skills",
+  ];
+  for (const name of pinned) assert.ok(skills.includes(name), `Missing pinned skill: ${name}`);
   assert.ok(skills.includes("using-agent-skills"));
   assert.ok(skills.includes("incremental-implementation"));
   assert.match(

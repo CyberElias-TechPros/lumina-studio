@@ -33,6 +33,7 @@ const columns = [
       { label: "Request a solution", to: "/request-project" },
       { label: "Schools & partners", to: "/schools" },
       { label: "Bizz — WhatsApp storefronts", to: "/bizz" },
+      { label: "Product profiles", to: "/products" },
       { label: "Shop & templates", to: "/shop" },
     ],
   },

@@ -11,3 +11,14 @@ Start with `skills/using-agent-skills/SKILL.md` to select appropriate workflows.
 ## Maintenance
 
 The snapshot is intentionally pinned: it does not update itself or require network access. To update, review a newer upstream commit and its license and changes, replace only `skills/`, `references/` and `LICENSE.agent-skills` with the reviewed versions, update the commit above, and run `npm run test:agent-skills`. Check that the project's instruction precedence and existing protections still hold. Do not blindly install upstream hooks or overwrite this project's `AGENTS.md`.
+
+## Lumina-specific additions
+
+Use `skills/free-tier-architecture/SKILL.md` before adding a hosted dependency or
+increasing production resource use. It is a local pilot, not part of the pinned
+upstream collection. See [the research protocol](references/lumina-skill-research.md)
+for the evidence and licensing requirements for consolidated skills.
+
+The `lumina-*` platform drafts cover system architecture, access control, data
+recovery, release readiness, and reliability. They supplement the pinned generic
+skills with project-specific checks; they do not authorize production actions.
