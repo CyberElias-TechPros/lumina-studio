@@ -13,6 +13,21 @@ export const Route = createFileRoute("/products/iris-code")({
 });
 
 const product: ProductProfileData = {
+  artwork: "/images/products/profile-iris-code.svg",
+  example: {
+    title: "Review whether the fix is real",
+    body: "A coding agent can report a green suite after changing what the suite checks. Start by reviewing the diff, then check whether a test disappeared or a project threshold fell. Treat the finding as a review prompt: restore the check or record why the rule changed.",
+  },
+  questions: [
+    {
+      title: "Can Iris Code replace peer review?",
+      body: "No. It can surface specific rule violations, but a reviewer still needs to judge behaviour, intent and whether the tests cover the right cases.",
+    },
+    {
+      title: "Do we need a new dashboard?",
+      body: "Not for the workflows described here. Start with the editor or terminal you already use.",
+    },
+  ],
   name: "Iris Code",
   category: "AI code checks",
   headline: "Check AI-written code against your team’s rules.",

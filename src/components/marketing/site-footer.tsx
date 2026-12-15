@@ -204,7 +204,7 @@ export function SiteFooter() {
             </a>
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <span>Mon–Sat, 8:00–20:00 WAT</span>
+            <span>Mon–Sat, 9:00–17:00 WAT</span>
             <span aria-hidden="true" className="hidden sm:inline">
               ·
             </span>

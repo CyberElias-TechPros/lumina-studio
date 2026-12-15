@@ -14,6 +14,7 @@ export const Route = createFileRoute("/products/terapia")({
 });
 
 const product: ProductProfileData = {
+  artwork: "/images/products/profile-terapia.svg",
   name: "Terapia",
   category: "Coming soon",
   headline: "A planned cognitive behaviour testing project.",

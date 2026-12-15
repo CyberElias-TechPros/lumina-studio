@@ -14,6 +14,21 @@ export const Route = createFileRoute("/products/aceminds")({
 });
 
 const product: ProductProfileData = {
+  artwork: "/images/products/profile-aceminds.svg",
+  example: {
+    title: "Build a revision session from a mock",
+    body: "After a timed UTME mock, separate questions you missed because you ran out of time from questions you did not know. Use the subject and topic breakdown to pick one revision topic, practise it without the clock, then try another timed set.",
+  },
+  questions: [
+    {
+      title: "Do all answers have worked explanations?",
+      body: "No. Practice shows the correct option; an explanation is shown where available.",
+    },
+    {
+      title: "Is a paid plan required to begin?",
+      body: "No. You can start free without a card. Check AceMinds itself for current allowances and paid options.",
+    },
+  ],
   name: "AceMinds",
   category: "Nigerian exam preparation",
   headline: "Practise the question. Then practise the exam.",

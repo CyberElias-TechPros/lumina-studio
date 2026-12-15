@@ -13,6 +13,21 @@ export const Route = createFileRoute("/products/mark-the-date")({
 });
 
 const product: ProductProfileData = {
+  artwork: "/images/products/profile-mark-the-date.svg",
+  example: {
+    title: "Give an occasion enough lead time",
+    body: "A reminder on the day works for sending a message, but it may be too late to arrange a visit. Choose an earlier reminder when you need time to plan. For a public observance, open the cited source if you’re using the date for an event or publication.",
+  },
+  questions: [
+    {
+      title: "Does every observance mean offices are closed?",
+      body: "No. Check the relevant local holiday calendar or the organisation’s opening hours.",
+    },
+    {
+      title: "What has been verified about notifications?",
+      body: "The public overview describes reminders you can choose. It does not confirm the delivery channel.",
+    },
+  ],
   name: "Mark The Date",
   category: "Personal reminders and observances",
   headline: "Keep your important dates beside the world’s.",

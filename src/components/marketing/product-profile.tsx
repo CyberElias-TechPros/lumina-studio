@@ -1,10 +1,14 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/lib/next-compat/router";
 import { Eyebrow, PageShell } from "@/components/marketing/shell";
 import { Button } from "@/components/ui/button";
 
 export type ProductProfileData = {
   name: string;
+  artwork: string;
+  example?: { title: string; body: string };
+  questions?: { title: string; body: string }[];
   category: string;
   headline: string;
   intro: string;
@@ -20,7 +24,7 @@ export function ProductProfile({ product }: { product: ProductProfileData }) {
     <PageShell>
       <article>
         <header className="border-border bg-muted/35 border-b">
-          <div className="container-page grid gap-10 py-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-end lg:py-24">
+          <div className="container-page grid gap-10 py-16 lg:grid-cols-2 lg:items-center lg:py-24">
             <div>
               <Link
                 className="text-muted-foreground hover:text-foreground text-sm underline underline-offset-4"
@@ -49,14 +53,27 @@ export function ProductProfile({ product }: { product: ProductProfileData }) {
                 </Button>
               )}
             </div>
-            <aside className="border-border bg-background rounded-2xl border p-6 sm:p-8">
-              <ArrowDownRight className="text-primary mb-4 size-6" aria-hidden="true" />
-              <h2 className="font-display text-2xl font-semibold">Who it’s for</h2>
-              <p className="text-muted-foreground mt-3 leading-relaxed">{product.audience}</p>
-            </aside>
+            <figure className="min-w-0">
+              <Image
+                src={product.artwork}
+                alt=""
+                width={1000}
+                height={560}
+                priority
+                unoptimized
+                className="w-full rounded-2xl"
+              />
+              <figcaption className="text-muted-foreground mt-2 text-xs">
+                Editorial illustration, not a product screenshot.
+              </figcaption>
+            </figure>
           </div>
         </header>
         <div className="container-page py-12 sm:py-16">
+          <section className="mb-10 max-w-3xl">
+            <h2 className="font-display text-2xl font-semibold">Who it’s for</h2>
+            <p className="text-muted-foreground mt-3 leading-relaxed">{product.audience}</p>
+          </section>
           {product.steps.length > 0 && (
             <section aria-labelledby="workflow">
               <h2 id="workflow" className="font-display text-3xl font-semibold tracking-tight">
@@ -73,6 +90,26 @@ export function ProductProfile({ product }: { product: ProductProfileData }) {
                   </li>
                 ))}
               </ol>
+            </section>
+          )}
+          {product.example && (
+            <section className="border-primary mt-10 max-w-3xl border-l-2 pl-6">
+              <Eyebrow>In practice</Eyebrow>
+              <h2 className="font-display mt-3 text-2xl font-semibold">{product.example.title}</h2>
+              <p className="text-muted-foreground mt-3 leading-relaxed">{product.example.body}</p>
+            </section>
+          )}
+          {product.questions && (
+            <section className="mt-10 max-w-3xl">
+              <h2 className="font-display text-2xl font-semibold">Common questions</h2>
+              <dl className="mt-4 space-y-4">
+                {product.questions.map(({ title, body }) => (
+                  <div key={title} className="border-border border-b pb-4">
+                    <dt className="font-semibold">{title}</dt>
+                    <dd className="text-muted-foreground mt-2 leading-relaxed">{body}</dd>
+                  </div>
+                ))}
+              </dl>
             </section>
           )}
           <section className="bg-muted/35 mt-8 max-w-3xl rounded-2xl p-6 sm:p-8">

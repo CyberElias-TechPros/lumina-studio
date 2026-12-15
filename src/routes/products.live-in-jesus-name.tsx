@@ -14,6 +14,21 @@ export const Route = createFileRoute("/products/live-in-jesus-name")({
 });
 
 const product: ProductProfileData = {
+  artwork: "/images/products/profile-live-in-jesus-name.svg",
+  example: {
+    title: "Use one study for a small-group discussion",
+    body: "Pick a teaching on a theme your group is already exploring. Read the cited passage together before the commentary, follow one cross-reference, and end by discussing one practical implication for the week. The topic index is useful when a group is not following the reading slate in order.",
+  },
+  questions: [
+    {
+      title: "Do I have to begin at Day 001?",
+      body: "No. Day 001 is an entry point for sequential reading; the teaching index lets you start by topic.",
+    },
+    {
+      title: "Is the listening feature recorded audio?",
+      body: "The site describes browser narration using voices on your device. Voice availability can vary.",
+    },
+  ],
   name: "Live In Jesus Name",
   category: "Christian Scripture study",
   headline: "Follow a passage from its context into everyday life.",

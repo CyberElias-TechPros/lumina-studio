@@ -14,6 +14,21 @@ export const Route = createFileRoute("/products/sporteefied")({
 });
 
 const product: ProductProfileData = {
+  artwork: "/images/products/profile-sporteefied.svg",
+  example: {
+    title: "Use a different view at each point in the game",
+    body: "Before kickoff, look for the start time on Fixtures. If you arrive late, check Live or Results rather than trying to infer the score from a headline. For context on a lineup change or a post-match quote, open the original article from the attributed headline.",
+  },
+  questions: [
+    {
+      title: "What if the fixtures page is empty?",
+      body: "Check the competition’s official schedule. A missing provider update is not evidence that a fixture was cancelled.",
+    },
+    {
+      title: "Where can I read a syndicated story in full?",
+      body: "Use the external publisher link attached to the story. Sporteefied also publishes its own editorial posts.",
+    },
+  ],
   name: "Sporteefied",
   category: "Sports news and matchday",
   headline: "One starting point for the sports you follow.",
