@@ -15,6 +15,20 @@ export const Route = createFileRoute("/products/sporteefied")({
 
 const product: ProductProfileData = {
   artwork: "/images/products/profile-sporteefied.svg",
+  details: [
+    {
+      title: "A schedule and a headline answer different questions",
+      body: "Fixtures tell you what is scheduled; live status tells you whether an event has started or is in progress when the feed is available. A headline explains what someone reported about a game. Check the match view for score or timing and the attributed article for context.",
+    },
+    {
+      title: "Read the byline before sharing",
+      body: "The newsroom carries Sporteefied editorial work alongside headlines from outside publishers. Look for the publisher label and open the original for the full report. If the story concerns an injury, lineup or schedule change, check when it was published and whether the source actually confirms it.",
+    },
+    {
+      title: "When to cross-check",
+      body: "A match may be missing because a feed has not synced, not because it is off. If you are making plans around kickoff, check the league, team or organiser for the latest schedule. Use the sport pages to narrow your reading rather than assuming all competitions have the same coverage.",
+    },
+  ],
   example: {
     title: "Use a different view at each point in the game",
     body: "Before kickoff, look for the start time on Fixtures. If you arrive late, check Live or Results rather than trying to infer the score from a headline. For context on a lineup change or a post-match quote, open the original article from the attributed headline.",

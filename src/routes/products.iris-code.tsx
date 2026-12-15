@@ -14,6 +14,20 @@ export const Route = createFileRoute("/products/iris-code")({
 
 const product: ProductProfileData = {
   artwork: "/images/products/profile-iris-code.svg",
+  details: [
+    {
+      title: "What to put in a team policy",
+      body: "Start with decisions that should not depend on who reviews the change: whether secrets are allowed, which package risks block an install, and when changes to verification rules need explanation. Iris Code reads those limits from one repository configuration. That avoids keeping separate expectations in someone’s editor settings, an agent prompt and CI.",
+    },
+    {
+      title: "Where each check fits",
+      body: "Use the package guard at installation, a changed-file review when the agent hands back its work, and CI as a shared checkpoint before merging. These catch different problems: a risky package, a test disabled in the diff, or a change that falls below the project’s standard. Check the official plan details before relying on a particular enforcement option.",
+    },
+    {
+      title: "What happens after a finding",
+      body: "A finding helps a reviewer locate a rule and a line; it does not settle whether the change is correct. If a test was removed intentionally, ask what now demonstrates the same behaviour. If a threshold changed, review that decision separately from the code it would otherwise allow.",
+    },
+  ],
   example: {
     title: "Review whether the fix is real",
     body: "A coding agent can report a green suite after changing what the suite checks. Start by reviewing the diff, then check whether a test disappeared or a project threshold fell. Treat the finding as a review prompt: restore the check or record why the rule changed.",

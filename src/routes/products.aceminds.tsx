@@ -15,6 +15,20 @@ export const Route = createFileRoute("/products/aceminds")({
 
 const product: ProductProfileData = {
   artwork: "/images/products/profile-aceminds.svg",
+  details: [
+    {
+      title: "Choose practice by what you need to improve",
+      body: "Use untimed practice when you are still learning the material and want immediate feedback. Switch to timed practice when you can answer correctly but need to work faster. Use a full mock when the question is whether you can manage an entire paper, including deciding what to skip and return to.",
+    },
+    {
+      title: "Read the score alongside the topic breakdown",
+      body: "Two attempts can have the same score and call for different study plans. Repeated misses in one topic suggest starting there; correct answers that take too long suggest a pacing drill. Pick one adjustment before the next mock so you can tell whether it helped.",
+    },
+    {
+      title: "Check coverage before paying",
+      body: "Start with the public subject and topic catalogue. For Post-UTME, compare it with the requirements of the school you are applying to. For theory practice, check whether a marking guide is available and expect to self-mark rather than treating a written response as part of an automatically graded mock score.",
+    },
+  ],
   example: {
     title: "Build a revision session from a mock",
     body: "After a timed UTME mock, separate questions you missed because you ran out of time from questions you did not know. Use the subject and topic breakdown to pick one revision topic, practise it without the clock, then try another timed set.",

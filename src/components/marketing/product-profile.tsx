@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 export type ProductProfileData = {
   name: string;
   artwork: string;
+  details?: { title: string; body: string }[];
   example?: { title: string; body: string };
   questions?: { title: string; body: string }[];
   category: string;
@@ -97,6 +98,27 @@ export function ProductProfile({ product }: { product: ProductProfileData }) {
               <Eyebrow>In practice</Eyebrow>
               <h2 className="font-display mt-3 text-2xl font-semibold">{product.example.title}</h2>
               <p className="text-muted-foreground mt-3 leading-relaxed">{product.example.body}</p>
+            </section>
+          )}
+          {product.details && (
+            <section className="mt-12 max-w-3xl" aria-labelledby="product-details">
+              <h2
+                id="product-details"
+                className="font-display text-3xl font-semibold tracking-tight"
+              >
+                A closer look
+              </h2>
+              <div className="mt-5 divide-y divide-border border-y border-border">
+                {product.details.map(({ title, body }) => (
+                  <div
+                    key={title}
+                    className="grid gap-2 py-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-6"
+                  >
+                    <h3 className="font-display text-xl font-semibold">{title}</h3>
+                    <p className="text-muted-foreground leading-relaxed">{body}</p>
+                  </div>
+                ))}
+              </div>
             </section>
           )}
           {product.questions && (

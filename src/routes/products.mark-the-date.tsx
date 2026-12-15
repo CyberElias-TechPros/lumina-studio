@@ -14,6 +14,20 @@ export const Route = createFileRoute("/products/mark-the-date")({
 
 const product: ProductProfileData = {
   artwork: "/images/products/profile-mark-the-date.svg",
+  details: [
+    {
+      title: "A personal occasion calls for an action",
+      body: "Dates worth remembering do not all need the same lead time. A same-day reminder can be enough for a message. An anniversary that involves booking travel needs an earlier prompt. Decide what you want to do first, then choose when you need to be reminded.",
+    },
+    {
+      title: "An observance calls for a source",
+      body: "The public overview distinguishes observance dates from your own occasions and says each observance includes a source and review date. That makes it possible to check where a date came from and whether it fits the country or community you are writing about.",
+    },
+    {
+      title: "What to verify before depending on it",
+      body: "For a critical deadline, verify how reminders are delivered and whether your setup receives them. For a public event, verify the date with the cited authority and confirm closures separately. A date appearing in an observance calendar does not make it a statutory holiday.",
+    },
+  ],
   example: {
     title: "Give an occasion enough lead time",
     body: "A reminder on the day works for sending a message, but it may be too late to arrange a visit. Choose an earlier reminder when you need time to plan. For a public observance, open the cited source if you’re using the date for an event or publication.",
