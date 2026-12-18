@@ -489,7 +489,7 @@ export function CssLayoutLab() {
               </label>
             </div>
 
-            <div className="relative rounded-xl bg-[#0b1220] p-4 font-mono text-xs leading-relaxed text-slate-200">
+            <div className="relative rounded-xl bg-brand-panel p-4 font-mono text-xs leading-relaxed text-brand-panel-foreground">
               <button
                 type="button"
                 onClick={copyCss}
@@ -585,17 +585,17 @@ export function CssLayoutLab() {
                 </button>
               </div>
 
-              <div className="overflow-hidden rounded-xl bg-[#0b1220] p-4 font-mono text-xs text-slate-200">
-                <p className="text-slate-400">.container &#123;</p>
+              <div className="overflow-hidden rounded-xl bg-brand-panel p-4 font-mono text-xs text-brand-panel-foreground">
+                <p className="text-brand-panel-muted">.container &#123;</p>
                 <textarea
                   aria-label="Puzzle CSS declarations"
                   value={puzzleCss}
                   onChange={(e) => setPuzzleCss(e.target.value)}
                   rows={6}
                   spellCheck={false}
-                  className="my-1 w-full resize-none bg-transparent pl-3 font-mono text-[13px] leading-6 text-sky-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-inset"
+                  className="my-1 w-full resize-none bg-transparent pl-3 font-mono text-[13px] leading-6 text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-inset"
                 />
-                <p className="text-slate-400">&#125;</p>
+                <p className="text-brand-panel-muted">&#125;</p>
               </div>
 
               <div className="flex items-center justify-between">

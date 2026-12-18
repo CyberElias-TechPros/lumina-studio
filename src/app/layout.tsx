@@ -63,7 +63,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#101214",
+  themeColor: "#022A68",
 };
 
 function StructuredData({ data }: { data: Record<string, unknown>[] }) {

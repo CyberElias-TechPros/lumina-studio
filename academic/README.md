@@ -2,7 +2,9 @@
 
 **Cyber Elias Academy (CEA), 24 Ebony Road, Off Rumuola Road, Port Harcourt, Rivers State, Nigeria.**
 Everything under `academic/` is the academy's internal academic documentation system: the master
-template, the institution-wide frameworks and, one folder per course, the complete teaching package.
+template, institution-wide frameworks and course folders containing the materials assembled for each
+course. Review and publication status vary; consult the curriculum review register before relying
+on a package as ready for teaching.
 
 > **Visibility.** This repository is public. Academic documents here are **not** linked from the public
 > website and are not in the sitemap — treat the whole tree as internal academy documentation, not as
@@ -15,7 +17,7 @@ template, the institution-wide frameworks and, one folder per course, the comple
 ```
 academic/
   README.md                      This file
-  00-framework/                  Institution-wide: master template, publication statuses, QA checklists
+  00-framework/                  Institution-wide: master template, publication statuses, QA checklists, review register
   02-office-and-data/            Department folders (mirror the academy's departments)
     CEA-OFF-001-typing-computer-basics/
       01-course-specification/   The binding course definition (outcomes, hours, assessment plan)
@@ -23,7 +25,7 @@ academic/
       03-lesson-notes/           One full lesson note per session
       04-instructor-guide/       Instructor-facing delivery guide
       06-practical-workbook/     Student practice activities
-      07-practice-files/         (planned) named practice files referenced by exercises
+      07-practice-files/         Practice files, safe simulations and setup notes
       09-assessments/            Knowledge checks, practical assessment sheets, competency lists
       10-final-project/          Final project brief
       11-marking-rubrics/        Marking scales (instructor use)
@@ -34,11 +36,11 @@ academic/
 
 ## Course index
 
-All 22 catalogue courses have complete packages (one folder each), aligned to `src/data/academy/catalog.ts`:
+The tree contains a package folder for each of the 22 catalogue courses. A folder's existence does not mean its content has been systematically reviewed, pilot-tested or approved for current use; see `00-framework/CEA-Curriculum-Review-Register.md`. Course details are listed below for navigation:
 
 | Folder                                                         | Course                   | Fee     | Duration | Sessions |
 | -------------------------------------------------------------- | ------------------------ | ------- | -------- | -------- |
-| `02-office-and-data/CEA-OFF-001-typing-computer-basics`        | Computer Basics & Typing | ₦20,000 | 2 weeks  | 4        |
+| `02-office-and-data/CEA-OFF-001-typing-computer-basics`        | Typing & Computer Basics | ₦20,000 | 2 weeks  | 4        |
 | `02-office-and-data/CEA-OFF-002-microsoft-office`              | Microsoft Office         | ₦30,000 | 3 weeks  | 6        |
 | `02-office-and-data/CEA-OFF-003-data-entry`                    | Data Entry               | ₦20,000 | 2 weeks  | 4        |
 | `02-office-and-data/CEA-OFF-004-ai-productivity`               | AI Productivity          | ₦30,000 | 2 weeks  | 4        |
@@ -78,12 +80,16 @@ Reviewed by · Approved by · Effective date · Review date · Change history`
   `CEA-ACA-NOTE-OFF-001-S3`.
 - **Versioning:** `MAJOR.MINOR`. Drafts of a new course are `1.0 — Draft` until pilot; corrections
   after pilot bump MINOR; structural re-writes bump MAJOR.
-- **Owner approval (2026-11-16):** every package in this tree was reviewed and approved by owner
-  directive — Cyber Elias (Owner), 2026-11-16 — stamped in each document control block and in each
-  package's `version-history.md`. Statuses read **Approved v1.0 — pending pilot**: approval covers
-  the content as drafted; a first pilot cohort is still required before teaching at scale, and pilot
-  feedback will drive the 1.1 corrections. This approval is internal to the academy and is **not** an
-  accreditation, licence or external endorsement of any kind.
+- **Historical v1.0 approval record (2026-11-16):** earlier package files record an owner-directed
+  approval for their v1.0 drafts. That historical record is not evidence that all 22 packages have
+  received a systematic content audit, technical test on academy equipment, instructor pilot, learner
+  feedback, or independent quality review. It does not approve later revisions. CEA-OFF-001 now has a
+  proposed v1.1 draft and is not approved for delivery at scale. CEA-OFF-002 received a scope-limited
+  source/document desk review on 2026-12-16; proposed v1.1 corrections and a fictional practice pack
+  have since been prepared, but they are not independently reviewed, device-tested, piloted or approved
+  for current delivery. Its findings and remaining checks, along with OFF-001's, are tracked in
+  `00-framework/CEA-Curriculum-Review-Register.md`. The other 20 packages have not yet entered the
+  staged quality-review process. No external accreditation, licence or endorsement is implied.
 - **Publication statuses** (used on the site and in the LMS):
   - **Outline** — topics and objectives only. Not a complete note.
   - **Lesson note** — full explanations, examples and practical instructions (Section 5.1 of the

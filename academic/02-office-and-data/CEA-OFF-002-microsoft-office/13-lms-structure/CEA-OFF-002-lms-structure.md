@@ -3,7 +3,7 @@
 | Field       | Value               |
 | ----------- | ------------------- |
 | Document ID | CEA-ACA-LMS-OFF-002 |
-| Version     | 1.0                 |
+| Version     | 1.1 (proposed)      |
 
 ```
 CEA-OFF-002 · Microsoft Office
@@ -17,12 +17,13 @@ CEA-OFF-002 · Microsoft Office
 │   └── S6 PowerPoint — note · workbook 6.x · KC6 · Final project booked
 ├── Assignments submissions (A1, A2) with feedback slots
 ├── Portfolio (artefacts PDFs + presentation outline)
-├── Results (KC total /25 · workbook /25 · A /15 · final /40 · S&T /10 · gate status)
+├── Results (KC /10 · workbook /25 · A1+A2 /15 · final P1–P8 /40 · show-and-tell /10 = 100 · gate status)
 ├── Feedback per component · Certificate on completion
 └── Feedback form (course evaluation)
 ```
 
-Records per student: attendance (6) · notes read · KC scores · workbook sign-offs · A1/A2 marks ·
-final sheet P1–P8 + gate · certificate number/date · pilot feedback. Payment status kept separate
-from academic status. Roles as per master template §10. Offline: notes print; drill sheets on paper;
-Reduce dependencies on internet entirely.
+Records per student: attendance (6) · notes read · KC raw /30 and scaled /10 · workbook sign-offs /26
+and scaled /25 · A1/A2 marks · final P1–P8 /16 and scaled /40 · separate show-and-tell /10 · gate
+status · certificate number/date · pilot feedback. Store only fictional practice artefacts; no real CV,
+contact or business records. Payment status stays separate from academic status. Roles as per master
+template §10. Offline: print notes and the fictional scenario card; reduce internet dependencies.

@@ -1,0 +1,502 @@
+Record ID,Item,Qty,Unit Price NGN,Order Date,Branch
+D-0001,A4 Paper,2,790,2026-01-01,Port Harcourt
+D-0002,Marker Set,3,980,2026-02-02,Lagos
+D-0003,Desk File,4,1170,2026-03-03,Abuja
+D-0004,Notebook Pack,5,1360,2026-04-04,Ibadan
+D-0005,Stapler,6,1550,2026-05-05,Enugu
+D-0006,Pen Box,7,1740,2026-06-06,Kano
+D-0007,Envelope Pack,8,1930,2026-07-07,Port Harcourt
+D-0008,Label Roll,9,2120,2026-08-08,Lagos
+D-0009,A4 Paper,10,2310,2026-09-09,Abuja
+D-0010,Marker Set,11,2500,2026-10-10,Ibadan
+D-0011,Desk File,12,2690,2026-11-11,Enugu
+D-0012,Notebook Pack,13,2880,2026-12-12,Kano
+D-0013,Stapler,14,3070,2026-01-13,Port Harcourt
+D-0014,Pen Box,15,3260,2026-02-14,Lagos
+D-0015,Envelope Pack,16,3450,2026-03-15,Abuja
+D-0016,Label Roll,17,3640,2026-04-16,Ibadan
+D-0017,A4 Paper,18,3830,2026-05-17,Enugu
+D-0018,Marker Set,19,4020,2026-06-18,Kano
+D-0019,Desk File,20,4210,2026-07-19,Port Harcourt
+D-0020,Notebook Pack,21,4400,2026-08-20,Lagos
+D-0021,STAPLER,22,4590,2026-09-21,Abuja
+D-0022,Pen Box,23,4780,2026-10-22,Ibadan
+D-0023,Envelope Pack,24,4970,2026-11-23,Enugu
+D-0024,Label Roll,25,5160,2026-12-24,Kano
+D-0025,A4 Paper,1,5350,2026-01-25,Port Harcourt
+D-0026,Marker Set,2,5540,2026-02-26,Lagos
+D-0027,Desk File,3,5730,2026-03-27,Abuja
+D-0028,Notebook Pack,4,5920,2026-04-01,Ibadan
+D-0029,Stapler,5,6110,2026-05-02,Enugu
+D-0030,Pen Box,6,6300,2026-06-03,Kano
+D-0031,Envelope Pack,7,6490,2026-07-04,Port Harcourt
+D-0032,Label Roll,8,6680,2026-08-05,Lagos
+D-0033,A4 Paper,,6870,2026-09-06,Abuja
+D-0034,Marker Set,10,7060,2026-10-07,Ibadan
+D-0035,Desk File,11,7250,2026-11-08,Enugu
+D-0036,Notebook Pack,12,7440,2026-12-09,Kano
+D-0037,Stapler,13,600,2026-01-10,Port Harcourt
+D-0038,Pen Box,14,790,2026-02-11,Lagos
+D-0039,Envelope Pack,15,980,2026-03-12,Abuja
+D-0040,Label Roll,16,1170,2026-04-13,Ibadan
+D-0041,A4 Paper,17,1360,2026-05-14,Enugu
+D-0042,Marker Set,18,1550,2026-06-15,Kano
+D-0043,Desk File,19,1740,2026-07-16,Port Harcourt
+D-0044,Notebook Pack,20,1930,2026-08-17,Lagos
+D-0045,Stapler,21,2120,2026-09-18,Abuja
+D-0046,Pen Box,22,2310,2026-10-19,Ibadan
+D-0047,Envelope Pack,23,2500,2026-11-20,Enugu
+D-0048,Label Roll,24,2690,2026-12-21,Kano
+D-0049,A4 Paper,25,2880,2026-01-22,Port Harcourt
+D-0050,Marker Set,1,3070,2026-02-23,Lagos
+D-0051,Desk File,2,"NGN 3,260",2026-03-24,Abuja
+D-0052,Notebook Pack,3,3450,2026-04-25,Ibadan
+D-0053,Stapler,4,3640,2026-05-26,Enugu
+D-0054,Pen Box,5,3830,2026-06-27,Kano
+D-0055,Envelope Pack,6,4020,2026-07-01,Port Harcourt
+D-0056,Label Roll,7,4210,2026-08-02,Lagos
+D-0057,A4 Paper,8,4400,2026-09-03,Abuja
+D-0058,Marker Set,9,4590,2026-10-04,Ibadan
+D-0059,Desk File,10,4780,2026-11-05,Enugu
+D-0060,Notebook Pack,11,4970,2026-12-06,Kano
+D-0061,Stapler,12,5160,2026/01/07,Port Harcourt
+D-0062,Pen Box,13,5350,2026-02-08,Lagos
+D-0063,Envelope Pack,14,5540,2026-03-09,Abuja
+D-0064,Label Roll,15,5730,2026-04-10,Ibadan
+D-0065,A4 Paper,16,5920,2026-05-11,Enugu
+D-0066,Marker Set,17,6110,2026-06-12,Kano
+D-0067,Desk File,18,6300,2026-07-13,Port Harcourt
+D-0068,Notebook Pack,19,6490,2026-08-14,Lagos
+D-0069,Stapler,20,6680,2026-09-15,Abuja
+D-0070,Pen Box,21,6870,2026-10-16,Ibadan
+D-0071,Envelope Pack,22,7060,2026-11-17,Enugu
+D-0072,Label Roll,23,7250,2026-12-18,Kano
+D-0073,A4 Paper,24,7440,2026-01-19,Port Harcourt
+D-0074,Marker Set,25,600,2026-02-20,Lagos
+D-0075,Desk File,1,790,2026-03-21,Abuja
+D-0076,Notebook Pack,2,980,2026-04-22,Ibadan
+D-0077,Stapler,3,1170,2026-05-23,Enugu
+D-0078,Pen Box,4,1360,2026-06-24,Kano
+D-0079,Envelope Pack,5,1550,2026-07-25,Port Harcourt
+D-0080,Label Roll,6,1740,2026-08-26,Lagos
+D-0081,A4 Paper,7,1930,2026-09-27,Abuja
+D-0082,Marker Set,8,2120,2026-10-01,Ibadan
+D-0083,DESK FILE,9,2310,2026-11-02,Enugu
+D-0084,Notebook Pack,10,2500,2026-12-03,Kano
+D-0085,Stapler,11,2690,2026-01-04,Port Harcourt
+D-0086,Pen Box,12,2880,2026-02-05,Lagos
+D-0087,Envelope Pack,13,3070,2026-03-06,Abuja
+D-0088,Label Roll,14,3260,2026-04-07,Ibadan
+D-0089,A4 Paper,15,3450,2026-05-08,Enugu
+D-0090,Marker Set,16,3640,2026-06-09,Kano
+D-0091,Desk File,17,3830,2026-07-10,Port Harcourt
+D-0092,Notebook Pack,18,4020,2026-08-11,Lagos
+D-0093,Stapler,19,4210,2026-09-12,Abuja
+D-0094,Pen Box,20,4400,2026-10-13,Ibadan
+D-0095,Envelope Pack,21,4590,2026-11-14,Enugu
+D-0096,Label Roll,22,4780,2026-12-15,Kano
+D-0097,A4 Paper,23,4970,2026-01-16,Port Harcourt
+D-0098,Marker Set,24,5160,2026-02-17,Lagos
+D-0099,Desk File,25,5350,2026-03-18,Abuja
+D-0100,Notebook Pack,1,5540,2026-04-19,Ibadan
+D-0101,Stapler,2,5730,2026-05-20,Enugu
+D-0102,Pen Box,3,5920,2026-06-21,Kano
+D-0103,Envelope Pack,4,6110,2026-07-22,Port Harcourt
+D-0104,Label Roll,5,6300,2026-08-23,Lagos
+D-0105,A4 Paper,6,6490,2026-09-24,Abuja
+D-0106,Marker Set,7,6680,2026-10-25,Ibadan
+D-0107,Desk File,8,6870,2026-11-26,Enugu
+D-0108,Notebook Pack,9,7060,2026-12-27,Kano
+D-0109,Stapler,10,7250,2026-01-01,Port Harcourt
+D-0110,Pen Box,11,7440,2026-02-02,Lagos
+D-0111,Envelope Pack,12,600,2026-03-03,Abuja
+D-0112,Label Roll,13,790,2026-04-04,Ibadan
+D-0113,A4 Paper,14,980,2026-05-05,Enugu
+D-0114,Marker Set,15,1170,2026-06-06,Kano
+D-0115,Desk File,16,1360,2026-07-07,Port Harcourt
+D-0116,Notebook Pack,17,1550,2026-08-08,Lagos
+D-0117,Stapler,18,1740,2026-09-09,Abuja
+D-0118,Pen Box,19,1930,2026-10-10,Ibadan
+D-0119,Envelope Pack,20,2120,2026-11-11,Enugu
+D-0120,Label Roll,21,2310,2026-12-12,Kano
+D-0121,A4 Paper,22,2500,2026/01/13,Port Harcourt
+D-0122,Marker Set,23,2690,2026-02-14,Lagos
+D-0123,Desk File,24,2880,2026-03-15,Abuja
+D-0124,Notebook Pack,25,3070,2026-04-16,Ibadan
+D-0125,Stapler,1,3260,2026-05-17,Enugu
+D-0126,Pen Box,2,3450,2026-06-18,Kano
+D-0127,Envelope Pack,3,3640,2026-07-19,Port Harcourt
+D-0128,Label Roll,4,3830,2026-08-20,Lagos
+D-0129,A4 Paper,5,4020,2026-09-21,Abuja
+D-0130,Marker Set,6,4210,2026-10-22,Ibadan
+D-0131,Desk File,7,4400,2026-11-23,Enugu
+D-0132,Notebook Pack,8,4590,2026-12-24,Kano
+D-0133,Stapler,9,4780,2026-01-25,Port Harcourt
+D-0134,Pen Box,10,4970,2026-02-26,Lagos
+D-0135,Envelope Pack,11,5160,2026-03-27,Abuja
+D-0136,Label Roll,12,5350,2026-04-01,Ibadan
+D-0137,A4 Paper,13,5540,2026-05-02,Enugu
+D-0138,Marker Set,14,5730,2026-06-03,Kano
+D-0139,Desk File,15,5920,2026-07-04,Port Harcourt
+D-0140,Notebook Pack,16,6110,2026-08-05,Lagos
+D-0141,Stapler,17,6300,2026-09-06,Abuja
+D-0142,Pen Box,18,6490,2026-10-07,Ibadan
+D-0143,Envelope Pack,19,6680,2026-11-08,Enugu
+D-0144,LABEL ROLL,20,6870,2026-12-09,Kano
+D-0145,A4 Paper,21,7060,2026-01-10,Port Harcourt
+D-0146,Marker Set,22,7250,2026-02-11,Lagos
+D-0147,Desk File,23,7440,2026-03-12,Abuja
+D-0148,Notebook Pack,24,600,2026-04-13,Ibadan
+D-0149,Stapler,25,790,2026-05-14,Enugu
+D-0150,Pen Box,1,980,2026-06-15,Kano
+D-0151,Envelope Pack,2,1170,2026-07-16,Port Harcourt
+D-0152,Label Roll,3,1360,2026-08-17,Lagos
+D-0153,A4 Paper,4,1550,2026-09-18,Abuja
+D-0154,Marker Set,5,1740,2026-10-19,Ibadan
+D-0155,Desk File,6,1930,2026-11-20,Enugu
+D-0156,Notebook Pack,7,2120,2026-12-21,Kano
+D-0157,Stapler,8,2310,2026-01-22,Port Harcourt
+D-0158,Pen Box,9,2500,2026-02-23,Lagos
+D-0159,Envelope Pack,10,2690,2026-03-24,Abuja
+D-0160,Label Roll,11,2880,2026-04-25,Ibadan
+D-0161,A4 Paper,12,3070,2026-05-26,Enugu
+D-0162,Marker Set,13,3260,2026-06-27,Kano
+D-0163,Desk File,14,3450,2026-07-01,Port Harcourt
+D-0164,Notebook Pack,15,3640,2026-08-02,Lagos
+D-0165,Stapler,16,3830,2026-09-03,Abuja
+D-0166,Pen Box,17,4020,2026-10-04,Ibadan
+D-0167,Envelope Pack,18,4210,2026-11-05,Enugu
+D-0168,Label Roll,19,4400,2026-12-06,Kano
+D-0169,A4 Paper,20,4590,2026-01-07,Port Harcourt
+D-0170,Marker Set,21,4780,2026-02-08,Lagos
+D-0171,Desk File,22,4970,2026-03-09,Abuja
+D-0172,Notebook Pack,23,5160,2026-04-10,Ibadan
+D-0173,Stapler,24,5350,2026-05-11,Enugu
+D-0174,Pen Box,25,5540,2026-06-12,Kano
+D-0175,Envelope Pack,1,5730,2026-07-13,Port Harcourt
+D-0176,Label Roll,2,5920,2026-08-14,Lagos
+D-0177,A4 Paper,,6110,2026-09-15,Abuja
+D-0178,Marker Set,4,6300,2026-10-16,Ibadan
+D-0179,Desk File,5,6490,2026-11-17,Enugu
+D-0180,Notebook Pack,6,6680,2026-12-18,Kano
+D-0181,Stapler,7,6870,2026-01-19,Port Harcourt
+D-0182,Pen Box,8,7060,2026-02-20,Lagos
+D-0183,Envelope Pack,9,7250,2026-03-21,Abuja
+D-0184,Label Roll,10,7440,2026-04-22,Ibadan
+D-0185,A4 Paper,11,600,2026-05-23,Enugu
+D-0186,Marker Set,12,790,2026-06-24,Kano
+D-0187,Desk File,13,980,2026-07-25,Port Harcourt
+D-0188,Notebook Pack,14,1170,2026-08-26,Lagos
+D-0189,Stapler,15,1360,2026-09-27,Abuja
+D-0190,Pen Box,16,1550,2026-10-01,Ibadan
+D-0191,Envelope Pack,17,1740,2026-11-02,Enugu
+D-0192,Label Roll,18,1930,2026-12-03,Kano
+D-0193,A4 Paper,19,2120,2026-01-04,Port Harcourt
+D-0194,Marker Set,20,2310,2026-02-05,Lagos
+D-0195,Desk File,21,2500,2026-03-06,Abuja
+D-0196,Notebook Pack,22,2690,2026-04-07,Ibadan
+D-0197,Stapler,23,2880,2026-05-08,Enugu
+D-0198,Pen Box,24,3070,2026-06-09,Kano
+D-0199,Envelope Pack,25,3260,2026-07-10,Port Harcourt
+D-0200,Label Roll,1,3450,2026-08-11,Lagos
+D-0201,A4 Paper,2,3640,2026-09-12,Abuja
+D-0202,Marker Set,3,3830,2026-10-13,Ibadan
+D-0203,Desk File,4,4020,2026-11-14,Enugu
+D-0204,Notebook Pack,5,4210,2026-12-15,Kano
+D-0205,Stapler,6,4400,2026-01-16,Port Harcourt
+D-0206,Pen Box,7,4590,2026-02-17,Lagos
+D-0207,Envelope Pack,8,4780,2026-03-18,Abuja
+D-0208,Label Roll,9,4970,2026-04-19,Ibadan
+D-0209,A4 Paper,10,5160,2026-05-20,Enugu
+D-0210,Marker Set,11,5350,2026-06-21,Kano
+D-0211,Desk File,12,5540,2026-07-22,Port Harcourt
+D-0212,Notebook Pack,13,5730,2026-08-23,Lagos
+D-0213,Stapler,14,5920,2026-09-24,Abuja
+D-0214,Pen Box,15,6110,2026-10-25,Ibadan
+D-0215,Envelope Pack,16,6300,2026-11-26,Enugu
+D-0216,Label Roll,17,6490,2026-12-27,Kano
+D-0217,A4 Paper,18,6680,2026-01-01,Port Harcourt
+D-0218,Marker Set,19,6870,2026-02-02,Lagos
+D-0219,Desk File,20,7060,2026-03-03,Abuja
+D-0220,Notebook Pack,21,7250,2026-04-04,Ibadan
+D-0221,Stapler,22,7440,2026-05-05,Enugu
+D-0222,Pen Box,23,600,2026-06-06,Kano
+D-0223,Envelope Pack,24,NGN 790,2026-07-07,Port Harcourt
+D-0224,Label Roll,25,980,2026-08-08,Lagos
+D-0225,A4 Paper,1,1170,2026-09-09,Abuja
+D-0226,Marker Set,2,1360,2026-10-10,Ibadan
+D-0227,Desk File,3,1550,2026-11-11,Enugu
+D-0228,Notebook Pack,4,1740,2026-12-12,Kano
+D-0229,Stapler,5,1930,2026-01-13,Port Harcourt
+D-0230,Pen Box,6,2120,2026-02-14,Lagos
+D-0231,Envelope Pack,7,2310,2026-03-15,Abuja
+D-0232,Label Roll,8,2500,2026-04-16,Ibadan
+D-0233,A4 Paper,9,2690,2026-05-17,Enugu
+D-0234,Marker Set,10,2880,2026-06-18,Kano
+D-0235,Desk File,11,3070,2026-07-19,Port Harcourt
+D-0236,Notebook Pack,12,3260,2026-08-20,Lagos
+D-0237,Stapler,13,3450,2026-09-21,Abuja
+D-0238,Pen Box,14,3640,2026-10-22,Ibadan
+D-0239,Envelope Pack,15,3830,2026-11-23,Enugu
+D-0240,Label Roll,16,4020,2026-12-24,Kano
+D-0241,A4 Paper,17,4210,2026-01-25,Port Harcourt
+D-0242,Marker Set,18,4400,2026/02/26,Lagos
+D-0243,Desk File,19,4590,2026-03-27,Abuja
+D-0244,Notebook Pack,20,4780,2026-04-01,Ibadan
+D-0245,Stapler,21,4970,2026-05-02,Enugu
+D-0246,Pen Box,22,5160,2026-06-03,Kano
+D-0247,Envelope Pack,23,5350,2026-07-04,Port Harcourt
+D-0248,Label Roll,24,5540,2026-08-05,Lagos
+D-0249,A4 Paper,25,5730,2026-09-06,Abuja
+,,,,,
+D-0250,Marker Set,1,5920,2026-10-07,Ibadan
+D-0251,Desk File,2,6110,2026-11-08,Enugu
+D-0252,Notebook Pack,3,6300,2026-12-09,Kano
+D-0253,Stapler,4,6490,2026-01-10,Port Harcourt
+D-0254,Pen Box,5,6680,2026-02-11,Lagos
+D-0255,Envelope Pack,6,6870,2026-03-12,Abuja
+D-0256,Label Roll,7,7060,2026-04-13,Ibadan
+D-0257,A4 Paper,8,7250,2026-05-14,Enugu
+D-0258,Marker Set,9,7440,2026-06-15,Kano
+D-0259,Desk File,10,600,2026-07-16,Port Harcourt
+D-0260,Notebook Pack,11,790,2026-08-17,Lagos
+D-0261,Stapler,12,980,2026-09-18,Abuja
+D-0262,Pen Box,13,1170,2026-10-19,Ibadan
+D-0263,Envelope Pack,14,1360,2026-11-20,Enugu
+D-0264,Label Roll,15,1550,2026-12-21,Kano
+D-0265,A4 Paper,16,1740,2026-01-22,Port Harcourt
+D-0266,Marker Set,17,1930,2026-02-23,Lagos
+D-0267,Desk File,18,2120,2026-03-24,Abuja
+D-0268,Notebook Pack,19,2310,2026-04-25,Ibadan
+D-0269,Stapler,20,2500,2026-05-26,Enugu
+D-0270,Pen Box,21,2690,2026-06-27,Kano
+D-0271,Envelope Pack,22,2880,2026-07-01,Port Harcourt
+D-0272,Label Roll,23,3070,2026-08-02,Lagos
+D-0273,A4 Paper,24,3260,2026-09-03,Abuja
+D-0274,Marker Set,25,3450,2026-10-04,Ibadan
+D-0275,Desk File,1,3640,2026-11-05,Enugu
+D-0276,Notebook Pack,2,3830,2026-12-06,Kano
+D-0277,Stapler,3,4020,2026-01-07,Port Harcourt
+D-0278,Pen Box,4,4210,2026-02-08,Lagos
+D-0279,Envelope Pack,5,4400,2026-03-09,Abuja
+D-0280,Label Roll,6,4590,2026-04-10,Ibadan
+D-0281,A4 Paper,7,4780,2026-05-11,Enugu
+D-0282,Marker Set,8,4970,2026-06-12,Kano
+D-0283,Desk File,9,5160,2026-07-13,Port Harcourt
+D-0284,Notebook Pack,10,5350,2026-08-14,Lagos
+D-0285,Stapler,11,5540,2026-09-15,Abuja
+D-0286,Pen Box,12,5730,2026-10-16,Ibadan
+D-0287,Envelope Pack,13,5920,2026-11-17,Enugu
+D-0288,Label Roll,14,6110,2026-12-18,Kano
+D-0289,A4 Paper,15,6300,2026-01-19,Port Harcourt
+D-0290,Marker Set,16,6490,2026-02-20,Lagos
+D-0291,Desk File,17,6680,2026-03-21,Abuja
+D-0292,Notebook Pack,18,6870,2026-04-22,Ibadan
+D-0293,Stapler,19,7060,2026-05-23,Enugu
+D-0294,Pen Box,20,7250,2026-06-24,Kano
+D-0295,Envelope Pack,21,7440,2026-07-25,Port Harcourt
+D-0296,Label Roll,22,600,2026-08-26,Lagos
+D-0297,A4 Paper,23,790,2026-09-27,Abuja
+D-0298,Marker Set,24,980,2026-10-01,Ibadan
+D-0299,Desk File,25,1170,2026-11-02,Enugu
+D-0300,Notebook Pack,1,1360,2026-12-03,Kano
+D-0301,Stapler,2,1550,2026-01-04,Port Harcourt
+D-0302,Pen Box,3,1740,2026-02-05,Lagos
+D-0303,Envelope Pack,4,1930,2026-03-06,Abuja
+D-0304,Label Roll,5,2120,2026-04-07,Ibadan
+D-0305,A4 Paper,6,2310,2026-05-08,Enugu
+D-0306,Marker Set,7,2500,2026-06-09,Kano
+D-0307,Desk File,8,2690,2026-07-10,Port Harcourt
+D-0308,Notebook Pack,9,2880,2026-08-11,Lagos
+D-0309,STAPLER,10,3070,2026-09-12,Abuja
+D-0310,Pen Box,11,3260,2026-10-13,Ibadan
+D-0311,Envelope Pack,12,3450,2026-11-14,Enugu
+D-0312,Label Roll,13,3640,2026-12-15,Kano
+D-0313,A4 Paper,14,3830,2026-01-16,Port Harcourt
+D-0314,Marker Set,15,4020,2026-02-17,Lagos
+D-0315,Desk File,16,4210,2026-03-18,Abuja
+D-0316,Notebook Pack,17,4400,2026-04-19,Ibadan
+D-0317,Stapler,18,4590,2026/05/20,Enugu
+D-0318,Pen Box,19,4780,2026-06-21,Kano
+D-0319,Envelope Pack,20,4970,2026-07-22,Port Harcourt
+D-0320,Label Roll,21,5160,2026-08-23,Lagos
+D-0321,A4 Paper,22,5350,2026-09-24,Abuja
+D-0322,Marker Set,23,5540,2026-10-25,Ibadan
+D-0323,Desk File,24,5730,2026-11-26,Enugu
+D-0324,Notebook Pack,25,5920,2026-12-27,Kano
+D-0325,Stapler,1,6110,2026-01-01,Port Harcourt
+D-0326,Pen Box,2,6300,2026-02-02,Lagos
+D-0327,Envelope Pack,3,6490,2026-03-03,Abuja
+D-0328,Label Roll,4,6680,2026-04-04,Ibadan
+D-0329,A4 Paper,5,6870,2026-05-05,Enugu
+D-0330,Marker Set,6,7060,2026-06-06,Kano
+D-0331,Desk File,7,7250,2026-07-07,Port Harcourt
+D-0332,Notebook Pack,8,7440,2026-08-08,Lagos
+D-0333,Stapler,9,600,2026-09-09,Abuja
+D-0334,Pen Box,10,790,2026-10-10,Ibadan
+D-0335,Envelope Pack,11,980,2026-11-11,Enugu
+D-0336,Label Roll,12,1170,2026-12-12,Kano
+D-0337,A4 Paper,13,1360,2026-01-13,Port Harcourt
+D-0338,Marker Set,14,1550,2026-02-14,Lagos
+D-0339,Desk File,15,1740,2026-03-15,Abuja
+D-0340,Notebook Pack,16,1930,2026-04-16,Ibadan
+D-0341,Stapler,17,2120,2026-05-17,Enugu
+D-0342,Pen Box,18,2310,2026-06-18,Kano
+D-0343,Envelope Pack,19,2500,2026-07-19,Port Harcourt
+D-0344,Label Roll,20,2690,2026-08-20,Lagos
+D-0345,A4 Paper,21,2880,2026-09-21,Abuja
+D-0346,Marker Set,22,3070,2026-10-22,Ibadan
+D-0347,Desk File,23,3260,2026-11-23,Enugu
+D-0348,Notebook Pack,24,3450,2026-12-24,Kano
+D-0349,Stapler,25,3640,2026-01-25,Port Harcourt
+D-0350,Pen Box,1,"NGN 3,830",2026-02-26,Lagos
+D-0351,Envelope Pack,2,4020,2026-03-27,Abuja
+D-0352,Label Roll,3,4210,2026-04-01,Ibadan
+D-0353,A4 Paper,4,4400,2026-05-02,Enugu
+D-0354,Marker Set,5,4590,2026-06-03,Kano
+D-0355,Desk File,6,4780,2026-07-04,Port Harcourt
+D-0356,Notebook Pack,7,4970,2026-08-05,Lagos
+D-0357,Stapler,8,5160,2026-09-06,Abuja
+D-0358,Pen Box,9,5350,2026-10-07,Ibadan
+D-0359,Envelope Pack,10,5540,2026-11-08,Enugu
+D-0360,Label Roll,11,5730,2026-12-09,Kano
+D-0361,A4 Paper,12,5920,2026-01-10,Port Harcourt
+D-0362,Marker Set,13,6110,2026-02-11,Lagos
+D-0363,Desk File,14,6300,2026-03-12,Abuja
+D-0364,Notebook Pack,15,6490,2026-04-13,Ibadan
+D-0365,Stapler,16,6680,2026-05-14,Enugu
+D-0366,Pen Box,17,6870,2026-06-15,Kano
+D-0367,Envelope Pack,18,7060,2026-07-16,Port Harcourt
+D-0368,Label Roll,19,7250,2026-08-17,Lagos
+D-0369,A4 Paper,20,7440,2026-09-18,Abuja
+D-0370,Marker Set,21,600,2026-10-19,Ibadan
+D-0371,Desk File,22,790,2026-11-20,Enugu
+D-0372,Notebook Pack,23,980,2026-12-21,Kano
+D-0373,Stapler,24,1170,2026-01-22,Port Harcourt
+D-0374,Pen Box,25,1360,2026-02-23,Lagos
+D-0375,Envelope Pack,1,1550,2026-03-24,Abuja
+D-0376,Label Roll,2,1740,2026-04-25,Ibadan
+D-0377,A4 Paper,3,1930,2026-05-26,Enugu
+D-0378,Marker Set,4,2120,2026-06-27,Kano
+D-0379,Desk File,5,2310,2026-07-01,Port Harcourt
+D-0380,Notebook Pack,6,2500,2026-08-02,Lagos
+D-0381,Stapler,7,2690,2026-09-03,Abuja
+D-0382,Pen Box,8,2880,2026-10-04,Ibadan
+D-0383,Envelope Pack,9,3070,2026-11-05,Enugu
+D-0384,Label Roll,10,3260,2026-12-06,Kano
+D-0385,A4 Paper,11,3450,2026-01-07,Port Harcourt
+D-0386,Marker Set,12,3640,2026-02-08,Lagos
+D-0387,Desk File,13,3830,2026-03-09,Abuja
+D-0388,Notebook Pack,14,4020,2026-04-10,Ibadan
+D-0389,Stapler,15,4210,2026-05-11,Enugu
+D-0390,Pen Box,16,4400,2026-06-12,Kano
+D-0391,Envelope Pack,17,4590,2026-07-13,Port Harcourt
+D-0392,Label Roll,18,4780,2026-08-14,Lagos
+D-0393,A4 Paper,19,4970,2026-09-15,Abuja
+D-0394,Marker Set,20,5160,2026-10-16,Ibadan
+D-0395,Desk File,21,5350,2026-11-17,Enugu
+D-0396,Notebook Pack,22,5540,2026-12-18,Kano
+D-0397,Stapler,23,5730,2026-01-19,Port Harcourt
+D-0398,Pen Box,24,5920,2026-02-20,Lagos
+D-0399,Envelope Pack,25,6110,2026-03-21,Abuja
+D-0400,Label Roll,1,6300,2026-04-22,Ibadan
+D-0401,A4 Paper,2,6490,2026-05-23,Enugu
+D-0402,Marker Set,,6680,2026-06-24,Kano
+D-0403,Desk File,4,6870,2026-07-25,Port Harcourt
+D-0404,Notebook Pack,5,7060,2026-08-26,Lagos
+D-0405,Stapler,6,7250,2026-09-27,Abuja
+D-0406,Pen Box,7,7440,2026-10-01,Ibadan
+D-0407,Envelope Pack,8,600,2026-11-02,Enugu
+D-0408,Label Roll,9,790,2026-12-03,Kano
+D-0409,A4 Paper,10,980,2026-01-04,Port Harcourt
+D-0410,Marker Set,11,1170,2026-02-05,Lagos
+D-0411,Desk File,12,1360,2026-03-06,Abuja
+D-0412,Notebook Pack,13,1550,2026-04-07,Ibadan
+D-0413,Stapler,14,1740,2026-05-08,Enugu
+D-0414,Pen Box,15,1930,2026-06-09,Kano
+D-0415,Envelope Pack,16,2120,2026-07-10,Port Harcourt
+D-0416,Label Roll,17,2310,2026-08-11,Lagos
+D-0417,A4 Paper,18,2500,2026-09-12,Abuja
+D-0418,Marker Set,19,2690,2026-10-13,Ibadan
+D-0419,Desk File,20,2880,2026-11-14,Enugu
+D-0420,Notebook Pack,21,3070,2026-12-15,Kano
+D-0421,Stapler,22,3260,2026-01-16,Port Harcourt
+D-0422,Pen Box,23,3450,2026-02-17,Lagos
+D-0423,Envelope Pack,24,3640,2026-03-18,Abuja
+D-0424,Label Roll,25,3830,2026-04-19,Ibadan
+D-0425,A4 Paper,1,4020,2026-05-20,Enugu
+D-0426,Marker Set,2,4210,2026-06-21,Kano
+D-0427,Desk File,3,4400,2026-07-22,Port Harcourt
+D-0428,Notebook Pack,4,4590,2026-08-23,Lagos
+D-0429,Stapler,5,4780,2026-09-24,Abuja
+D-0430,Pen Box,6,4970,2026-10-25,Ibadan
+D-0431,Envelope Pack,7,5160,2026-11-26,Enugu
+D-0432,Label Roll,8,5350,2026-12-27,Kano
+D-0433,A4 Paper,9,5540,2026-01-01,Port Harcourt
+D-0434,Marker Set,10,5730,2026-02-02,Lagos
+D-0435,Desk File,11,5920,2026-03-03,Abuja
+D-0436,Notebook Pack,12,6110,2026-04-04,Ibadan
+D-0437,Stapler,13,6300,2026-05-05,Enugu
+D-0438,Pen Box,14,6490,2026-06-06,Kano
+D-0439,Envelope Pack,15,6680,2026-07-07,Port Harcourt
+D-0440,Label Roll,16,6870,2026/08/08,Lagos
+D-0441,A4 Paper,17,7060,2026-09-09,Abuja
+D-0442,Marker Set,18,7250,2026-10-10,Ibadan
+D-0443,Desk File,19,7440,2026-11-11,Enugu
+D-0444,Notebook Pack,20,600,2026-12-12,Kano
+D-0445,Stapler,21,790,2026-01-13,Port Harcourt
+D-0446,Pen Box,22,980,2026-02-14,Lagos
+D-0447,Envelope Pack,23,1170,2026-03-15,Abuja
+D-0448,Label Roll,24,1360,2026-04-16,Ibadan
+D-0449,A4 Paper,25,1550,2026-05-17,Enugu
+D-0450,Marker Set,1,1740,2026-06-18,Kano
+D-0451,Desk File,2,1930,2026-07-19,Port Harcourt
+D-0452,Notebook Pack,3,2120,2026-08-20,Lagos
+D-0453,Stapler,4,2310,2026-09-21,Abuja
+D-0454,Pen Box,5,2500,2026-10-22,Ibadan
+D-0455,Envelope Pack,6,2690,2026-11-23,Enugu
+D-0456,Label Roll,7,2880,2026-12-24,Kano
+D-0457,A4 Paper,8,3070,2026-01-25,Port Harcourt
+D-0458,Marker Set,9,3260,2026-02-26,Lagos
+D-0459,Desk File,10,3450,2026-03-27,Abuja
+D-0460,Notebook Pack,11,3640,2026-04-01,Ibadan
+D-0461,Stapler,12,3830,2026-05-02,Enugu
+D-0462,Pen Box,13,4020,2026-06-03,Kano
+D-0463,Envelope Pack,14,4210,2026-07-04,Port Harcourt
+D-0464,Label Roll,15,4400,2026-08-05,Lagos
+D-0465,A4 Paper,16,4590,2026-09-06,Abuja
+D-0466,Marker Set,17,4780,2026-10-07,Ibadan
+D-0467,Desk File,18,4970,2026-11-08,Enugu
+D-0468,Notebook Pack,19,5160,2026-12-09,Kano
+D-0469,Stapler,20,5350,2026-01-10,Port Harcourt
+D-0470,Pen Box,21,5540,2026-02-11,Lagos
+D-0471,Envelope Pack,22,5730,2026-03-12,Abuja
+D-0472,Label Roll,23,5920,2026-04-13,Ibadan
+D-0473,A4 Paper,24,6110,2026-05-14,Enugu
+D-0474,Marker Set,25,6300,2026-06-15,Kano
+D-0475,Desk File,1,6490,2026-07-16,Port Harcourt
+D-0476,Notebook Pack,2,6680,2026-08-17,Lagos
+D-0477,Stapler,3,6870,2026-09-18,Abuja
+D-0478,Pen Box,4,7060,2026-10-19,Ibadan
+D-0479,Envelope Pack,5,7250,2026-11-20,Enugu
+D-0480,Label Roll,6,7440,2026-12-21,Kano
+D-0481,A4 Paper,7,600,2026-01-22,Port Harcourt
+D-0482,Marker Set,8,790,2026-02-23,Lagos
+D-0483,Desk File,9,980,2026-03-24,Abuja
+D-0484,Notebook Pack,10,1170,2026-04-25,Ibadan
+D-0485,Stapler,11,1360,2026-05-26,Enugu
+D-0001,A4 Paper,2,790,2026-01-01,Port Harcourt
+D-0002,Marker Set,3,980,2026-02-02,Lagos
+D-0003,Desk File,4,1170,2026-03-03,Abuja
+D-0004,Notebook Pack,5,1360,2026-04-04,Ibadan
+D-0005,Stapler,6,1550,2026-05-05,Enugu
+D-0006,Pen Box,7,1740,2026-06-06,Kano
+D-0007,Envelope Pack,8,1930,2026-07-07,Port Harcourt
+D-0008,Label Roll,9,2120,2026-08-08,Lagos
+D-0009,A4 Paper,10,2310,2026-09-09,Abuja
+D-0010,Marker Set,11,2500,2026-10-10,Ibadan
+D-0011,Desk File,12,2690,2026-11-11,Enugu
+D-0012,Notebook Pack,13,2880,2026-12-12,Kano
+D-0013,Stapler,14,3070,2026-01-13,Port Harcourt
+D-0014,Pen Box,15,3260,2026-02-14,Lagos
+D-0015,Envelope Pack,16,3450,2026-03-15,Abuja

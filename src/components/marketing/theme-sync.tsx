@@ -5,15 +5,15 @@ import { readAccessible } from "@/lib/theme";
 
 /**
  * Mirrors the inline THEME_SCRIPT in `src/app/layout.tsx` across client-side
- * navigation, without hydration FOUC: marketing pages default to Warm Paper
+ * navigation, without hydration FOUC: marketing pages default to Academy-blue
  * light unless the visitor explicitly chose `"dark"` in `cea-marketing-theme`,
  * and workspace pages restore `cea-theme` (falling back to
  * `cea-marketing-theme` before defaulting to dark).
  *
  * The high-contrast light theme takes precedence over both. It exists for
- * people who cannot read the vivid palette, so a route change must never be
- * what silently switches it off — that is the one failure that would matter
- * most and look like nothing.
+ * people who need higher contrast for semantic status accents. A route change
+ * must never silently switch it off — that would be the failure that matters
+ * most and looks like nothing.
  */
 export function ThemeSync() {
   useEffect(() => {

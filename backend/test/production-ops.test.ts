@@ -269,7 +269,31 @@ describe("system: readiness + jobs (admin)", () => {
        VALUES ('old-link', 'old@cea.test', 'old-hash-xyz', 'magic-link', '2020-01-01T00:00:00Z', '2020-01-01T00:15:00Z')`,
     ).run();
     const old = "2020-01-01T00:00:00Z";
+    const expiredAssistantAt = new Date(Date.now() - 31 * 86_400_000).toISOString();
+    const recentAssistantAt = new Date(Date.now() - 29 * 86_400_000).toISOString();
     await env.DB.batch([
+      env.DB.prepare(
+        `INSERT INTO assistant_questions (id, question, answer_preview, fallback, page, created_at)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+      ).bind(
+        "assistant-expired",
+        "An old visitor question",
+        "Old preview",
+        1,
+        "/tools",
+        expiredAssistantAt,
+      ),
+      env.DB.prepare(
+        `INSERT INTO assistant_questions (id, question, answer_preview, fallback, page, created_at)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+      ).bind(
+        "assistant-recent",
+        "How do I practise?",
+        "Current preview",
+        0,
+        "/tools",
+        recentAssistantAt,
+      ),
       env.DB.prepare(
         `INSERT INTO project_inquiries
           (id, ref, full_name, email, project_type, brief, budget_range, timeline, status,
@@ -337,6 +361,15 @@ describe("system: readiness + jobs (admin)", () => {
     expect(acceptedProject).not.toBeNull();
     expect(expiredPartner).toBeNull();
     expect(admittedPartner).not.toBeNull();
+
+    const expiredAssistant = await env.DB.prepare(
+      `SELECT id FROM assistant_questions WHERE id = 'assistant-expired'`,
+    ).first();
+    const recentAssistant = await env.DB.prepare(
+      `SELECT id FROM assistant_questions WHERE id = 'assistant-recent'`,
+    ).first();
+    expect(expiredAssistant).toBeNull();
+    expect(recentAssistant).not.toBeNull();
 
     const jobs = await api("/v1/system/jobs", { headers: cookieHeaders(admin.cookie) });
     const list = (await jobs.json()) as { items: { job: string }[] };

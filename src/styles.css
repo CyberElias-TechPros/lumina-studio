@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./components/academy/course-manual.css";
 /* Lenis was retired from the runtime (see `scroll-experience.tsx`), so its
    stylesheet is gone too: every rule it shipped was keyed on `.lenis` classes
    that nothing emits any more. */
@@ -10,16 +11,17 @@
 /* ------------------------------------------------------------------ *
  * LUMINA — the CEA design system
  *
- * A dark-first, editorial, light-obsessed identity.
+ * A clear, premium navy-and-white identity for the public site and Academy app.
  *   · Type carries the brand: a variable grotesk display (Bricolage),
  *     a high-contrast serif for accents (Instrument Serif) and a mono
  *     for wayfinding micro-copy (Geist Mono).
- *   · Colour is ink + ember. Atmosphere comes from light, never from
- *     drop shadows or decorative chrome.
+ *   · Colour is Academy navy, white and a bright blue accent. Atmosphere comes
+ *     from quiet surfaces and useful contrast, not decorative chrome.
  *   · Self-hosted variable fonts — no third-party font requests, no
  *     layout shift beyond the swap, works offline in the PWA.
  *
- * All colors are oklch tokens. Never hardcode colors in components.
+ * Brand colors are OKLCH tokens. Components should use semantic utilities;
+ * fixed values are reserved for authored demos and standalone fallbacks.
  * ------------------------------------------------------------------ */
 
 /* ---------- Type ----------
@@ -114,7 +116,14 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-glow: var(--primary-glow);
-  --color-frontier-lime: var(--frontier-lime);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-accent-foreground: var(--brand-accent-foreground);
+  --color-brand-panel: var(--brand-panel);
+  --color-brand-panel-raised: var(--brand-panel-raised);
+  --color-brand-panel-soft: var(--brand-panel-soft);
+  --color-brand-panel-border: var(--brand-panel-border);
+  --color-brand-panel-foreground: var(--brand-panel-foreground);
+  --color-brand-panel-muted: var(--brand-panel-muted);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -139,10 +148,6 @@
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
 
-  /* Signature accents — ember (the brand burning) and gold (the light). */
-  --color-ember: var(--ember);
-  --color-ember-foreground: var(--ember-foreground);
-  --color-gold: var(--gold);
   --color-surface: var(--surface);
   --color-surface-foreground: var(--surface-foreground);
 
@@ -172,63 +177,44 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* THE DIGITAL FRONTIER — perceptually uniform oklch() palette
-   Obsidian × Warm Paper × Electric Lime × Digital Iris × Signal Orange */
+/* Navy + white — the shared premium visual language for the public site.
+   Keep the paper bright, the primary action deep blue, and the accent clear. */
 .marketing-shell {
-  --background: oklch(0.958 0.012 91);
-  --foreground: oklch(0.181 0.006 248);
-  --card: oklch(0.981 0.008 91);
-  --card-foreground: oklch(0.181 0.006 248);
-  --popover: oklch(0.981 0.008 91);
-  --popover-foreground: oklch(0.181 0.006 248);
-  --muted: oklch(0.925 0.016 90);
-  --muted-foreground: oklch(0.415 0.016 252);
-  --border: oklch(0.876 0.02 88);
-  --input: oklch(0.876 0.02 88);
-  --primary: oklch(0.181 0.006 248);
-  --primary-foreground: oklch(0.958 0.012 91);
-  --primary-glow: oklch(0.625 0.194 277);
-  --accent: oklch(0.908 0.018 92);
-  --accent-foreground: oklch(0.181 0.006 248);
-  /* Focus ring on the warm-paper ground: 3.34:1 against --background and 4.98:1
-     against the dark surfaces the same ring is drawn on, clearing the 3:1 that
-     WCAG 1.4.11 asks of a focus indicator on both. Iris rather than the lime:
-     lime on paper is 1.03:1, i.e. no visible ring at all. */
-  --ring: oklch(0.625 0.194 277);
-
-  --frontier-obsidian: oklch(0.181 0.006 248);
-  --frontier-graphite: oklch(0.283 0.016 248);
-  --frontier-paper: oklch(0.958 0.012 91);
-  /* The lime that the marketing pages use for emphasis on obsidian and
-     graphite only — 1.02:1 on cream, so it is never a text colour on paper. */
-  --frontier-lime: oklch(0.938 0.198 118);
-  --frontier-iris: oklch(0.625 0.194 277);
-  --frontier-orange: oklch(0.716 0.168 41);
+  --background: oklch(0.993 0.003 252);
+  --foreground: oklch(0.2 0.035 258);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.035 258);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.035 258);
+  --muted: oklch(0.96 0.012 252);
+  --muted-foreground: oklch(0.45 0.028 258);
+  --border: oklch(0.9 0.014 252);
+  --input: oklch(0.9 0.014 252);
+  --primary: oklch(0.304 0.117 259.6);
+  --primary-foreground: oklch(0.993 0.003 252);
+  --primary-glow: oklch(0.56 0.17 252);
+  --accent: oklch(0.935 0.025 250);
+  --accent-foreground: oklch(0.304 0.117 259.6);
+  --ring: oklch(0.49 0.16 255);
 }
 
 .dark .marketing-shell {
-  --background: oklch(0.181 0.006 248);
-  --foreground: oklch(0.958 0.012 91);
-  --card: oklch(0.224 0.009 248);
-  --card-foreground: oklch(0.958 0.012 91);
-  --popover: oklch(0.224 0.009 248);
-  --popover-foreground: oklch(0.958 0.012 91);
-  --muted: oklch(0.283 0.016 248);
-  --muted-foreground: oklch(0.788 0.014 256);
-  --border: oklch(0.322 0.018 250);
-  --input: oklch(0.322 0.018 250);
-  --primary: oklch(0.938 0.198 118);
-  --primary-foreground: oklch(0.181 0.006 248);
-  --primary-glow: oklch(0.625 0.194 277);
-  --accent: oklch(0.283 0.016 248);
-  --accent-foreground: oklch(0.958 0.012 91);
-  /* NOT the lime. `--ring` inverts with `--primary` above, but a focus ring is
-     not a fill: lime is 1.03:1 on warm paper, so in light mode every focused
-     control drew an effectively invisible outline. Iris is the one accent that
-     clears the 3:1 WCAG 1.4.11 asks of an indicator on BOTH grounds — 3.34:1 on
-     paper, 4.98:1 on obsidian — so the ring stays visible when a visitor flips
-     the theme mid-form. Measured, not eyeballed. */
-  --ring: oklch(0.625 0.194 277);
+  --background: oklch(0.16 0.045 258);
+  --foreground: oklch(0.97 0.008 250);
+  --card: oklch(0.205 0.045 258);
+  --card-foreground: oklch(0.97 0.008 250);
+  --popover: oklch(0.205 0.045 258);
+  --popover-foreground: oklch(0.97 0.008 250);
+  --muted: oklch(0.25 0.04 258);
+  --muted-foreground: oklch(0.78 0.02 250);
+  --border: oklch(0.34 0.035 258);
+  --input: oklch(0.34 0.035 258);
+  --primary: oklch(0.78 0.13 245);
+  --primary-foreground: oklch(0.16 0.045 258);
+  --primary-glow: oklch(0.78 0.13 245);
+  --accent: oklch(0.26 0.045 258);
+  --accent-foreground: oklch(0.97 0.008 250);
+  --ring: oklch(0.78 0.13 245);
 }
 
 :root {
@@ -245,24 +231,34 @@
   /* Elevation ladder — soft (rest) → elevated (hover) → lift (raised) → glow (brand) */
   --shadow-lift: 0 2px 4px oklch(0.2 0.03 265 / 0.05), 0 16px 40px -16px oklch(0.2 0.03 265 / 0.28);
 
-  --background: oklch(0.988 0.006 88);
-  --foreground: oklch(0.19 0.03 275);
+  --background: oklch(0.993 0.003 252);
+  --foreground: oklch(0.2 0.035 258);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.19 0.03 275);
+  --card-foreground: oklch(0.2 0.035 258);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.19 0.03 275);
+  --popover-foreground: oklch(0.2 0.035 258);
 
-  /* Deep burgundy brand anchor (#7c1034) */
-  --primary: oklch(0.39 0.152 12.5);
-  --primary-foreground: oklch(0.985 0.005 90);
-  --primary-glow: oklch(0.55 0.19 8);
+  /* Academy navy, sampled from the requested #022A68 theme color. */
+  --primary: oklch(0.304 0.117 259.6);
+  --primary-foreground: oklch(0.993 0.003 252);
+  --primary-glow: oklch(0.56 0.17 252);
 
-  --secondary: oklch(0.955 0.012 265);
-  --secondary-foreground: oklch(0.25 0.04 275);
-  --muted: oklch(0.962 0.008 265);
-  --muted-foreground: oklch(0.48 0.03 265);
-  --accent: oklch(0.93 0.05 235);
-  --accent-foreground: oklch(0.25 0.05 265);
+  /* Shared blue accent and dark editorial surfaces for premium marketing panels. */
+  --brand-accent: oklch(0.78 0.13 245);
+  --brand-accent-foreground: oklch(0.16 0.045 258);
+  --brand-panel: oklch(0.16 0.045 258);
+  --brand-panel-raised: oklch(0.205 0.045 258);
+  --brand-panel-soft: oklch(0.25 0.04 258);
+  --brand-panel-border: oklch(0.36 0.035 258);
+  --brand-panel-foreground: oklch(0.97 0.008 250);
+  --brand-panel-muted: oklch(0.78 0.02 250);
+
+  --secondary: oklch(0.958 0.012 252);
+  --secondary-foreground: oklch(0.304 0.117 259.6);
+  --muted: oklch(0.96 0.012 252);
+  --muted-foreground: oklch(0.45 0.028 258);
+  --accent: oklch(0.935 0.025 250);
+  --accent-foreground: oklch(0.304 0.117 259.6);
 
   --destructive: oklch(0.58 0.22 25);
   --destructive-foreground: oklch(0.985 0.005 90);
@@ -275,67 +271,62 @@
   --info: oklch(0.62 0.15 240);
   --info-foreground: oklch(0.99 0.01 240);
 
-  --border: oklch(0.9 0.012 265);
-  --input: oklch(0.9 0.012 265);
-  --ring: oklch(0.39 0.152 12.5);
-
-  /* Ember + gold signature pair */
-  --ember: oklch(0.52 0.2 14);
-  --ember-foreground: oklch(0.98 0.01 90);
-  --gold: oklch(0.78 0.14 78);
+  --border: oklch(0.9 0.014 252);
+  --input: oklch(0.9 0.014 252);
+  --ring: oklch(0.49 0.16 255);
 
   /* Raised surfaces above the page */
   --surface: oklch(1 0 0);
-  --surface-foreground: oklch(0.19 0.03 275);
+  --surface-foreground: oklch(0.2 0.035 258);
 
-  /* Deep navy ink surface used for dark sections on light pages */
-  --ink: oklch(0.21 0.045 260);
-  --ink-foreground: oklch(0.97 0.01 250);
+  /* Deep Academy navy for banners and high-contrast sections. */
+  --ink: oklch(0.16 0.045 258);
+  --ink-foreground: oklch(0.993 0.003 252);
 
-  /* Engine wayfinding colors */
-  --learning: oklch(0.63 0.15 232);
-  --learning-soft: oklch(0.95 0.03 232);
-  --career: oklch(0.74 0.16 68);
-  --career-soft: oklch(0.96 0.04 78);
-  --services: oklch(0.58 0.21 295);
-  --services-soft: oklch(0.95 0.035 295);
-  --erp: oklch(0.66 0.14 165);
-  --erp-soft: oklch(0.95 0.035 165);
-  --community: oklch(0.63 0.2 12);
-  --community-soft: oklch(0.96 0.03 12);
+  /* Role wayfinding uses a blue tonal range to stay inside the Academy palette. */
+  --learning: oklch(0.44 0.13 256);
+  --learning-soft: oklch(0.94 0.025 251);
+  --career: oklch(0.42 0.11 259);
+  --career-soft: oklch(0.95 0.02 255);
+  --services: oklch(0.47 0.13 249);
+  --services-soft: oklch(0.94 0.03 250);
+  --erp: oklch(0.39 0.105 260);
+  --erp-soft: oklch(0.95 0.02 255);
+  --community: oklch(0.45 0.13 252);
+  --community-soft: oklch(0.95 0.025 252);
 
-  --chart-1: oklch(0.39 0.152 12.5);
-  --chart-2: oklch(0.63 0.15 232);
-  --chart-3: oklch(0.66 0.14 165);
-  --chart-4: oklch(0.74 0.16 68);
-  --chart-5: oklch(0.58 0.21 295);
+  --chart-1: oklch(0.304 0.117 259.6);
+  --chart-2: oklch(0.48 0.13 252);
+  --chart-3: oklch(0.58 0.12 242);
+  --chart-4: oklch(0.65 0.11 235);
+  --chart-5: oklch(0.39 0.08 263);
 
   --sidebar: oklch(0.17 0.04 262);
   --sidebar-foreground: oklch(0.9 0.015 250);
-  --sidebar-primary: oklch(0.55 0.19 8);
-  --sidebar-primary-foreground: oklch(0.99 0.005 90);
+  --sidebar-primary: oklch(0.78 0.13 245);
+  --sidebar-primary-foreground: oklch(0.16 0.045 258);
   --sidebar-accent: oklch(0.24 0.05 262);
   --sidebar-accent-foreground: oklch(0.97 0.01 250);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.55 0.19 8);
+  --sidebar-ring: oklch(0.78 0.13 245);
 
   /* Gradients */
   --gradient-brand: linear-gradient(
     135deg,
-    oklch(0.39 0.152 12.5),
-    oklch(0.55 0.19 8) 55%,
-    oklch(0.6 0.2 330)
+    oklch(0.304 0.117 259.6),
+    oklch(0.38 0.14 255) 55%,
+    oklch(0.49 0.15 250)
   );
-  --gradient-learning: linear-gradient(135deg, oklch(0.63 0.15 232), oklch(0.62 0.13 190));
-  --gradient-career: linear-gradient(135deg, oklch(0.78 0.16 80), oklch(0.68 0.16 55));
-  --gradient-services: linear-gradient(135deg, oklch(0.62 0.2 300), oklch(0.5 0.22 290));
-  --gradient-erp: linear-gradient(135deg, oklch(0.7 0.14 165), oklch(0.6 0.13 180));
-  --gradient-community: linear-gradient(135deg, oklch(0.66 0.2 15), oklch(0.58 0.22 350));
+  --gradient-learning: linear-gradient(135deg, oklch(0.3 0.11 260), oklch(0.45 0.14 252));
+  --gradient-career: linear-gradient(135deg, oklch(0.32 0.105 258), oklch(0.44 0.13 250));
+  --gradient-services: linear-gradient(135deg, oklch(0.29 0.1 262), oklch(0.47 0.14 249));
+  --gradient-erp: linear-gradient(135deg, oklch(0.34 0.11 258), oklch(0.45 0.12 250));
+  --gradient-community: linear-gradient(135deg, oklch(0.31 0.11 264), oklch(0.48 0.13 252));
   --gradient-ink: linear-gradient(
     160deg,
-    oklch(0.21 0.045 260),
-    oklch(0.16 0.05 285) 60%,
-    oklch(0.24 0.09 340)
+    color-mix(in oklab, var(--brand-panel) 92%, var(--brand-accent) 8%),
+    color-mix(in oklab, var(--brand-panel) 92%, black) 60%,
+    color-mix(in oklab, var(--brand-panel) 80%, var(--brand-accent) 20%)
   );
   --gradient-sheen: linear-gradient(
     100deg,
@@ -353,27 +344,35 @@
 }
 
 /* ------------------------------------------------------------------ *
- * LUMINA dark — the default face of the public site.
- * Plum-ink ground, ember brand, gold highlights, hairline structure.
+ * Dark theme — the same Academy navy, with bright-blue actions on deep blue.
  * ------------------------------------------------------------------ */
 .dark {
-  --background: oklch(0.148 0.024 277);
-  --foreground: oklch(0.97 0.008 95);
-  --card: oklch(0.196 0.028 277);
-  --card-foreground: oklch(0.97 0.008 95);
-  --popover: oklch(0.186 0.028 277);
-  --popover-foreground: oklch(0.97 0.008 95);
+  --background: oklch(0.15 0.045 258);
+  --foreground: oklch(0.97 0.008 250);
+  --card: oklch(0.195 0.045 258);
+  --card-foreground: oklch(0.97 0.008 250);
+  --popover: oklch(0.185 0.045 258);
+  --popover-foreground: oklch(0.97 0.008 250);
 
-  --primary: oklch(0.7 0.175 12);
-  --primary-foreground: oklch(0.17 0.04 20);
-  --primary-glow: oklch(0.78 0.16 18);
+  --primary: oklch(0.78 0.13 245);
+  --primary-foreground: oklch(0.16 0.045 258);
+  --primary-glow: oklch(0.78 0.13 245);
 
-  --secondary: oklch(0.27 0.032 276);
+  --brand-accent: oklch(0.8 0.12 245);
+  --brand-accent-foreground: oklch(0.16 0.045 258);
+  --brand-panel: oklch(0.195 0.045 258);
+  --brand-panel-raised: oklch(0.235 0.045 258);
+  --brand-panel-soft: oklch(0.275 0.045 258);
+  --brand-panel-border: oklch(0.37 0.035 258);
+  --brand-panel-foreground: oklch(0.97 0.008 250);
+  --brand-panel-muted: oklch(0.78 0.02 250);
+
+  --secondary: oklch(0.27 0.04 258);
   --secondary-foreground: oklch(0.96 0.01 250);
-  --muted: oklch(0.255 0.03 276);
-  --muted-foreground: oklch(0.735 0.022 276);
-  --accent: oklch(0.32 0.045 276);
-  --accent-foreground: oklch(0.965 0.008 90);
+  --muted: oklch(0.25 0.04 258);
+  --muted-foreground: oklch(0.77 0.02 250);
+  --accent: oklch(0.31 0.05 255);
+  --accent-foreground: oklch(0.97 0.008 250);
 
   --destructive: oklch(0.7 0.19 22);
   --destructive-foreground: oklch(0.16 0.03 22);
@@ -386,65 +385,58 @@
   --info: oklch(0.75 0.13 240);
   --info-foreground: oklch(0.16 0.03 240);
 
-  --border: oklch(0.96 0.01 90 / 12%);
-  --input: oklch(0.96 0.01 90 / 16%);
-  /* Warm and deliberately faint: an ember ring on this near-black ground is
-     about 1.5:1, invisible. Lifted in lightness, not in hue, so it still reads
-     as the same brand accent. */
-  --ring: oklch(0.86 0.13 22);
+  --border: oklch(0.96 0.01 250 / 14%);
+  --input: oklch(0.96 0.01 250 / 18%);
+  --ring: oklch(0.78 0.13 245);
 
-  --ember: oklch(0.72 0.19 14);
-  --ember-foreground: oklch(0.17 0.04 20);
-  --gold: oklch(0.85 0.13 86);
+  --surface: oklch(0.21 0.045 258);
+  --surface-foreground: oklch(0.97 0.008 250);
 
-  --surface: oklch(0.225 0.03 277);
-  --surface-foreground: oklch(0.97 0.008 95);
+  --ink: oklch(0.17 0.045 258);
+  --ink-foreground: oklch(0.97 0.008 250);
 
-  --ink: oklch(0.198 0.027 277);
-  --ink-foreground: oklch(0.97 0.008 95);
+  --learning: oklch(0.76 0.13 245);
+  --learning-soft: oklch(0.29 0.06 252);
+  --career: oklch(0.72 0.12 252);
+  --career-soft: oklch(0.31 0.05 258);
+  --services: oklch(0.74 0.14 248);
+  --services-soft: oklch(0.3 0.06 250);
+  --erp: oklch(0.7 0.11 258);
+  --erp-soft: oklch(0.29 0.05 260);
+  --community: oklch(0.78 0.12 240);
+  --community-soft: oklch(0.31 0.06 245);
 
-  --learning: oklch(0.76 0.13 232);
-  --learning-soft: oklch(0.29 0.06 232);
-  --career: oklch(0.84 0.14 76);
-  --career-soft: oklch(0.31 0.06 72);
-  --services: oklch(0.74 0.17 296);
-  --services-soft: oklch(0.3 0.07 296);
-  --erp: oklch(0.79 0.13 165);
-  --erp-soft: oklch(0.29 0.06 165);
-  --community: oklch(0.76 0.18 14);
-  --community-soft: oklch(0.31 0.07 14);
+  --chart-1: oklch(0.78 0.13 245);
+  --chart-2: oklch(0.7 0.14 252);
+  --chart-3: oklch(0.66 0.12 240);
+  --chart-4: oklch(0.74 0.1 230);
+  --chart-5: oklch(0.6 0.1 260);
 
-  --chart-1: oklch(0.74 0.17 10);
-  --chart-2: oklch(0.76 0.13 232);
-  --chart-3: oklch(0.79 0.13 165);
-  --chart-4: oklch(0.84 0.14 76);
-  --chart-5: oklch(0.74 0.17 296);
-
-  --sidebar: oklch(0.15 0.024 276);
-  --sidebar-foreground: oklch(0.92 0.012 250);
-  --sidebar-primary: oklch(0.74 0.18 10);
-  --sidebar-primary-foreground: oklch(0.17 0.04 20);
-  --sidebar-accent: oklch(0.24 0.035 276);
-  --sidebar-accent-foreground: oklch(0.96 0.008 90);
-  --sidebar-border: oklch(0.96 0.01 90 / 9%);
-  --sidebar-ring: oklch(0.74 0.18 10);
+  --sidebar: oklch(0.13 0.045 258);
+  --sidebar-foreground: oklch(0.94 0.01 250);
+  --sidebar-primary: oklch(0.78 0.13 245);
+  --sidebar-primary-foreground: oklch(0.16 0.045 258);
+  --sidebar-accent: oklch(0.23 0.045 258);
+  --sidebar-accent-foreground: oklch(0.96 0.008 250);
+  --sidebar-border: oklch(0.96 0.01 250 / 12%);
+  --sidebar-ring: oklch(0.78 0.13 245);
 
   --gradient-brand: linear-gradient(
     120deg,
-    oklch(0.62 0.21 12),
-    oklch(0.74 0.17 18) 48%,
-    oklch(0.85 0.13 86)
+    oklch(0.8 0.12 245),
+    oklch(0.72 0.14 250) 48%,
+    oklch(0.66 0.13 255)
   );
-  --gradient-learning: linear-gradient(135deg, oklch(0.76 0.13 232), oklch(0.72 0.12 195));
-  --gradient-career: linear-gradient(135deg, oklch(0.86 0.14 86), oklch(0.78 0.15 60));
-  --gradient-services: linear-gradient(135deg, oklch(0.74 0.17 300), oklch(0.6 0.2 288));
-  --gradient-erp: linear-gradient(135deg, oklch(0.8 0.13 165), oklch(0.7 0.12 185));
-  --gradient-community: linear-gradient(135deg, oklch(0.76 0.19 14), oklch(0.66 0.21 350));
+  --gradient-learning: linear-gradient(135deg, oklch(0.3 0.11 260), oklch(0.45 0.14 252));
+  --gradient-career: linear-gradient(135deg, oklch(0.32 0.105 258), oklch(0.44 0.13 250));
+  --gradient-services: linear-gradient(135deg, oklch(0.29 0.1 262), oklch(0.47 0.14 249));
+  --gradient-erp: linear-gradient(135deg, oklch(0.34 0.11 258), oklch(0.45 0.12 250));
+  --gradient-community: linear-gradient(135deg, oklch(0.31 0.11 264), oklch(0.48 0.13 252));
   --gradient-ink: linear-gradient(
     165deg,
-    oklch(0.21 0.03 276),
-    oklch(0.16 0.035 288) 58%,
-    oklch(0.24 0.07 340)
+    color-mix(in oklab, var(--brand-panel) 92%, var(--brand-accent) 8%),
+    color-mix(in oklab, var(--brand-panel) 92%, black) 58%,
+    color-mix(in oklab, var(--brand-panel) 80%, var(--brand-accent) 20%)
   );
   --gradient-sheen: linear-gradient(
     100deg,
@@ -461,7 +453,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   LUMINA accessible light — the same site, on the same warm-paper ground,
+   LUMINA accessible light — the same site, on the same white ground,
    with every status accent darkened until it clears WCAG 2.2 AA in all of
    the roles it is actually used in.
 
@@ -472,13 +464,12 @@
    was 1.88:1 against a 4.5:1 floor. Rather than dull the brand palette for
    everyone, this theme is opt-in and the default keeps its vivid hues.
 
-   Every value below is derived, not eyeballed: each accent keeps its hue and
-   chroma and is darkened only as far as it needs, then checked against ALL
-   five grounds it can land on — paper, card, muted, and the 10% tint over
-   both — so a single token works in both of its roles. The `*-foreground`
-   labels are the side of the fill (light or dark) that actually reads; for
-   these mid-dark fills that is light, where the original theme used a near-
-   white that measured 3.29:1 on `--success`.
+   The status values below keep their semantic hues and are darkened only as
+   far as needed for their text-on-tint and filled-label roles. The
+   `*-foreground` labels are the side of each fill that reads; for these
+   mid-dark fills that is light, where the original near-white measured
+   3.29:1 on `--success`. Role wayfinding remains within the shared Academy-blue
+   token family in every light theme.
 
    Guards: `npm run audit:contrast -- --strict` measures every pair here.
    -------------------------------------------------------------------------- */
@@ -495,21 +486,15 @@
 .is-accessible {
   color-scheme: light;
 
-  /* Status and section accents. Each keeps its hue and chroma and is darkened
-     only as far as it must be; the ratio quoted is the WORST of the five
-     grounds it can sit on (paper, card, muted, and the 10% tint over both),
-     so one token serves every role. Held at 4.65:1 rather than 4.50 so the
-     float boundary is never the thing standing between text and AA. */
+  /* Semantic status accents retain their distinct hues and are darkened only
+     as far as needed. Role wayfinding inherits the shared Academy-blue tokens
+     from :root instead of reintroducing unrelated accent colours. Status
+     ratios below are the WORST of the five grounds each token can sit on
+     (paper, card, muted, and the 10% tint over both), held at 4.65:1 for margin. */
   --success: #007238; /* 4.65:1 */
   --warning: #975100; /* 4.65:1 */
   --error: #c30013; /* 4.65:1 */
   --info: #0066aa; /* 4.65:1 */
-
-  --learning: #0067a1; /* 4.65:1 */
-  --career: #9e4c00; /* 4.65:1 */
-  --services: #7741d2; /* 4.65:1 */
-  --erp: #007146; /* 4.65:1 */
-  --community: #bf1049; /* 4.65:1 */
 
   /* Labels on those fills. Light, because the fills are mid-dark: the original
      near-white measured 3.29:1 on --success, which this corrects. */
@@ -1201,7 +1186,7 @@ html.cursor-off * {
 
 /* CEA creative direction — editorial typography, luminous depth, restrained motion. */
 .cea-home-hero {
-  background: radial-gradient(ellipse at 72% 34%, #142b52 0%, transparent 45%), #050b1c;
+  background: radial-gradient(ellipse at 72% 34%, #142b52 0%, transparent 45%), var(--brand-panel);
 }
 .cea-hero-kicker {
   display: inline-flex;
@@ -1241,7 +1226,7 @@ html.cursor-off * {
 }
 .cea-hero-button-primary {
   background: #f3f6ff;
-  color: #101a2b;
+  color: var(--brand-panel);
 }
 .cea-hero-button-primary:hover {
   background: #c4dbff;
@@ -1341,14 +1326,27 @@ html.cursor-off * {
   }
 }
 
-/* Course discovery and account entry share the homepage's editorial palette. */
+/* Course discovery and account entry share the Academy navy-and-blue palette. */
 .cea-courses-hero {
   background:
-    radial-gradient(ellipse 70% 60% at 76% 20%, rgb(47 107 255 / 0.3) 0%, transparent 45%),
-    radial-gradient(ellipse 55% 55% at 12% 85%, rgb(139 92 246 / 0.22) 0%, transparent 55%), #050b1c;
+    radial-gradient(
+      ellipse 70% 60% at 76% 20%,
+      color-mix(in oklab, var(--brand-accent) 30%, transparent),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse 55% 55% at 12% 85%,
+      color-mix(in oklab, var(--primary-glow) 22%, transparent),
+      transparent 55%
+    ),
+    var(--brand-panel);
 }
 .cea-courses-feature {
-  background: linear-gradient(145deg, rgb(55 100 168 / 0.26), rgb(9 20 40 / 0.7));
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--primary-glow) 26%, transparent),
+    color-mix(in oklab, var(--brand-panel) 70%, transparent)
+  );
   box-shadow:
     inset 0 1px rgb(255 255 255 / 0.08),
     0 22px 70px rgb(0 0 0 / 0.16);
@@ -1358,9 +1356,9 @@ html.cursor-off * {
   width: 2.6rem;
   height: 2.6rem;
   place-items: center;
-  border: 1px solid rgb(190 215 255 / 0.25);
+  border: 1px solid color-mix(in oklab, var(--brand-accent) 25%, transparent);
   border-radius: 50%;
-  color: #c5ddff;
+  color: var(--brand-accent);
   font-size: 1.1rem;
 }
 .cea-auth-layout {
@@ -1368,14 +1366,25 @@ html.cursor-off * {
 }
 .cea-auth-art {
   min-height: 100vh;
-  background: radial-gradient(ellipse at 70% 35%, #1d3e70 0%, transparent 50%), #080f1d;
-  color: #f6f8ff;
+  background:
+    radial-gradient(
+      ellipse at 70% 35%,
+      color-mix(in oklab, var(--brand-accent) 28%, transparent),
+      transparent 50%
+    ),
+    var(--brand-panel);
+  color: var(--brand-panel-foreground);
 }
 .cea-auth-art::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #050b1c 6%, rgb(5 11 28 / 0.12) 65%, rgb(5 11 28 / 0.6));
+  background: linear-gradient(
+    0deg,
+    var(--brand-panel) 6%,
+    color-mix(in oklab, var(--brand-panel) 12%, transparent) 65%,
+    color-mix(in oklab, var(--brand-panel) 60%, transparent)
+  );
 }
 .cea-auth-main {
   background:
@@ -1387,20 +1396,17 @@ html.cursor-off * {
     var(--background);
 }
 .cea-auth-logo {
-  background: linear-gradient(140deg, #2455a4, #12294b);
-  box-shadow: 0 12px 28px rgb(27 72 143 / 0.25);
+  background: var(--gradient-ink);
+  box-shadow: 0 12px 28px color-mix(in oklab, var(--primary-glow) 25%, transparent);
 }
 .cea-auth-card {
   box-shadow: 0 20px 70px -38px rgb(12 29 56 / 0.3);
 }
 
 /* ================================================================== *
- * LUMINA v2 — the sitewide redesign layer
- *
- * "Midnight aurora": deeper ground, luminous accents, hairline
- * engineering and one confident elevation language across marketing,
- * portal and auth. Everything below is additive — components pick it
- * up through utilities, never through hardcoded values.
+ * Academy navy and white — shared atmosphere across marketing,
+ * portal and authentication. Reusable surfaces, gradients and elevation
+ * come from the theme tokens above rather than page-specific palettes.
  * ================================================================== */
 
 :root {
@@ -1421,15 +1427,15 @@ html.cursor-off * {
   );
   --aurora-image:
     radial-gradient(ellipse 60% 55% at 78% -8%, rgb(59 130 246 / 0.32), transparent 58%),
-    radial-gradient(ellipse 55% 50% at 12% 18%, rgb(139 92 246 / 0.2), transparent 55%),
-    radial-gradient(ellipse 45% 42% at 62% 78%, rgb(34 211 238 / 0.12), transparent 60%),
+    radial-gradient(ellipse 55% 50% at 12% 18%, rgb(75 144 232 / 0.22), transparent 55%),
+    radial-gradient(ellipse 45% 42% at 62% 78%, rgb(65 161 201 / 0.12), transparent 60%),
     radial-gradient(ellipse 38% 40% at 18% 88%, rgb(47 107 255 / 0.1), transparent 55%);
 }
 
-/* Layered aurora atmosphere — paint on a positioned section. All gradients,
-   no pseudo-elements, so it composes with grid fades and noise freely. */
+/* Layered blue atmosphere — paint on a positioned section. Gradients compose
+   with grid fades and noise without adding extra pseudo-elements. */
 @utility bg-aurora {
-  background-color: #050b1c;
+  background-color: var(--brand-panel);
   background-image: var(--aurora-image);
 }
 @utility bg-aurora-soft {
@@ -1438,7 +1444,7 @@ html.cursor-off * {
 @utility bg-aurora-floor {
   background-image:
     radial-gradient(ellipse 70% 60% at 50% 115%, rgb(47 107 255 / 0.22), transparent 60%),
-    radial-gradient(ellipse 50% 45% at 85% -10%, rgb(139 92 246 / 0.18), transparent 55%);
+    radial-gradient(ellipse 50% 45% at 85% -10%, rgb(75 144 232 / 0.18), transparent 55%);
 }
 
 /* Registration grid fading radially — architectural backdrop for heroes. */
@@ -1506,10 +1512,10 @@ html.cursor-off * {
 
 /* ---------- Header capsule (floating glass nav) ---------- */
 .cea-header-capsule {
-  background-color: color-mix(in oklab, #0a1120 78%, transparent);
+  background-color: color-mix(in oklab, var(--brand-panel) 78%, transparent);
   backdrop-filter: blur(22px) saturate(170%);
   -webkit-backdrop-filter: blur(22px) saturate(170%);
-  border: 1px solid rgb(158 199 255 / 0.16);
+  border: 1px solid color-mix(in oklab, var(--brand-accent) 16%, transparent);
   box-shadow:
     0 1px 0 0 rgb(255 255 255 / 0.06) inset,
     0 18px 50px -18px rgb(0 0 0 / 0.65);
@@ -1517,7 +1523,7 @@ html.cursor-off * {
 .light .cea-header-capsule,
 :root:not(.dark) .cea-header-capsule {
   background-color: color-mix(in oklab, #ffffff 82%, transparent);
-  border-color: rgb(16 26 43 / 0.1);
+  border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
   box-shadow:
     0 1px 0 0 rgb(255 255 255 / 0.9) inset,
     0 18px 44px -22px rgb(12 29 56 / 0.35);
@@ -1560,7 +1566,8 @@ html.cursor-off * {
 .cea-menu-panel {
   background:
     radial-gradient(ellipse 80% 60% at 80% -10%, rgb(47 107 255 / 0.28), transparent 55%),
-    radial-gradient(ellipse 70% 55% at 10% 110%, rgb(139 92 246 / 0.22), transparent 55%), #050b1c;
+    radial-gradient(ellipse 70% 55% at 10% 110%, rgb(75 144 232 / 0.22), transparent 55%),
+    var(--brand-panel);
 }
 .cea-menu-link {
   opacity: 0;
@@ -1585,8 +1592,9 @@ html.cursor-off * {
   overflow: hidden;
   background:
     radial-gradient(ellipse 65% 55% at 82% -10%, rgb(47 107 255 / 0.24), transparent 55%),
-    radial-gradient(ellipse 60% 50% at 8% 118%, rgb(139 92 246 / 0.2), transparent 55%), #050b1c;
-  color: #eef2fb;
+    radial-gradient(ellipse 60% 50% at 8% 118%, rgb(75 144 232 / 0.2), transparent 55%),
+    var(--brand-panel);
+  color: var(--brand-panel-foreground);
 }
 .cea-footer-wordmark {
   font-family: var(--font-display);
@@ -1609,7 +1617,7 @@ html.cursor-off * {
   color: transparent;
 }
 .cea-footer-link {
-  color: rgb(214 226 245 / 0.62);
+  color: color-mix(in oklab, var(--brand-panel-foreground) 62%, transparent);
   transition:
     color 180ms ease,
     transform 180ms var(--ease-out-expo);
@@ -1624,7 +1632,7 @@ html.cursor-off * {
   font-size: 0.62rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgb(150 186 235 / 0.75);
+  color: color-mix(in oklab, var(--brand-accent) 75%, transparent);
 }
 
 /* ---------- Signature CTA finale ---------- */
@@ -1633,8 +1641,9 @@ html.cursor-off * {
   overflow: hidden;
   background:
     radial-gradient(ellipse 75% 80% at 50% 128%, rgb(47 107 255 / 0.4), transparent 62%),
-    radial-gradient(ellipse 55% 60% at 88% -20%, rgb(139 92 246 / 0.3), transparent 55%),
-    radial-gradient(ellipse 45% 55% at 8% -15%, rgb(34 211 238 / 0.16), transparent 55%), #050b1c;
+    radial-gradient(ellipse 55% 60% at 88% -20%, rgb(75 144 232 / 0.3), transparent 55%),
+    radial-gradient(ellipse 45% 55% at 8% -15%, rgb(65 161 201 / 0.16), transparent 55%),
+    var(--brand-panel);
 }
 .cea-cta-orbit {
   position: absolute;
@@ -1656,13 +1665,13 @@ html.cursor-off * {
     ),
     radial-gradient(
       ellipse 55% 55% at 4% 8%,
-      color-mix(in oklab, #8b5cf6 9%, transparent),
+      color-mix(in oklab, var(--brand-accent) 9%, transparent),
       transparent 55%
     ),
     var(--background);
 }
 
-/* ---------- Portal workspace — deep-space chrome ---------- */
+/* ---------- Portal workspace — quiet Academy navy chrome ---------- */
 .cea-workspace {
   background-color: var(--background);
   background-image:
@@ -1673,7 +1682,7 @@ html.cursor-off * {
     ),
     radial-gradient(
       ellipse 50% 45% at -10% 110%,
-      color-mix(in oklab, #8b5cf6 8%, transparent),
+      color-mix(in oklab, var(--brand-accent) 8%, transparent),
       transparent 55%
     );
 }
@@ -1692,10 +1701,9 @@ html.cursor-off * {
   border-bottom: 1px solid var(--border);
 }
 
-/* ---------- Portal workspace v2 — the showoff tier ----------
- * Same deep-space chrome, but panels here carry light: a hairline rim, a
- * radial sheen and a hover glow. Marketing pages shout; portals whisper with
- * the same accent grammar. */
+/* ---------- Portal workspace panels ----------
+ * Surfaces use a hairline rim and restrained blue glow, consistent with the
+ * public site's navy-and-white visual language. */
 .cea-panel {
   position: relative;
   overflow: hidden;
@@ -1796,7 +1804,7 @@ html.cursor-off * {
   overflow: hidden;
   border-radius: 1.25rem;
   border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
-  color: #fff;
+  color: var(--brand-panel-foreground);
   isolation: isolate;
 }
 .cea-role-hero::after {
@@ -1806,22 +1814,27 @@ html.cursor-off * {
   z-index: -1;
   background:
     radial-gradient(120% 130% at 82% -20%, rgb(255 255 255 / 0.28), transparent 55%),
-    linear-gradient(120deg, rgb(4 9 26 / 0.35), rgb(4 9 26 / 0.12) 45%, rgb(4 9 26 / 0.45));
+    linear-gradient(
+      120deg,
+      color-mix(in oklab, var(--brand-panel) 35%, transparent),
+      color-mix(in oklab, var(--brand-panel) 12%, transparent) 45%,
+      color-mix(in oklab, var(--brand-panel) 45%, transparent)
+    );
 }
 .cea-role-hero[data-tone="learning"] {
-  background: linear-gradient(135deg, #153a8a 0%, #1d5ae0 55%, #3f7dff 100%);
+  background: var(--gradient-learning);
 }
 .cea-role-hero[data-tone="erp"] {
-  background: linear-gradient(135deg, #3b2a86 0%, #5b3df0 55%, #8b5cf6 100%);
+  background: var(--gradient-erp);
 }
 .cea-role-hero[data-tone="career"] {
-  background: linear-gradient(135deg, #0f4c5c 0%, #12805c 55%, #22c55e 100%);
+  background: var(--gradient-career);
 }
 .cea-role-hero[data-tone="community"] {
-  background: linear-gradient(135deg, #7a2440 0%, #c2410c 55%, #fb923c 100%);
+  background: var(--gradient-community);
 }
 .cea-role-hero[data-tone="services"] {
-  background: linear-gradient(135deg, #402d0a 0%, #a16207 55%, #facc15 100%);
+  background: var(--gradient-services);
 }
 @media (prefers-reduced-motion: reduce) {
   .cea-metric-card {
@@ -1832,12 +1845,13 @@ html.cursor-off * {
   }
 }
 
-/* ---------- Auth — aurora salon ---------- */
+/* ---------- Auth — Academy navy and blue ---------- */
 .cea-auth-art {
   background:
     radial-gradient(ellipse 65% 60% at 78% 22%, rgb(47 107 255 / 0.38), transparent 55%),
-    radial-gradient(ellipse 60% 55% at 12% 78%, rgb(139 92 246 / 0.32), transparent 55%),
-    radial-gradient(ellipse 40% 35% at 45% 45%, rgb(34 211 238 / 0.1), transparent 60%), #050b1c !important;
+    radial-gradient(ellipse 60% 55% at 12% 78%, rgb(75 144 232 / 0.32), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 45% 45%, rgb(65 161 201 / 0.1), transparent 60%),
+    var(--brand-panel) !important;
 }
 .cea-auth-main {
   background:
@@ -1848,7 +1862,7 @@ html.cursor-off * {
     ),
     radial-gradient(
       ellipse 55% 45% at -15% 108%,
-      color-mix(in oklab, #8b5cf6 8%, transparent),
+      color-mix(in oklab, var(--brand-accent) 8%, transparent),
       transparent 55%
     ),
     var(--background) !important;
@@ -2030,10 +2044,18 @@ html.cursor-off * {
   background-size: 28px 28px;
 }
 
-.cea-frontier-grid {
+.cea-academy-grid {
   background-image:
-    linear-gradient(to right, rgb(244 241 233 / 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(244 241 233 / 0.055) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--brand-panel-foreground) 5.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--brand-panel-foreground) 5.5%, transparent) 1px,
+      transparent 1px
+    );
   background-size: 36px 36px;
 }
 
@@ -2145,10 +2167,7 @@ html.cursor-off * {
    -------------------------------------------------------------------------- */
 
 :root {
-  /* Perceptually uniform oklch() motion & accent tokens. */
-  --cea-lime: oklch(0.938 0.198 118);
-  --cea-ink: oklch(0.181 0.006 248);
-  --cea-paper: oklch(0.958 0.012 91);
+  /* Reveal motion tokens. */
   --reveal-distance: 14px;
   --reveal-duration: 360ms;
 }
@@ -2259,15 +2278,14 @@ html[data-hero="in"] .cea-split > span,
     color 320ms var(--ease-out-expo),
     border-color 320ms var(--ease-out-expo);
 }
-/* The fill grows from the bottom so the state change reads as the tile being
-   painted, which is the one place this site borrows literally from the brand
-   it is being compared to. */
+/* The fill grows from the bottom so the active state reads as a clear
+   Academy-blue highlight. */
 .cea-picker-item::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--cea-lime);
+  background: var(--brand-accent);
   transform: scaleY(0);
   transform-origin: bottom;
   transition: transform 420ms var(--ease-out-expo);
@@ -2278,7 +2296,7 @@ html[data-hero="in"] .cea-split > span,
 }
 .cea-picker-item:hover,
 .cea-picker-item:focus-visible {
-  color: var(--cea-ink);
+  color: var(--brand-accent-foreground);
 }
 
 /* ---------- Scroll progress hairline ---------- */
@@ -2297,7 +2315,7 @@ html[data-hero="in"] .cea-split > span,
   top: 0;
   z-index: 60;
   height: 2px;
-  background: var(--cea-lime);
+  background: var(--brand-accent);
   transform: scaleX(var(--progress, 0));
   transform-origin: left;
   pointer-events: none;

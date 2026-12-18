@@ -12,9 +12,7 @@
       "status": "owned",
       "holder": "Cyber Elias Academy",
       "note": "Photographs of the classroom at 24 Ebony Road. VISUALLY VERIFIED 2026-11-25: lab-1.jpg shows real learners, real HP/Dell hardware, a genuine whiteboard with handwriting and a wall-mounted TV. These are the Academy's own photographs and are the strongest asset on the site — they are what separates this property from every AI-illustrated competitor.",
-      "include": [
-        "*.jpg"
-      ]
+      "include": ["*.jpg"]
     },
     {
       "prefix": "/images/courses/",
@@ -58,6 +56,21 @@
       "status": "owner-supplied",
       "holder": "Cyber Elias Academy",
       "note": "Founder portrait. Visually verified 2026-11-25 as authentic, not synthetic."
+    },
+    "/images/classes/computer-basics/desktop-setup.jpg": {
+      "status": "generated",
+      "holder": "Cyber Elias Academy",
+      "note": "Generated with Arena image-generation tooling on 2026-12-16 as a replacement teaching illustration."
+    },
+    "/images/classes/computer-basics/laptop-parts.jpg": {
+      "status": "generated",
+      "holder": "Cyber Elias Academy",
+      "note": "Generated with Arena image-generation tooling on 2026-12-16 as a replacement teaching illustration."
+    },
+    "/images/classes/computer-basics/dark-screen.jpg": {
+      "status": "generated",
+      "holder": "Cyber Elias Academy",
+      "note": "Generated with Arena image-generation tooling on 2026-12-16 to replace an unsafe troubleshooting flowchart with a pause-and-ask teaching illustration."
     }
   }
 }

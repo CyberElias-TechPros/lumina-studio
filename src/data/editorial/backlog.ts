@@ -20,7 +20,7 @@
  * |---|---|---|
  * | `missing-quick-answer` | `blog.ts` vs `quickAnswer` | 199 lessons still open with a catalogue line. This is the single largest known click-through defect. |
  * | `review-due` | `lesson-dates.generated.json` | 34 lessons are past their 180-day review date **today**. A stale instruction is worse than none. |
- * | `query-gap` | hand-entered GSC exports | Real demand the corpus does not answer. Highest intent per unit of effort. |
+ * | `query-gap` | hand-entered GSC exports | Search intent checked against existing canonical pages before proposing a new URL. |
  * | `thin-chapter` | `blog.ts` grouped by chapter | A 9-lesson chapter has a hole where the tenth was meant to be. |
  * | `market-signal` | `demand-signals.ts` | A measured national trend the site does not answer. Direction only, never volume. |
  *
@@ -83,14 +83,20 @@ export type BacklogItem = {
  * ------------------------------------------------------------------ */
 
 /**
- * Queries from a Search Console export that the corpus does not answer.
+ * Search Console query candidates that still merit editorial work after checking
+ * existing canonical pages. A query with impressions is evidence to investigate,
+ * not automatic justification for a new URL.
  *
  * **This is the one hand-maintained input in the file, and it must stay small.**
  * It is replaced wholesale after each export; it is not appended to. Every entry
- * needs both the query text and the impressions that justify the work, so an
- * idea with no demand cannot sneak in on enthusiasm.
+ * needs both the query text and the impressions that justify the work. If an
+ * existing page already serves the intent, revise or monitor that page instead
+ * of proposing a near-duplicate.
  *
- * Source: 2026-11-25 export (see `docs/gsc-audit-2026-11.md`).
+ * Source: 2026-11-25 export and the 2026-12-16 user-supplied follow-up; see
+ * `docs/gsc-search-console-audit-2026-11.md`. The KB/MB cluster is intentionally
+ * not listed as a new-page gap because existing guides and a converter already
+ * cover it.
  */
 const QUERY_GAPS: {
   id: string;
@@ -126,18 +132,6 @@ const QUERY_GAPS: {
     rationale:
       "7 impressions. The listen → transcribe → reason → speak chain exists in phase 6 but is not discoverable; ITL and TPOT, both in the export, are what decide whether it feels human.",
     related: ["/ai-engineering/06-speech-and-audio/12-voice-assistant-pipeline"],
-  },
-  {
-    id: "mb-or-kb-standalone",
-    title: "Which is bigger, MB or KB? — the question-shaped page",
-    queries: ["which is bigger mb or kb", "which is bigger kb or mb", "mb ya kb kaun bada hai"],
-    impressions: 9,
-    kind: "article",
-    effort: "S",
-    impact: 3,
-    rationale:
-      "The largest cluster in the export is served by a lesson whose title is editorial ('What KB, MB and GB actually mean'). A page titled as the question, embedding the converter, competes for the query the lesson cannot match.",
-    related: ["/blog/kilobytes-and-megabytes", "/tools/data-size-converter"],
   },
   {
     id: "what-is-a-dataset",

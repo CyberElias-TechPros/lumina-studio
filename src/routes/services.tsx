@@ -71,45 +71,47 @@ const territories = [
 function ServicesPage() {
   return (
     <PageShell>
-      {/* Obsidian Studio Opening */}
-      <section className="cea-frontier-grid relative overflow-hidden border-b border-[#2c333c] bg-[#101214] text-[#f4f1e9]">
+      {/* Academy navy studio opening */}
+      <section className="cea-academy-grid relative overflow-hidden border-b border-brand-panel-border bg-brand-panel text-brand-panel-foreground">
         <div className="container-page relative grid gap-10 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:py-24">
           <div>
-            <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#7774ff] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-[0.18em] text-brand-accent uppercase">
               CEA Digital Solutions Studio
             </p>
             <h1 className="font-display mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.04em] sm:text-6xl">
               Technology should{" "}
-              <span className="font-serif font-normal text-[#7774ff] italic">solve something.</span>
+              <span className="font-serif font-normal text-brand-accent italic">
+                solve something.
+              </span>
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#c6cdd6] sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-brand-panel-muted sm:text-lg">
               We help businesses, schools, and organisations build, improve, and manage the digital
               systems they need — with clear scope, honest timelines, and zero jargon.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/request-project"
-                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-frontier-lime px-7 py-3 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
+                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-accent px-7 py-3 text-sm font-bold text-brand-accent-foreground transition-opacity hover:opacity-90"
               >
                 Start a project brief{" "}
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex min-h-12 items-center rounded-full border border-[#3a424d] px-6 py-3 text-sm font-semibold text-[#f4f1e9] transition-colors hover:border-[#f4f1e9]/50"
+                className="inline-flex min-h-12 items-center rounded-full border border-brand-panel-border px-6 py-3 text-sm font-semibold text-brand-panel-foreground transition-colors hover:border-brand-panel-foreground/50"
               >
                 Ask a general question
               </Link>
             </div>
           </div>
-          <div className="rounded-xl border border-[#2c333c] bg-[#181c20] p-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-frontier-lime uppercase">
+          <div className="rounded-xl border border-brand-panel-border bg-brand-panel-raised p-6">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-brand-accent uppercase">
               Studio Standard
             </p>
-            <p className="font-display mt-3 text-2xl leading-snug text-[#f4f1e9]">
+            <p className="font-display mt-3 text-2xl leading-snug text-brand-panel-foreground">
               Clear scope before code. Clear ownership after handover.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#b4bac4]">
+            <p className="mt-3 text-sm leading-relaxed text-brand-panel-muted">
               Every brief starts with the business problem, required inputs from your team, and a
               written delivery plan.
             </p>
@@ -137,7 +139,7 @@ function ServicesPage() {
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-xs font-semibold tracking-wider text-[#514ee6] uppercase dark:text-[#b7b5ff]">
+                  <span className="font-mono text-xs font-semibold tracking-wider text-primary uppercase dark:text-brand-accent">
                     {t.code}
                   </span>
                   <t.icon className="size-5 text-muted-foreground" aria-hidden="true" />
@@ -149,7 +151,7 @@ function ServicesPage() {
                 <ul className="mt-5 space-y-2 border-t border-border pt-4 text-sm leading-relaxed">
                   {t.deliverables.map((d) => (
                     <li key={d} className="flex items-start gap-2">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[#7774ff]" />
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-accent" />
                       <span>{d}</span>
                     </li>
                   ))}
@@ -198,7 +200,7 @@ function ServicesPage() {
               ],
             ].map(([number, title, detail]) => (
               <li key={number} className="border-border bg-card rounded-xl border p-5">
-                <span className="font-mono text-xs font-bold tracking-widest text-[#514ee6] dark:text-[#b7b5ff]">
+                <span className="font-mono text-xs font-bold tracking-widest text-primary">
                   {number}
                 </span>
                 <h3 className="font-display mt-3 font-semibold">{title}</h3>

@@ -60,22 +60,22 @@ const steps = [
 function Admissions() {
   return (
     <PageShell>
-      {/* 1. OBSIDIAN FRONTIER HERO */}
-      <section className="relative overflow-hidden bg-[#101214] text-[#F4F1E9] cea-frontier-grid">
+      {/* 1. Academy navy admissions hero */}
+      <section className="relative overflow-hidden bg-brand-panel text-brand-panel-foreground cea-academy-grid">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-[#7774FF]/15 blur-3xl"
+          className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand-accent/15 blur-3xl"
         />
         <div className="container-page relative z-10 grid gap-10 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:py-24">
           <div>
-            <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#D6FE52] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D6FE52]" />
+            <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-brand-accent uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-accent" />
               Admissions · 5-Step Enrolment Flow
             </p>
             <h1 className="font-display mt-5 text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               How to enrol — clear steps from first interest to day one.
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#F4F1E9]/75 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-brand-panel-foreground/75 sm:text-lg">
               Submit your course interest with zero upfront fees. We confirm your real seat,
               timetable, and equipment setup before asking for a single Naira.
             </p>
@@ -83,7 +83,7 @@ function Admissions() {
               <Button
                 asChild
                 size="lg"
-                className="rounded-full bg-[#D6FE52] text-[#101214] font-semibold hover:bg-[#c5ee42]"
+                className="rounded-full bg-brand-accent text-brand-accent-foreground font-semibold hover:bg-brand-accent/90"
               >
                 <Link to="/apply">
                   Start an application <ArrowRight className="size-4" />
@@ -93,29 +93,29 @@ function Admissions() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="rounded-full border-[#F4F1E9]/20 bg-transparent text-[#F4F1E9] hover:bg-[#F4F1E9]/10 hover:text-[#F4F1E9]"
+                className="rounded-full border-brand-panel-foreground/20 bg-transparent text-brand-panel-foreground hover:bg-brand-panel-foreground/10 hover:text-brand-panel-foreground"
               >
                 <Link to="/classes">Compare courses</Link>
               </Button>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#F4F1E9]/15 bg-[#161A1F] p-6 sm:p-7">
-            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#F17C52] uppercase">
+          <div className="rounded-xl border border-brand-panel-foreground/15 bg-brand-panel-raised p-6 sm:p-7">
+            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brand-accent uppercase">
               Protection Promise
             </p>
-            <p className="font-display mt-3 text-2xl font-semibold text-[#F4F1E9]">
+            <p className="font-display mt-3 text-2xl font-semibold text-brand-panel-foreground">
               Zero upfront fees. No blind transfers.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-[#F4F1E9]/70">
+            <p className="mt-3 text-sm leading-relaxed text-brand-panel-foreground/70">
               {TUITION_POLICY.application}
             </p>
-            <div className="mt-6 flex flex-wrap gap-4 border-t border-[#F4F1E9]/10 pt-4 text-xs text-[#F4F1E9]/80">
+            <div className="mt-6 flex flex-wrap gap-4 border-t border-brand-panel-foreground/10 pt-4 text-xs text-brand-panel-foreground/80">
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="size-4 text-[#D6FE52]" /> Published Naira fees
+                <ShieldCheck className="size-4 text-brand-accent" /> Published Naira fees
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 className="size-4 text-[#D6FE52]" /> 14-day refund policy
+                <CheckCircle2 className="size-4 text-brand-accent" /> 14-day refund policy
               </span>
             </div>
           </div>
@@ -124,7 +124,7 @@ function Admissions() {
 
       <EzoicUnderTitleAd />
 
-      {/* 2. WARM PAPER 5-STEP GUIDED ARCHITECTURE */}
+      {/* 2. White five-step admissions architecture */}
       <section className="container-page py-16 md:py-24">
         <div className="grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
           <div className="lg:sticky lg:top-24 lg:self-start">

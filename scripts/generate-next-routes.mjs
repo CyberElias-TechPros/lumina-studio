@@ -405,6 +405,8 @@ const staticParamFiles = new Set([
   "blog.$slug.tsx",
   "classes.$courseSlug.index.tsx",
   "classes.$courseSlug.$sessionSlug.tsx",
+  "manuals.$courseSlug.tsx",
+  "tools.courses.$courseSlug.tsx",
   "shop.$slug.index.tsx",
   "shop.$slug.checkout.tsx",
   "shop.$slug.return.tsx",

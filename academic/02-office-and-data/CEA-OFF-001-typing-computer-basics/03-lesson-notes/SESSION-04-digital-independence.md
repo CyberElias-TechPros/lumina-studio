@@ -4,141 +4,196 @@
 | -------------- | --------------------------------------------------------- |
 | Institution    | Cyber Elias Academy                                       |
 | Document ID    | CEA-ACA-NOTE-OFF-001-S4                                   |
-| Version        | 1.0                                                       |
-| Status         | Approved v1.0 — pending pilot                             |
+| Version        | 1.1 (proposed)                                            |
+| Status         | Draft — pending instructor pilot and academic approval    |
+| Prepared by    | CEA academic development                                  |
 | Course         | CEA-OFF-001 Typing & Computer Basics · Week 2 · Session 4 |
 | Duration       | 105 minutes                                               |
-| Effective date | 2026-11-16 · Review date 2027-02-16                       |
+| Reviewed by    | — pending independent academic review —                   |
+| Approved by    | —                                                         |
+| Effective date | Not effective until approved                              |
+| Review date    | Before first pilot; after pilot feedback                  |
 
-**1 — Learning outcomes**
+## 1. Lesson identification
 
-By the end of this session you will be able to:
+**Materials:** practice computer, browser, supplied fictional attachment, local email simulation at
+[/files/computer-basics/email-practice.html](/files/computer-basics/email-practice.html), local form
+simulation at [/files/computer-basics/practice-form.html](/files/computer-basics/practice-form.html),
+phishing-scenario cards and workbook. Both pages work without an account and do not send or save
+information. Download the files before class if internet is unreliable.
 
-1. Create an email account and sign in securely.
-2. Compose and send an email with a file attached; download an attachment you receive.
-3. Complete a basic online form (name, address, selection, submit) accurately.
-4. Join or observe an online meeting link safely; save files to cloud storage.
-5. Spot a scam email and a weak password; explain why each fails.
-6. Complete the final unaided practical (observed by the instructor).
+| Minutes | Activity                                                           |
+| ------: | ------------------------------------------------------------------ |
+|    0–10 | A3 check-in and retrieval                                          |
+|   10–25 | Email workflow, privacy and safety concepts                        |
+|   25–45 | Instructor demonstration: simulator, mock form and safety scenario |
+|   45–70 | Guided practice                                                    |
+|   70–75 | Final typing check using the same method as the baseline           |
+|   75–90 | 15-minute independent final workflow                               |
+|  90–100 | Knowledge check, short explanation and feedback                    |
+| 100–105 | Course summary and reflection                                      |
 
-**2 — Prerequisite knowledge**
+## 2. Learning outcomes
 
-Sessions 1–3 complete. You can manage files and folders, browse and search, and download safely.
-Bring your Session 3 assignment evidence — we look at it first.
+By the end of this session, the learner can:
 
-**3 — Introduction**
+1. Identify the To, subject, message and attachment parts of a simulated email.
+2. Attach a supplied fictional file, complete a simulated send to a fictional address and find the
+   simulated message in Sent.
+3. Complete a mock form using the supplied fictional information and read a validation message.
+4. Explain why passwords and one-time codes must remain private, and name the purpose of a password
+   manager and multi-factor authentication (MFA).
+5. Recognise an urgent request for credentials or money and choose a safe next step.
+6. Complete the final file/message workflow independently and compare a final typing result with
+   the Session 2 baseline.
 
-Email is the one account that unlocks everything else: job applications, bank alerts, school
-portals, government services, business invoices. A candidate without email in 2026 is invisible to
-modern hiring. Today you create yours, use it for real work, and then — the point of the whole
-course — you will do a full set of ordinary tasks completely alone while your instructor watches.
-No prompts. That is what "independence" means, and it is exactly the evidence this certificate
-will stand on.
+## 3. Prerequisite knowledge
 
-**4 — Key concepts**
+Sessions 1–3: open a browser and text editor, use the mouse/keyboard, save a file in a named folder,
+and identify the supplied practice attachment. If any step is not yet secure, give the learner a
+short supported warm-up; do not use a personal account to fill the gap.
 
-- **Email account** — a personal mailbox: address (name@provider), password, inbox, sent, drafts.
-  Choose a professional address: your name, not a nickname you would hide in a job interview.
-- **Password** — minimum 12 characters, mixed case, digits, a symbol; never reused across sites;
-  never shared; never typed on request. **MFA** — a second proof (code or app) at sign-in; enable
-  it wherever offered.
-- **Attachment** — a file sent with an email. Attach → choose file → send. Downloading an
-  attachment = saving it to your machine (check the sender, then the extension).
-- **Online form** — questions collected over the web: text fields, dropdowns, checkboxes (e.g. the
-  CEA application form). Check required fields marked * before submitting.
-- **Online meeting** — a video classroom link (Meet, Zoom, Teams). Join from the link; camera and
-  mic can be toggled; be early; be audible.
-- **Cloud storage** — your files kept online (Google Drive, OneDrive): syncs, survives a dead
-  laptop, shareable by link. Know where your files actually live.
-- **Scam awareness (phishing)** — fake messages creating urgency: "Your account will close in 24
-  hours", fake bank forms, too-good offers. Red flags: urgency, links that hide the real address,
-  requests for passwords, spelling errors, unknown senders. Verify by opening the official site
-  yourself, never via the link.
-- **Digital responsibility** — you are accountable for what leaves your account. Check the
-  recipient. Check the attachment. Once sent, it is sent.
+## 4. Introduction
 
-**5 — Instructor demonstration**
+Email and online forms are useful, but they can also expose private information. Today you will
+practise the visible steps with fictional information in two local simulations. Nothing is sent to
+a real person. You will also learn a simple rule for suspicious messages: stop, do not share a
+secret, and check through a contact or website you already trust.
 
-1. Create a fresh email account on a provider the academy uses (Gmail or Outlook), narrating each
-   choice: name, address availability, strong password, phone/recovery email, MFA setup.
-2. Send an email to a practice classmate with an attachment (`about-me.txt` from Session 3);
-   open it; download the attachment; reply-all with "Received".
-3. Open the sample online form (academy practice form or a harmless public form); fill it fully,
-   including a dropdown and a checkbox; submit; show the confirmation page.
-4. Join the class meeting link; mute/unmute; camera on/off; leave properly.
-5. Save a file to cloud storage; find it again from a different location (or signed-out view).
-6. Live scam demo: show three emails — one legitimate, two phishing — and have the room vote
-   which is fake and why.
+## 5. Key concepts
 
-**6 — Guided practice**
+- **To:** who receives a message. **Subject:** a short description. **Message/body:** the words you
+  write. **Attachment:** a file added to a message. Check the address and attachment before sending.
+- **Inbox / Sent:** places where received and sent messages may appear in a real email service. The
+  class simulator shows a pretend Sent item; it does not send real email.
+- **Online form:** fields, choices and checkboxes collected by a website. Read labels, use fictional
+  practice details and check the confirmation message. The class form does not submit data.
+- **Password/passphrase:** a secret used to prove access. Keep it private, make it unique for each
+  account and use a reputable password manager where appropriate. Provider rules differ; a long,
+  unique password or passphrase is more useful than memorising a rigid mix of symbols.
+- **MFA:** an extra proof of identity in addition to a password, such as an authenticator prompt or
+  security key. Never share a one-time verification code with someone who asks for it.
+- **Phishing:** a message that pretends to be trustworthy to pressure someone into sharing
+  information, sending money or opening a link/file. Urgency and a request for a password or code
+  are warning signs; spelling mistakes alone do not prove a message is fake.
+- **Privacy rule for this lesson:** do not create a personal email account in class. Do not enter or
+  record a real password, verification code, phone number, customer details or private message.
+  The simulations use fictional `@example.test` addresses and reset when closed.
 
-1. **Email clinic (25 min):** create your account; send yourself one email with subject
-   `Week-2 check-in` and the text "My first course email"; download and open the message.
-   Fill in the strongest password you can remember unaided (workbook slot provided).
-2. **Attachment relay (10 min):** partner A emails partner B `homework.txt`; partner B downloads it,
-   renames it `homework-received.txt`, emails it back with a one-line reply.
-3. **Form filling (10 min):** complete the practice form end-to-end without skipping required
-   fields; correct any validation errors read one at a time.
-4. **Safety drill (10 min):** in pairs, sort ten printed scenarios into "real" / "scam"; defend
-   one choice aloud.
+## 6. Instructor demonstration
 
-**7 — Independent practice**
+1. Read the privacy notice on the email-practice page aloud. Show that it is a simulation and that
+   no password field exists. Do not demonstrate with a personal inbox or real recipient.
+2. Open the sample inbox message and download `practice-attachment.txt`. Explain where the browser
+   saves it and how to check the filename.
+3. Compose a fictional message to `practice.partner@example.test`. Enter a clear subject and a short
+   body; choose the practice file; check all fields; click **Send simulated email**. Point out the
+   confirmation and the simulated Sent folder. Explain that no mail or file was transmitted.
+4. Open the local form practice page. Use the sample data, show a required field, select one option,
+   tick the confirmation box and submit. Read the local confirmation. Do not replace the fictional
+   sample with a learner's real information.
+5. Show one fictional message asking for a one-time code. Think aloud: pause, do not reply or click,
+   and verify by opening a known official app/site or asking a trusted contact through a separate
+   channel.
+6. Demonstrate the one-minute typing retest with the same class passage and method as Session 2.
+   Compare the result with the learner's baseline without ranking students.
 
-Procedural run-through, alone, in preparation for the final: power on → login → create folder
-`Final-Practice` → write a note in Notepad naming the folder → save it inside → find an official
-document online → download it → compose an email to your practice partner with the document
-attached → send → explain out loud what you would do if the mail bounced.
+**Expected result:** learners can describe the email fields, attach a harmless file in the local
+simulator, complete the mock form and give a safe response to a credential request.
 
-**8 — Real-world example**
+## 7. Guided practice
 
-An MTN agent on Agip Road once processed a "bank reactivation" email she received at home because
-it looked exactly like her bank's letters — same colours, same footer. It cost the customer ₦85,000.
-Every element of that fake email is something you can spot now: urgency, a mismatched sender
-address, a link that did not match the bank's real domain, and a request for credentials no bank
-ever asks for by email. You are the filter between your family and those messages.
+1. In pairs, download the fictional attachment from the sample inbox and save it in the instructor's
+   named practice folder.
+2. Each learner takes a turn composing a message to the fictional address, attaching the supplied
+   file and checking To, subject and attachment before simulated send.
+3. Find the simulated message in Sent. Tell a partner what would be different in a real email
+   service; do not claim that the simulation sent anything.
+4. Complete the mock form using its supplied fictional answers. Read and correct one instructor-
+   prepared validation error.
+5. Sort three fictional scenario cards: “share a code now”, “check a routine class notice” and
+   “open an unexpected attachment”. For each, say pause, verify or ask for help and explain why.
 
-**9 — Knowledge check 4**
+## 8. Independent practice
 
-1. What makes a password strong? Give an example pattern you can remember.
-2. What is an attachment, and how do you download one safely?
-3. Name three scam red flags.
-4. Why should you never click a link in a "your account will close" email?
-5. Where do files stored “in the cloud” physically live, and what does that protect you from?
+Use the local email and form simulations without step-by-step help. The learner should:
 
-**10 — Common mistakes and troubleshooting**
+- [ ] check that the recipient ends in `@example.test`;
+- [ ] use a clear subject and fictional message;
+- [ ] attach the supplied file and confirm it appears in simulated Sent;
+- [ ] submit the form using only the sample information; and
+- [ ] reject a request for a password or one-time code and say how to verify safely.
 
-- **Weak or reused passwords:** the number-one reason accounts are stolen. Use 12+ characters;
-  a password manager or a written card kept at home (never in the same bag as the laptop).
-- **Sending to the wrong person:** check the address before Send; use a draft first for anything
-  important.
-- **Big attachments:** most providers reject files over ~25 MB; use a cloud link instead.
-- **Forgetting MFA codes:** codes expire in minutes; if yours fails, request a new one — do not
-  ask anyone else for theirs.
-- **Panic clicks on scary emails:** breathe; look at the sender; if unsure, delete — banks never
-  close accounts via email link.
-- **Typing fast into forms:** required-field errors are normal; read each message, fix one by one.
+Then complete the 15-minute final workflow in the assessment brief. The instructor may repeat the
+instructions before the timer starts but does not guide individual steps during the task.
 
-**11 — Lesson summary**
+## 9. Real-world example
 
-- Email = your digital identity hub; choose a professional address and guard it.
-- Password 12+ characters, unique; MFA on everywhere.
-- Attachments: sender and extension before opening; cloud links for big files.
-- Forms: required fields first, confirmation page last.
-- Scam rule: urgency + link + credentials = not real. Verify on the official site yourself.
+A fictional message says: “Your account closes today. Reply with your password and the code we just
+sent.” The safe response is not to reply. Close the message and check the account by opening the
+known official app or typing its address yourself. If unsure, ask a trusted person or the academy
+instructor; do not forward the message with private details visible.
 
-**12 — Assignment**
+## 10. Assessment — Knowledge Check 4
 
-None new — the final project (CEA-ACA-FP-OFF-001) is today's assessment. Complete the reflection
-questionnaire before you leave.
+1. Name the four parts you check before sending an email.
+2. Does the CEA simulator send a real message? How do you know?
+3. Why should a password or one-time code stay private?
+4. Name two warning signs in the fictional message in Section 9.
+5. What is one safe way to check whether an urgent account message is real?
 
-**13 — Final practical & reflection**
+**Success criteria:** learner checks recipient, subject, body and attachment; states the simulator's
+limit; keeps credentials private; identifies pressure or credential requests; and names a separate,
+trusted verification route.
 
-**Final practical (40%)** — observed unaided: create folder → save note inside → find official
-file online → download safely → compose email with attachment → send → explain your reasoning
-aloud. Your instructor marks with CEA-ACA-RUB-OFF-001. Afterwards, log what felt hard and what you
-will keep practising; keep the folder structure — it is the start of your portfolio.
+## 11. Common mistakes and troubleshooting
 
-**Course reflection**
+- **Entering a real email address:** stop and replace it with the supplied `@example.test` address.
+  The page will not send mail, but practice must still protect privacy.
+- **Typing a password in the message body:** clear the text and explain that passwords and codes
+  must not be sent by email. Do not copy or retain what was typed.
+- **Sending without an attachment:** return to the form, choose the supplied practice file and
+  check its filename before simulated send.
+- **Treating the simulated confirmation as a real delivery:** explain that the local page does not
+  connect to an email provider.
+- **Believing every urgent message is automatically fake:** urgency is a warning, not proof. Pause
+  and verify through a contact method you choose independently.
+- **Form validation error:** read the message and correct one field at a time; all data must remain
+  fictional.
+- **Worry about typing score:** record the result honestly, compare only with the same baseline
+  method and set a personal next step.
 
-Which task did you improve on most? Which one would you still hesitate to do alone? Write them
-down — the Microsoft Office course (CEA-OFF-002) starts from exactly this map.
+## 12. Lesson summary
+
+- Check To, subject, message and attachment before sending.
+- A simulation is practice, not a real inbox; no personal account is needed for this class.
+- Keep passwords and one-time codes private. Use unique credentials and MFA thoughtfully.
+- Pause and verify through a trusted route when a message creates pressure.
+- Use fictional data in forms and practice files.
+- A typing result is feedback for planning, not a ranking of learners.
+
+## 13. Assignment and course close
+
+No new scored assignment. Finish the course reflection and keep the workbook's practice plan. If
+you want to create or secure a personal email account later, do so on your own device or with a
+trusted adult/instructor present; never share the password, recovery code or verification code, and
+do not hand the academy your account credentials. This optional follow-up is not part of the course
+mark.
+
+## 14. Reflection and progress
+
+Answer privately in the workbook:
+
+1. Which computer task can you now do with less help?
+2. Which task needs another practice session?
+3. What will you do if a message asks for your password or a one-time code?
+
+Compare your typing baseline and final result, then choose one small next goal. The next CEA course
+can build on these computer basics.
+
+## Change history
+
+| Version        | Change                                                                                                                                                        | Date       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 1.0            | Original lesson note; historical approval record does not imply systematic QA or pilot testing.                                                               | 2026-11-16 |
+| 1.1 (proposed) | Replaced personal-account activity with local, no-send simulations; added learner privacy, realistic timing and explicit assessment limits. Not yet approved. | 2026-12-16 |

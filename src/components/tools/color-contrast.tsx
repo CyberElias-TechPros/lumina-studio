@@ -57,8 +57,8 @@ const hslToHex = (h: number, s: number, l: number) => {
 
 const PRESETS: { name: string; fg: string; bg: string }[] = [
   { name: "Ink on paper", fg: "#1a1a1a", bg: "#faf9f6" },
-  { name: "CEA navy on white", fg: "#194587", bg: "#ffffff" },
-  { name: "White on navy", fg: "#ffffff", bg: "#194587" },
+  { name: "Academy navy on white", fg: "#022A68", bg: "#ffffff" },
+  { name: "White on Academy navy", fg: "#ffffff", bg: "#022A68" },
   { name: "Gold on ink", fg: "#f5c86e", bg: "#101828" },
   { name: "Cyan on midnight", fg: "#67e8f9", bg: "#050b1c" },
   { name: "Mint on pine", fg: "#a7f3d0", bg: "#0f2e23" },
@@ -82,9 +82,9 @@ function Badge({ pass, label }: { pass: boolean; label: string }) {
 }
 
 export function ColorContrast() {
-  const [fg, setFg] = useState("#1a1a1a");
-  const [bg, setBg] = useState("#faf9f6");
-  const [base, setBase] = useState("#2f6bff");
+  const [fg, setFg] = useState("#022A68");
+  const [bg, setBg] = useState("#ffffff");
+  const [base, setBase] = useState("#6abfff");
   const [copied, setCopied] = useState<string | null>(null);
 
   const analysis = useMemo(() => {
@@ -257,7 +257,7 @@ export function ColorContrast() {
               <span className="relative size-11 shrink-0 overflow-hidden rounded-lg border border-black/10">
                 <input
                   type="color"
-                  value={/^#[0-9a-f]{6}$/i.test(base) ? base : "#2f6bff"}
+                  value={/^#[0-9a-f]{6}$/i.test(base) ? base : "#6abfff"}
                   onChange={(event) => setBase(event.target.value)}
                   aria-label="Base colour picker"
                   className="absolute inset-0 size-full cursor-pointer opacity-0"
@@ -265,7 +265,7 @@ export function ColorContrast() {
                 <span
                   aria-hidden="true"
                   className="size-full"
-                  style={{ background: /^#[0-9a-f]{6}$/i.test(base) ? base : "#2f6bff" }}
+                  style={{ background: /^#[0-9a-f]{6}$/i.test(base) ? base : "#6abfff" }}
                 />
               </span>
               <input

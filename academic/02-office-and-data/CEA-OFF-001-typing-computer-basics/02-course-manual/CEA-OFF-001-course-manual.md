@@ -1,181 +1,142 @@
-# CEA OFF-001 Course Manual — Typing & Computer Basics
+# CEA Course Manual — CEA-OFF-001 Typing & Computer Basics
 
-| Field          | Value                                    |
-| -------------- | ---------------------------------------- |
-| Institution    | Cyber Elias Academy                      |
-| Document title | Course Manual — Typing & Computer Basics |
-| Course code    | CEA-OFF-001                              |
-| Document ID    | CEA-ACA-MAN-OFF-001                      |
-| Version        | 1.0                                      |
-| Status         | Approved v1.0 — pending pilot            |
-| Prepared by    | CEA academic development                 |
-| Reviewed by    | Cyber Elias (Owner), 2026-11-16          |
-| Approved by    | Cyber Elias (Owner), 2026-11-16          |
-| Effective date | 2026-11-16                               |
-| Review date    | 2027-02-16                               |
+| Field          | Value                                                  |
+| -------------- | ------------------------------------------------------ |
+| Institution    | Cyber Elias Academy                                    |
+| Document title | Course Manual — Typing & Computer Basics               |
+| Course code    | CEA-OFF-001                                            |
+| Document ID    | CEA-ACA-MAN-OFF-001                                    |
+| Version        | 1.1 (proposed)                                         |
+| Status         | Draft — pending instructor pilot and academic approval |
+| Prepared by    | CEA academic development                               |
+| Reviewed by    | — pending independent academic review —                |
+| Approved by    | —                                                      |
+| Effective date | Not effective until approved                           |
+| Review date    | Before first pilot; after pilot feedback               |
 
-## How to use this manual
+## Welcome
 
-Read Session 1 before you attend it. After that, use this manual before and after each class.
-Keep it with you in the lab. When your instructor demonstrates something, you will find the same
-steps written here. Do the exercises — reading about a computer does not teach you a mouse.
+This course is for people who are new to desktop computers. You will learn by doing small tasks,
+first with an instructor and then on your own. It is normal to need time, repeat a step or ask a
+question. The aim is safe, useful independence—not speed for its own sake.
 
-If you can only read one section today, read **Section 6 — Course structure**, then do the
-Session 1 _Independent practice_ from the lesson note.
+This manual is your route map. The four session notes teach the steps; the practical workbook gives
+you tasks to try; the instructor guide is for teachers. Keep your notes and practice evidence
+somewhere safe, but never write a real password, verification code or private customer information
+in them.
 
-## Copyright and permitted use
+## What you will be able to do
 
-© 2026 Cyber Elias Academy. This manual and its companions may be used by enrolled CEA-OFF-001
-students for personal study during their enrolment. Do not redistribute, resell or repost the
-academy's materials. Attribution line for sharing excerpts with permission:
-"Cyber Elias Academy — Typing & Computer Basics (CEA-OFF-001)". Screenshots and names belong to
-their respective owners; examples use fictional businesses and data.
+By the end of the course, you should be able to:
 
-## 1. Welcome
+- start or sign in to a Windows practice computer, find the desktop and open a program;
+- use the mouse and keyboard, place your fingers on the home row and measure your typing progress;
+- create, name, save, find, copy, move, rename and restore practice files;
+- use a browser to search for a known practice file and check its source and file type;
+- practise an email with an attachment and a short online form in a local simulation; and
+- explain how to keep passwords private and respond safely to a suspicious message.
 
-You have joined this course because computers run modern work, study and business — and you want
-to stop standing at the edge of that world. Good. This course does not test your memory and it
-does not reward fast hands. It teaches you to sit down, on your own, and get real things done:
-a finished folder structure, a found file, a sent email. By the end of four sessions, the machine
-will feel ordinary. That is the point.
+The typing benchmark is **15 net words per minute at 90% accuracy**. It is a practice target, not a
+pass/fail rule. Your instructor records a baseline and a final result using the same kind of test.
+If you are below the benchmark, you will leave with a realistic practice plan rather than a penalty.
 
-## 2. Course overview
+## Course at a glance
 
-- **Level:** Absolute beginner. No previous experience is assumed.
-- **Duration:** 2 weeks · 4 sessions · 105 minutes each · ~7 guided hours.
-- **Delivery:** Instructor demonstration → guided practice → independent practice, every session.
-- **Cost in effort:** Bring the practice; the ninety minutes in the lab are only half the course.
-  Ten focused minutes of typing drill daily is worth more than a skipped week of classes.
-- **Prerequisites:** None. Curiosity and attendance.
+- **Level:** Absolute beginner.
+- **Duration:** Two weeks, four sessions, 105 minutes each (seven guided hours).
+- **Equipment:** CEA practice computer, keyboard, mouse, current browser and simple text editor.
+  You do not need to own a computer or buy software to join.
+- **Practice:** Short drills between classes help. If you do not have a computer at home, ask your
+  instructor about supervised practice time; printed drills and the in-class practice machine are
+  alternatives.
+- **Examples:** All sample names and files are fictional. Do not use real customer, family, bank,
+  work or health information in exercises.
 
-## 3. Entry requirements and equipment
+## How each class works
 
-- Academy practice machine (no laptop needed to enrol).
-- Comfortable clothing; you will be typing.
-- Software used in class: Windows, Microsoft Edge or Chrome, File Explorer, Notepad,
-  a word processor (Word or Writer), and an email account you will create in Session 4.
-- If you own a phone but never a computer, you are the target student, not a special case.
+Each 105-minute class uses the same pattern. Your instructor may move a few minutes between blocks,
+but the class still ends on time and includes hands-on practice and feedback.
 
-## 4. Learning outcomes
+| Minutes | What happens                                             |
+| ------: | -------------------------------------------------------- |
+|    0–10 | Welcome, check-in and recall from the last session       |
+|   10–25 | Short explanation of today's ideas                       |
+|   25–45 | Instructor demonstration; watch once, then ask questions |
+|   45–70 | Guided practice with help available                      |
+|   70–90 | Independent practice; try before asking for a hint       |
+|  90–100 | Knowledge check, feedback and corrections                |
+| 100–105 | Summary and next practice task                           |
 
-By the end of CEA-OFF-001 you will be able to:
+## The four sessions
 
-1. Power on/off correctly, log in, and navigate the desktop — taskbar, Start menu, windows,
-   applications — without help.
-2. Create, rename, move, copy, delete, restore files and folders, and use a USB drive safely.
-3. Search the internet effectively and download a file safely.
-4. Create and use an email account, including attachments and online forms.
-5. Type with correct finger placement at 15+ WPM and 90%+ accuracy (25+ WPM stretch goal).
-6. Apply digital safety basics: strong passwords, MFA awareness, scam and phishing recognition.
+| Session | Topic                      | Main practice                                                                             |
+| ------- | -------------------------- | ----------------------------------------------------------------------------------------- |
+| 1       | Understanding the Computer | Name the parts, reach the desktop, open a program and leave the computer safely.          |
+| 2       | Keyboard & Mouse           | Mouse actions, home row, a few shortcuts and a timed typing baseline.                     |
+| 3       | Files & Internet           | Organise practice files, use a clean USB drive, search and download a known safe file.    |
+| 4       | Digital Independence       | Practise email and a form in a local simulator; finish with a short independent workflow. |
 
-The full competency map is in Section 7.
+Online meetings and cloud storage may be introduced as optional next steps. They are not required
+for the course certificate.
 
-## 5. Course structure
+## Practice and assignments
 
-| #   | Week | Session                    | You will learn to                                                      |
-| --- | ---- | -------------------------- | ---------------------------------------------------------------------- |
-| 1   | 1    | Understanding the Computer | Recognise hardware; power on/off; log in; navigate the desktop         |
-| 2   | 1    | Keyboard & Mouse           | Control mouse and keyboard; learn home row; start typing drills        |
-| 3   | 2    | Files & Internet           | Manage files/folders; use USB; browse, search, download safely         |
-| 4   | 2    | Digital Independence       | Email, attachments, forms, meetings, cloud, safety; final unaided task |
+Do the workbook activities in order. Your instructor checks the result and gives you a next step;
+a signature alone is not proof that a skill is secure.
 
-Each session follows the same rhythm: 10 min welcome/review · 15 min topic · 20 min demonstration ·
-25 min guided practice · 25 min independent practice · 15 min check · 10 min summary and assignment.
+| Assignment                      | Due       | What you submit                                                                                                                                               | Weight |
+| ------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -----: |
+| A1 — Safe start and shutdown    | Session 2 | Put the safe start/leave steps in order. Practise on a CEA computer if you need help; do not shut down a shared or family computer without permission.        |     5% |
+| A2 — Typing practice log        | Session 3 | Record four five-minute practice sessions, including minutes, test result and one goal. Use fictional text; no paid typing site or learner account is needed. |     5% |
+| A3 — File-organisation practice | Session 4 | Create the folder structure and organise supplied fictional files during supervised practice; include a short note describing where you saved them.           |     5% |
 
-## 6. Competency map
+If you have no device between classes, tell your instructor early so the practice can be completed in
+an open-lab slot or using the printed alternative. A lack of home equipment is not a reason to
+record a missed skill as completed; the actual computer task must still be observed in class.
 
-| #   | Competency                         | Where taught | Where assessed                          |
-| --- | ---------------------------------- | ------------ | --------------------------------------- |
-| C1  | Power, login, desktop navigation   | S1           | S2 entry check; final observation       |
-| C2  | Hardware identification and care   | S1           | Knowledge check 1                       |
-| C3  | Mouse and keyboard control         | S2           | Timed practical                         |
-| C4  | Typing technique and speed         | S2           | WPM test (25% practical weight overall) |
-| C5  | File and folder management         | S3           | Workbook 3.x; S4 review                 |
-| C6  | Safe browsing and downloading      | S3           | Knowledge check 3                       |
-| C7  | Email, attachments, forms          | S4           | Workbook 4.x; final project             |
-| C8  | Digital safety and scam awareness  | S4           | Knowledge check 4                       |
-| C9  | Sustained, unaided task completion | S4 + final   | Final practical (40%)                   |
+## Assessment and completion
 
-## 7. Learning resources
+| Component                     |   Weight |
+| ----------------------------- | -------: |
+| Four knowledge checks         |      10% |
+| Practical workbook            |      25% |
+| Three assignments             |      15% |
+| Final practical project       |      40% |
+| Demonstration and explanation |      10% |
+| **Total**                     | **100%** |
 
-- This manual and the companion lesson notes (CEA-ACA-NOTE-OFF-001-S1…S4).
-- The practical workbook (CEA-ACA-WB-OFF-001) — do every exercise, sign the completion boxes.
-- Free academy library: `/blog` — “Notes: computer skills from scratch”.
-- Microsoft Windows and browser documentation (built-in help is fine; do not pay for courses).
-- Typing drills: any free typing-tutor site agreed in class; the academy keeps a list.
-- Your instructor. Ask; everyone else in the room asked the same question yesterday.
+A passing course result is at least **50% overall** and independent completion of the three final
+practical gates P3, P7 and P8 (or successful reassessment):
 
-## 8. Practical activities
+1. **P3:** save, close, locate and reopen a file in the requested folder;
+2. **P7:** attach the supplied practice file and complete the simulated send to the assigned
+   fictional address; and
+3. **P8:** refuse a request for a password or one-time code, then say how you would check the message safely.
 
-Workbook sections 1–4 mirror the sessions. Practical tasks are not optional extras — they are the
-course. All examples use fictional businesses (e.g. “Grace Stores, Port Harcourt”) and invented
-data; never type a real customer's records into practice files.
+Your final practical uses a short, individual task with fictional files. The CEA [email-practice
+page](/files/computer-basics/email-practice.html) is a simulation: it does not send or save email.
+Do not enter a real password, verification code, phone number or personal message. If internet or
+equipment fails during a required task, your instructor records it as pending and arranges another
+opportunity; it is not an automatic failure.
 
-## 9. Assignments
+You may reassess one failed component within two weeks of receiving feedback. Your instructor will
+tell you what you did correctly, what is not yet demonstrated and what to practise next. Course
+feedback is welcome but voluntary; it does not affect your result or certificate.
 
-| Due       | Assignment                                                                                                                             | Weight |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| Session 2 | A1 — Shut-down drill: perform the correct power-off sequence at home/academy and list the steps from memory                            | 5%     |
-| Session 3 | A2 — File tidy: create a structured folder for one of your own activities (school, business, church) and save three real items into it | 5%     |
-| Session 4 | A3 — Email homework: send yourself a practice email with an attachment; download it; reply explaining what you did                     | 5%     |
+## Keep learning
 
-Submit as evidence in class (screen check or printed file evidence). Late submissions lose half
-the marks.
+Continue with Microsoft Office (CEA-OFF-002), Data Entry (CEA-OFF-003), or another course that
+matches your goal. Practise typing slowly enough to be accurate. Save practice work in clearly named
+folders, and ask a trusted instructor before installing software or opening an unexpected download.
 
-## 10. Assessment
+**Key terms:** a _file_ is one saved item; a _folder_ holds files; a _path_ is a file's location; a
+_download_ copies a file from a website to your device; an _attachment_ is a file included with a
+message; _phishing_ is a message that pretends to be trustworthy to trick you into sharing
+information or money.
 
-| Component                                                 | Weight |
-| --------------------------------------------------------- | ------ |
-| Knowledge checks 1–4 (in session)                         | 10%    |
-| Practical exercises (workbook)                            | 25%    |
-| Assignments A1–A3                                         | 15%    |
-| Final practical project (unaided demonstration)           | 40%    |
-| Practical demonstration and explanation ("show and tell") | 10%    |
+## Change history
 
-- Minimum pass: **50% overall plus the critical practical gate**: correct power on/off,
-  save-and-locate a file, and send an email with attachment — observed, once.
-- Reassessment: one attempt per component, within two weeks, capped at one grade boundary.
-- Grades: 80–100 A · 70–79 B · 60–69 C · 50–59 D · 0–49 not yet competent.
-
-## 11. Final project
-
-**Unaided independence demonstration** (brief: CEA-ACA-FP-OFF-001). In one observed sitting you will,
-with no prompts: create a folder, save a document into it, find a specific file online, download it
-safely, attach it to an email you compose yourself, and send it. Then you will _explain_ each step
-aloud — what you did and why. Marks use CEA-ACA-RUB-OFF-001. Your result goes into your portfolio;
-your certificate is issued only after this is passed.
-
-## 12. Assessment rubric (summary)
-
-Final project marking (full rubric in 11-marking-rubrics/):
-
-| Band | Description                                                                 |
-| ---- | --------------------------------------------------------------------------- |
-| 0–1  | Cannot complete the task without prompting                                  |
-| 2    | Completes with occasional prompts or errors                                 |
-| 3    | Completes correctly and unaided; explains steps adequately                  |
-| 4    | Completes unaided, efficiently, safely; explains clearly and notices issues |
-
-## 13. Glossary
-
-See CEA-ACA-GLO-OFF-001 for the full glossary. Key terms from Session 1: **application**,
-**desktop**, **file**, **folder**, **hardware**, **keyboard**, **login**, **monitor**, **mouse**,
-**operating system**, **taskbar**, **USB drive**, **window**.
-
-## 14. Further learning
-
-- **Next CEA course:** Microsoft Office (CEA-OFF-002) — Word, Excel, PowerPoint.
-- **Then:** Data Entry (CEA-OFF-003); or Web Design (CEA-WEB-001) if you want to build sites.
-- **Free:** all academy notes at /blog; tools at /tools; your existing email is now a skill, use it.
-
-## 15. Appendices
-
-- A. Power on/off quick card (laminated in the lab).
-- B. Keyboard shortcut starter set: Ctrl+C, Ctrl+V, Ctrl+X, Ctrl+Z, Alt+Tab, Ctrl+S, Ctrl+P, Ctrl+W.
-- C. Folder-naming card: `YYYY-MM-DD · subject · version`, e.g. `2026-11-16_GraceStores_invoice-v2.pdf`.
-- D. "Stuck?" card: note what happened, what you expected, what you did first — then ask.
-- E. Emergency contact for the lab (front desk) and for equipment faults (report, don't fix).
-
-| Version | Change        | Date       |
-| ------- | ------------- | ---------- |
-| 1.0     | Initial draft | 2026-11-16 |
+| Version        | Change                                                                                                                                  | Date       |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 1.0            | Original student manual; historical approval record does not imply systematic QA or pilot testing.                                      | 2026-11-16 |
+| 1.1 (proposed) | Clarified course navigation, time, typing benchmark, practice access, privacy safeguards, assignments and pass gates. Not yet approved. | 2026-12-16 |

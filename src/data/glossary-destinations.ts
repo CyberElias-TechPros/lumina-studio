@@ -16,7 +16,7 @@ export type SchoolDest = "/classes" | "/about" | "/contact" | "/visit" | "/admis
  *
  * Every `/glossary/$slug` URL used to 301 unconditionally to `/classes`: a
  * course list that answers none of the questions the glossary pages rank for.
- * In the six months to 23 November 2026 those URLs were served, indexed and
+ * In the 109-day export ending 23 November 2026 those URLs were served, indexed and
  * ranked — **506 impressions and 0 clicks**, including position 2.04 for
  * "vulnerability assessment" (172 impressions) and position 4.13 for "what is
  * zero trust security" (189 impressions). A page that Google ranks and then
@@ -79,16 +79,16 @@ export const GLOSSARY_DESTINATIONS: Record<string, { to: string; why: string }> 
     to: "/blog/digital-vs-electronic-signature",
     why: "The legal-vs-cryptographic distinction is the whole subject of that article.",
   },
-  // 5 impressions at position 15.2, and the SOC article is the long-form answer.
+  // The older shift-work lesson links forward to SIEM; this page defines SIEM directly.
   siem: {
-    to: "/blog/the-soc-room",
-    why: "SIEM is defined and contextualised inside the SOC article.",
+    to: "/blog/siem-in-ordinary-words",
+    why: "The dedicated SIEM explainer defines the term and follows logs into alert rules.",
   },
-  // 8 impressions at position 71.75 — a weak page, but the intent is "what is a
-  // SOC", which the SOC article answers directly.
+  // The SOC-room query is now served by one direct explainer; the older SOC lesson focuses on
+  // shift handovers so the two pages have distinct reading jobs rather than competing titles.
   soc: {
-    to: "/blog/the-soc-room",
-    why: "The SOC article is the long-form answer to this term.",
+    to: "/blog/what-a-soc-room-is",
+    why: "The dedicated SOC-room explainer defines the term and distinguishes the room from other meanings.",
   },
 };
 

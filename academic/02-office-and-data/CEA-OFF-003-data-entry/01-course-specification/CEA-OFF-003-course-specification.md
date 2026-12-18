@@ -6,56 +6,55 @@
 | Document title | Course Specification — Data Entry                                             |
 | Course code    | CEA-OFF-003                                                                   |
 | Document ID    | CEA-ACA-SPEC-OFF-003                                                          |
-| Version        | 1.0                                                                           |
-| Status         | Approved v1.0 — pending pilot                                                 |
+| Version        | 1.1 (proposed)                                                                           |
+| Status         | Draft — proposed v1.1; independent review, pilot and approval pending                                                 |
 | Prepared by    | CEA academic development                                                      |
-| Reviewed by    | Cyber Elias (Owner), 2026-11-16 · Approved by Cyber Elias (Owner), 2026-11-16 |
-| Effective date | 2026-11-16 · Review date 2027-02-16                                           |
+| Reviewed by    | Historical v1.0 owner-directed sign-off only; v1.1 review and approval pending |
+| Effective date | Not effective — proposed draft; review date 2027-02-16                         |
 
 ## 1. Identity
 
-- **Title:** Data Entry · **Department:** Office & Data · **Level:** Absolute beginner
+- **Title:** Data Entry · **Department:** Office & Data · **Level:** Beginner (basic computer and file confidence required)
 - **Duration:** 2 weeks · 4 sessions · 2 sessions/week · 105 min each · **420 guided minutes**
-- **Independent practice target:** 3–5 hours · **Fee:** ₦20,000 · **Cohort:** max 15
-- **Delivery:** On-site, Windows machines with Excel and/or Google Sheets (free tier)
+- **Independent practice target:** 3–5 hours · **Fee:** ₦20,000 (current catalogue value; academic-lead confirmation outstanding) · **Cohort:** max 15
+- **Delivery:** On-site, academy practice machines; local Excel is primary, Google Sheets is optional only through an academy-approved account
 
 ## 2. Description
 
-Data entry is one of the most accessible entry points into office work in Nigeria — yet employers
-report that untrained typists submit sloppy registers, misread phone numbers and scramble date
-columns. This course builds professional-grade accuracy discipline: typing against a standard,
-validating everything, de-duplicating and cleaning messy spreadsheets, naming files so a file can
-be found in ten seconds, and finishing with a measured accuracy and speed report you can show in
-an interview.
+Data entry combines accurate capture, structured spreadsheets, verification and clear reporting.
+This beginner course teaches those routines with fully fictional practice records: learners format
+fields, clean a deliberately messy dataset, transcribe a supplied sample, validate values and report
+what they checked. The timed accuracy result is a course measurement, not a universal industry
+standard, employment credential or promise of client-ready performance.
 
 ## 3. Purpose
 
-Every organisation — banks, hospitals, schools, NGOs, churches, logistics — keeps records. The
-bottleneck is never "can they type?" but "can they be trusted with the register?" This course
-produces verifiable, measured entry competence with honest self-reporting.
+The course introduces accurate capture, structured spreadsheets, verification and clear reporting.
+All examples and submitted exercises use the supplied fictional practice pack; no real personal or
+organisation records are needed. The proposed course result describes performance on the stated
+practice tests only and must not be presented as a client reference or employment credential.
 
 ## 4. Audience
 
-- Beginners with basic computer literacy (CEA-OFF-001 or equivalent)
-- Job-seekers targeting data-entry / clerical / back-office roles
-- NYSC corps members assigned to administrative units
-- Anyone preparing for an accuracy test at a recruitment stage
+- Beginners with basic keyboard, mouse and file confidence; CEA-OFF-001 or equivalent is recommended but not mandatory
+- Learners exploring data-entry, clerical or back-office workflows
+- Learners who want to practise structured capture and verification on fictional samples
 
 ## 5. Entry requirements
 
-- CEA-OFF-001 or equivalent (typing ≥ 20 WPM, file basics)
-- A practice machine; Excel 2016+ or Google Sheets (free)
-- No prior spreadsheet experience needed — taught from zero
+- Basic keyboard/mouse and file confidence: open, save and find a file. CEA-OFF-001 is recommended but not mandatory; no minimum WPM is used.
+- Academy practice machine with an instructor-approved spreadsheet application; local Excel is the primary class tool. Google Sheets is optional only through an academy-approved account.
+- No prior spreadsheet experience needed. No personal account, internet access or real source records are required.
 
 ## 6. Learning outcomes
 
 By the end, the student can:
 
-1. Enter data at a professional accuracy rate (≥ 98% on measured tests) and explain their own error profile.
-2. Structure a growing spreadsheet correctly: headers, data types, formats, tables, locked totals.
-3. Sort, filter, de-duplicate and find-and-replace to clean a realistic messy dataset.
-4. Name and organise files and folders so any record is retrievable instantly.
-5. Produce an honest accuracy and speed progress report.
+1. Use the stated accuracy formula, identify their errors, and meet the course gate of ≥ 98% on the fixed 200-field fictional test (at least 196 correct fields).
+2. Structure a spreadsheet correctly with clear headers, consistent data types, suitable formats and a usable table.
+3. Sort, filter and review duplicates in the supplied fictional dataset, then record the changes made.
+4. Save and organise course practice files using the stated filename and folder convention.
+5. Produce an anonymous course report that states the accuracy and speed methods and does not claim client or employment performance.
 
 ## 7. Competency map
 
@@ -79,11 +78,11 @@ Week themes (site-aligned): Week 1 — Data, fields and spreadsheets · Week 2 �
 
 ## 9. Practical exercises
 
-- Raw register keyboard entry (guided): clean a 60-row church-members list.
-- Format lab (guided): dates DD/MM/YYYY, phone numbers as text, names Title-cased.
-- De-duplication drill (independent): 200-row customer sheet with planted duplicates.
-- Validation gauntlet (independent): cross-check a form against a source sheet; count planted errors.
-- File-organisation challenge (guided): deliver a client-ready folder tree + README.
+- Register keyboard entry (guided): type the 12-row fictional source in `07-practice-files/S1-register-source.csv`.
+- Format lab (guided): standardise dates, non-dialable phone placeholders, names and amounts on copied practice data.
+- De-duplication drill (independent): clean the 200-row fictional customer sample with planted duplicates.
+- Validation gauntlet (independent): compare the supplied fictional records with their clean source and flag the planted defects.
+- File-organisation challenge (guided): organise invented filenames into a practice folder tree and README; do not use learner or client names.
 
 ## 10. Assessment
 
@@ -92,40 +91,49 @@ Week themes (site-aligned): Week 1 — Data, fields and spreadsheets · Week 2 �
 | Knowledge checks (4 × 5 questions)              | 10%    |
 | Workbook practicals (S1–S4)                     | 25%    |
 | Assignment A1 — cleaned register + short report | 15%    |
-| Accuracy & speed final (observed)               | 40%    |
+| Final assessment package F1–F7 (Block A/B + 500-record portfolio checks) | 40%    |
 | Show-and-tell — error report walk-through       | 10%    |
 
-**Critical gate:** final measured accuracy ≥ 98% (max 2% error rate) with errors identified, else
-reassessment once within 2 weeks. Speed is reported, not gated (honest reporting over speed theatre).
+**Critical gate:** Block A contains 40 records × five scored fields = 200 cells. Accuracy is
+`correct cells ÷ 200 × 100`; the learner must score at least 196/200 (≥ 98%; no more than four
+incorrect cells) and identify/recheck any errors. One reassessment is offered within two weeks.
+Speed is recorded for learning only; there is no WPM or throughput pass threshold. The 500-record
+fictional cleanup is non-timed portfolio work due within seven days, scored separately from Blocks A/B.
 
 ## 11. Critical behaviors
 
 - Never types over a source while "correcting" it without a copy; always verifies against source.
 - Names files with date-prefix conventions unprompted after S3.
-- Flags contradictions with the client/source instead of guessing ("phone looks like landline without area code — please confirm").
+- Flags contradictions in the supplied fictional source rather than guessing or altering a value silently.
 
 ## 12. Learning barriers
 
-- **Perfection paralysis** (stalls, re-types obsessively): drill "flag, don't fret" — mark suspect cells yellow, finish, report.
-- **Copy-paste where transcription is required**: some assessments must be typed by hand; make the where-not-to-paste rule explicit.
-- **Format blindness** (mixed dates, 01/02 vs 02/01): S2 drill until consistent DD/MM/YYYY is automatic.
+- **Perfection paralysis** (stalls, re-types obsessively): flag a suspect cell with a visible note, finish the other fields, then ask; colour is optional and never the only signal.
+- **Copy-paste where transcription is required**: some assessments require hand entry from the supplied fictional source; make the boundary explicit.
+- **Format blindness** (mixed date strings): preserve the original, confirm meaning from the supplied instructions, then standardise; flag ambiguous dates rather than guessing.
 
 ## 13. Delivery
 
-A4 paper drills + machines. Instructor models every drill slowly first. Sessions 3–4 run against
-the clock but marking rewards accuracy over raw WPM.
+A4 practice materials + academy machines. Instructor models every drill before guided practice.
+Only S4 Blocks A and B use the stated timers: Block A has the fixed accuracy gate; Block B speed is
+reported without a threshold. No WPM or records-per-hour pass standard applies.
 
 ## 14. Quality assurance
 
-Pilot cohort reviewed against this spec; accuracy gates calibrated on real sheets; error-rate
-measurement script kept instructor-side; reviewed each edition.
+Before approval, an independent reviewer must check the package and a pilot cohort must test the
+steps, software, accessibility, timing and scoring on fictional practice sheets. Record results,
+calibrate the gate, resolve defects and document the academic lead's approval decision. No such
+independent review or pilot evidence is claimed for this proposed v1.1 draft.
 
 ## 15. Resources
 
-Academy machines with Excel/Sheets · practice datasets (messy register, planted duplicates,
-validation forms) · printed drill sheets · stopwatch · instructor master answers.
+Academy practice machines with local Excel as the primary tool · optional academy-approved Google
+Sheets account · fictional practice datasets and instructor answer key · printed drill sheets ·
+stopwatch. Internet and personal accounts are not required.
 
 ## 16. Completion
 
-Attendance ≥ 3 of 4 sessions; gate passed; workbook signed; portfolio: cleaned dataset PDF +
-accuracy report. Certificate issued after instructor sign-off.
+Attendance ≥ 3 of 4 sessions; Block A gate passed; workbook signed; separate show-and-tell completed;
+portfolio: labelled fictional cleaned dataset plus anonymous accuracy report. Do not represent the
+sample as client work, personal records or employment evidence. Certificate follows authorised
+instructor sign-off after the package itself is approved for delivery.

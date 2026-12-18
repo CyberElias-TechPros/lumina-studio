@@ -12742,18 +12742,18 @@ const NOTES_SERIES: BlogPost[] = [
   },
   {
     slug: "the-soc-room",
-    title: "The room that never sleeps: the SOC",
-    seoTitle: "What Is a SOC Room? Security Operations Centre Tiers & Shift Guide",
+    title: "Inside a security operations centre: tiers and shift handover",
+    seoTitle: "Inside a SOC: Tiers, Night Shifts and Shift Handovers",
     seoDescription:
-      "Learn what a Security Operations Centre (SOC room) is, how Tier 1, Tier 2, and Tier 3 analysts divide alerts, and how 24/7 shift handovers work without dropping incidents.",
+      "See how a 24/7 security operations team divides alerts, documents open incidents, and hands work from the night shift to the morning team.",
     learningObjectives: [
       "Explain what a SOC room monitors and why shift handovers matter.",
       "Distinguish Tier 1 triage, Tier 2 investigation, and Tier 3 threat hunting.",
     ],
     excerpt:
-      "What a security operations centre (SOC room) looks like, how Tier 1–3 analysts divide the work, and how a night shift hands over to a morning team.",
+      "Follow a 24/7 SOC from the alert queue through tiered escalation, a night shift and a written handover to the morning team.",
     quickAnswer:
-      "A SOC room — security operations centre — is the room where an organisation watches its own network for attacks, all day and all night. Tier 1 analysts triage the incoming alerts, Tier 2 investigates the serious ones, and Tier 3 hunts for what the alerts missed.",
+      "A SOC shift runs on a shared alert queue, clear escalation rules and a written handover. Tier 1 analysts triage and record alerts, Tier 2 investigates serious incidents, and Tier 3 handles complex cases and improves detection. This lesson follows how the work passes between people across a 24/7 team.",
     series: SERIES,
     order: 122,
     author: AUTHOR,
@@ -12762,7 +12762,7 @@ const NOTES_SERIES: BlogPost[] = [
       "A dim room with a wall of monitors showing maps and dashboards, two analysts at desks.",
     body: [
       p(
-        "This lesson describes the security operations centre, usually called the SOC: the room, the screens, the tiers of staff, and the handover between shifts. You will see why the room never closes and what each level of analyst actually handles.",
+        "This lesson follows the work across one 24/7 SOC shift: what stays in the shared queue, how analysts decide which alerts to escalate, and what the morning team needs to know before they take over.",
       ),
       p(
         "A SOC is a team watching one organisation's systems all day and all night. The room is less dramatic than films suggest: several screens, a shared queue, and a great deal of writing.",

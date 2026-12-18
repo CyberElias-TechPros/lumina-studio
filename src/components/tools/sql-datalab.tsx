@@ -375,8 +375,8 @@ export function SqlDataLab() {
                 </p>
               )}
 
-              <div className="mt-4 overflow-hidden rounded-xl border border-slate-800 bg-[#0b1220]">
-                <div className="flex items-center justify-between border-b border-slate-800 px-3 py-2 text-xs text-slate-300">
+              <div className="mt-4 overflow-hidden rounded-xl border border-brand-panel-border bg-brand-panel">
+                <div className="flex items-center justify-between border-b border-brand-panel-border px-3 py-2 text-xs text-brand-panel-foreground">
                   <span className="font-mono text-xs tracking-[0.18em] uppercase">
                     SQL Editor (Read-only sandbox)
                   </span>
@@ -394,7 +394,7 @@ export function SqlDataLab() {
                   onChange={(e) => setSql(e.target.value)}
                   rows={5}
                   spellCheck={false}
-                  className="w-full resize-y bg-transparent p-4 font-mono text-[13px] leading-6 text-sky-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/50 focus-visible:ring-inset"
+                  className="w-full resize-y bg-transparent p-4 font-mono text-[13px] leading-6 text-brand-panel-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/50 focus-visible:ring-inset"
                 />
               </div>
             </div>
@@ -452,7 +452,7 @@ export function SqlDataLab() {
                           <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                           <YAxis tick={{ fontSize: 11 }} />
                           <Tooltip />
-                          <Bar dataKey="value" fill="#2563eb" radius={[6, 6, 0, 0]} />
+                          <Bar dataKey="value" fill="var(--color-chart-1)" radius={[6, 6, 0, 0]} />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>

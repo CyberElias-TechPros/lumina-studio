@@ -62,6 +62,9 @@ const staticRoutes = [
   "/tools/data-size-converter",
   "/tools/naira-keyboard",
   "/tools/cloud-explainer",
+  "/tools/cv-builder",
+  "/tools/project-quote-builder",
+  "/tools/cvss-calculator",
   "/tools/security-assessment",
   "/tools/digital-signature",
   "/visit",
@@ -202,6 +205,8 @@ const urls = [
   ...classUrls
     .filter((url) => url.type === "session")
     .map((url) => ({ loc: `${SITE_URL}/classes/${url.course}/${url.session}` })),
+  // Each current short course has a static, browser-only practice workbench.
+  ...courseSlugs.map((slug) => ({ loc: `${SITE_URL}/tools/courses/${slug}` })),
 ];
 
 const uniqueUrls = new Set(urls.map((url) => url.loc));

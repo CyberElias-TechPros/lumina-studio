@@ -187,22 +187,24 @@ export function CTASection({
   description = "Tell us which course you want. We will reply with dates, the fee, and what to bring.",
   primary = { label: "Apply", to: "/apply" },
   secondary = { label: "Contact us", to: "/contact" },
+  footerNote = "Admissions open · Two sessions a week · 24 Ebony Road, Port Harcourt",
 }: {
   title?: string;
   description?: string;
   primary?: { label: string; to: string };
   secondary?: { label: string; to: string };
+  footerNote?: string;
 }) {
   return (
-    <section className="border-t border-[#2c333c] bg-[#161a1f] text-[#f4f1e9]">
+    <section className="border-t border-brand-panel-border bg-brand-panel-raised text-brand-panel-foreground">
       <div className="container-page relative py-16 text-center md:py-20">
-        <p className="font-mono text-xs font-semibold tracking-[0.18em] text-frontier-lime uppercase">
+        <p className="font-mono text-xs font-semibold tracking-[0.18em] text-brand-accent uppercase">
           Next step
         </p>
-        <h2 className="font-display mx-auto mt-4 max-w-3xl text-3xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-[#f4f1e9] sm:text-5xl">
+        <h2 className="font-display mx-auto mt-4 max-w-3xl text-3xl leading-[1.04] font-semibold tracking-[-0.035em] text-balance text-brand-panel-foreground sm:text-5xl">
           {title}
         </h2>
-        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#c6cdd6] sm:text-lg">
+        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-brand-panel-muted sm:text-lg">
           {description}
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -211,7 +213,7 @@ export function CTASection({
               href={primary.to}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-frontier-lime px-7 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
+              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-brand-accent px-7 text-sm font-bold text-brand-accent-foreground transition-opacity hover:opacity-90"
             >
               {primary.label}
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -219,7 +221,7 @@ export function CTASection({
           ) : (
             <Link
               to={primary.to}
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-frontier-lime px-7 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
+              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-brand-accent px-7 text-sm font-bold text-brand-accent-foreground transition-opacity hover:opacity-90"
             >
               {primary.label}
               <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -230,7 +232,7 @@ export function CTASection({
               href={secondary.to}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#3a424d] px-7 text-sm font-semibold text-[#f4f1e9] transition-colors hover:border-[#f4f1e9]/50 hover:bg-white/5"
+              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-brand-panel-border px-7 text-sm font-semibold text-brand-panel-foreground transition-colors hover:border-brand-panel-foreground/50 hover:bg-white/5"
             >
               {secondary.label}
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -238,16 +240,18 @@ export function CTASection({
           ) : (
             <Link
               to={secondary.to}
-              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#3a424d] px-7 text-sm font-semibold text-[#f4f1e9] transition-colors hover:border-[#f4f1e9]/50 hover:bg-white/5"
+              className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-brand-panel-border px-7 text-sm font-semibold text-brand-panel-foreground transition-colors hover:border-brand-panel-foreground/50 hover:bg-white/5"
             >
               {secondary.label}
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           )}
         </div>
-        <p className="mt-8 font-mono text-xs font-medium tracking-[0.14em] text-[#9ea7b4] uppercase">
-          Admissions open · Two sessions a week · 24 Ebony Road, Port Harcourt
-        </p>
+        {footerNote && (
+          <p className="mt-8 font-mono text-xs font-medium tracking-[0.14em] text-brand-panel-muted uppercase">
+            {footerNote}
+          </p>
+        )}
       </div>
     </section>
   );

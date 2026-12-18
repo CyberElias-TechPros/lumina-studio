@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>CEA Email Practice — Simulation</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.55;
+        color: #15243b;
+        background: #f4f7fb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 1.25rem;
+      }
+      main {
+        max-width: 52rem;
+        margin: 0 auto;
+      }
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(1.6rem, 5vw, 2.3rem);
+        margin: 0 0 0.4rem;
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin: 0 0 0.75rem;
+      }
+      p {
+        margin: 0.4rem 0 0.8rem;
+      }
+      .notice,
+      section {
+        border: 1px solid #c6d2e1;
+        border-radius: 0.8rem;
+        padding: 1rem;
+        margin: 1rem 0;
+        background: #fff;
+      }
+      .notice {
+        border-left: 0.35rem solid #1246a0;
+        background: #edf4ff;
+      }
+      .notice strong {
+        display: block;
+      }
+      .muted {
+        color: #43536a;
+        font-size: 0.95rem;
+      }
+      .message {
+        border: 1px solid #d8e0eb;
+        border-radius: 0.55rem;
+        padding: 0.8rem;
+        margin: 0.75rem 0;
+      }
+      .message p:last-child {
+        margin-bottom: 0;
+      }
+      label {
+        display: block;
+        font-weight: 650;
+        margin: 0.8rem 0 0.25rem;
+      }
+      input,
+      textarea {
+        width: 100%;
+        max-width: 100%;
+        padding: 0.7rem;
+        border: 1px solid #8292a7;
+        border-radius: 0.4rem;
+        font: inherit;
+        color: inherit;
+        background: #fff;
+      }
+      textarea {
+        min-height: 7rem;
+        resize: vertical;
+      }
+      input[type="file"] {
+        padding: 0.45rem;
+      }
+      button,
+      .button-link {
+        display: inline-block;
+        border: 0;
+        border-radius: 0.45rem;
+        padding: 0.7rem 1rem;
+        margin: 0.6rem 0.4rem 0.2rem 0;
+        background: #1246a0;
+        color: #fff;
+        font: inherit;
+        font-weight: 650;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      button.secondary,
+      .button-link.secondary {
+        background: #e8edf4;
+        color: #15243b;
+        border: 1px solid #9baabe;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid #bd5b00;
+        outline-offset: 2px;
+      }
+      .status {
+        min-height: 1.5rem;
+        font-weight: 650;
+      }
+      .sent-card {
+        border-left: 0.3rem solid #246b43;
+        background: #f2fbf5;
+      }
+      ul {
+        padding-left: 1.3rem;
+      }
+      @media (min-width: 42rem) {
+        body {
+          padding: 2rem;
+        }
+        .columns {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1rem;
+          align-items: start;
+        }
+      }
+      @media print {
+        body {
+          background: #fff;
+          padding: 0;
+        }
+        button,
+        .button-link {
+          display: none;
+        }
+        section,
+        .notice {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Email practice</h1>
+        <p class="muted">
+          CEA-OFF-001 · A safe, local simulation for learning the parts of an email.
+        </p>
+      </header>
+
+      <div class="notice" role="note">
+        <strong>Practice only — this page does not send or store email.</strong>
+        Use fictional information. Never enter a real password, verification code, phone number,
+        private message, or customer record. The address must end in <code>@example.test</code>.
+        Your message and attachment name stay in this browser page and disappear when it is closed.
+      </div>
+
+      <div class="columns">
+        <section aria-labelledby="inbox-heading">
+          <h2 id="inbox-heading">Sample inbox message</h2>
+          <article class="message">
+            <p><strong>From:</strong> training.desk@example.test</p>
+            <p><strong>Subject:</strong> Practice file for Grace Stores</p>
+            <p>
+              Please download the fictional text attachment below. In class, save it in the folder
+              your instructor names. This message is a sample; do not reply to a real person.
+            </p>
+            <a class="button-link secondary" href="practice-attachment.txt" download
+              >Download practice-attachment.txt</a
+            >
+          </article>
+          <p class="muted">
+            The downloaded file is plain text created for this lesson. It has no active content and
+            contains no real personal information.
+          </p>
+        </section>
+
+        <section aria-labelledby="compose-heading">
+          <h2 id="compose-heading">Compose a practice message</h2>
+          <form id="compose-form" novalidate>
+            <label for="to">To (practice address only)</label>
+            <input
+              id="to"
+              name="to"
+              type="email"
+              value="practice.partner@example.test"
+              autocomplete="off"
+              required
+            />
+
+            <label for="subject">Subject</label>
+            <input
+              id="subject"
+              name="subject"
+              type="text"
+              value="Practice file attached"
+              autocomplete="off"
+              required
+            />
+
+            <label for="body">Message</label>
+            <textarea id="body" name="body" required>
+Here is the fictional practice file for Grace Stores.</textarea>
+
+            <label for="attachment">Attach a practice file</label>
+            <input
+              id="attachment"
+              name="attachment"
+              type="file"
+              required
+              aria-describedby="file-help"
+            />
+            <p id="file-help" class="muted">
+              This simulation reads the filename only. It does not upload or inspect the file.
+            </p>
+
+            <button type="submit">Send simulated email</button>
+            <button id="reset-button" class="secondary" type="reset">Clear form</button>
+          </form>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section aria-labelledby="sent-heading">
+        <h2 id="sent-heading">Simulated Sent folder</h2>
+        <p class="muted">
+          A successful practice send appears here only until you close or reload this page.
+        </p>
+        <div id="sent-list" aria-live="polite">
+          <p id="empty-state">No simulated messages sent yet.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="check-heading">
+        <h2 id="check-heading">Before a real email</h2>
+        <ul>
+          <li>Check the recipient and subject.</li>
+          <li>Attach only the file you mean to send; check its name and type.</li>
+          <li>Use fictional or approved practice data in class.</li>
+          <li>Never send a password or one-time verification code by email.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const form = document.getElementById("compose-form");
+        const to = document.getElementById("to");
+        const subject = document.getElementById("subject");
+        const body = document.getElementById("body");
+        const attachment = document.getElementById("attachment");
+        const status = document.getElementById("status");
+        const sentList = document.getElementById("sent-list");
+        const emptyState = document.getElementById("empty-state");
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          status.textContent = "";
+          const address = to.value.trim();
+          const file = attachment.files && attachment.files[0];
+          if (!/^[^\s@]+@example\.test$/i.test(address)) {
+            status.textContent =
+              "Use a fictional classroom address ending in @example.test. Nothing will be sent.";
+            to.focus();
+            return;
+          }
+          if (!subject.value.trim() || !body.value.trim() || !file) {
+            status.textContent = "Add a subject, a short message, and one practice attachment.";
+            return;
+          }
+
+          emptyState.hidden = true;
+          const card = document.createElement("article");
+          card.className = "message sent-card";
+          const fields = [
+            ["To", address],
+            ["Subject", subject.value.trim()],
+            ["Attachment", file.name],
+            ["Message", body.value.trim()],
+          ];
+          for (const [label, value] of fields) {
+            const paragraph = document.createElement("p");
+            const strong = document.createElement("strong");
+            strong.textContent = label + ": ";
+            paragraph.append(strong, document.createTextNode(value));
+            card.append(paragraph);
+          }
+          const simulated = document.createElement("p");
+          simulated.className = "muted";
+          simulated.textContent = "Simulation only — no email or file was transmitted.";
+          card.append(simulated);
+          sentList.prepend(card);
+          status.textContent =
+            "Practice complete. Your simulated message appears in the Sent folder below; nothing was sent.";
+        });
+
+        form.addEventListener("reset", () => {
+          status.textContent = "";
+          window.setTimeout(() => {
+            sentList.replaceChildren(emptyState);
+            emptyState.hidden = false;
+          }, 0);
+        });
+      })();
+    </script>
+  </body>
+</html>

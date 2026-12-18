@@ -109,10 +109,10 @@ export function PasswordStrength() {
     const labels = ["Nothing yet", "Very weak", "Weak", "Strong", "Excellent"];
     const tones = [
       { bar: "bg-muted", text: "text-muted-foreground", Icon: ShieldAlert },
-      { bar: "bg-[#f87171]", text: "text-[#f87171]", Icon: ShieldX },
-      { bar: "bg-[#fbbf24]", text: "text-[#fbbf24]", Icon: ShieldAlert },
-      { bar: "bg-[#34d399]", text: "text-[#34d399]", Icon: ShieldCheck },
-      { bar: "bg-[#2f6bff]", text: "text-[#8ec4ff]", Icon: ShieldCheck },
+      { bar: "bg-error", text: "text-error", Icon: ShieldX },
+      { bar: "bg-warning", text: "text-warning", Icon: ShieldAlert },
+      { bar: "bg-success", text: "text-success", Icon: ShieldCheck },
+      { bar: "bg-primary", text: "text-primary", Icon: ShieldCheck },
     ];
 
     return { entropy, crackSeconds, checks, passed, score, ...tones[score], label: labels[score] };
@@ -219,7 +219,7 @@ export function PasswordStrength() {
               {check.pass ? (
                 <Check className="text-success mt-0.5 size-4 shrink-0" strokeWidth={3} />
               ) : (
-                <X className="mt-0.5 size-4 shrink-0 text-[#f87171]/70" strokeWidth={3} />
+                <X className="text-error/70 mt-0.5 size-4 shrink-0" strokeWidth={3} />
               )}
               <span className={check.pass ? "text-foreground" : "text-muted-foreground"}>
                 {check.label}

@@ -1,6 +1,7 @@
 import { allPublishedSessions, coursesWithLectures } from "@/data/academy";
 import { blogPosts } from "@/data/blog";
 import { digitalProducts } from "@/data/digital-products";
+import { COURSE_TOOLKITS } from "@/data/course-toolkits";
 
 /** Static slugs for public catalog routes; other dynamic routes remain on-demand. */
 export function getStaticParamsForRoute(file: string): Record<string, string>[] {
@@ -10,6 +11,10 @@ export function getStaticParamsForRoute(file: string): Record<string, string>[] 
 
   if (file === "classes.$courseSlug.index.tsx") {
     return coursesWithLectures().map((course) => ({ courseSlug: course.slug }));
+  }
+
+  if (file === "manuals.$courseSlug.tsx" || file === "tools.courses.$courseSlug.tsx") {
+    return COURSE_TOOLKITS.map(({ courseSlug }) => ({ courseSlug }));
   }
 
   if (file === "classes.$courseSlug.$sessionSlug.tsx") {

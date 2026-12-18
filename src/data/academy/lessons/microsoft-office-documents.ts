@@ -46,8 +46,8 @@ export const microsoftOfficeLessonsB: Record<string, SessionLecture> = {
         heading: "Certificates, letters and CVs: the three artefacts",
         body: [
           "A **certificate** is landscape, centred, uses a serif display face for the recipient's name, has a decorative border or background image set to 'Behind Text', and includes the course title, date, signatory name and space for signatures. Keep the text short — a certificate that explains too much looks amateur.",
-          "A **formal letter** in the Nigerian business convention puts the sender's address top-right, the date below it, the recipient's designation and address on the left, a formal salutation ('Dear Sir/Ma' or 'Dear Mr Okafor'), a bold underlined subject line, the body in short paragraphs, then 'Yours faithfully' with signature space and the typed name underneath. Get this structure right and the letter reads as competent before anyone reads a word.",
-          "A **CV** is one to two pages, reverse-chronological, with consistent section headings: personal details, personal statement, work experience (role, organisation, dates, three bullet achievements), education, skills, referees. Use a table with invisible borders to align dates against roles — that is the trick behind every clean CV. No photograph unless requested, no date of birth or state of origin unless the employer asks, and always send it as a PDF.",
+          "A **formal letter** in the Nigerian business convention puts the sender's address top-right, the date below it, the recipient's designation and address on the left, a formal salutation ('Dear Sir/Madam' when the name is unknown, or 'Dear Ms Example' in this fictional sample), a bold underlined subject line, the body in short paragraphs, then 'Yours faithfully' with signature space and the typed name underneath. Get this structure right and the letter reads as competent before anyone reads a word.",
+          "A **CV** is one to two pages, reverse-chronological, with consistent section headings: contact placeholder, personal statement, work experience (role, organisation, dates, three bullet achievements), education, skills, referees. Use a table with invisible borders to align dates against roles. For class practice, use the supplied fictional applicant and placeholder contact details; do not disclose a real phone, email, address, date of birth or state of origin. Export to PDF and verify it before sharing.",
         ],
       },
     ],
@@ -68,7 +68,7 @@ export const microsoftOfficeLessonsB: Record<string, SessionLecture> = {
         {
           step: "Build the certificate text",
           detail:
-            "Centre everything. Small caps line for the organisation, 'CERTIFICATE OF COMPLETION' at 28pt, 'This is to certify that' at 12pt, the recipient's name at 36pt in a serif face, the course title, then the date and two signature lines built as a two-column table with invisible borders.",
+            "Centre everything. Use a fictional organisation label, 'CERTIFICATE OF COMPLETION' at 28pt, 'This is to certify that' at 12pt, the supplied fictional recipient name at 36pt in a serif face, the course title, then the date and two signature lines built as a two-column table with invisible borders.",
         },
         {
           step: "Use a text box for the signatory block",
@@ -78,12 +78,12 @@ export const microsoftOfficeLessonsB: Record<string, SessionLecture> = {
         {
           step: "Export the certificate to PDF",
           detail:
-            "File → Export → Create PDF/XPS. Open it and confirm nothing moved. This is the file you print and hand out.",
+            "File → Export → Create PDF/XPS. Open the export in a viewer and inspect whether the layout shifted; check it against print preview before printing or sharing.",
         },
         {
           step: "Build the formal letter",
           detail:
-            "New portrait A4 document, Normal margins. Sender address right-aligned top, date below, recipient block left-aligned, salutation, bold underlined subject line, three short body paragraphs, 'Yours faithfully', four blank lines for the signature, then the typed full name and designation.",
+            "New portrait A4 document, Normal margins. Use the supplied fictional sender/recipient blocks and placeholder contact fields; add the date, salutation, bold underlined subject, three short paragraphs and a fictional signatory block. Do not use real addresses or contacts.",
         },
         {
           step: "Add a footer with page numbers",
@@ -98,7 +98,7 @@ export const microsoftOfficeLessonsB: Record<string, SessionLecture> = {
         {
           step: "Add a working hyperlink",
           detail:
-            "Type the words 'Portfolio' in the CV, select them, Ctrl+K, paste a URL. Show that the words are clickable and the raw address never appears.",
+            "Type the words 'Portfolio' in the CV, select them, Ctrl+K, use the reserved placeholder target `https://example.invalid/portfolio`. Show that the words are clickable; this exercise needs no live website.",
         },
         {
           step: "Print-preview and export",
@@ -110,7 +110,7 @@ export const microsoftOfficeLessonsB: Record<string, SessionLecture> = {
     practice: {
       title: "Professional letter or CV, exported to PDF",
       brief:
-        "Choose either a formal application letter for a real role you would want, or your own CV rebuilt to professional standard. Build it from a blank document using the correct page setup, then export to PDF.",
+        "Choose a formal application letter for the supplied fictional role or rebuild the supplied fictional applicant's CV. Use placeholder contact details, correct page setup and a PDF export; do not use personal or employer records.",
       steps: [
         "Set A4, correct orientation and margins before typing anything.",
         "Build the correct structure for your chosen document type — do not improvise it.",
@@ -119,11 +119,11 @@ export const microsoftOfficeLessonsB: Record<string, SessionLecture> = {
         "Apply one heading style consistently to every section heading.",
         "Insert at least one working hyperlink.",
         "Proofread at 150% zoom, then proofread again in print preview.",
-        "Export to PDF and open the PDF to verify nothing moved.",
-        "Submit both the .docx and the .pdf.",
+        "Export to PDF, open it in a second viewer and check fonts, images, page breaks and any layout shifts.",
+        "Save both the .docx and checked .pdf in the fictional practice portfolio; do not upload personal documents.",
       ],
       standard:
-        "The PDF opens on any device with identical layout, the structure matches the professional convention for that document type, alignment is achieved with tables rather than spaces, and there are no orphan headings, cut-off lines or broken images.",
+        "The exported PDF opens in a second viewer or device with the intended page structure; fonts, images and page breaks have been checked. The document follows its convention, uses tables rather than spaces for alignment, and has no orphan headings or cut-off lines.",
     },
     pitfalls: [
       {
@@ -144,7 +144,7 @@ export const microsoftOfficeLessonsB: Record<string, SessionLecture> = {
       },
       {
         problem: "Your CV looks fine on your screen but scrambled when you email it",
-        fix: "You sent the .docx. Send the PDF — it embeds fonts and fixes the layout. Keep the .docx as your editable master and regenerate the PDF after every edit.",
+        fix: "You sent the .docx. Export a PDF, then open it in a second viewer/device and check fonts, page breaks and images. Keep the .docx as your editable master and recheck the PDF after every edit.",
       },
       {
         problem: "Text boxes and shapes print but do not appear in the exported PDF",
@@ -155,7 +155,7 @@ export const microsoftOfficeLessonsB: Record<string, SessionLecture> = {
       "Turn on 'Keep with next' for headings (Paragraph dialog → Line and Page Breaks). It prevents a heading from being stranded at the bottom of a page with its content on the next — the most common professional-document mistake and it takes one checkbox to fix permanently.",
       "Use section breaks (Layout → Breaks → Next Page) whenever a document needs different page setup in different places: landscape tables inside a portrait report, no header on the cover, different numbering in front matter. Sections are the tool professionals use and beginners never discover.",
       "Build your certificate, letterhead and CV as Word **templates** (.dotx) once you are happy with them. File → Save As → Word Template. You then start every future document from a correct base instead of rebuilding it, which is how an office produces consistent output at speed.",
-      "Name exported PDFs the same as the source with only the extension changed, and store them together. `2026-09_CV_Adebayo-Okafor.docx` and `2026-09_CV_Adebayo-Okafor.pdf` in the same folder means you never send a stale version.",
+      "Name exported PDFs the same as the source with only the extension changed, and store them together. `2026-12-16_CV_PracticeApplicant.docx` and `2026-12-16_CV_PracticeApplicant.pdf` in the same practice folder make it easier to pair versions, but re-export and recheck the PDF after each edit.",
     ],
     vocabulary: [
       {
@@ -200,19 +200,19 @@ export const microsoftOfficeLessonsB: Record<string, SessionLecture> = {
     ],
     homework: [
       {
-        task: "Produce a certificate for someone real",
+        task: "Produce a certificate from the fictional brief",
         detail:
-          "Design a landscape A4 certificate for a real event — a class, a church programme, a training you attended. Include a border, correct typography hierarchy and a signature block. Export to PDF.",
+          "Design a landscape A4 certificate for the supplied fictional class/event. Use placeholder recipient/signatory details, a border and a clear typography hierarchy. Export to PDF.",
       },
       {
-        task: "Write and send a formal letter",
+        task: "Write a fictional formal letter",
         detail:
-          "Write a formal letter of enquiry to a real organisation using the correct Nigerian business structure. Export to PDF. You do not have to send it, but it must be sendable.",
+          "Write a letter of enquiry between the supplied fictional organisations using the Nigerian business structure. Use placeholder names and addresses; do not send it. Export to PDF.",
       },
       {
-        task: "Rebuild your CV",
+        task: "Rebuild the fictional applicant's CV",
         detail:
-          "Rebuild your CV to the standard taught in class: one to two pages, borderless tables for alignment, consistent headings, achievement bullets rather than duty lists. Export to PDF and put it in your portfolio folder.",
+          "Rebuild the supplied fictional CV: one to two pages, borderless tables for alignment, consistent headings and achievement bullets. Keep contact fields as placeholders; export to PDF and place it in the practice portfolio.",
       },
       {
         task: "Create a reusable template",
@@ -243,13 +243,13 @@ export const microsoftOfficeLessonsB: Record<string, SessionLecture> = {
         criterion: "Output quality",
         passing: "Exports a PDF that opens correctly.",
         excellent:
-          "PDF renders identically on other devices, prints without cut-off content, and is named and stored alongside its source file.",
+          "The checked PDF opens in a second viewer with the intended page structure, prints without cut-off content, and is stored beside its editable source file.",
       },
     ],
     faqs: [
       {
         q: "How do I put an image behind my text for a certificate?",
-        a: "Insert the image, then Picture Format → Wrap Text → Behind Text, and resize it to cover the page. Increase the image transparency or lighten it if your text is hard to read over it. Export to PDF and check the result, because behind-text images occasionally behave differently in print.",
+        a: "Insert the image, then Picture Format → Wrap Text → Behind Text, and resize it to cover the page. Increase the image transparency or lighten it if your text is hard to read over it. Export to PDF and check it in a second viewer and print preview, because behind-text images can behave differently in print.",
       },
       {
         q: "My CV is three pages. Is that wrong?",

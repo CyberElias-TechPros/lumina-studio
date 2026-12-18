@@ -1,220 +1,158 @@
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Link } from "@/lib/next-compat/router";
 import { CookieSettingsButton } from "./cookie-settings-button";
 
-const columns = [
-  {
-    title: "Explore",
-    links: [
-      { label: "Courses & fees", to: "/classes" },
-      { label: "Learning Library", to: "/blog" },
-      { label: "Practice Lab", to: "/tools" },
-      { label: "Student Portal", to: "/auth/sign-in" },
-      { label: "AI Engineering", to: "/ai-engineering" },
-    ],
-  },
-  {
-    title: "Academy",
-    links: [
-      { label: "About CEA", to: "/about" },
-      { label: "Admissions", to: "/admissions" },
-      { label: "Pay fees", to: "/pay" },
-      { label: "Payment methods", to: "/payment" },
-      { label: "Visit campus", to: "/visit" },
-      { label: "FAQs", to: "/faq" },
-      { label: "Contact", to: "/contact" },
-    ],
-  },
-  {
-    title: "Digital Solutions",
-    links: [
-      { label: "Services Studio", to: "/services" },
-      { label: "Request a solution", to: "/request-project" },
-      { label: "Schools & partners", to: "/schools" },
-      { label: "Bizz — WhatsApp storefronts", to: "/bizz" },
-      { label: "Product profiles", to: "/products" },
-      { label: "Shop & templates", to: "/shop" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "Opportunities", to: "/opportunities" },
-      { label: "iDICE Skills-to-Jobs", to: "/opportunities/idice-skills-to-jobs" },
-      { label: "Open curriculum", to: "/open-curriculum" },
-      { label: "Your learning trail", to: "/learning-trail" },
-      { label: "Editorial standards", to: "/editorial" },
-      { label: "Privacy & terms", to: "/privacy" },
-      { label: "Service status", to: "/status" },
-    ],
-  },
+const quickLinks = [
+  { label: "Free lessons", to: "/blog" },
+  { label: "Courses and fees", to: "/classes" },
+  { label: "Free practice", to: "/tools" },
+  { label: "Apply for a class", to: "/apply" },
+] as const;
+
+const otherLinks = [
+  { label: "Sign in", to: "/auth/sign-in" },
+  { label: "About the Academy", to: "/about" },
+  { label: "How to apply", to: "/admissions" },
+  { label: "Pay course fees", to: "/pay" },
+  { label: "Payment methods", to: "/payment" },
+  { label: "Visit us", to: "/visit" },
+  { label: "Common questions", to: "/faq" },
+  { label: "Contact us", to: "/contact" },
+  { label: "Digital services", to: "/services" },
+  { label: "Ask for a website or IT project", to: "/request-project" },
+  { label: "Schools and partners", to: "/schools" },
+  { label: "Bizz — WhatsApp shops", to: "/bizz" },
+  { label: "Products", to: "/products" },
+  { label: "Shop", to: "/shop" },
+  { label: "Opportunities", to: "/opportunities" },
+  { label: "Free Skills-to-Jobs training", to: "/opportunities/idice-skills-to-jobs" },
+  { label: "Open courses", to: "/open-curriculum" },
+  { label: "Your learning plan", to: "/learning-trail" },
+  { label: "AI Engineering lessons", to: "/ai-engineering" },
+  { label: "How we make and correct lessons", to: "/editorial" },
+  { label: "Lesson corrections", to: "/editorial/corrections" },
+  { label: "Service status", to: "/status" },
 ] as const;
 
 export function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden border-t border-[#2c333c] bg-[#101214] text-[#f4f1e9]">
-      {/* Architectural closing CTA */}
-      <div className="container-page relative border-b border-[#242a31] py-12 md:py-16">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-frontier-lime uppercase">
-              <span className="size-1.5 rounded-full bg-frontier-lime" aria-hidden="true" />
-              CEA · Learn. Practise. Create.
-            </p>
-            <h2 className="font-display mt-3 text-3xl leading-[1.03] font-semibold tracking-[-0.035em] text-balance text-[#f4f1e9] sm:text-5xl">
-              One room. One keyboard.
-              <br />
-              <span className="font-serif font-normal text-frontier-lime italic">
-                Practical capability you can show.
-              </span>
-            </h2>
-          </div>
-          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-end">
-            <Link
-              to="/apply"
-              className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-frontier-lime px-7 text-sm font-bold text-[#101214] transition-opacity hover:opacity-90"
-            >
-              Apply for admission
-              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-            <Link
-              to="/visit"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#d6dce4] hover:text-frontier-lime"
-            >
-              Visit 24 Ebony Road first
-              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Main directory grid */}
-      <div className="container-page relative grid gap-12 py-12 lg:grid-cols-[1.2fr_2.2fr] lg:py-16">
-        <div>
-          <Link to="/" className="inline-flex items-center gap-3">
-            <span className="relative grid size-9 place-items-center rounded-xl border border-[#2c333c] bg-[#242a31]">
-              <span className="absolute top-1 right-1 size-1.5 rounded-full bg-frontier-lime" />
-              <span className="font-display text-xs font-extrabold text-[#f4f1e9]">CEA</span>
-            </span>
-            <span className="font-display text-base font-bold tracking-tight text-[#f4f1e9]">
-              Cyber Elias Academy
-            </span>
-          </Link>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#b4bac4]">
-            A practical digital skills academy developing confidence, capability and creativity
-            through technology — in person in Port Harcourt and open online.
+    <footer className="border-t border-border bg-card text-card-foreground">
+      <div className="container-page grid gap-10 py-10 md:grid-cols-2 md:gap-12 md:py-12">
+        <section aria-labelledby="footer-help-heading">
+          <h2 id="footer-help-heading" className="font-display text-2xl font-semibold">
+            Need help?
+          </h2>
+          <p className="text-muted-foreground mt-2 max-w-md text-base leading-relaxed">
+            Call or message us. We can help you choose a lesson, a course, or a time to visit.
           </p>
-          <address className="mt-6 space-y-2.5 text-sm text-[#c6cdd6] not-italic">
-            <p className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-[#f17c52]" aria-hidden="true" />
-              24 Ebony Road, Off Rumuola Road,
-              <br />
-              Port Harcourt, Rivers State
-            </p>
-            <a href="tel:+2349058628386" className="flex items-center gap-2.5 hover:text-white">
-              <Phone className="size-4 shrink-0 text-[#f17c52]" aria-hidden="true" /> +234 905 862
-              8386
+          <address className="mt-5 space-y-3 text-sm not-italic">
+            <a className="flex min-h-11 items-center gap-3 font-semibold" href="tel:+2349058628386">
+              <Phone className="text-primary size-4 shrink-0" aria-hidden="true" />
+              Call +234 905 862 8386
             </a>
-            <a href="mailto:help@cea.ng" className="flex items-center gap-2.5 hover:text-white">
-              <Mail className="size-4 shrink-0 text-[#f17c52]" aria-hidden="true" /> help@cea.ng
+            <a
+              className="flex min-h-11 items-center gap-3 font-semibold"
+              href="https://wa.me/2349058628386?text=Hello%20Cyber%20Elias%20Academy%2C%20I%20need%20help%20with%20the%20website."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle className="text-success size-4 shrink-0" aria-hidden="true" />
+              Message us on WhatsApp
+            </a>
+            <p className="flex items-start gap-3">
+              <MapPin className="text-primary mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              <span>
+                24 Ebony Road, Off Rumuola Road, Port Harcourt, Rivers State
+                <br />
+                <Link
+                  to="/visit"
+                  className="mt-1 inline-flex min-h-10 items-center font-semibold underline underline-offset-4"
+                >
+                  Get directions <ArrowRight className="ml-1 size-3.5" aria-hidden="true" />
+                </Link>
+              </span>
+            </p>
+            <a className="flex min-h-11 items-center gap-3" href="mailto:help@cea.ng">
+              <Mail className="text-primary size-4 shrink-0" aria-hidden="true" />
+              help@cea.ng
             </a>
           </address>
-        </div>
+        </section>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h3 className="font-mono text-xs font-semibold tracking-wider text-frontier-lime uppercase">
-                {col.title}
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                {col.links.map((link) => (
-                  <li key={link.to}>
-                    <Link
-                      to={link.to}
-                      className="text-[#c6cdd6] transition-colors hover:text-[#f4f1e9]"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-                {col.title === "Resources" && (
-                  <li>
-                    {/* Required by GDPR Art. 7(3): withdrawing consent must be as
-                        easy as giving it. Without this the only way to change a
-                        decision is to clear site data by hand. */}
-                    <CookieSettingsButton className="cursor-pointer text-left text-[#c6cdd6] transition-colors hover:text-[#f4f1e9]" />
-                  </li>
-                )}
-              </ul>
-            </div>
-          ))}
+        <nav aria-label="Footer">
+          <h2 className="font-display text-2xl font-semibold">Go to</h2>
+          <ul className="mt-3 grid gap-x-5 sm:grid-cols-2">
+            {quickLinks.map((link) => (
+              <li key={link.to}>
+                <Link
+                  to={link.to}
+                  className="text-muted-foreground hover:text-foreground flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <details className="border-border mt-4 border-t pt-3">
+            <summary className="flex min-h-11 cursor-pointer items-center font-semibold">
+              More helpful pages
+            </summary>
+            <ul className="mt-2 grid gap-x-5 sm:grid-cols-2">
+              {otherLinks.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="text-muted-foreground hover:text-foreground flex min-h-11 items-center text-sm underline-offset-4 hover:underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
         </nav>
       </div>
 
-      {/* Monumental closing statement */}
-      <div className="border-t border-[#242a31] bg-[#161a1f]">
-        <div className="container-page py-8">
-          <p className="font-display max-w-4xl text-xl leading-tight font-semibold tracking-tight text-[#f4f1e9] sm:text-3xl">
-            THE FUTURE IS NOT SOMETHING YOU WAIT FOR.{" "}
-            <span className="text-frontier-lime">IT IS SOMETHING YOU LEARN TO BUILD.</span>
+      <div className="border-t border-border">
+        <div className="container-page flex flex-col gap-3 py-5 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Cyber Elias Academy
+            Ltd · RC 8413776
           </p>
-        </div>
-      </div>
-
-      {/* Meta bar */}
-      <div className="border-t border-[#242a31] bg-[#0b0d0f]">
-        <div className="container-page flex flex-col gap-2 py-5 text-xs text-[#b4bac4] sm:flex-row sm:items-center sm:justify-between">
-          {/* The year is read from the clock at render time: the server (UTC)
-              and the browser (Africa/Lagos) can disagree around New Year, so
-              the text node is exempt from hydration comparison. */}
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>
-              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Cyber Elias Academy
-              Ltd · RC 8413776
-            </span>
-            <span aria-hidden="true" className="hidden sm:inline">
-              ·
-            </span>
-            {/*
-              Believers LoveWorld affiliation. The mark is set to 20px and held at
-              0.9 opacity so it reads as a provenance mark beside the company
-              line, not as a co-brand competing with the CEA lockup above. Alt
-              text stays short because the adjacent "LoveWorld First" carries the
-              meaning for assistive tech.
-            */}
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link to="/privacy" className="underline-offset-4 hover:underline">
+              Privacy
+            </Link>
+            <Link to="/terms" className="underline-offset-4 hover:underline">
+              Terms
+            </Link>
+            <Link to="/refunds" className="underline-offset-4 hover:underline">
+              Refunds
+            </Link>
+            <Link to="/accessibility" className="underline-offset-4 hover:underline">
+              Accessibility
+            </Link>
+            <CookieSettingsButton className="cursor-pointer underline-offset-4 hover:underline" />
             <a
               href="https://loveworld.inc/"
               rel="noopener"
               target="_blank"
-              className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-100"
+              className="inline-flex items-center gap-1.5 underline-offset-4 hover:underline"
               aria-label="LoveWorld First — Believers LoveWorld (opens in a new tab)"
             >
               <Image
                 src="/images/brand/loveworld-mark.png"
                 alt=""
-                width={20}
-                height={20}
+                width={18}
+                height={18}
                 loading="lazy"
                 decoding="async"
-                className="size-5 rounded-full opacity-90"
+                className="size-[18px] rounded-full"
               />
-              <span className="text-[#c6cdd6]">LoveWorld First</span>
+              LoveWorld First
             </a>
-          </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <span>Mon–Sat, 9:00–17:00 WAT</span>
-            <span aria-hidden="true" className="hidden sm:inline">
-              ·
-            </span>
-            <span>24 Ebony Road, Port Harcourt</span>
-            <span aria-hidden="true" className="hidden sm:inline">
-              ·
-            </span>
-            <Link to="/accessibility" className="hover:text-white">
-              Accessibility
-            </Link>
           </div>
         </div>
       </div>

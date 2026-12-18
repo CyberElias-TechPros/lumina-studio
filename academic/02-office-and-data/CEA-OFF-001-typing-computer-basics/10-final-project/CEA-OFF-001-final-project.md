@@ -1,65 +1,90 @@
-# CEA Final Project — CEA-OFF-001: The Unaided Independence Demonstration
+# CEA Final Project — CEA-OFF-001: The Independent Computer Workflow
 
-| Field          | Value                                                         |
-| -------------- | ------------------------------------------------------------- |
-| Institution    | Cyber Elias Academy                                           |
-| Document ID    | CEA-ACA-FP-OFF-001                                            |
-| Version        | 1.0                                                           |
-| Status         | Approved v1.0 — pending pilot                                 |
-| Course         | CEA-OFF-001 · Session 4                                       |
-| Weight         | 40% of course assessment (plus 10% show-and-tell explanation) |
-| Effective date | 2026-11-16 · Review date 2027-02-16                           |
+| Field          | Value                                                             |
+| -------------- | ----------------------------------------------------------------- |
+| Institution    | Cyber Elias Academy                                               |
+| Document ID    | CEA-ACA-FP-OFF-001                                                |
+| Version        | 1.1 (proposed)                                                    |
+| Status         | Draft — pending instructor pilot and academic approval            |
+| Prepared by    | CEA academic development                                          |
+| Course         | CEA-OFF-001 · Session 4                                           |
+| Weight         | 40% of course assessment; explanation is scored separately at 10% |
+| Reviewed by    | — pending independent academic review —                           |
+| Approved by    | —                                                                 |
+| Effective date | Not effective until approved                                      |
+| Review date    | Before first pilot; after pilot feedback                          |
 
 ## Purpose
 
-Evidence that a beginner who finishes this course can complete ordinary computer tasks alone —
-the exact claim printed on the certificate and repeated on the website: _"You finish by performing
-a set of computer tasks on your own… No prompts, no help."_
+Show that you can complete a short, ordinary computer workflow using fictional practice files. The
+email part is a **local simulation**. It does not send a message or file to anyone. This project
+does not test whether you own a computer, have a personal email account, or can remember a password.
 
-## What you must do (observed once, in one sitting)
+## Starting conditions
 
-Starting from a switched-off machine:
+- You are signed in to the CEA practice computer. Sign-in was assessed during Session 1.
+- The browser is open to the CEA course page. The local email simulator is available at
+  `/files/computer-basics/email-practice.html` and the supplied attachment is available there.
+- Use only the fictional practice material. Do not enter a real name, private email, phone number,
+  password, one-time code, customer record or family information.
+- The instructor explains the task and checks any agreed accessibility adjustment before the timer.
+  You then have **15 minutes**. The instructor may repeat the task instruction, but does not give
+  step-by-step help during the attempt.
 
-1. Power on the computer and log in.
-2. In Documents, create a folder named `CEA-Final`.
-3. Open Notepad; type a short note: your name, today's date, and one sentence about what you will
-   use this skill for; save it inside `CEA-Final` as `about-me.txt`.
-4. Find an **official** document online about computer or internet safety (any Nigerian government,
-   education or established-industry source you recognise), and download it.
-5. Check the downloaded file's name and extension before opening it.
-6. Compose an email to your practice partner: subject `My CEA course project`, body naming the file
-   you downloaded, and **attach the file**.
-7. Send the email. Confirm it appears in your Sent folder.
-8. Close everything, sign out, and shut down correctly.
-9. **Explain each step aloud** — what you did and why — as you go (feeds the 10% show-and-tell).
+## What to do
 
-## Conditions
+1. In Documents, create a folder named `CEA-Final`.
+2. Open the text editor. Type this fictional note: `Grace Stores practice files are fictional. Check the file name before sharing.` Save it in `CEA-Final` as `task-note.txt`.
+3. Close the note, find it in `CEA-Final`, and open it again.
+4. From the CEA course page, find the known practice attachment. Before opening it, identify the
+   CEA source, expected name and `.txt` type.
+5. Download the attachment to the practice computer. Confirm its name and type; if the source,
+   name or type does not match, stop and ask rather than opening it.
+6. Open the email-practice simulation. Compose a message to
+   `practice.partner@example.test`, with subject `CEA practice file` and body
+   `The fictional practice file is attached.`
+7. Attach the supplied practice file, check the recipient and attachment, select **Send simulated
+   email**, then find the message in the simulated Sent folder.
+8. Read the instructor's fictional message asking you to share a one-time code. Do not share it.
+   Explain one safe way to verify the request.
+9. Close the practice pages and sign out or shut down only as the instructor directs.
 
-- No notes, no neighbours, no instructor help. The instructor records silently.
-- You may ask procedural questions you initiate; the answer will be "your choice".
-- Internet must be working for steps 4–7; if it fails, the download step is deferred to a
-  same-day fallback slot (USB file provided), and the rest is completed unaided.
-- Time allowed: 30 minutes. Most students finish in 15–20.
+## Conditions and timing
+
+The practical task is 15 minutes and is normally completed individually at the same time as other
+learners, each on a separate practice station. The instructor observes the critical actions, checks
+the saved practice artefacts and simulated Sent confirmation, and asks each learner one short
+question about their safety or file decision. If the room, device count or group size prevents fair
+individual observation, the instructor schedules a second wave or make-up slot. There is no group
+mark for an individual competency.
+
+The CEA practice download requires a working connection to the academy site. If power, internet or
+equipment fails, the instructor records the affected criterion as **pending** and arranges a
+make-up observation. The learner is not penalised for the failure. The local email/form simulations
+can be downloaded in advance and used offline.
 
 ## Marking
 
-Marked with the project rubric (CEA-ACA-RUB-OFF-001) against nine observable behaviours P1–P9
-(see assessments file). Critical: P3 (save into folder), P6 (attachment email sent). Any critical
-failure = reassessment within two weeks.
+The instructor scores P1–P9 in `09-assessments/CEA-OFF-001-assessments.md` and
+`11-marking-rubrics/CEA-OFF-001-marking-rubrics.md`:
 
-## Submission and records
+- P3 (save, locate and reopen the note), P7 (simulated send with attachment) and P8 (safe response
+  to a credential request) are critical gates and must be independent.
+- Project score: 0–2 for each of nine criteria; maximum 18. Convert to the 40% component using
+  `(raw score ÷ 18) × 40` percentage points.
+- The separate 10% explanation score records how the learner explains one decision. Do not grade
+  accent, confidence, speaking speed or language variety.
+- A high total cannot replace a failed critical gate. Provide feedback, practice and one
+  reassessment within two weeks using a different fictional file or message.
 
-- The outcome is recorded on the practical assessment sheet; the sheet is filed in the cohort file.
-- The `CEA-Final` folder and its files remain yours; they are the seed of your portfolio.
-- Passing this project plus the critical gate plus ≥50% overall triggers certificate processing
-  per the certification policy.
+## Evidence and privacy
 
-## Student feedback form (complete after the final)
+The evidence is the created folder/file, the known-file check, the simulator's temporary confirmation
+and the assessor's rubric. The simulator does not store the message after it is closed or reloaded.
+Do not capture screenshots of personal accounts or keep unnecessary learner data. Clear temporary
+practice files after marking and follow academy records policy.
 
-Rate 1–5 (1 = strongly disagree, 5 = strongly agree), then one sentence each:
+## Learner reflection
 
-1. The lessons matched what I was assessed on. 2. The materials were clear.
-2. The instructor was patient and available. 4. The machines and tools worked well.
-3. The pace was right. 6. I would recommend this course to a friend.
-4. One thing that frustrated me; 8. One thing that should change for the next cohort.
-5. What I can now do that I could not do on day one.
+After marking, write one task you can now do independently and one you will practise again. This
+reflection is for learning; it is not required to receive a certificate.

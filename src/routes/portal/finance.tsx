@@ -4,17 +4,14 @@ import { PortalPage, type PortalConfig } from "@/components/app/portal-page";
 const config: PortalConfig = {
   slug: "finance",
   roleKey: "finance",
-  title: "Finance office",
-  subtitle: "Invoices, instalments, scholarships and treasury for the finance office.",
-  spotlight: "Every naira accounted for.",
-  tagline:
-    "Invoices, instalments, scholarships and treasury — the numbers that keep the academy open.",
+  title: "Finance",
+  subtitle: "Invoices, course fees, payments and scholarships.",
 };
 
 export const Route = createFileRoute("/portal/finance")({
   head: () => ({
     meta: [
-      { title: "Finance Portal \u2014 CEA-OS" },
+      { title: "Finance — Cyber Elias Academy" },
       { name: "description", content: config.subtitle },
     ],
   }),

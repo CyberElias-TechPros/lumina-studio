@@ -20,7 +20,7 @@ test.describe("Workspace navigation", () => {
     await page.goto("/app/instructor");
     await page.keyboard.press("Control+k");
 
-    const palette = page.getByRole("dialog", { name: /search your workspace/i });
+    const palette = page.getByRole("dialog", { name: "Search pages" });
     await expect(palette).toBeVisible();
     await expect(palette.getByText("Course Builder")).toBeVisible();
     await expect(palette.getByText("Student dashboard")).toHaveCount(0);
@@ -29,6 +29,25 @@ test.describe("Workspace navigation", () => {
       .fill("Course Builder");
     await palette.getByRole("option", { name: /Course Builder/ }).click();
     await expect(page).toHaveURL(/\/app\/instructor\/courses/);
+  });
+
+  test("shows common pages first and keeps the full menu one click away", async ({
+    page,
+    signIn,
+  }) => {
+    await signIn("student");
+    await page.goto("/app");
+
+    const pages = page.getByRole("navigation", { name: "Pages" });
+    for (const label of ["Home", "My lessons", "My assignments", "My projects", "Group chat"]) {
+      await expect(pages.getByRole("link", { name: label })).toBeVisible();
+    }
+    await expect(pages.getByRole("link")).toHaveCount(5);
+    await pages.getByRole("button", { name: "Show all pages" }).click();
+    await expect(pages.getByRole("link", { name: "Fees and payments" })).toBeVisible();
+    await expect(pages.getByRole("link", { name: "Reading" })).toBeVisible();
+    await pages.getByRole("button", { name: "Show fewer pages" }).click();
+    await expect(pages.getByRole("link", { name: "Fees and payments" })).toHaveCount(0);
   });
 
   test("mobile workspace navigation is modal and closes after a destination is chosen", async ({
@@ -40,7 +59,7 @@ test.describe("Workspace navigation", () => {
     await page.goto("/app");
     await page.getByRole("button", { name: "Open navigation menu" }).click();
     await expect(page.getByRole("dialog", { name: /student navigation/i })).toBeVisible();
-    await page.getByRole("link", { name: "Learning Hub" }).click();
+    await page.getByRole("link", { name: "My lessons" }).click();
     await expect(page).toHaveURL(/\/app\/learn/);
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
@@ -50,7 +69,13 @@ test.describe("Student journey", () => {
   test("signs in through the real form and lands on the dashboard", async ({ page }) => {
     await signInViaUi(page, DEMO_USERS.student, DEMO_PASSWORD);
     await page.waitForURL("**/app**");
-    await expect(page.getByText(/dashboard/i).first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText("Choose one thing to do next.")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText("Your next step", { exact: true })).toBeVisible({
+      timeout: 20_000,
+    });
+    await expect(
+      page.getByRole("link", { name: /open my assignment|continue my lesson|open my lessons/i }),
+    ).toBeVisible();
   });
 
   test("walks the core learning journey end-to-end", async ({ page, signIn }) => {

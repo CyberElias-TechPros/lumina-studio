@@ -66,6 +66,9 @@ export function GradientDescentLab() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const theme = getComputedStyle(document.documentElement);
+    const brandAccent = theme.getPropertyValue("--brand-accent").trim() || "#8ec4ff";
+    const brandGlow = theme.getPropertyValue("--primary-glow").trim() || brandAccent;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
@@ -124,8 +127,8 @@ export function GradientDescentLab() {
       const py = toY(loss(x));
       ctx.beginPath();
       ctx.arc(px, py, 4.4, 0, Math.PI * 2);
-      ctx.fillStyle = i % 2 === 0 ? "#8ec4ff" : "#c4b0ff";
-      ctx.shadowColor = i % 2 === 0 ? "#2f6bff" : "#8b5cf6";
+      ctx.fillStyle = i % 2 === 0 ? brandAccent : brandGlow;
+      ctx.shadowColor = brandGlow;
       ctx.shadowBlur = 8;
       ctx.fill();
       ctx.shadowBlur = 0;
@@ -133,17 +136,17 @@ export function GradientDescentLab() {
   }, [points, epoch]);
 
   return (
-    <div className="border-white/12 overflow-hidden rounded-xl border bg-[#070d1d] text-[#eef2fb] shadow-[0_24px_70px_-32px_rgba(0,0,0,0.8)]">
+    <div className="border-white/12 overflow-hidden rounded-xl border bg-brand-panel text-brand-panel-foreground shadow-[0_24px_70px_-32px_rgba(0,0,0,0.8)]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/8 px-5 py-3.5">
         <div className="flex items-center gap-2.5">
           <span className="size-2 rounded-full bg-[#f87171]" aria-hidden="true" />
           <span className="size-2 rounded-full bg-[#fbbf24]" aria-hidden="true" />
           <span className="size-2 rounded-full bg-[#34d399]" aria-hidden="true" />
-          <span className="ml-2 font-mono text-xs tracking-[0.14em] text-[#7fb5ff] uppercase">
+          <span className="ml-2 font-mono text-xs tracking-[0.14em] text-brand-accent uppercase">
             gradient-descent · live lab
           </span>
         </div>
-        <p className="font-mono text-xs tracking-[0.14em] text-[#61759a] uppercase">
+        <p className="font-mono text-xs tracking-[0.14em] text-brand-panel-muted uppercase">
           L(x) = (x − 2)²
         </p>
       </div>
@@ -157,10 +160,10 @@ export function GradientDescentLab() {
             role="img"
           />
           {diverged && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#050b1c]/78 backdrop-blur-[2px]">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-brand-panel/78 backdrop-blur-[2px]">
               <TriangleAlert className="size-7 text-[#f87171]" aria-hidden="true" />
               <p className="font-display text-lg font-semibold text-[#f87171]">Run diverged</p>
-              <p className="max-w-55 text-center text-xs leading-relaxed text-[#b9c8e2]">
+              <p className="max-w-55 text-center text-xs leading-relaxed text-brand-panel-muted">
                 With η ≥ 1 every step overshoots the minimum. Lower the learning rate and try again.
               </p>
             </div>
@@ -170,7 +173,7 @@ export function GradientDescentLab() {
         <div className="flex flex-col gap-5 border-t border-white/8 p-5 sm:p-6 lg:border-t-0 lg:border-l">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="font-mono text-xs tracking-[0.14em] text-[#7d94b5] uppercase">
+              <p className="font-mono text-xs tracking-[0.14em] text-brand-panel-muted uppercase">
                 Mean loss
               </p>
               <p className="font-display mt-1 text-4xl font-semibold tracking-tight tabular-nums">
@@ -178,7 +181,9 @@ export function GradientDescentLab() {
               </p>
             </div>
             <div className="text-right">
-              <p className="font-mono text-xs tracking-[0.14em] text-[#7d94b5] uppercase">Epoch</p>
+              <p className="font-mono text-xs tracking-[0.14em] text-brand-panel-muted uppercase">
+                Epoch
+              </p>
               <p className="font-display mt-1 text-4xl font-semibold tracking-tight tabular-nums">
                 {epoch}
               </p>
@@ -189,11 +194,11 @@ export function GradientDescentLab() {
             <div className="flex items-baseline justify-between gap-3">
               <label
                 htmlFor="lr"
-                className="font-mono text-xs tracking-[0.14em] text-[#7d94b5] uppercase"
+                className="font-mono text-xs tracking-[0.14em] text-brand-panel-muted uppercase"
               >
                 Learning rate η
               </label>
-              <span className="font-mono text-xs text-[#8ec4ff] tabular-nums">
+              <span className="font-mono text-xs text-brand-accent tabular-nums">
                 {learningRate.toFixed(2)}
               </span>
             </div>
@@ -208,10 +213,10 @@ export function GradientDescentLab() {
                 setLearningRate(Number(event.target.value));
                 reset();
               }}
-              className="mt-2 w-full accent-[#2f6bff]"
+              className="mt-2 w-full accent-brand-accent"
               aria-valuetext={`${learningRate.toFixed(2)}`}
             />
-            <div className="mt-1 flex justify-between font-mono text-xs tracking-[0.18em] text-[#4b5b7d] uppercase">
+            <div className="mt-1 flex justify-between font-mono text-xs tracking-[0.18em] text-brand-panel-muted/75 uppercase">
               <span>Safe &amp; slow</span>
               <span>η &lt; 1 stable</span>
               <span>Diverges</span>
@@ -223,8 +228,8 @@ export function GradientDescentLab() {
               type="button"
               onClick={() => (diverged ? reset() : setRunning((v) => !v))}
               className={cn(
-                "inline-flex h-11 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-semibold text-[#0a1120] transition-all hover:-translate-y-0.5",
-                diverged ? "bg-[#fbbf24]" : "bg-[#f2f6ff]",
+                "inline-flex h-11 cursor-pointer items-center gap-2 rounded-full px-5 text-sm font-semibold text-brand-panel transition-all hover:-translate-y-0.5",
+                diverged ? "bg-[#fbbf24]" : "bg-brand-panel-foreground",
               )}
             >
               {diverged ? (
@@ -259,7 +264,7 @@ export function GradientDescentLab() {
             </button>
           </div>
 
-          <p className="border-t border-white/8 pt-4 text-xs leading-relaxed text-[#8ba3c7]">
+          <p className="border-t border-white/8 pt-4 text-xs leading-relaxed text-brand-panel-muted">
             Twenty points start on the left and step against the gradient each epoch. Below η = 1
             the run settles into the minimum; at or above it, each step overshoots and the loss
             explodes — the exact stability bound (η &lt; 2/λ<span className="align-sub">max</span>)

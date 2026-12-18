@@ -62,7 +62,7 @@ export function ProductProfile({ product }: { product: ProductProfileData }) {
                 height={560}
                 priority
                 unoptimized
-                className="w-full rounded-2xl"
+                className="w-full rounded-xl"
               />
               <figcaption className="text-muted-foreground mt-2 text-xs">
                 Editorial illustration, not a product screenshot.
@@ -82,7 +82,7 @@ export function ProductProfile({ product }: { product: ProductProfileData }) {
               </h2>
               <ol className="mt-6 grid gap-4 md:grid-cols-3">
                 {product.steps.map((step, index) => (
-                  <li key={step.title} className="border-border rounded-2xl border p-6">
+                  <li key={step.title} className="border-border rounded-xl border p-6">
                     <span className="text-primary font-mono text-sm" aria-hidden="true">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -134,7 +134,7 @@ export function ProductProfile({ product }: { product: ProductProfileData }) {
               </dl>
             </section>
           )}
-          <section className="bg-muted/35 mt-8 max-w-3xl rounded-2xl p-6 sm:p-8">
+          <section className="bg-muted/35 mt-8 max-w-3xl rounded-xl p-6 sm:p-8">
             <h2 className="font-display text-2xl font-semibold">Good to know</h2>
             <p className="text-muted-foreground mt-3 leading-relaxed">{product.boundary}</p>
             {resources.length > 0 && (

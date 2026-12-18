@@ -232,22 +232,36 @@ test("the audit does not claim to measure things Search Console cannot", () => {
  * ------------------------------------------------------------------ */
 
 test("the cohorts documented in prose match the typed data", () => {
-  const blog = sp.cohort("The 210-lesson notes (/blog/)");
+  const blog = sp.cohort("The Notes library (/blog/)");
   assert.equal(blog.impressions, 4016);
   assert.equal(blog.clicks, 9);
   assert.equal(blog.ctrPct, 0.22);
 
-  const partner = sp.cohort("One partner page");
-  assert.equal(partner.clicks, 56);
-  assert.equal(partner.impressions, 701);
+  const guide = sp.cohort("iDICE opportunity guide (/opportunities/idice-skills-to-jobs)");
+  assert.equal(guide.clicks, 56);
+  assert.equal(guide.impressions, 701);
 });
 
-test("the partner page really is the majority of clicks", () => {
-  const partner = sp.cohort("One partner page");
-  const share = (partner.clicks / sp.PERIOD.clicks) * 100;
-  assert.ok(
-    share > 50,
-    `the single partner page should still be over half of all clicks, got ${share.toFixed(1)}%`,
+test("the iDICE guide's historical click share is labelled with its export window", () => {
+  const guide = sp.cohort("iDICE opportunity guide (/opportunities/idice-skills-to-jobs)");
+  const share = (guide.clicks / sp.PERIOD.clicks) * 100;
+  assert.equal(share.toFixed(1), "57.7");
+  assert.match(guide.note, /Historical 109-day export/);
+  assert.match(guide.note, /95 page clicks and 185 device clicks overall/);
+});
+
+test("the December Search Console addendum preserves the visible period and does not merge views", () => {
+  assert.equal(sp.PERIOD.days, 109, "the typed aggregate remains the earlier export");
+  assert.match(AUDIT, /2026-08-07 through 2026-12-14/);
+  assert.match(AUDIT, /\(130 calendar days\)/);
+  const idiceRow = AUDIT.split("\n").find(
+    (line) => line.includes("/opportunities/idice-skills-to-jobs") && line.includes("|"),
+  );
+  assert.ok(idiceRow, "the follow-up table must include the iDICE page");
+  assert.match(idiceRow, /95\s+\|\s+1,502\s+\|\s+6\.32%\s+\|\s+5\.58/);
+  assert.match(
+    AUDIT,
+    /These are different\nextracts\/views and should not be presented as one continuous calculation/,
   );
 });
 

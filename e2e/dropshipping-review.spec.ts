@@ -130,6 +130,6 @@ test("signed-in non-admin cannot access the review workspace", async ({ page }) 
     return route.fulfill({ headers: cors, json: { items: [], total: 0, nextCursor: null } });
   });
   await page.goto("/app/admin/dropshipping");
-  await expect(page.getByRole("heading", { name: "This workspace is restricted" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "You cannot open this page" })).toBeVisible();
   await expect(page.getByLabel("Listing snapshot for review")).toHaveCount(0);
 });

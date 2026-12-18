@@ -101,62 +101,62 @@ export const appRoles: AppRole[] = [
     gradient: "bg-gradient-learning",
     nav: [
       {
-        label: "Dashboard",
+        label: "Home",
         icon: <LayoutDashboard className="size-4" />,
         to: "/app",
         tier: "primary",
       },
       {
-        label: "Learning Hub",
+        label: "My lessons",
         icon: <BookOpen className="size-4" />,
         to: "/app/learn",
         tier: "primary",
       },
       {
-        label: "Assignments",
+        label: "My assignments",
         icon: <FileText className="size-4" />,
         to: "/app/assignments",
         tier: "primary",
       },
       {
-        label: "Portfolio",
+        label: "My projects",
         icon: <BriefcaseBusiness className="size-4" />,
         to: "/app/portfolio",
         tier: "primary",
       },
       {
-        label: "Chat",
+        label: "Group chat",
         icon: <MessagesSquare className="size-4" />,
         to: "/app/chat",
         tier: "primary",
       },
       {
-        label: "Finance",
+        label: "Fees and payments",
         icon: <Building2 className="size-4" />,
         to: "/app/finance",
         tier: "primary",
       },
-      { label: "Library", icon: <Library className="size-4" />, to: "/app/library", tier: "more" },
+      { label: "Reading", icon: <Library className="size-4" />, to: "/app/library", tier: "more" },
       {
-        label: "Assessments",
+        label: "Tests",
         icon: <ShieldCheck className="size-4" />,
         to: "/app/assessments",
         tier: "more",
       },
       {
-        label: "Mentorship",
+        label: "Ask a mentor",
         icon: <HeartHandshake className="size-4" />,
         to: "/app/mentorship",
         tier: "more",
       },
       {
-        label: "Grades",
+        label: "My results",
         icon: <GraduationCap className="size-4" />,
         to: "/app/grades",
         tier: "more",
       },
       {
-        label: "Calendar",
+        label: "Class dates",
         icon: <CalendarDays className="size-4" />,
         to: "/app/calendar",
         tier: "more",
@@ -167,15 +167,15 @@ export const appRoles: AppRole[] = [
         to: "/app/messages",
         tier: "more",
       },
-      { label: "AI Assistant", icon: <Sparkles className="size-4" />, to: "/app/ai", tier: "more" },
+      { label: "AI helper", icon: <Sparkles className="size-4" />, to: "/app/ai", tier: "more" },
       {
-        label: "Attendance",
+        label: "My attendance",
         icon: <Users className="size-4" />,
         to: "/app/attendance",
         tier: "more",
       },
       {
-        label: "Certificates",
+        label: "My certificates",
         icon: <HeartHandshake className="size-4" />,
         to: "/app/certificates",
         tier: "more",
@@ -217,7 +217,7 @@ export const appRoles: AppRole[] = [
       { label: "Analytics", icon: <Building2 className="size-4" />, to: "/app/reports" },
       { label: "Calendar", icon: <CalendarDays className="size-4" />, to: "/app/calendar" },
       { label: "Messages", icon: <MessageSquare className="size-4" />, to: "/app/messages" },
-      { label: "Chat", icon: <MessagesSquare className="size-4" />, to: "/app/chat" },
+      { label: "Group chat", icon: <MessagesSquare className="size-4" />, to: "/app/chat" },
     ],
   },
   {
@@ -1176,37 +1176,38 @@ export function AppShell({
   }, []);
 
   const prefersReducedMotion = useReducedMotion();
-  const primaryNavItems = role.nav.filter((item) => item.tier !== "more");
-  const moreNavItems = role.nav.filter((item) => item.tier === "more");
+  const mainNavItems = role.nav.filter((item) => item.tier !== "more");
+  const primaryNavItems = mainNavItems.slice(0, 5);
+  const moreNavItems = [
+    ...mainNavItems.slice(5),
+    ...role.nav.filter((item) => item.tier === "more"),
+  ];
   const isInsideMoreRoute = moreNavItems.some(
     (item) =>
       item.to && (location.pathname === item.to || location.pathname.startsWith(`${item.to}/`)),
   );
-  const [moreNavOpen, setMoreNavOpen] = useState(false);
-  const showMoreNav = moreNavOpen || isInsideMoreRoute;
+  const [moreNavOpen, setMoreNavOpen] = useState(isInsideMoreRoute);
+  useEffect(() => {
+    setMoreNavOpen(isInsideMoreRoute);
+  }, [isInsideMoreRoute, location.pathname]);
+  const showMoreNav = moreNavOpen;
 
   const renderNavLink = (item: AppRole["nav"][number], i?: number) => (
     <Link
       key={item.label}
       to={item.to ?? "/app"}
       data-tour={i === 0 ? "nav-home" : i === 1 ? "nav-secondary" : undefined}
-      data-tour-label={i !== undefined && i < 2 ? item.label : undefined}
+      data-tour-label={i === 0 ? "Home" : i === 1 ? item.label : undefined}
       onClick={() => setSidebarOpen(false)}
-      activeProps={{
-        className:
-          "border-primary-glow/30 bg-primary/12 text-foreground shadow-[0_0_28px_-14px_color-mix(in_oklab,var(--primary-glow)_65%,transparent)] after:scale-y-100",
-      }}
+      activeProps={{ className: "border-primary/25 bg-primary/10 text-foreground font-semibold" }}
       activeOptions={{ exact: item.to === "/app" }}
       className={cn(
-        "relative flex items-center gap-3 rounded-xl border border-transparent px-3 py-2 text-sm font-semibold transition-all duration-200",
-        "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground hover:translate-x-0.5",
-        "after:absolute after:top-1/2 after:left-0 after:h-5 after:w-[3px] after:-translate-y-1/2",
-        "after:rounded-full after:bg-gradient-brand after:scale-y-0 after:transition-transform after:duration-300",
-        "motion-reduce:transition-none motion-reduce:hover:translate-x-0",
+        "flex min-h-11 items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-sm font-medium transition-colors",
+        "text-muted-foreground hover:bg-muted hover:text-foreground",
       )}
     >
       {item.icon}
-      {item.label}
+      {i === 0 ? "Home" : item.label}
     </Link>
   );
 
@@ -1214,16 +1215,17 @@ export function AppShell({
     <div className="flex h-full flex-col" data-workspace-label={role.label}>
       <div className="flex items-center gap-2.5 px-5 py-5">
         <Link
-          to="/"
-          className="bg-gradient-brand shadow-glow grid size-9 place-items-center rounded-xl"
+          to="/app"
+          aria-label="Go to your home"
+          className="bg-primary text-primary-foreground grid size-10 place-items-center rounded-lg"
         >
-          <span className="font-display text-sm font-extrabold text-white">CE</span>
+          <span className="font-display text-xs font-extrabold tracking-wide">CEA</span>
         </Link>
-        <div>
-          <p className="font-display text-sm leading-tight font-extrabold">CEA-OS</p>
-          <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+        <div className="min-w-0">
+          <p className="font-display truncate text-sm leading-tight font-bold">
             Cyber Elias Academy
           </p>
+          <p className="text-muted-foreground mt-0.5 text-xs">{role.label}</p>
         </div>
       </div>
 
@@ -1247,7 +1249,7 @@ export function AppShell({
               <LayoutDashboard className="size-4" aria-hidden="true" />
             </span>
             <span className="flex-1">
-              <span className="block text-xs font-bold">Viewing as</span>
+              <span className="block text-xs font-bold">Demo view</span>
               <span className="font-display block text-sm font-extrabold">{role.label}</span>
             </span>
             <ChevronDown className="text-muted-foreground size-4" />
@@ -1260,7 +1262,7 @@ export function AppShell({
               <LayoutDashboard className="size-4" aria-hidden="true" />
             </span>
             <span className="flex-1">
-              <span className="block text-xs font-bold">Your role</span>
+              <span className="block text-xs font-bold">Signed in as</span>
               <span className="font-display block text-sm font-extrabold">{role.label}</span>
             </span>
           </div>
@@ -1268,10 +1270,8 @@ export function AppShell({
       </div>
 
       <ScrollArea className="flex-1 px-3">
-        <p className="text-muted-foreground px-3 pt-2 pb-1 text-xs font-bold tracking-wider uppercase">
-          {role.label} portal
-        </p>
-        <nav className="space-y-0.5">
+        <p className="text-muted-foreground px-3 pt-2 pb-1 text-xs font-semibold">Pages</p>
+        <nav aria-label="Pages" className="space-y-1">
           {primaryNavItems.map((item, i) => renderNavLink(item, i))}
           {moreNavItems.length > 0 && (
             <div className="pt-2">
@@ -1279,19 +1279,19 @@ export function AppShell({
                 type="button"
                 aria-expanded={showMoreNav}
                 onClick={() => setMoreNavOpen((prev) => !prev)}
-                className="text-muted-foreground hover:text-foreground hover:bg-foreground/[0.04] flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-bold tracking-wider uppercase transition-colors"
+                className="text-muted-foreground hover:text-foreground hover:bg-muted flex min-h-11 w-full items-center justify-between rounded-lg px-3 text-sm font-medium transition-colors"
               >
-                <span>More tools ({moreNavItems.length})</span>
+                <span>{showMoreNav ? "Show fewer pages" : "Show all pages"}</span>
                 <ChevronDown
                   className={cn(
-                    "size-3.5 transition-transform duration-200",
+                    "size-4 transition-transform duration-200",
                     showMoreNav && "rotate-180",
                   )}
                   aria-hidden="true"
                 />
               </button>
               {showMoreNav && (
-                <div className="mt-1 space-y-0.5 border-l border-border/70 pl-2">
+                <div className="mt-1 space-y-1 px-2">
                   {moreNavItems.map((item) => renderNavLink(item))}
                 </div>
               )}
@@ -1306,7 +1306,7 @@ export function AppShell({
           onClick={() => setSidebarOpen(false)}
           className="text-muted-foreground hover:text-foreground mb-1 flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-colors hover:bg-muted/70"
         >
-          <Settings className="size-3.5" /> Account &amp; security
+          <Settings className="size-3.5" /> Your account
         </Link>
         <button
           type="button"
@@ -1350,9 +1350,7 @@ export function AppShell({
         >
           <SheetHeader className="sr-only">
             <SheetTitle>{role.label} navigation</SheetTitle>
-            <SheetDescription>
-              Navigate pages in your {role.label.toLowerCase()} workspace.
-            </SheetDescription>
+            <SheetDescription>Choose a page to open.</SheetDescription>
           </SheetHeader>
           {sidebar}
         </SheetContent>
@@ -1376,7 +1374,6 @@ export function AppShell({
                 </Button>
               </SheetTrigger>
               <div>
-                <p className="cea-kicker hidden sm:block">{role.label} workspace</p>
                 <h1 className="font-display text-h3 leading-tight font-extrabold">{title}</h1>
                 {subtitle && (
                   <p className="text-muted-foreground hidden text-xs sm:block">{subtitle}</p>
@@ -1389,8 +1386,8 @@ export function AppShell({
                     className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2"
                   />
                   <Input
-                    aria-label="Search workspace"
-                    placeholder="Search… (⌘K)"
+                    aria-label="Search pages"
+                    placeholder="Search pages"
                     onFocus={() => setPaletteOpen(true)}
                     className="h-10 w-56 rounded-full border-foreground/12 bg-foreground/[0.04] pl-10 text-sm shadow-none transition-all focus-visible:w-72 focus-visible:bg-transparent"
                   />
@@ -1399,7 +1396,7 @@ export function AppShell({
                   variant="ghost"
                   size="icon"
                   className="md:hidden"
-                  aria-label="Search workspace"
+                  aria-label="Search pages"
                   data-tour="workspace-search"
                   onClick={() => setPaletteOpen(true)}
                 >
@@ -1468,9 +1465,9 @@ export function AppShell({
               >
                 <WifiOff className="text-warning mt-0.5 size-4 shrink-0" aria-hidden="true" />
                 <span>
-                  <strong>You appear to be offline.</strong> CEA-OS does not queue changes yet. Keep
-                  this page open, reconnect, and check whether a payment or submission went through
-                  before retrying it.
+                  <strong>You are offline.</strong> Your changes are not being saved right now.
+                  Reconnect and check whether a payment or assignment went through before trying
+                  again.
                 </span>
               </div>
             )}
@@ -1480,11 +1477,11 @@ export function AppShell({
                 className="bg-warning/10 border-warning/30 mb-5 flex flex-wrap items-center gap-3 rounded-lg border px-4 py-3 text-sm"
               >
                 <span className="flex-1">
-                  <strong>Verify your email</strong> to secure your account and receive receipts,
-                  reminders and certificates.
+                  <strong>Check your email address</strong> so we can send receipts, reminders and
+                  certificates.
                 </span>
                 <Button asChild size="sm" variant="outline">
-                  <Link to="/auth/verify-email">Verify now</Link>
+                  <Link to="/auth/verify-email">Check email</Link>
                 </Button>
               </div>
             )}
@@ -1494,14 +1491,13 @@ export function AppShell({
                   <ShieldCheck className="size-7" aria-hidden="true" />
                 </span>
                 <h2 className="font-display mt-5 text-xl font-extrabold">
-                  This workspace is restricted
+                  You cannot open this page
                 </h2>
                 <p className="text-muted-foreground mt-2 max-w-md text-sm leading-relaxed">
-                  Your signed-in role does not have access to this area. Use the workspace
-                  navigation to open the tools available to you.
+                  This page is not available to your account. Choose another page from the menu.
                 </p>
-                <Button asChild className="bg-gradient-brand shadow-glow mt-5 border-0">
-                  <Link to="/app">Return to my dashboard</Link>
+                <Button asChild className="bg-primary text-primary-foreground mt-5">
+                  <Link to="/app">Go to home</Link>
                 </Button>
               </div>
             ) : (

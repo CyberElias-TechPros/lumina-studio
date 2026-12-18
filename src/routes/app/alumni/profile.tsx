@@ -96,7 +96,7 @@ function AlumniProfile() {
         <CardContent className="flex flex-wrap items-center gap-5 p-6">
           <Avatar className="size-16">
             <AvatarImage src="" alt="Ada Obi" />
-            <AvatarFallback className="bg-gradient-brand text-lg font-extrabold text-white">
+            <AvatarFallback className="bg-gradient-brand text-lg font-extrabold text-primary-foreground">
               AO
             </AvatarFallback>
           </Avatar>

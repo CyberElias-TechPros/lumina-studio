@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>CEA Form Practice — Simulation</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.55;
+        color: #15243b;
+        background: #f4f7fb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 1.25rem;
+      }
+      main {
+        max-width: 42rem;
+        margin: 0 auto;
+      }
+      h1 {
+        line-height: 1.2;
+        font-size: clamp(1.6rem, 5vw, 2.2rem);
+      }
+      section,
+      .notice {
+        background: #fff;
+        border: 1px solid #c6d2e1;
+        border-radius: 0.8rem;
+        padding: 1rem;
+        margin: 1rem 0;
+      }
+      .notice {
+        border-left: 0.35rem solid #1246a0;
+        background: #edf4ff;
+      }
+      label {
+        display: block;
+        font-weight: 650;
+        margin: 0.8rem 0 0.25rem;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 0.7rem;
+        border: 1px solid #8292a7;
+        border-radius: 0.4rem;
+        color: inherit;
+        font: inherit;
+        background: #fff;
+      }
+      textarea {
+        min-height: 6rem;
+      }
+      button {
+        border: 0;
+        border-radius: 0.45rem;
+        padding: 0.7rem 1rem;
+        margin: 0.8rem 0.4rem 0 0;
+        background: #1246a0;
+        color: #fff;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: #e8edf4;
+        color: #15243b;
+        border: 1px solid #9baabe;
+      }
+      :focus-visible {
+        outline: 3px solid #bd5b00;
+        outline-offset: 2px;
+      }
+      .muted {
+        color: #43536a;
+      }
+      .status {
+        min-height: 1.5rem;
+        font-weight: 650;
+      }
+      @media print {
+        body {
+          background: #fff;
+          padding: 0;
+        }
+        button {
+          display: none;
+        }
+        section,
+        .notice {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Form practice</h1>
+      <p class="muted">
+        CEA-OFF-001 · A local simulation for practising fields, choices and confirmation messages.
+      </p>
+      <div class="notice" role="note">
+        <strong>Practice only — this form does not send or store information.</strong>
+        Use the fictional sample details already shown. Do not enter a real address, phone number,
+        password, customer record or other private information.
+      </div>
+      <section>
+        <h2>Grace Stores training request</h2>
+        <p>
+          Grace Stores is fictional. Read each field, complete the required items and check your
+          answers before submitting.
+        </p>
+        <form id="practice-form">
+          <label for="name">Name <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" value="Ada Sample" required autocomplete="off" />
+
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            value="ada@example.test"
+            required
+            autocomplete="off"
+          />
+
+          <label for="topic">Choose a practice topic <span aria-hidden="true">*</span></label>
+          <select id="topic" name="topic" required>
+            <option value="">Choose one</option>
+            <option selected value="files">Organising files</option>
+            <option value="typing">Typing practice</option>
+            <option value="safety">Safe browsing</option>
+          </select>
+
+          <label for="message">Short message</label>
+          <textarea id="message" name="message" autocomplete="off">
+Please send the fictional training checklist.</textarea>
+
+          <label>
+            <input
+              id="confirm"
+              name="confirm"
+              type="checkbox"
+              required
+              style="width: auto; margin-right: 0.4rem"
+            />
+            I checked the sample answers before submitting.
+          </label>
+
+          <button type="submit">Submit practice form</button>
+          <button class="secondary" type="reset">Reset sample</button>
+        </form>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+      <p class="muted">
+        The submit button only shows a local confirmation in this browser. No form service,
+        analytics or external account is used.
+      </p>
+    </main>
+    <script>
+      (() => {
+        const form = document.getElementById("practice-form");
+        const status = document.getElementById("status");
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          status.textContent =
+            "Practice complete. The sample form was checked locally; nothing was sent or saved.";
+        });
+        form.addEventListener("reset", () => {
+          status.textContent = "";
+        });
+      })();
+    </script>
+  </body>
+</html>

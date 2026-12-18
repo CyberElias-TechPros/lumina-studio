@@ -259,11 +259,11 @@ function OpenCurriculumPage() {
       {/* ── Launch sequence ───────────────────────────────────────────── */}
       <section
         id="launch"
-        className="border-border bg-aurora-soft bg-[#070d1d] py-16 text-[#eef2fb] md:py-24"
+        className="border-border bg-aurora-soft bg-brand-panel py-16 text-brand-panel-foreground md:py-24"
         aria-labelledby="launch-title"
       >
         <div className="container-page relative">
-          <Eyebrow className="border-white/15 bg-white/5 text-[#a8c8f7]">
+          <Eyebrow className="border-white/15 bg-white/5 text-brand-accent">
             <Rocket className="size-3.5" aria-hidden="true" /> The launch sequence
           </Eyebrow>
           <h2
@@ -272,7 +272,7 @@ function OpenCurriculumPage() {
           >
             Twelve courses, in the order that makes sense.
           </h2>
-          <p className="mt-4 max-w-xl leading-relaxed text-[#a9bcd6]">
+          <p className="mt-4 max-w-xl leading-relaxed text-brand-panel-muted">
             Not all fifty-plus at once. This is the order we open them in, chosen by student demand,
             lab readiness and how fast a graduate starts earning. Each keeps the licence it was
             built under — names are sources, not CEA products.
@@ -286,17 +286,17 @@ function OpenCurriculumPage() {
                   key={item.courseSlug}
                   className="border-white/10 bg-white/[0.04] flex items-start gap-4 rounded-xl border p-4 backdrop-blur-sm"
                 >
-                  <span className="font-display w-9 shrink-0 text-2xl font-semibold text-[#5b9dff] tabular-nums">
+                  <span className="font-display w-9 shrink-0 text-2xl font-semibold text-brand-accent tabular-nums">
                     {String(item.priority).padStart(2, "0")}
                   </span>
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className="leading-snug font-semibold text-white">{course.title}</span>
                     </span>
-                    <span className="mt-1 block font-mono text-xs uppercase tracking-[0.18em] text-[#7ea6d8]">
+                    <span className="mt-1 block font-mono text-xs uppercase tracking-[0.18em] text-brand-accent">
                       {item.weeks} · {course.ceaFormat}
                     </span>
-                    <span className="mt-1.5 block text-[12px] leading-relaxed text-[#a9bcd6]">
+                    <span className="mt-1.5 block text-[12px] leading-relaxed text-brand-panel-muted">
                       {item.note}
                     </span>
                   </span>

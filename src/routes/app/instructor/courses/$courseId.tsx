@@ -112,7 +112,7 @@ function CourseBuilder() {
                 <Card key={mod.id} className="bg-card shadow-soft border">
                   <CardHeader className="flex-row items-center gap-2">
                     <GripVertical className="text-muted-foreground/60 size-4 shrink-0" />
-                    <span className="bg-gradient-brand text-white font-display grid size-7 shrink-0 place-items-center rounded-lg text-xs font-bold">
+                    <span className="bg-gradient-brand text-primary-foreground font-display grid size-7 shrink-0 place-items-center rounded-lg text-xs font-bold">
                       M{mi + 1}
                     </span>
                     <CardTitle className="font-display flex-1 text-sm font-extrabold">

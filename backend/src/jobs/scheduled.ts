@@ -381,6 +381,7 @@ export async function cleanup(env: AppEnv): Promise<string> {
   const month = isoMinutesAgo(60 * 24 * 30);
   const quarter = isoMinutesAgo(60 * 24 * 90);
   const businessRetention = isoMinutesAgo(60 * 24 * 365 * 2);
+  const assistantRetention = isoMinutesAgo(60 * 24 * 30);
   const results = await env.DB.batch([
     env.DB.prepare(`DELETE FROM magic_links WHERE expires_at < ?`).bind(week),
     env.DB.prepare(
@@ -394,11 +395,11 @@ export async function cleanup(env: AppEnv): Promise<string> {
     env.DB.prepare(
       `DELETE FROM partner_applications WHERE updated_at < ? AND status <> 'admitted'`,
     ).bind(businessRetention),
+    env.DB.prepare(`DELETE FROM assistant_questions WHERE created_at < ?`).bind(assistantRetention),
   ]);
-  const [links, sessions, hooks, runs, projectInquiries, partnerApplications] = results.map(
-    (r) => r.meta.changes ?? 0,
-  );
-  return `at ${now}: magic_links ${links}, sessions ${sessions}, webhook_events ${hooks}, job_runs ${runs}, project_inquiries ${projectInquiries}, partner_applications ${partnerApplications}`;
+  const [links, sessions, hooks, runs, projectInquiries, partnerApplications, assistantQuestions] =
+    results.map((r) => r.meta.changes ?? 0);
+  return `at ${now}: magic_links ${links}, sessions ${sessions}, webhook_events ${hooks}, job_runs ${runs}, project_inquiries ${projectInquiries}, partner_applications ${partnerApplications}, assistant_questions ${assistantQuestions}`;
 }
 
 /* ---------------- runner ---------------- */

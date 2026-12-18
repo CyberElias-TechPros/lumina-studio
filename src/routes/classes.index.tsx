@@ -440,16 +440,16 @@ function Classes() {
     <PageShell>
       <section
         id="cea-courses-hero"
-        className="cea-frontier-grid relative overflow-hidden border-b border-[#2c333c] bg-[#101214] text-[#f4f1e9]"
+        className="cea-academy-grid relative overflow-hidden border-b border-brand-panel-border bg-brand-panel text-brand-panel-foreground"
       >
         <HeroMotion scope="#cea-courses-hero" />
         <div className="container-page grid gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-16 lg:py-24">
           <div>
             <p
               data-hero-copy
-              className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-frontier-lime uppercase"
+              className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.16em] text-brand-accent uppercase"
             >
-              <span className="size-1.5 rounded-full bg-frontier-lime" aria-hidden="true" />
+              <span className="size-1.5 rounded-full bg-brand-accent" aria-hidden="true" />
               CEA Catalogue · Discover &amp; Compare
             </p>
             <h1
@@ -457,13 +457,13 @@ function Classes() {
               className="font-display mt-6 max-w-4xl text-[clamp(2.6rem,5vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.045em]"
             >
               Find a practical course for the{" "}
-              <span className="font-serif font-normal text-frontier-lime italic">
+              <span className="font-serif font-normal text-brand-accent italic">
                 work you want to do.
               </span>
             </h1>
             <p
               data-hero-copy
-              className="mt-6 max-w-2xl text-base leading-relaxed text-[#c6cdd6] sm:text-lg"
+              className="mt-6 max-w-2xl text-base leading-relaxed text-brand-panel-muted sm:text-lg"
             >
               Switch between visual discovery and side-by-side comparison. Inspect fees, weeks,
               requirements, and finished projects before you apply.
@@ -472,7 +472,7 @@ function Classes() {
               <div
                 role="tablist"
                 aria-label="Course browser mode"
-                className="inline-flex rounded-full border border-[#3a424d] bg-[#181c20] p-1"
+                className="inline-flex rounded-full border border-brand-panel-border bg-brand-panel-raised p-1"
               >
                 <button
                   type="button"
@@ -482,8 +482,8 @@ function Classes() {
                   className={cn(
                     "min-h-[40px] rounded-full px-5 text-xs font-bold tracking-wider uppercase transition-colors",
                     mode === "discover"
-                      ? "bg-frontier-lime text-[#101214]"
-                      : "text-[#c6cdd6] hover:text-white",
+                      ? "bg-brand-accent text-brand-accent-foreground"
+                      : "text-brand-panel-muted hover:text-white",
                   )}
                 >
                   Discover mode
@@ -496,8 +496,8 @@ function Classes() {
                   className={cn(
                     "min-h-[40px] rounded-full px-5 text-xs font-bold tracking-wider uppercase transition-colors",
                     mode === "compare"
-                      ? "bg-frontier-lime text-[#101214]"
-                      : "text-[#c6cdd6] hover:text-white",
+                      ? "bg-brand-accent text-brand-accent-foreground"
+                      : "text-brand-panel-muted hover:text-white",
                   )}
                 >
                   Compare table
@@ -505,31 +505,34 @@ function Classes() {
               </div>
               <Link
                 to="/contact"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#3a424d] px-5 text-xs font-semibold text-[#f4f1e9] hover:border-[#f4f1e9]/50"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-brand-panel-border px-5 text-xs font-semibold text-brand-panel-foreground hover:border-brand-panel-foreground/50"
               >
                 Ask admissions <ArrowRight className="size-3.5" />
               </Link>
             </div>
           </div>
-          <div data-hero-art className="rounded-xl border border-[#2c333c] bg-[#181c20] p-7 sm:p-9">
+          <div
+            data-hero-art
+            className="rounded-xl border border-brand-panel-border bg-brand-panel-raised p-7 sm:p-9"
+          >
             <div className="flex items-center justify-between gap-4">
-              <span className="font-mono text-xs font-semibold tracking-[0.14em] text-frontier-lime uppercase">
+              <span className="font-mono text-xs font-semibold tracking-[0.14em] text-brand-accent uppercase">
                 Made for real work
               </span>
-              <span className="font-mono text-lg text-frontier-lime" aria-hidden="true">
+              <span className="font-mono text-lg text-brand-accent" aria-hidden="true">
                 ↗
               </span>
             </div>
-            <p className="font-display mt-10 text-[clamp(4rem,7vw,6.2rem)] leading-none font-semibold tracking-[-0.06em] text-[#f4f1e9]">
+            <p className="font-display mt-10 text-[clamp(4rem,7vw,6.2rem)] leading-none font-semibold tracking-[-0.06em] text-brand-panel-foreground">
               {resolvedFlyerCourses.length}
-              <span className="font-serif ml-2 text-3xl font-normal text-frontier-lime italic">
+              <span className="font-serif ml-2 text-3xl font-normal text-brand-accent italic">
                 paths
               </span>
             </p>
-            <p className="mt-4 max-w-sm text-lg leading-snug font-medium text-[#f4f1e9]">
+            <p className="mt-4 max-w-sm text-lg leading-snug font-medium text-brand-panel-foreground">
               Core courses. A printed fee receipt and a finished deliverable in every one.
             </p>
-            <p className="mt-5 max-w-sm border-t border-[#2c333c] pt-5 text-sm leading-relaxed text-[#b4bac4]">
+            <p className="mt-5 max-w-sm border-t border-brand-panel-border pt-5 text-sm leading-relaxed text-brand-panel-muted">
               Dates and equipment arrangements are confirmed by admissions before payment.
             </p>
           </div>
@@ -622,7 +625,7 @@ function Classes() {
                           <Link
                             to="/classes/$courseSlug"
                             params={{ courseSlug: c.slug }}
-                            className="inline-flex rounded-full bg-[#101214] px-3.5 py-1.5 text-xs font-semibold text-[#f4f1e9] hover:opacity-90"
+                            className="inline-flex rounded-full bg-brand-panel px-3.5 py-1.5 text-xs font-semibold text-brand-panel-foreground hover:opacity-90"
                           >
                             View
                           </Link>

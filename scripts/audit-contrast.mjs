@@ -27,10 +27,11 @@
  * Thresholds: WCAG 2.2 AA (1.4.3 text, 1.4.11 non-text).
  *
  * Boundary — this runs statically, at the token level, and its limits are real:
- * it cannot see a colour invented inline in a component, a colour inside a
- * gradient, text set over a photograph or illustration, or a pair it has no
- * reason to know is used together. It measures the palette the system is built
- * from, which is where the failures actually live; it does not certify a page.
+ * it cannot see a colour invented inline in a component, unmeasured layered
+ * gradient forms, text set over a photograph or illustration, or a pair it has
+ * no reason to know is used together. It measures palette tokens and declared
+ * stops in the brand, role and ink gradients plus the shared Button; it does not
+ * certify a page.
  *
  * Runs statically: no server, no network, no build.
  *
@@ -77,6 +78,45 @@ function oklchToSrgb(L, C, hDeg) {
   });
 }
 
+const srgbToLinear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+const linearToSrgb = (c) =>
+  c <= 0.0031308 ? 12.92 * c : 1.055 * Math.sign(c) * Math.abs(c) ** (1 / 2.4) - 0.055;
+
+/** Gamma-encoded sRGB to OKLab, for CSS `color-mix(in oklab, ...)`. */
+function srgbToOklab(rgb) {
+  const [r, g, b] = rgb.map(srgbToLinear);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [
+    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+  ];
+}
+
+/** OKLab to clipped gamma-encoded sRGB. */
+function oklabToSrgb([L, a, b]) {
+  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+  const s_ = L - 0.0894841775 * a - 1.291485548 * b;
+  const l = l_ ** 3;
+  const m = m_ ** 3;
+  const s = s_ ** 3;
+  return [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ].map((v) => Math.min(1, Math.max(0, linearToSrgb(v))));
+}
+
+/** Mix opaque sRGB colours in OKLab, matching CSS `color-mix(in oklab, ...)`. */
+function mixOklab(first, second, secondWeight) {
+  const a = srgbToOklab(first);
+  const b = srgbToOklab(second);
+  return oklabToSrgb(a.map((value, index) => value * (1 - secondWeight) + b[index] * secondWeight));
+}
+
 /** WCAG relative luminance from gamma-encoded sRGB. */
 function luminance([r, g, b]) {
   const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -121,6 +161,71 @@ function parseColour(value) {
     };
   }
   return null;
+}
+
+const GRADIENT_MIX_SOURCE = String.raw`(?:var\(\s*--[a-z0-9-]+\s*\)|#[0-9a-f]{6}|oklch\([^)]*\)|black|white)`;
+const GRADIENT_MIX_RE = new RegExp(
+  String.raw`color-mix\(\s*in\s+oklab\s*,\s*(${GRADIENT_MIX_SOURCE})(?:\s+([\d.]+)%)?\s*,\s*(${GRADIENT_MIX_SOURCE})(?:\s+([\d.]+)%)?\s*\)`,
+  "gi",
+);
+
+function resolveMixColour(value, tokens) {
+  const source = value.trim();
+  const variable = source.match(/^var\(\s*(--[a-z0-9-]+)\s*\)$/i);
+  if (variable) return resolveToken(tokens, variable[1]);
+  if (source.toLowerCase() === "black") return { rgb: [0, 0, 0], alpha: 1, raw: source };
+  if (source.toLowerCase() === "white") return { rgb: [1, 1, 1], alpha: 1, raw: source };
+  return parseColour(source);
+}
+
+/** Resolve opaque color-mix(in oklab, ...) stops used in declared gradients. */
+function parseGradientMix(match, tokens) {
+  const [, firstSource, firstPercent, secondSource, secondPercent] = match;
+  const first = resolveMixColour(firstSource, tokens);
+  const second = resolveMixColour(secondSource, tokens);
+  if (!first || !second || first.alpha !== 1 || second.alpha !== 1) return null;
+
+  const firstWeight =
+    firstPercent === undefined
+      ? secondPercent === undefined
+        ? 50
+        : 100 - Number(secondPercent)
+      : Number(firstPercent);
+  const secondWeight =
+    secondPercent === undefined
+      ? firstPercent === undefined
+        ? 50
+        : 100 - Number(firstPercent)
+      : Number(secondPercent);
+  const totalWeight = firstWeight + secondWeight;
+  if (totalWeight <= 0 || Math.abs(totalWeight - 100) > 1e-6) return null;
+
+  return {
+    rgb: mixOklab(first.rgb, second.rgb, secondWeight / totalWeight),
+    alpha: 1,
+    raw: match[0],
+  };
+}
+
+/** Read the literal colour stops in a declared gradient, including opaque OKLab mixes. */
+function parseGradientStops(value, tokens) {
+  const sourceWithoutMixes = value.split("");
+  const stops = [];
+
+  for (const match of value.matchAll(GRADIENT_MIX_RE)) {
+    const stop = parseGradientMix(match, tokens);
+    if (stop) stops.push({ index: match.index, stop });
+    for (let index = match.index; index < match.index + match[0].length; index++) {
+      sourceWithoutMixes[index] = " ";
+    }
+  }
+
+  for (const match of sourceWithoutMixes.join("").matchAll(/oklch\([^)]*\)|#[0-9a-f]{6}/gi)) {
+    const stop = parseColour(match[0]);
+    if (stop) stops.push({ index: match.index, stop });
+  }
+
+  return stops.sort((a, b) => a.index - b.index).map(({ stop }) => stop);
 }
 
 /* ------------------------------------------------------------------ tokens */
@@ -198,9 +303,9 @@ function parseThemes(css) {
   const a11y = pick((s) => s.includes("[data-theme=accessible]"));
 
   const themes = [
-    // The workspace (/app, /portal) on its cream ground.
+    // The workspace (/app, /portal) on its white ground.
     { selector: ":root", tokens: root },
-    // The public site on warm paper — the default a visitor sees.
+    // The public site on cool white — the default a visitor sees.
     { selector: ".marketing-shell", tokens: merge(root, shell) },
   ];
 
@@ -264,6 +369,16 @@ const TEXT_PAIRS = [
   ["surface-foreground", "surface", "text on a surface"],
   ["sidebar-foreground", "sidebar", "sidebar text"],
   ["sidebar-primary-foreground", "sidebar-primary", "sidebar active item"],
+  ["brand-panel-foreground", "brand-panel", "text on an Academy navy panel"],
+  ["brand-panel-foreground", "brand-panel-raised", "text on a raised navy panel"],
+  ["brand-panel-foreground", "brand-panel-soft", "text on a soft navy panel"],
+  ["brand-panel-muted", "brand-panel", "muted text on an Academy navy panel"],
+  ["brand-panel-muted", "brand-panel-raised", "muted text on a raised navy panel"],
+  ["brand-panel-muted", "brand-panel-soft", "muted text on a soft navy panel"],
+  ["brand-accent", "brand-panel", "blue accent on an Academy navy panel"],
+  ["brand-accent", "brand-panel-raised", "blue accent on a raised navy panel"],
+  ["brand-accent", "brand-panel-soft", "blue accent on a soft navy panel"],
+  ["brand-accent-foreground", "brand-accent", "label on an Academy-blue button"],
 
   // The dominant pattern in this codebase: status text on a 10% tint of
   // itself. Measured against both page grounds, because a tint sits on either.
@@ -282,6 +397,18 @@ const TEXT_PAIRS = [
   ["success", "success/10@card", "status text on its 10% tint over a card"],
   ["warning", "warning/10@card", "status text on its 10% tint over a card"],
   ["primary", "primary/10@card", "status text on its 10% tint over a card"],
+];
+
+// Declared gradient stops are real text backgrounds too. These pairs cover the
+// Academy action gradient plus role gradients used behind white text in the app.
+const GRADIENT_PAIRS = [
+  ["gradient-brand", "primary-foreground", "label on a brand gradient"],
+  ["gradient-ink", "ink-foreground", "label on an ink gradient"],
+  ["gradient-learning", "brand-panel-foreground", "label on a learning gradient"],
+  ["gradient-career", "brand-panel-foreground", "label on a career gradient"],
+  ["gradient-services", "brand-panel-foreground", "label on a services gradient"],
+  ["gradient-erp", "brand-panel-foreground", "label on an ERP gradient"],
+  ["gradient-community", "brand-panel-foreground", "label on a community gradient"],
 ];
 
 const NON_TEXT_PAIRS = [
@@ -348,6 +475,55 @@ for (const theme of themes) {
       kind: "text",
       pass: ratio >= TEXT_MIN,
     });
+  }
+
+  for (const [gradientName, fgName, label] of GRADIENT_PAIRS) {
+    const foreground = resolveToken(theme.tokens, `--${fgName}`);
+    const gradient = theme.tokens.get(`--${gradientName}`);
+    const stops = gradient ? parseGradientStops(gradient, theme.tokens) : [];
+    if (!foreground) missing.add(`--${fgName} (${theme.selector})`);
+    if (!stops.length) missing.add(`gradient stops for --${gradientName} (${theme.selector})`);
+    if (!foreground) continue;
+
+    stops.forEach((stop, index) => {
+      const number = index + 1;
+      const ratio = contrast(foreground.rgb, stop.rgb);
+      results.push({
+        theme: theme.selector,
+        label: `${label} (stop ${number})`,
+        pair: `--${fgName} on --${gradientName} stop ${number}`,
+        ratio,
+        min: TEXT_MIN,
+        kind: "text",
+        pass: ratio >= TEXT_MIN,
+      });
+    });
+  }
+
+  // The shared Button's default variant uses a 12% white highlight, the
+  // primary token, and a 10% black shade. Measure those actual CSS mix stops.
+  const primary = resolveToken(theme.tokens, "--primary");
+  const primaryForeground = resolveToken(theme.tokens, "--primary-foreground");
+  if (!primary) missing.add(`--primary (button gradient, ${theme.selector})`);
+  if (!primaryForeground) missing.add(`--primary-foreground (button gradient, ${theme.selector})`);
+  if (primary && primaryForeground) {
+    const stops = [
+      { label: "12% white highlight", rgb: mixOklab(primary.rgb, [1, 1, 1], 0.12) },
+      { label: "primary", rgb: primary.rgb },
+      { label: "10% black shade", rgb: mixOklab(primary.rgb, [0, 0, 0], 0.1) },
+    ];
+    for (const stop of stops) {
+      const ratio = contrast(primaryForeground.rgb, stop.rgb);
+      results.push({
+        theme: theme.selector,
+        label: `label on a primary button gradient (${stop.label})`,
+        pair: `--primary-foreground on default Button gradient ${stop.label}`,
+        ratio,
+        min: TEXT_MIN,
+        kind: "text",
+        pass: ratio >= TEXT_MIN,
+      });
+    }
   }
 
   for (const [fg, bgName, label] of NON_TEXT_PAIRS) {
@@ -428,11 +604,11 @@ if (asJson) {
  *
  * The accessible theme is a hard commitment: it exists to be the readable one,
  * so any pair failing there is a bug in the thing that was built to fix bugs.
- * The default light palette still fails, and that is a known, owned debt — the
- * brand accents are vivid on purpose and the fix chosen was an opt-in theme,
- * not a repaint. Failing CI on the baseline would either block every build or
- * train people to ignore this script, so `--strict` holds the line where the
- * promise is actually made and reports the rest.
+ * The default light palette still has known status-tone contrast debt. Those
+ * semantic colours remain vivid in the standard theme; the opt-in accessible
+ * theme carries the AA commitment. Failing CI on the baseline would either
+ * block every build or train people to ignore this script, so `--strict` holds
+ * the line where the promise is actually made and reports the rest.
  *
  * Flip DEFAULT_THEMES_ARE_A_KNOWN_FAILURE to false once the default palette is
  * brought up to AA, and this becomes a plain whole-palette gate.

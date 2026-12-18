@@ -11,274 +11,268 @@ export const computerBasicsTypingLessonsA: Record<string, SessionLecture> = {
 
   "keyboard-and-mouse": {
     summary:
-      "Speed and accuracy both come from hand position, not from trying harder. This session covers every mouse action, the full keyboard layout, the modifier keys that unlock shortcuts, and the typing drills that build correct finger placement from the start.",
+      "Practise the mouse or touchpad, find common keys and learn a comfortable home-row starting position. A short typing baseline shows where to begin; accuracy and comfort matter more than speed on the first day.",
     objectives: [
-      "Perform every mouse action: left click, right click, double click, drag and drop, scroll",
-      "Identify every region of the keyboard and the purpose of the modifier keys",
-      "Use Shift, Ctrl, Alt and the Windows key deliberately rather than by accident",
-      "Place your hands in the home row position and type without looking",
-      "Apply the ten shortcuts that cover most daily work",
-      "Run a timed typing drill and measure your own accuracy and speed",
+      "Use a single click, double-click, right-click, scrolling and drag-and-drop on a harmless task",
+      "Locate common letter, number, modifier, editing and navigation keys",
+      "Use a comfortable home-row position or an agreed accessible alternative",
+      "Practise Ctrl+C, Ctrl+V, Ctrl+Z, Ctrl+S and Alt+Tab with sample text",
+      "Record a timed typing baseline using the same method planned for the final check",
     ],
     blocks: [
       {
-        heading: "The five mouse actions",
+        heading: "Mouse and touchpad actions",
         body: [
-          "There are only five things a mouse does, and every interaction on a computer is built from them. **Left click** selects — one press, once. **Double click** opens — two quick presses on the same spot, used for desktop icons and files; if it opens nothing, you are probably clicking too slowly, and the speed is adjustable in Control Panel → Mouse. **Right click** opens the context menu, which is the most under-used action in computing: it offers exactly the actions available for the thing you clicked, and it is almost always faster than finding the same command in a menu. **Drag and drop** moves or selects — press and hold, move, release; dragging across empty space draws a selection box. **Scroll** moves through content, with the wheel or by two-finger swipe on a touchpad.",
-          "Two habits matter more than any of these. First, use the right click constantly — it is the fastest route to rename, copy, paste, delete, open with and properties. Second, look at the cursor, because it tells you what will happen: an arrow means select, an I-beam means you can place text there, a hand means it is clickable, and a spinning circle means the machine is busy and you should wait rather than click again.",
+          "A mouse or touchpad moves a pointer. A **single click** selects a button or item. A **double-click** commonly opens a desktop icon or file. A **right-click** opens a menu of actions for the selected item. **Scroll** moves through a page. **Drag-and-drop** holds an item while moving it, then releases it. The result depends on where you click, so watch the screen after each action.",
+          "A laptop touchpad can use taps or gestures instead of separate buttons. Settings, click speed and gestures differ by machine. Use the input method available on your station, or ask for an accessible alternative. You are learning the task, not proving that one particular mouse works for every person.",
         ],
+        remember: "One action at a time. Look at the pointer and screen to check what happened.",
       },
       {
-        heading: "The keyboard, region by region",
+        heading: "Find the keys you need",
         body: [
-          "The main **letter and number keys** are the QWERTY block, named for its top-left letters — a layout designed in the 1870s for typewriters and kept ever since for familiarity. Above it are the **function keys** F1 to F12, whose meaning changes per program but which include near-universal assignments: F1 is help, F2 renames a selected file, F5 refreshes, F12 in Word is Save As. The **number pad** on the right is for fast numeric entry and is disabled when Num Lock is off — a common source of confusion when number keys suddenly type arrows instead.",
-          "Then the editing keys, which most beginners never use and which save enormous time. **Enter** confirms or starts a new line. **Backspace** deletes backwards, **Delete** deletes forwards — knowing the difference matters when you are editing rather than rewriting. The **arrow keys** move one character or line at a time. **Home** jumps to the start of a line, **End** to the end. **Page Up** and **Page Down** move a screenful. **Tab** jumps between fields in a form, which is why filling a form with Tab and Shift+Tab is several times faster than reaching for the mouse.",
+          "Most keyboards have letters, a number row, function keys and a group of editing/navigation keys. Find **Shift**, **Ctrl**, **Alt**, **Enter**, **Spacebar**, **Backspace**, **Delete** and the arrow keys on the keyboard in front of you. Labels and extra keys vary by model and language setting.",
+          "A **modifier key** changes what another key does. In many programs, Ctrl+C copies selected text, Ctrl+V pastes, Ctrl+Z undoes, Ctrl+S saves, and Alt+Tab switches between open programs. These are useful examples, not rules for every app. Hold the modifier, tap the letter, then release.",
+          "The Windows key usually opens Start. It may have a four-pane symbol. If the key is missing or unsuitable, use the on-screen Start control instead. Keyboard navigation is an option, not a requirement for every learner.",
         ],
+        remember:
+          "Learn a few useful keys through a harmless practice sentence; the layout can vary.",
       },
       {
-        heading: "Modifier keys: the four that unlock everything",
+        heading: "A comfortable starting position",
         body: [
-          "A modifier key does nothing alone; it changes what another key does. **Shift** produces capitals and the upper symbol on a key — press Shift+2 for the at sign, Shift+3 for the naira or hash symbol depending on your layout. **Caps Lock** locks capitals on permanently, and the single most common beginner typing error is forgetting it is on; look at the Caps Lock indicator light before you conclude the keyboard is broken. **Ctrl** is the command modifier and produces nearly every shortcut: Ctrl+C copy, Ctrl+V paste, Ctrl+S save, Ctrl+Z undo, Ctrl+A select all, Ctrl+F find, Ctrl+P print, Ctrl+W close.",
-          "**Alt** is the alternative command modifier — Alt+Tab switches programs, Alt+F4 closes the current program, Alt+Enter shows properties. The **Windows key** opens the Start menu alone and produces system shortcuts in combination: Windows+D shows the desktop, Windows+E opens File Explorer, Windows+L locks the screen immediately (use this every time you stand up from a shared machine), Windows+Shift+S takes a screenshot of a region you choose.",
-          "The pattern to internalise is that **Ctrl+Shift reverses or extends** the plain Ctrl version: Ctrl+Shift+Z redoes, Ctrl+Shift+T reopens a closed browser tab, and holding Shift while clicking or using arrow keys extends a selection. Once you see that, you can guess most shortcuts correctly instead of memorising them one by one.",
+          "Many touch typists begin with the left fingers on **A–S–D–F**, the right fingers on **J–K–L–;**, and thumbs near the spacebar. Small raised marks on F and J help some people find the row by touch. Start there if it feels comfortable, then move one finger at a time to nearby keys and return to your chosen starting position.",
+          "There is no single posture that fits every body or keyboard. Sit or stand comfortably, keep shoulders relaxed and take breaks. Use the learner's preferred hand, touchpad, alternate keyboard or assistive technology. Stop if typing causes pain, numbness or strain and ask for an adjustment; do not practise through pain.",
         ],
+        remember:
+          "Choose a comfortable position and pause when needed. Accuracy and comfort come before speed.",
       },
       {
-        heading: "Home row and why not looking matters",
+        heading: "Short, accurate practice",
         body: [
-          "Correct typing is a hand-position discipline, not a speed effort. Rest your left hand with fingers on **A S D F** and your right on **J K L ;** — those are the home row keys, and F and J each have a small raised bump precisely so you can find them by touch without looking. Each finger owns a diagonal column of keys: the left little finger takes A, Q, Z and the modifiers; the left index reaches R, T, G, B and V as well as F; and the mirror image applies on the right. Thumbs rest on the spacebar.",
-          "The reason this matters is arithmetic, not pedantry. Hunting with two fingers means your eyes leave the screen on every keystroke, so your speed is limited by how fast you can find keys and your accuracy drops because you are not watching what you type. Touch typing keeps your eyes on the text, so errors are visible as you make them. Two weeks of correct practice beats two years of hunting, and the uncomfortable truth is that self-taught hunters rarely fix it later because the wrong habit feels faster than the right one while you are relearning.",
-          "Expect to be slower for the first few days. That is normal and it passes. Do not abandon the position because hunting feels quicker today — it is a ceiling you will hit within a month, whereas correct placement keeps improving for as long as you practise.",
+          "Start with a short line such as `asdf jkl;`. Type slowly enough to notice what appears on screen. If you make an error, correct it once and continue. A few short practice sessions are easier to repeat than one long session that leaves your hands tired.",
+          "The class records a one-minute baseline using the supplied passage. For a consistent estimate, use `net WPM = (correct characters ÷ 5) ÷ minutes` and record accuracy separately as `correct characters ÷ total typed characters × 100`. Different test tools may calculate differently, so record the method and compare only like with like.",
+          "The course practice target is 15 net WPM with 90% accuracy, but this is not a certificate gate. A learner can improve from their own baseline and leave with a realistic next step even if they are still below that target. Do not use another learner's score as a comparison.",
         ],
+        remember:
+          "Use the same passage, time and calculation method for baseline and final. Treat the score as feedback, not a ranking.",
       },
       {
-        heading: "Drills: how to actually improve",
+        heading: "Save a practice line",
         body: [
-          "Improvement comes from short, frequent, accurate practice — not from long frustrated sessions. Fifteen minutes a day beats two hours once a week, because the skill is motor memory and motor memory consolidates with repetition and sleep. Always practise accuracy first: hitting the right key slowly builds speed, whereas practising fast and wrong builds a habit you must later unlearn.",
-          "Use a structured trainer rather than random typing. Free options that work well include typingclub.com, keybr.com and 10fastfingers.com — all run in a browser and need no installation. Work through the home row first, then the rows above and below, then capitals and punctuation. Do not chase the words-per-minute figure; chase the accuracy percentage, and let speed follow. A useful benchmark: below 95% accuracy you are practising mistakes, so slow down until accuracy recovers.",
+          "Use only the class sentence, not a personal message. Select it, copy, paste and undo one action. Save the result as `session-2-practice.txt` in the instructor's named practice folder. Check the path after saving so you can find it again in the files lesson.",
+          "If a shortcut does something unexpected, pause and use the program's menu or ask the instructor. The purpose of a shortcut is to do a known action, not to press keys quickly without checking.",
         ],
+        remember: "Use practice text, check the result and save it in the requested folder.",
       },
     ],
     demonstration: {
       intro:
-        "The instructor demonstrates each mouse action and modifier key on the projector, then leads the whole class through hand placement and the first drill set together.",
+        "The instructor models one mouse/touchpad action at a time, shows the keys on the actual class keyboard, then completes a short typing baseline without ranking learners.",
       steps: [
         {
-          step: "Demonstrate the five mouse actions",
+          step: "Demonstrate mouse and touchpad actions",
           detail:
-            "On the desktop: single click to select an icon, double click to open it, right click to show the context menu and choose Rename, drag the icon to a new position, then drag across empty space to draw a selection box. Scroll through a long document with the wheel.",
+            "On a harmless item, select with one click, open with a double-click, show the context menu, scroll and drag a practice window. If a touchpad is used, demonstrate the available tap/gesture equivalent.",
         },
         {
-          step: "Show the cursor shapes",
+          step: "Locate common keys",
           detail:
-            "Hover over a desktop icon (arrow), over text in Notepad (I-beam), over a link in a browser (hand), and during a save operation (spinning circle). Ask the class to predict what each will do before clicking.",
+            "Point to the letters, number row, Shift, Ctrl, Alt, Enter, Spacebar, Backspace/Delete and arrows. Name each key's basic purpose and note that layout can vary.",
         },
         {
-          step: "Tour the keyboard",
+          step: "Try a comfortable home-row position",
           detail:
-            "Name the QWERTY block, the function row, the editing cluster and the number pad. Turn Num Lock off and on to show the number pad changing behaviour. Press F2 on a selected file to rename it and F5 in a browser to refresh.",
+            "Show A–S–D–F and J–K–L–; as one common starting position. Invite learners to adjust or use an accessible alternative; stop if the posture causes discomfort.",
         },
         {
-          step: "Demonstrate Shift and Caps Lock",
+          step: "Practise a few shortcuts",
           detail:
-            "Type a sentence in lowercase, then hold Shift for capitals, then switch on Caps Lock and show the indicator light. Turn it off. Point out the light's position so learners check it when output looks wrong.",
+            "In the basic text editor, type the supplied sample, select it, copy, paste, undo and save. Verify each result before moving to the next shortcut.",
         },
         {
-          step: "Demonstrate the Ctrl shortcuts",
+          step: "Record the baseline",
           detail:
-            "In Notepad, type a sentence and use Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+Z, Ctrl+Y, Ctrl+S and Ctrl+F in sequence. Say the name of each action aloud as it is pressed.",
-        },
-        {
-          step: "Demonstrate Ctrl+Shift reversal",
-          detail:
-            "Undo with Ctrl+Z, then redo with Ctrl+Shift+Z. Close a browser tab and reopen it with Ctrl+Shift+T. Extend a selection by holding Shift and pressing the right arrow.",
-        },
-        {
-          step: "Demonstrate the Windows key shortcuts",
-          detail:
-            "Windows alone for Start, Windows+D for the desktop, Windows+E for File Explorer, Windows+L to lock, Windows+Shift+S to capture a selected region. Emphasise Windows+L as the habit for shared machines.",
-        },
-        {
-          step: "Set hand position as a class",
-          detail:
-            "Everyone places fingers on A S D F and J K L ; and finds the bumps on F and J with eyes closed. Thumbs on the spacebar. The instructor walks the room correcting position before any typing begins.",
-        },
-        {
-          step: "Run the first drill",
-          detail:
-            "Open a typing trainer and run the home row lesson together for ten minutes. Call out accuracy over speed. Have learners report their accuracy percentage, not their speed.",
-        },
-        {
-          step: "Measure and record a baseline",
-          detail:
-            "Each learner runs a one-minute test and records words per minute and accuracy on paper. This is the baseline the session-four test will be compared against.",
+            "Use the supplied one-minute passage and timer. Explain the formula, record WPM and accuracy, and state that the result is private feedback—not a grade or class ranking.",
         },
       ],
     },
     practice: {
-      title: "Mouse precision and typing drills",
+      title: "Find, type, save",
       brief:
-        "A two-part practical: a mouse-precision exercise proving control of all five actions, then twenty minutes of structured typing drills with a recorded accuracy figure.",
+        "Complete five short tasks with the class sentence. Work comfortably, check each result and ask for a hint only after trying one safe next step.",
       steps: [
-        "Create a new folder on the desktop by right-clicking, choosing New → Folder, and renaming it to your name.",
-        "Open the folder, then create three text files inside it using the right-click menu.",
-        "Drag one file out of the folder onto the desktop, then drag it back in.",
-        "Select all three files at once by dragging a selection box around them.",
-        "Open a typing trainer and complete the home row lesson set.",
-        "Complete the top row and bottom row lesson sets.",
-        "Maintain at least 95% accuracy — slow down if you fall below it.",
-        "Run a one-minute timed test and record both words per minute and accuracy.",
-        "Compare today's figure with your session-one baseline.",
+        "Use the available mouse or touchpad to select and open the named practice window.",
+        "Find Shift, Ctrl, Alt, Enter, Spacebar, Backspace/Delete and the arrow keys.",
+        "Type `asdf jkl;` or the agreed accessible alternative, then type the supplied practice sentence slowly.",
+        "Copy the sentence, paste it once, undo once and save as `session-2-practice.txt` in the named practice folder.",
+        "Take the one-minute baseline and record the method, result and one focus for practice.",
       ],
       standard:
-        "All five mouse actions demonstrated correctly without prompting, the home row hand position held throughout the drills without looking at the keyboard, and a recorded accuracy of 95% or higher at whatever speed that requires.",
+        "The learner can use the available input method, complete the requested shortcut sequence on sample text, save the practice file and record the baseline honestly. The typing target is feedback, not a pass/fail threshold.",
     },
+    exercises: [
+      {
+        title: "Choose the mouse action",
+        kind: "Recognition",
+        prompt:
+          "The instructor asks you to open a desktop icon. Which action is commonly used? What should you look at afterwards?",
+        expected:
+          "A double-click commonly opens a desktop icon; the learner checks the screen for the opened program or item.",
+        solution:
+          "A double-click commonly opens an icon. One click may only select it. Watch the screen; touchpads and settings can differ, so ask if the result is unexpected.",
+      },
+      {
+        title: "Copy, paste and undo",
+        kind: "Guided",
+        prompt:
+          "In the practice text editor, type `Practice`, select it, copy and paste it on the next line, then undo once. What should remain?",
+        expected:
+          "The learner uses the shortcuts in the right order and checks that undo removes the last paste/action.",
+        solution:
+          "Ctrl+C copies the selected word, Ctrl+V pastes it, and Ctrl+Z undoes the most recent action in many programs. If the result differs, use the menu and ask the instructor rather than pressing keys repeatedly.",
+      },
+      {
+        title: "Find a comfortable starting position",
+        kind: "Variation",
+        prompt:
+          "Try the common home row if it is comfortable. If it is not, show or describe a position/input method that lets you type the practice line comfortably.",
+        expected:
+          "The learner locates the common home row or agrees on an accessible alternative and can begin the short practice line without pain.",
+        solution:
+          "A–S–D–F and J–K–L–; are one common starting point. The goal is a comfortable repeatable position; assistive input and adjustments are valid.",
+      },
+      {
+        title: "Read a typing result",
+        kind: "Mini-task",
+        prompt:
+          "A learner types 60 correct characters in one minute. Using the class formula, what is the net WPM? What else should be recorded?",
+        expected: "12 net WPM by the formula; record accuracy and test method as well.",
+        solution:
+          "60 correct characters divided by 5 gives 12 standard words; divided by 1 minute gives 12 net WPM. Record accuracy separately and note the passage, timing and method so a later result can be compared fairly.",
+      },
+      {
+        title: "Pause when typing feels uncomfortable",
+        kind: "Challenge",
+        prompt:
+          "During a drill, a learner reports wrist pain. What should the learner and instructor do?",
+        expected:
+          "Stop the drill, adjust the setup or input method and ask what support is needed; do not continue through pain.",
+        solution:
+          "Pause typing, check that the learner is comfortable and offer an adjustment or different input method. Persistent pain needs appropriate support, not more practice.",
+      },
+    ],
     pitfalls: [
       {
-        problem: "You look at the keyboard while typing",
-        fix: "Cover your hands with a cloth for one drill session if necessary. The bumps on F and J exist so you can find home position by touch. Looking at the keys caps your speed permanently and hides your errors from you.",
+        problem: "You click repeatedly because the computer is slow",
+        fix: "Pause and wait for the first action to finish. Look at the pointer or screen before trying again.",
       },
       {
-        problem: "Your double clicks do not register",
-        fix: "You are clicking too slowly or moving the mouse between clicks. Hold the mouse still and click twice quickly. The threshold is adjustable in Control Panel → Mouse → Double-click speed.",
+        problem: "The touchpad or mouse action differs from the demonstration",
+        fix: "Ask which gesture or setting applies on this computer. Use an accessible equivalent rather than forcing a particular device.",
       },
       {
-        problem: "Everything you type comes out in capitals",
-        fix: "Caps Lock is on. Press it once and check the indicator light. If only some letters are capitals, you are holding Shift unintentionally with your little finger.",
+        problem: "You look down at every key and lose your place",
+        fix: "Slow down, find your comfortable starting position and practise a shorter line. Do not cover the keyboard unless you choose that method.",
       },
       {
-        problem: "The number pad types arrows instead of numbers",
-        fix: "Num Lock is off. Press Num Lock once. On compact keyboards the number pad is overlaid on the letter keys and needs the Num Lock or Fn combination.",
+        problem: "A shortcut changes or closes something unexpectedly",
+        fix: "Pause, use Undo if appropriate and ask before repeating it. Practise only on the supplied text.",
       },
       {
-        problem: "You hunt for shortcuts in menus instead of using them",
-        fix: "Learn ten and use only those for a week: Ctrl+C, Ctrl+V, Ctrl+Z, Ctrl+S, Ctrl+A, Ctrl+F, Alt+Tab, Windows+D, Windows+L and Ctrl+Shift+Esc. Menu hunting is the single biggest daily time cost for new users.",
+        problem: "Your hands hurt or feel numb",
+        fix: "Stop typing and tell the instructor. Adjust the setup or use another input method; do not practise through pain.",
       },
       {
-        problem: "You type fast but with many errors",
-        fix: "You are practising mistakes. Drop your speed until accuracy is above 95% and let speed rebuild itself. Speed built on errors does not survive real work, where you must stop and correct.",
+        problem: "You feel behind because someone else types faster",
+        fix: "Compare your own baseline and final result using the same method. Set a small next goal; speed alone is not a course pass rule.",
       },
     ],
     expertNotes: [
-      "Learn Ctrl+A, Ctrl+C, Ctrl+V before anything else, then never select text with the mouse again unless you need a partial selection. Keyboard selection with Shift and the arrow keys is faster and far more precise, and it works identically in every program you will ever use.",
-      "Lock your screen with Windows+L every single time you leave a shared machine, even for a minute. This is a security habit, not a typing one, and it costs less than a second. The Cybersecurity course builds on it.",
-      "If you use a laptop touchpad and find it imprecise, buy a ₦3,000 USB mouse. It is the cheapest productivity upgrade available and it removes an entire category of frustration for people learning to work quickly.",
-      "Set a daily fifteen-minute drill alarm on your phone for the next thirty days. Typing is the one skill on this page where daily repetition produces a permanent, compounding return — every other course you take will be faster because of it.",
+      "Use one local passage and one timing/calculation method for baseline and final. Do not require a third-party typing website, account or software installation.",
+      "Model a relaxed, adjustable position rather than prescribing a single posture. Ask privately what input or display support would help.",
+      "Do not publish or compare individual speed scores in front of the cohort. The benchmark is formative, not a certificate gate.",
+      "Check that shortcut examples behave as described in the specific text editor used in the lab; use menus as an accessible equivalent.",
     ],
     vocabulary: [
+      { term: "Single-click", meaning: "Press a mouse button once to select or activate an item." },
       {
-        term: "Context menu",
-        meaning:
-          "The menu opened by right-clicking, listing actions available for whatever you clicked.",
+        term: "Right-click",
+        meaning: "Open a menu of actions for an item in many desktop programs.",
       },
       {
         term: "Modifier key",
-        meaning:
-          "A key that does nothing alone but changes another key's effect: Shift, Ctrl, Alt, Windows.",
+        meaning: "A key such as Shift, Ctrl or Alt that changes what another key does.",
       },
       {
         term: "Home row",
-        meaning:
-          "The middle letter row — A S D F and J K L ; — where fingers rest between keystrokes.",
+        meaning: "A common starting line for touch typing: A–S–D–F and J–K–L–;.",
       },
       {
-        term: "Touch typing",
-        meaning:
-          "Typing from muscle memory without looking at the keyboard, enabled by the raised bumps on F and J.",
+        term: "Shortcut",
+        meaning: "A key combination for an action, such as Ctrl+S to save in many programs.",
       },
+      { term: "WPM", meaning: "Words per minute, calculated with the method stated for the test." },
       {
-        term: "Num Lock",
-        meaning: "The toggle that switches the number pad between numbers and navigation keys.",
-      },
-      {
-        term: "Caps Lock",
+        term: "Accuracy",
         meaning:
-          "The toggle that locks capitals on. Its indicator light is the first thing to check when output looks wrong.",
-      },
-      {
-        term: "Words per minute (wpm)",
-        meaning:
-          "The standard typing speed measure. Meaningless without the accuracy figure alongside it.",
-      },
-      {
-        term: "Accuracy percentage",
-        meaning:
-          "The proportion of keystrokes typed correctly. Below 95% you are rehearsing errors.",
+          "The proportion of typed characters that match the passage under the stated method.",
       },
     ],
     homework: [
       {
-        task: "Fifteen minutes of drills, every day",
+        task: "A2 — Four short typing practices",
         detail:
-          "Use a free browser-based typing trainer for fifteen minutes daily until the next session. Record your accuracy and speed each day so you can see the trend rather than guessing.",
+          "Complete four five-minute practice sessions using the supplied passage when you have access to a computer. Record the date, minutes, result and one focus. If you do not have a device, arrange supervised lab practice. No account, paid service or installation is needed.",
       },
-      {
-        task: "Learn ten shortcuts and use only those",
-        detail:
-          "Ctrl+C, Ctrl+V, Ctrl+Z, Ctrl+S, Ctrl+A, Ctrl+F, Alt+Tab, Windows+D, Windows+L, Ctrl+Shift+Esc. Write them on paper beside your machine and reach for the paper, not the mouse.",
-      },
-      {
-        task: "Right-click everything for one day",
-        detail:
-          "Deliberately use the context menu for rename, copy, paste, delete and open with. Notice how often the action you wanted was one click away and you had been walking to a menu instead.",
-      },
-      {
-        task: "Practise home position with eyes closed",
-        detail:
-          "Five times a day, close your eyes, place your fingers on home row using the F and J bumps, and type the alphabet. This is the exercise that makes not looking automatic.",
-      },
+    ],
+    mastery: [
+      "I can use the mouse or touchpad action the task needs.",
+      "I can find common keys and use the agreed comfortable starting position.",
+      "I can use a few shortcuts on harmless practice text and check the result.",
+      "I can record a baseline and explain why I should compare it only with the same test method.",
     ],
     rubric: [
       {
-        criterion: "Mouse control",
-        passing: "Performs all five actions correctly.",
+        criterion: "Mouse/keyboard use",
+        passing:
+          "Performs the requested action with the available input method and locates the named keys.",
         excellent:
-          "Uses the context menu as the default route and reads the cursor shape to predict behaviour.",
+          "Checks the screen after each action, uses an accessible method comfortably and recovers calmly from a mis-click.",
       },
       {
-        criterion: "Keyboard knowledge",
-        passing: "Identifies the main keyboard regions and the modifier keys.",
+        criterion: "Shortcut sequence",
+        passing: "Copies, pastes, undoes and saves the supplied practice text.",
         excellent:
-          "Uses Num Lock, Caps Lock indicators, function keys and the editing cluster deliberately.",
+          "Uses shortcuts deliberately, verifies each result and uses a menu/alternative method when needed.",
       },
       {
-        criterion: "Hand position",
-        passing: "Starts from home row and uses the correct fingers for most keys.",
+        criterion: "Typing practice record",
+        passing: "Records baseline and final test using the stated method and includes accuracy.",
         excellent:
-          "Maintains home row throughout without looking at the keyboard, including for capitals and punctuation.",
-      },
-      {
-        criterion: "Accuracy",
-        passing: "95% or better at any speed.",
-        excellent: "97% or better with measurable improvement against the session-one baseline.",
-      },
-      {
-        criterion: "Shortcuts",
-        passing: "Uses at least five shortcuts without prompting.",
-        excellent:
-          "Uses all ten fluently and prefers the keyboard to the mouse for selection and navigation.",
+          "Uses the same passage/timing, notes a specific practice goal and describes progress without comparing against classmates.",
       },
     ],
     faqs: [
       {
-        q: "I already type with my own method. Should I really relearn?",
-        a: "If you type accurately above 40 words per minute, no — your method works and relearning would cost you weeks. If you are below that, or you make frequent errors, or you look at the keyboard, then yes: the ceiling on hunting is real and you will hit it. Most self-taught typists plateau around 25–35 wpm; touch typists routinely reach 50–70.",
+        q: "Is the home row the only correct way to type?",
+        a: "No. It is a common starting method. Use a comfortable, repeatable position or an accessible input method that works for you.",
       },
       {
-        q: "How fast is fast enough to get data entry work?",
-        a: "Most paid data entry roles in Nigeria expect 35–45 words per minute with 98% or better accuracy. Accuracy matters more than speed — a client will keep a slow, accurate typist and drop a fast, careless one immediately. The Data Entry course tests at those thresholds.",
+        q: "What typing speed do I need to pass this course?",
+        a: "There is no speed-only pass rule. The course target is 15 net WPM at 90% accuracy; your instructor records a baseline and final result and helps you choose a next step.",
       },
       {
-        q: "Do I need an expensive keyboard?",
-        a: "No. Any working keyboard will build the skill. A quieter, better-travelled keyboard is more comfortable for long sessions and costs a few thousand naira, but the technique is identical on a cheap one. Spend on a mouse before a keyboard if you are on a laptop.",
+        q: "Should I practise on a typing website?",
+        a: "No account or outside site is needed. Use the class passage or a CEA practice tool approved by your instructor; do not enter personal information into an unfamiliar website.",
       },
       {
-        q: "My fingers hurt after practice. Is that normal?",
-        a: "Mild tiredness in the first week is normal as unfamiliar muscles are used. Sharp pain, or pain in the wrists, is not — check that your wrists are straight and floating rather than bent up or resting hard on the desk edge, and take a short break every fifteen minutes. Persistent wrist pain needs attention, not more practice.",
+        q: "My hands feel uncomfortable. Should I keep going?",
+        a: "No. Stop and tell your instructor. The setup or input method can be adjusted; do not practise through pain or numbness.",
       },
       {
-        q: "What keyboard layout should I learn?",
-        a: "QWERTY, which is what every machine you will meet in Nigeria uses. Other layouts such as Dvorak claim efficiency gains but will leave you unable to use any shared or public machine, which is a bad trade for a beginner.",
+        q: "Will this make me fast enough for paid data-entry work?",
+        a: "This beginner course builds keyboard control and a practice routine; it does not certify a job-ready typing speed. Different jobs set different accuracy and speed requirements.",
       },
     ],
   },

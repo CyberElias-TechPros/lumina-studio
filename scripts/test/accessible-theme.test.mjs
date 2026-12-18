@@ -14,26 +14,27 @@ const sync = readFileSync(resolve(root, "src/components/marketing/theme-sync.tsx
  * The theme exists and is reachable
  * ------------------------------------------------------------------ */
 
-test("the accessible theme is declared with a status-accent override", () => {
+test("the accessible theme overrides status accents and inherits Academy-blue role tokens", () => {
   // If this block disappears the theme silently degrades to the default
-  // palette, which is the failure mode the whole change was made to avoid.
+  // status palette, which is the failure mode the high-contrast option avoids.
   assert.match(styles, /\.is-accessible/, "must be addressable as a class");
   assert.match(styles, /\[data-theme="accessible"\]/, "must be addressable as an attribute");
-  for (const token of [
-    "success",
-    "warning",
-    "error",
-    "info",
-    "learning",
-    "career",
-    "services",
-    "erp",
-    "community",
-  ]) {
+  const start = styles.indexOf('[data-theme="accessible"] .marketing-shell');
+  const end = styles.indexOf("@layer base", start);
+  const block = styles.slice(start, end);
+
+  for (const token of ["success", "warning", "error", "info"]) {
     assert.match(
-      styles,
+      block,
       new RegExp(`--${token}:\\s*#[0-9a-f]{6}`),
-      `--${token} must be overridden with a concrete value`,
+      `--${token} must be overridden with a concrete accessible value`,
+    );
+  }
+  for (const token of ["learning", "career", "services", "erp", "community"]) {
+    assert.doesNotMatch(
+      block,
+      new RegExp(`--${token}:`),
+      `--${token} should inherit the shared Academy-blue role token`,
     );
   }
 });
@@ -67,7 +68,7 @@ test("the head script applies the accessible theme before first paint", () => {
 
 test("route changes never switch the accessible theme off", () => {
   // ThemeSync re-derives the theme on navigation. A naive port of the old
-  // logic would drop the class and leave the visitor on the vivid palette.
+  // logic would drop the class and leave the visitor on the default status palette.
   assert.match(sync, /readAccessible/, "must re-read the preference");
   assert.match(sync, /is-accessible/, "must restore the class");
 });

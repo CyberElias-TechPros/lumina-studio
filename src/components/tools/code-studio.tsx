@@ -55,14 +55,14 @@ const CHALLENGES: CodeChallenge[] = [
 </div>`,
     css: `body {
   font-family: system-ui, sans-serif;
-  background: #f4f6fb;
+  background: #f6f8ff;
   padding: 24px;
   margin: 0;
 }
 .card {
   max-width: 360px;
   background: #ffffff;
-  border: 1px solid #d9e2ec;
+  border: 1px solid #d9e3f2;
   border-radius: 16px;
   padding: 20px;
   box-shadow: 0 10px 30px -15px rgba(15, 39, 66, 0.25);
@@ -71,14 +71,14 @@ const CHALLENGES: CodeChallenge[] = [
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #1d4ed8;
+  color: #022A68;
   font-weight: 700;
 }
 .title {
   font-size: 22px;
   font-weight: 700;
   margin: 10px 0 8px;
-  color: #0f172a;
+  color: #102a4d;
 }
 p {
   color: #475569;
@@ -88,7 +88,7 @@ p {
 a.btn {
   display: inline-block;
   margin-top: 12px;
-  background: #1d4ed8;
+  background: #022A68;
   color: #ffffff;
   padding: 10px 16px;
   border-radius: 999px;
@@ -134,7 +134,7 @@ a.btn {
   background: #f8fafc;
 }
 .nav {
-  background: #0f172a;
+  background: #022A68;
   color: #ffffff;
   padding: 14px 20px;
   /* Add flexbox alignment properties here */
@@ -183,8 +183,8 @@ a.btn {
 .box { max-width: 340px; background: #fff; padding: 20px; border-radius: 14px; border: 1px solid #cbd5e1; }
 label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 6px; }
 input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #94a3b8; border-radius: 8px; font-size: 16px; }
-button { margin-top: 12px; width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #0f766e; color: #fff; font-weight: 600; cursor: pointer; }
-#output { margin-top: 14px; font-size: 18px; font-weight: 700; color: #0f172a; }`,
+button { margin-top: 12px; width: 100%; padding: 10px; border: 0; border-radius: 8px; background: #022A68; color: #fff; font-weight: 600; cursor: pointer; }
+#output { margin-top: 14px; font-size: 18px; font-weight: 700; color: #102a4d; }`,
     js: `function calculateTotal(amount) {
   // Return amount plus 7.5% Nigerian VAT
   return amount;
@@ -272,7 +272,7 @@ console.log("Ready — click the button or update calculateTotal()");`,
 form { max-width: 340px; background: #fff; padding: 20px; border-radius: 14px; border: 1px solid #e2e8f0; }
 label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
 input { width: 100%; box-sizing: border-box; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; }
-button { margin-top: 12px; padding: 10px 16px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+button { margin-top: 12px; padding: 10px 16px; border: 0; border-radius: 8px; background: #022A68; color: #fff; font-weight: 600; cursor: pointer; }
 #msg { margin-top: 12px; font-size: 13px; font-weight: 600; }`,
     js: `const form = document.getElementById("signup");
 const email = document.getElementById("email");
@@ -325,7 +325,7 @@ form.addEventListener("submit", (event) => {
   display: grid;
   place-items: center;
   font-family: system-ui, sans-serif;
-  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  background: linear-gradient(135deg, #022A68, #1a4d91);
   color: #f8fafc;
 }
 .hero {
@@ -339,15 +339,15 @@ form.addEventListener("submit", (event) => {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: #93c5fd;
+  color: #a8d3ff;
 }
 button {
   margin-top: 12px;
   padding: 10px 18px;
   border-radius: 999px;
   border: 0;
-  background: #38bdf8;
-  color: #0f172a;
+  background: #6abfff;
+  color: #102a4d;
   font-weight: 700;
   cursor: pointer;
 }`,
@@ -648,26 +648,26 @@ export function CodeStudio() {
               }
             }}
             spellCheck={false}
-            className="bg-[#0b1220] text-[#e2e8f0] min-h-[340px] w-full flex-1 resize-y p-4 font-mono text-[13px] leading-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/50 focus-visible:ring-inset"
+            className="bg-brand-panel text-brand-panel-foreground min-h-[340px] w-full flex-1 resize-y p-4 font-mono text-[13px] leading-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent/50 focus-visible:ring-inset"
           />
 
           {/* Console output */}
-          <div className="border-foreground/10 border-t bg-[#080d17] px-4 py-3 text-xs text-slate-300">
+          <div className="border-foreground/10 border-t bg-brand-panel-raised px-4 py-3 text-xs text-brand-panel-foreground">
             <div className="mb-1.5 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.18em] text-slate-400 uppercase">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.18em] text-brand-panel-muted uppercase">
                 <Terminal className="size-3.5" aria-hidden="true" /> Console
               </span>
               <button
                 type="button"
                 onClick={() => setLogs([])}
-                className="cursor-pointer font-mono text-xs text-slate-400 hover:text-white"
+                className="cursor-pointer font-mono text-xs text-brand-panel-muted hover:text-brand-panel-foreground"
               >
                 Clear
               </button>
             </div>
             <div className="max-h-24 space-y-1 overflow-y-auto font-mono text-[12px]">
               {logs.length === 0 ? (
-                <p className="text-slate-500">No console output yet.</p>
+                <p className="text-brand-panel-muted/70">No console output yet.</p>
               ) : (
                 logs.map((entry, idx) => (
                   <p
@@ -728,7 +728,7 @@ export function CodeStudio() {
                 sandbox="allow-scripts"
                 srcDoc={srcDoc}
                 className={cn(
-                  "min-h-[340px] w-full rounded-xl border border-slate-200 bg-white transition-all duration-200",
+                  "min-h-[340px] w-full rounded-xl border border-border bg-white transition-all duration-200",
                   previewWidthClass,
                 )}
               />

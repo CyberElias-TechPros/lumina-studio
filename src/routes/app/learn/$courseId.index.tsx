@@ -112,7 +112,7 @@ function CourseDetail() {
                     <Link
                       to="/app/learn/$courseId/lessons/$lessonId"
                       params={{ courseId: course.slug, lessonId: inProgress.id }}
-                      className="bg-gradient-brand shadow-glow mt-5 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
+                      className="bg-gradient-brand shadow-glow mt-5 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-primary-foreground transition-transform hover:-translate-y-0.5"
                     >
                       Continue: {inProgress.title} <ArrowRight className="size-4" />
                     </Link>
@@ -215,7 +215,7 @@ function CourseDetail() {
                   <Link
                     to="/app/learn/$courseId/lessons/$lessonId"
                     params={{ courseId: course.slug, lessonId: inProgress.id }}
-                    className="bg-gradient-brand shadow-glow inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition-transform hover:-translate-y-0.5"
+                    className="bg-gradient-brand shadow-glow inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-primary-foreground transition-transform hover:-translate-y-0.5"
                   >
                     Resume lesson <ArrowRight className="size-4" />
                   </Link>

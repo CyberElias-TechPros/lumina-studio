@@ -43,7 +43,7 @@ function ProductsPage() {
             <li key={to}>
               <Link
                 to={to}
-                className="border-border hover:border-primary focus-visible:ring-ring group block h-full rounded-2xl border p-6 focus-visible:ring-2"
+                className="border-border hover:border-primary focus-visible:ring-ring group block h-full rounded-xl border p-6 focus-visible:ring-2"
               >
                 <h2 className="font-display flex items-start justify-between gap-4 text-2xl font-semibold">
                   {name}

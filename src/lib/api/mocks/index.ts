@@ -549,21 +549,20 @@ export function registerAllMocks(): void {
     return { ok: true };
   });
 
-  /* Public site assistant — offline stand-in for the NVIDIA-backed endpoint.
-     Mirrors the shape of routes/assistant.ts and answers from the same facts,
-     so the widget is testable without an API key. Always mock: true. */
+  /* Public site assistant — deterministic offline companion to the Worker API.
+     Keep this preview grounded and shape-compatible; it always returns mock:true. */
   registerMock("GET", "/v1/assistant/intro", async () => {
     await delay();
     return {
       enabled: true,
       greeting:
-        "Hi 👋 I'm the CEA assistant. Ask about courses, published fees or how to enrol. Admissions confirms availability, schedules and start dates for each course.",
+        "Hi, I'm the CEA assistant. Ask about published course facts, beginner study help, or a free practice tool. Admissions confirms current availability and dates.",
       suggestions: [
         "How much is the web development course?",
         "Which course should I start with if I'm a beginner?",
-        "Do you have evening or weekend classes?",
-        "How do I pay, and is there an instalment plan?",
-        "Where are you located?",
+        "How do I write a one-page CV with no experience?",
+        "What does a CVSS score actually measure?",
+        "Which free tool can help me practise Excel?",
       ],
       whatsapp: "2349058628386",
       helpEmail: "help@cea.ng",
@@ -572,30 +571,120 @@ export function registerAllMocks(): void {
   registerMock("POST", "/v1/assistant/chat", async (init: ApiRequestInit) => {
     await delay();
     const body = (init.body ?? {}) as { messages?: { role: string; content: string }[] };
-    const last = [...(body.messages ?? [])].reverse().find((m) => m.role === "user");
-    const q = (last?.content ?? "").toLowerCase();
-    const answer = (() => {
-      if (/web dev|website|frontend|full.?stack/.test(q))
-        return "Web Development is ₦60,000 and runs for 6 weeks (2 sessions a week, beginner level). You finish by planning, building, testing and deploying a small website or app, presented to the class. If you have never coded before, start with Web Design (₦50,000, 4 weeks) and then continue — would you like the outline for that?";
-      if (/price|fee|cost|how much/.test(q))
-        return "The 13 core short courses on the Academy flyer range from ₦20,000 to ₦60,000; each course page lists its fee and duration. Nine additional specialist short courses rotate through the timetable, so ask admissions about current availability and the fee for a specific option. Core short courses can be paid in full or in two instalments. Which course are you considering?";
-      if (/beginner|new to|never used/.test(q))
-        return "If you're starting from zero, begin with Typing & Computer Basics (₦20,000, 2 weeks) — it gets you confident with a computer, files and email. Then Microsoft Office (₦30,000) and a skills course in the direction you want. Tell me what you'd like to be able to do, and I'll point you to the exact course.";
-      if (/pay|payment|instal|deposit|transfer/.test(q))
-        return "You can pay on the site at cea.ng/apply by card, transfer or USSD, or by direct bank transfer to Cyber Elias Academy Ltd · UBA · 1028649972. Send the receipt on WhatsApp so the team can confirm it. Core short courses can be paid in full or in two instalments. There is no application fee. Ask admissions to confirm availability and next steps for the course you want.";
-      if (/where|location|address|port harcourt|directions/.test(q))
-        return "We're at 24 Ebony Road, off Rumuola Road, Port Harcourt, Rivers State — open Monday to Saturday, 8am–8pm. Some courses can also be followed online. Would you like to book a visit?";
-      if (
-        /evening|weekend|night|time|schedule|start date|when.*start|when.*cohort|intake|cohort/.test(
-          q,
-        )
+    const last = [...(body.messages ?? [])].reverse().find((message) => message.role === "user");
+    const question = (last?.content ?? "").toLowerCase();
+    const sources: { kind: "lesson" | "tool" | "page"; href: string; title: string }[] = [];
+    let answer: string;
+
+    if (/\b(cv|resume|résumé|job application|career)\b/.test(question)) {
+      answer =
+        "Use real skills, work, projects and training; do not add credentials you cannot verify. The CV helper formats only the details you type and keeps them in this browser. See the CEA CV lesson for a structure and tailoring checklist.";
+      sources.push(
+        { kind: "tool", href: "/tools/cv-builder", title: "CV & Job Application Builder" },
+        {
+          kind: "lesson",
+          href: "/blog/a-one-page-cv-that-is-honest",
+          title: "A one-page CV that is honest",
+        },
+      );
+    } else if (/\bcvss\b|vulnerability score|severity score/.test(question)) {
+      answer =
+        "CVSS v3.1 Base Score summarizes exploitability and direct impact using eight metrics. It does not account for your organisation's asset value, exposure or mitigations, so add that context separately. The calculator runs locally and creates a vector; it does not scan a system.";
+      sources.push(
+        { kind: "tool", href: "/tools/cvss-calculator", title: "CVSS v3.1 Base Score Calculator" },
+        {
+          kind: "lesson",
+          href: "/blog/understanding-cvss-scores",
+          title: "Understanding CVSS scores",
+        },
+      );
+    } else if (
+      /freelance|project quote|quotation|estimate|costing|what should i charge/.test(question)
+    ) {
+      answer =
+        "A useful quote describes deliverables and assumptions, then itemises your own quantities and rates. The CEA helper can calculate an estimate and optional reserve/deposit; it does not set a market rate, tax or contract terms.";
+      sources.push(
+        {
+          kind: "tool",
+          href: "/tools/project-quote-builder",
+          title: "Freelance Project Quote Builder",
+        },
+        {
+          kind: "lesson",
+          href: "/blog/quoting-for-your-first-piece-of-work",
+          title: "Quoting for your first piece of work",
+        },
+      );
+    } else if (/excel|spreadsheet|formula|sheets/.test(question)) {
+      answer =
+        "You can practise spreadsheet formulas in CEA's browser-based lab. It includes SUM, IF, SUMIF and VLOOKUP exercises; your work runs in the browser.";
+      sources.push({
+        kind: "tool",
+        href: "/tools/excel-formula-lab",
+        title: "Excel & Sheets Formula Studio",
+      });
+    } else if (/web dev|web development|website|frontend|full.?stack/.test(question)) {
+      answer =
+        "Web Development is ₦60,000, runs for 6 weeks with 2 sessions per week, and is listed at beginner level. The published course description says learners build and publish functional websites and applications. Admissions confirms current availability and start dates.";
+      sources.push({
+        kind: "page",
+        href: "/classes/web-development",
+        title: "Web Development course",
+      });
+    } else if (/price|fee|cost|how much/.test(question)) {
+      answer =
+        "Fees depend on the course. The 13 core short courses currently published on the Academy flyer range from ₦20,000 to ₦60,000; rotating specialist courses are listed separately and need an availability check. Tell admissions which course you mean to confirm its current place and date.";
+      sources.push({ kind: "page", href: "/classes", title: "Browse CEA courses" });
+    } else if (/beginner|new to|never used/.test(question)) {
+      answer =
+        "If you are new to computers, Typing & Computer Basics is marked absolute beginner. If you already use a computer and want documents or spreadsheets, Microsoft Office is also listed at beginner level. Tell me what you want to learn and I can point you to a course or practice lab.";
+      sources.push(
+        { kind: "tool", href: "/tools/typing-test", title: "Typing Test" },
+        { kind: "tool", href: "/tools/excel-formula-lab", title: "Excel & Sheets Formula Studio" },
+        { kind: "page", href: "/classes", title: "Browse CEA courses" },
+      );
+    } else if (/pay|payment|instal|deposit|transfer/.test(question)) {
+      answer =
+        "Pay online by card, bank or USSD through cea.ng/apply, or use the published UBA transfer details shown during application. Report a transfer from your application status page; Finance verifies it before confirming payment. Admissions separately confirms availability and your start date. Short-course plans are listed in the confirmed offer.";
+      sources.push({ kind: "page", href: "/apply", title: "Apply and view payment steps" });
+    } else if (/where|location|address|port harcourt|directions/.test(question)) {
+      answer =
+        "Cyber Elias Academy is at 24 Ebony Road, off Rumuola Road, Port Harcourt, Rivers State. Premises hours are Monday to Saturday, 8:00–20:00 WAT; this is not uninterrupted support availability.";
+      sources.push({ kind: "page", href: "/contact", title: "Contact Cyber Elias Academy" });
+    } else if (
+      /evening|weekend|night|time|schedule|start date|when.*start|when.*cohort|intake|cohort/.test(
+        question,
       )
-        return "You can share your preferred days and time in the application. Admissions will confirm the schedule available for your chosen course. A start date is confirmed only when the live admissions register lists a course-specific cohort with status scheduled; generic rolling-intake and preview entries are not confirmed dates.";
-      if (/cert|verify|employer/.test(q))
-        return "On completion you get an academy certificate with a code any employer can verify at cea.ng/certificates/verify. It's issued by the academy — not a university degree or a government licence — and it's based on the project you build, not just attendance.";
-      return "That one is worth a proper answer from the team rather than a guess from me. Message us on WhatsApp at 0905 862 8386 (Mon–Sat, 8am–8pm) or email help@cea.ng. The Academy flyer lists 13 core short courses; nine rotating specialist options are listed separately. Admissions can confirm availability and dates for a specific course. A start date is confirmed only when the live admissions register lists a course-specific scheduled cohort.";
-    })();
-    return { answer, mock: true, remaining: 499 };
+    ) {
+      answer =
+        "Courses run two sessions per week. Ask admissions for the current timetable; evenings or Saturdays are used when there is demand. A start date is confirmed only when a course-specific cohort is marked scheduled in the live admissions register.";
+      sources.push({ kind: "page", href: "/classes", title: "Browse CEA courses" });
+    } else if (/cert|verify|employer/.test(question)) {
+      answer =
+        "CEA certificates are academy-issued and can be checked on the public certificate verification page. They are not a university degree or government licence.";
+      sources.push({
+        kind: "page",
+        href: "/certificates/verify",
+        title: "Verify a CEA certificate",
+      });
+    } else {
+      answer =
+        "I don't want to guess. Ask a person on WhatsApp or call 0905 862 8386, or email help@cea.ng. For course availability or start dates, admissions will confirm the current information.";
+    }
+
+    return {
+      answer,
+      mock: true,
+      suggestions: [
+        "How much is the web development course?",
+        "Which course should I start with if I'm a beginner?",
+        "How do I write a one-page CV with no experience?",
+        "What does a CVSS score actually measure?",
+        "Which free tool can help me practise Excel?",
+      ],
+      sources,
+      remaining: 499,
+    };
   });
 
   /* Auth */

@@ -5,30 +5,92 @@ Tooling: `npm run audit:content`, `npm run validate:lessons`, `npm run audit:ima
 
 ---
 
+## Reassessment — 16 December 2026
+
+This section records the current repository checks and the Search Console follow-up supplied for this
+review. It does not replace the historical measurements below, and it is not an approval prediction.
+
+### Content and maintenance signals
+
+- `npm run audit:content`: 287 lessons; 594-word minimum, 742 median; no lesson under 300 words;
+  one under 600. There are 203 distinct block shapes, no near-duplicate pairs and no repeated
+  boilerplate phrases at the audit threshold. Repeated openings and headings remain common, so
+  keep varying lesson-specific structure and examples rather than treating word count as proof of
+  value.
+- `npm run validate:lessons -- --strict`: 0 contract errors, 672 editorial warnings; rubric mean
+  85.5/100, with 4 lessons below 75. Warnings include review records not yet entered, missing
+  recovery steps and fewer than three figures. `npm run audit:notes` flags 77 of 287 lessons for
+  a warm-direct voice pass. Prioritise the existing review queue and high-impression pages; a human
+  review must be recorded only after it actually happens. Do not bulk-change review dates to clear
+  warnings.
+- `npm run content:backlog`: 69 lessons are past their scheduled review date and 193 still lack a
+  quick answer. This is a prioritisation queue, not a mandate to rewrite all of them; start with
+  high-impression pages and record only reviews actually completed.
+- `npm run audit:images`: 493 files, 0 unknown files in the registry. However, the tool, date and
+  licence terms are still not recorded for the 482 generated images. This is an acknowledged
+  evidence gap, not a confirmed violation; see `docs/image-provenance-record.md`.
+- `npm run audit:structure -- --strict`: 0 structural errors, 5 warnings for product profiles.
+  The `/products` index contains links to those profiles in tuple data; the static audit does not
+  currently recognise those links, so confirm the checker rather than adding clutter to navigation.
+
+### Search evidence and work applied
+
+The user-supplied Search Console screenshot is labelled “Last 12 months”, while its visible daily
+rows run 2026-08-07–2026-12-14 (130 days). In that separate view, the iDICE guide had 95 clicks,
+1,502 impressions, 6.32% CTR and average position 5.58; the homepage had 18 clicks from 1,351
+impressions (1.33% CTR, position 4.98). Device totals were 185 clicks. The earlier 2026-08-07–
+2026-11-23 export recorded 56/97 clicks (57.7%) for iDICE; the supplied follow-up yields about
+51.4% when divided by the device total. These are different report views and are explicitly kept
+separate in `docs/gsc-search-console-audit-2026-11.md`.
+
+The iDICE guide is now discoverable from a small homepage feature and a highlighted header link,
+including the mobile menu. Current intake status is deliberately not described as open: the
+programme guide says its form details came from October 2026 and directs people to the official
+portal for current dates and requirements. Cyber Elias Academy does not collect applications.
+
+The “SOC room” query was handled by improving two existing pages' distinct roles: the explainer
+owns the direct definition; the older lesson now focuses on shift work and handovers. The glossary
+redirect points to the explainer. No third page was added.
+
+### Ad and policy checks
+
+`npm run check:ads` passes: placements are limited to reading/course surfaces, transactional and
+opportunity pages remain excluded, and 43 paths were checked. Consent guardrails and 20 consent
+unit tests pass. This is evidence that the ad implementation is constrained; it does not resolve
+an AdSense content-policy finding by itself.
+
+The remaining material review work is to obtain the generated-image tool/licence records, complete
+real editorial reviews without inventing dates, and verify the current iDICE intake on its official
+portal before any future “applications open” claim. Search Console demonstrates impressions and
+clicks, but this extract does not prove returning readers or independent off-site presence. Google
+approval remains Google's decision.
+
+---
+
 ## Status — implemented 26 October 2026
 
 The parts of this plan that belong in code are now in code and enforced in CI. The parts
 that need a human are listed separately and are the only things standing between this
 site and a credible reapplication.
 
-| Deliverable | State | Where |
-|---|---|---|
-| Lesson publication/review dates, evidence-gated | ✅ built | `scripts/generate-lesson-editorial.mjs` → `src/data/editorial/lesson-dates.generated.json` |
-| Reviewer byline + "review due" schedule on every lesson | ✅ built | `src/routes/blog.$slug.tsx` |
-| `datePublished` / `dateModified` / `reviewedBy` in schema, only when evidenced | ✅ built | `src/lib` via `lessonEditorialIso()` |
-| Public change log | ✅ published | `/editorial/changelog` |
-| Public corrections log + policy | ✅ published | `/editorial/corrections` |
-| Standing ethical-use notice on security lessons | ✅ built | `src/data/editorial/policies.ts` |
-| Lesson contract validator (depth, figures, captions, images, dates) | ✅ CI gate | `npm run validate:lessons -- --strict` |
-| Ad placement policy as code + guardrail | ✅ CI gate | `src/lib/ads/slots.ts`, `npm run check:ads` (registry shape + 36-path behaviour table) |
-| ngadverts zone 13225 renderer, consent-gated, one unit per page | ✅ built | `src/components/marketing/ngadverts.tsx`, `src/lib/ads/ngadverts.ts` |
-| Image provenance registry + report | ✅ built, **unresolved** | `src/data/editorial/image-provenance.json`, `docs/image-provenance-report.md` |
-| Content-quality measurement | ✅ built | `npm run audit:content` |
-| Structural maintenance: links, sitemap, robots, orphans | ✅ CI gate | `scripts/audit-site-structure.mjs`, `npm run audit:structure -- --strict` |
-| Course pages above the thin-content floor | ✅ CI gate | `npm run audit:courses`, 22 pages at 867–1,435 words, median 1,149 — see §5 |
-| Image provenance for 471 lesson images | ⬜ **owner only** — nobody else can say where they came from | — |
-| Google Business Profile, citations, video, partners | ⬜ owner | — |
-| 60–90 days of interest data | ⬜ runs with the calendar | — |
+| Deliverable                                                                    | State                                                        | Where                                                                                      |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Lesson publication/review dates, evidence-gated                                | ✅ built                                                     | `scripts/generate-lesson-editorial.mjs` → `src/data/editorial/lesson-dates.generated.json` |
+| Reviewer byline + "review due" schedule on every lesson                        | ✅ built                                                     | `src/routes/blog.$slug.tsx`                                                                |
+| `datePublished` / `dateModified` / `reviewedBy` in schema, only when evidenced | ✅ built                                                     | `src/lib` via `lessonEditorialIso()`                                                       |
+| Public change log                                                              | ✅ published                                                 | `/editorial/changelog`                                                                     |
+| Public corrections log + policy                                                | ✅ published                                                 | `/editorial/corrections`                                                                   |
+| Standing ethical-use notice on security lessons                                | ✅ built                                                     | `src/data/editorial/policies.ts`                                                           |
+| Lesson contract validator (depth, figures, captions, images, dates)            | ✅ CI gate                                                   | `npm run validate:lessons -- --strict`                                                     |
+| Ad placement policy as code + guardrail                                        | ✅ CI gate                                                   | `src/lib/ads/slots.ts`, `npm run check:ads` (registry shape + 36-path behaviour table)     |
+| ngadverts zone 13225 renderer, consent-gated, one unit per page                | ✅ built                                                     | `src/components/marketing/ngadverts.tsx`, `src/lib/ads/ngadverts.ts`                       |
+| Image provenance registry + report                                             | ✅ built, **unresolved**                                     | `src/data/editorial/image-provenance.json`, `docs/image-provenance-report.md`              |
+| Content-quality measurement                                                    | ✅ built                                                     | `npm run audit:content`                                                                    |
+| Structural maintenance: links, sitemap, robots, orphans                        | ✅ CI gate                                                   | `scripts/audit-site-structure.mjs`, `npm run audit:structure -- --strict`                  |
+| Course pages above the thin-content floor                                      | ✅ CI gate                                                   | `npm run audit:courses`, 22 pages at 867–1,435 words, median 1,149 — see §5                |
+| Image provenance for 471 lesson images                                         | ⬜ **owner only** — nobody else can say where they came from | —                                                                                          |
+| Google Business Profile, citations, video, partners                            | ⬜ owner                                                     | —                                                                                          |
+| 60–90 days of interest data                                                    | ⬜ runs with the calendar                                    | —                                                                                          |
 
 ### How dates work now: we only state what we hold
 
@@ -44,12 +106,12 @@ earlier attempts are recorded here because both were wrong and one was dangerous
 
 **What the site states now**, and nothing more:
 
-| Claim | Evidence |
-|---|---|
+| Claim                                            | Evidence                                                                                                   |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
 | "Released in the 2026 notes series" (per lesson) | 26 lessons live at the 24 Aug 2026 crawl; series complete by 24 Oct 2026 (`docs/adsense-content-audit.md`) |
-| Review cycle and due dates | Forward-looking plan, adopted 26 Oct 2026 |
-| Named reviewer per lesson | Only after a person reads and signs the page |
-| Changelog entries and corrections | Dated events that actually happened |
+| Review cycle and due dates                       | Forward-looking plan, adopted 26 Oct 2026                                                                  |
+| Named reviewer per lesson                        | Only after a person reads and signs the page                                                               |
+| Changelog entries and corrections                | Dated events that actually happened                                                                        |
 
 Per-lesson publication days are **not displayed** and are **not emitted** as schema
 `datePublished`. The estimate file `src/data/editorial/publication-schedule.json` survives
@@ -106,25 +168,23 @@ date is a plan; it never claims a review happened.
 4. If a correction changed an instruction a reader may already have followed, also add a
    `corrections.ts` entry — that log is permanent.
 
-
-
 ---
 
 ## 0. The rejection you received is not the old boilerplate
 
 The text you pasted is the **newer site-quality rejection**, and it says five distinct things. Read it as five requirements, not one:
 
-| # | Clause (verbatim) | What it is actually asking for |
-|---|---|---|
-| 1 | "Provides **authentic, high-quality information, tools, or services**" | Original pages with real substance and real authorship |
-| 2 | "Exhibits **ongoing curation and structural maintenance**" | Evidence the site is *maintained*: dates, corrections, updates, pruning, a changelog of some kind |
-| 3 | "Establishes a **consistent presence on the web**" | An external footprint — business profile, citations, social/community activity, mentions — that a company actually exists and is findable off-site |
-| 4 | "Generates and **sustains genuine user interest**" | Actual people arriving and returning, not an intended audience |
-| 5 | "**We found some policy violations**" (header) | A separate, specific compliance problem — copyright, restricted content, or misrepresentation |
+| #   | Clause (verbatim)                                                      | What it is actually asking for                                                                                                                     |
+| --- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | "Provides **authentic, high-quality information, tools, or services**" | Original pages with real substance and real authorship                                                                                             |
+| 2   | "Exhibits **ongoing curation and structural maintenance**"             | Evidence the site is _maintained_: dates, corrections, updates, pruning, a changelog of some kind                                                  |
+| 3   | "Establishes a **consistent presence on the web**"                     | An external footprint — business profile, citations, social/community activity, mentions — that a company actually exists and is findable off-site |
+| 4   | "Generates and **sustains genuine user interest**"                     | Actual people arriving and returning, not an intended audience                                                                                     |
+| 5   | "**We found some policy violations**" (header)                         | A separate, specific compliance problem — copyright, restricted content, or misrepresentation                                                      |
 
 The old version of this message only really discussed #1. This one makes #2, #3 and #4 explicit, and keeps the policy header on top.
 
-**This corrects something I told you earlier.** My playbook said — accurately, per Google's published policy — that there is no minimum traffic requirement for approval. That remains true as a published threshold, but a rejection that names *user interest* and *consistent presence* means a site can be perfectly written and still fail while nobody is reading it. Plan for demonstrable demand, not just defensible content.
+**This corrects something I told you earlier.** My playbook said — accurately, per Google's published policy — that there is no minimum traffic requirement for approval. That remains true as a published threshold, but a rejection that names _user interest_ and _consistent presence_ means a site can be perfectly written and still fail while nobody is reading it. Plan for demonstrable demand, not just defensible content.
 
 **The most important consequence:** if you respond to this rejection by writing more lessons, you will be answering clause 1 — the one you have already won. You need to answer 2, 3, 4 and 5.
 
@@ -155,26 +215,26 @@ So the rejection is not a verdict on your writing. It is a verdict on **signals 
 
 This is the most likely single cause, and the easiest to fix.
 
-| Signal a reviewer looks for | Current state |
-|---|---|
-| `datePublished` on lesson schema | **Absent.** `blog.$slug.tsx` builds an `Article` schema with headline, author, publisher — no dates |
-| `dateModified` on lesson schema | **Absent** on lessons (present only on `/classes/*` session pages) |
-| A visible "last reviewed" line | **Absent** on lessons |
-| A corrections log | Not published |
-| A changelog or "what changed this month" | Not published |
-| Reviewer other than the author | Author only (`Ellis Dennis Graham`); no named technical reviewer |
-| Retirement/merge history | Internal only (`/library` → `/classes`, `/stories` → `/about` redirects show pruning happened, but invisibly) |
-| Sitemap `lastmod` | Generated at build — accurate for build time, which is not the same as editorial revision |
+| Signal a reviewer looks for              | Current state                                                                                                 |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `datePublished` on lesson schema         | **Absent.** `blog.$slug.tsx` builds an `Article` schema with headline, author, publisher — no dates           |
+| `dateModified` on lesson schema          | **Absent** on lessons (present only on `/classes/*` session pages)                                            |
+| A visible "last reviewed" line           | **Absent** on lessons                                                                                         |
+| A corrections log                        | Not published                                                                                                 |
+| A changelog or "what changed this month" | Not published                                                                                                 |
+| Reviewer other than the author           | Author only (`Ellis Dennis Graham`); no named technical reviewer                                              |
+| Retirement/merge history                 | Internal only (`/library` → `/classes`, `/stories` → `/about` redirects show pruning happened, but invisibly) |
+| Sitemap `lastmod`                        | Generated at build — accurate for build time, which is not the same as editorial revision                     |
 
 A 210-page corpus with **no dates anywhere** reads, to both a reviewer and a classifier, as either freshly generated or abandoned. Neither impression survives scrutiny. `/editorial` exists — that is good — but a policy page is a promise; dates are the proof.
 
 ### The fix: make maintenance legible (days, not weeks)
 
 1. Add `datePublished` and `dateModified` to `BlogPost`, backfill from a real editorial record (use the oldest verifiable date per lesson; where unknown, use the chapter's publication date — never invent precision).
-2. Render a byline block on every lesson: *"Written by Ellis Dennis Graham · Reviewed by {name} · Last updated {date}"*, with `dateModified` in schema matching what is displayed. Build the `dateModified` value from source, never hand-typed.
+2. Render a byline block on every lesson: _"Written by Ellis Dennis Graham · Reviewed by {name} · Last updated {date}"_, with `dateModified` in schema matching what is displayed. Build the `dateModified` value from source, never hand-typed.
 3. Publish a **`/editorial/changelog`** page: one entry per month — lessons added, lessons revised, lessons merged or retired, corrections received and resolved. Ten lines a month. This single page is the most direct possible answer to "ongoing curation and structural maintenance".
 4. Publish a **corrections log** (even when empty, with a "no corrections outstanding — {date}" line and the reporting route).
-5. Adopt a **180-day review cycle** with the review date visible. Review means *read it, correct it, re-date it* — not a bulk `dateModified` bump. Bulk-bumping dates is the kind of thing that reads as manipulation; don't.
+5. Adopt a **180-day review cycle** with the review date visible. Review means _read it, correct it, re-date it_ — not a bulk `dateModified` bump. Bulk-bumping dates is the kind of thing that reads as manipulation; don't.
 
 ---
 
@@ -182,17 +242,17 @@ A 210-page corpus with **no dates anywhere** reads, to both a reviewer and a cla
 
 Nothing in the codebase can fix this, and no amount of content will either. It is the part most publishers skip, and it is named twice in your rejection text.
 
-| Signal | Typical current state | Target before reapplying |
-|---|---|---|
-| Google Business Profile | Incomplete or unposted | Verified, correct NAP (24 Ebony Road), 10+ photos, weekly post, 5+ genuine reviews |
-| Citations | Few | 8–10 consistent listings (VConnect, BusinessList.com.ng, Finelib, Bing Places, Apple Maps, school/NGO partner pages) |
-| Off-site publishing | Little | 8+ videos on one channel; each lesson embeds its video |
-| Community | WhatsApp-centric, unmeasured | Answer library, ≤2h response, WhatsApp Channel or broadcast list |
-| Email | No list | A real opt-in list (paste-a-guide lead magnet), monthly digest |
-| Brand search | Near zero | People typing "Cyber Elias Academy" and "CEA Port Harcourt" in Search Console |
-| Returning visitors | Unknown | 7-day returning user rate visible in GA4 |
-| Partnerships | Ad hoc | 5 schools/NGOs/employers linking to or naming CEA |
-| Search Console data history | Possibly thin | 60–90 days of impressions, clicks, queries, indexed counts |
+| Signal                      | Typical current state        | Target before reapplying                                                                                             |
+| --------------------------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Google Business Profile     | Incomplete or unposted       | Verified, correct NAP (24 Ebony Road), 10+ photos, weekly post, 5+ genuine reviews                                   |
+| Citations                   | Few                          | 8–10 consistent listings (VConnect, BusinessList.com.ng, Finelib, Bing Places, Apple Maps, school/NGO partner pages) |
+| Off-site publishing         | Little                       | 8+ videos on one channel; each lesson embeds its video                                                               |
+| Community                   | WhatsApp-centric, unmeasured | Answer library, ≤2h response, WhatsApp Channel or broadcast list                                                     |
+| Email                       | No list                      | A real opt-in list (paste-a-guide lead magnet), monthly digest                                                       |
+| Brand search                | Near zero                    | People typing "Cyber Elias Academy" and "CEA Port Harcourt" in Search Console                                        |
+| Returning visitors          | Unknown                      | 7-day returning user rate visible in GA4                                                                             |
+| Partnerships                | Ad hoc                       | 5 schools/NGOs/employers linking to or naming CEA                                                                    |
+| Search Console data history | Possibly thin                | 60–90 days of impressions, clicks, queries, indexed counts                                                           |
 
 **Why this matters more than it sounds:** clauses 3 and 4 are how Google distinguishes "a real institution with a website" from "a website with content on it". A physical academy in Port Harcourt has a structural advantage here that most publishers do not — you can satisfy this in weeks with real activity, not years of SEO.
 
@@ -210,13 +270,13 @@ There are **439 JPEGs** under `public/images/blog` (median 171 KB) and a further
 
 Unlicensed imagery is a listed AdSense policy violation ("copyrighted material"), and it is the kind of finding that produces exactly the header you received.
 
-**Audit method (one afternoon):** for every image in `public/images/**`, record one of — *photographed by CEA (date, photographer)*, *generated by {tool} on {date} under {terms}*, *licensed from {source}, licence #{id}*, or *unknown*. Then: replace every `unknown`. Keep the record as `docs/image-provenance.md`. Plain AI-generated imagery is not itself a violation; unlicensed third-party imagery is.
+**Audit method (one afternoon):** for every image in `public/images/**`, record one of — _photographed by CEA (date, photographer)_, _generated by {tool} on {date} under {terms}_, _licensed from {source}, licence #{id}_, or _unknown_. Then: replace every `unknown`. Keep the record as `docs/image-provenance.md`. Plain AI-generated imagery is not itself a violation; unlicensed third-party imagery is.
 
 ### 4.2 Security / "hacking" content framing (restricted-content risk)
 
 AdSense restricts instructional material that teaches intrusion or exploitation. The corpus mentions hacking terms only ~8 times across all files, so this is probably fine — but `cybersecurity*.ts` lessons need a check that nothing reads as a how-to for unauthorised access.
 
-**Fix (cheap and defensible):** put a standing ethical-use notice at the top of every security lesson — *"These lessons are for defending your own accounts and systems, or systems you have written permission to test. Nothing here authorises accessing anyone else's device or account."* Link it from the course page. This is good teaching as well as good compliance, and it is the one genuinely valuable idea in the second ChatGPT answer you pasted.
+**Fix (cheap and defensible):** put a standing ethical-use notice at the top of every security lesson — _"These lessons are for defending your own accounts and systems, or systems you have written permission to test. Nothing here authorises accessing anyone else's device or account."_ Link it from the course page. This is good teaching as well as good compliance, and it is the one genuinely valuable idea in the second ChatGPT answer you pasted.
 
 ### 4.3 Misrepresentative claims
 
@@ -258,17 +318,17 @@ That is 700–1,100 words per course, all of it verifiable, and every current co
 
 The standard, stated so it can be checked. A page counts as **substantial unique value** when all of these are true:
 
-| Requirement | Threshold | Enforced by |
-|---|---|---|
-| Depth | ≥ 600 words of body text (lessons: 800–1,400) | Audit script |
-| Originality | 0 shingle-similar pairs; no boilerplate repeated across pages | Audit script |
-| Specificity | At least 3 Nigeria/Port Harcourt-specific details a global page could not have | Editor review |
-| Visual evidence | ≥ 1 original figure or photograph with a caption that teaches | Validator |
-| Authorship | Named author + named reviewer + datePublished + dateModified | Validator (schema) |
-| Verification | Sources or a "how this was checked" line for technical claims | Fact-checker |
-| Self-test | A check-the-reader section (lessons) | Validator |
-| Navigation | ≥ 3 internal links, in and out, to hub + siblings + glossary | Audit script |
-| Maintenance | Reviewed within 180 days; retirement/merge decision recorded | Changelog |
+| Requirement     | Threshold                                                                      | Enforced by        |
+| --------------- | ------------------------------------------------------------------------------ | ------------------ |
+| Depth           | ≥ 600 words of body text (lessons: 800–1,400)                                  | Audit script       |
+| Originality     | 0 shingle-similar pairs; no boilerplate repeated across pages                  | Audit script       |
+| Specificity     | At least 3 Nigeria/Port Harcourt-specific details a global page could not have | Editor review      |
+| Visual evidence | ≥ 1 original figure or photograph with a caption that teaches                  | Validator          |
+| Authorship      | Named author + named reviewer + datePublished + dateModified                   | Validator (schema) |
+| Verification    | Sources or a "how this was checked" line for technical claims                  | Fact-checker       |
+| Self-test       | A check-the-reader section (lessons)                                           | Validator          |
+| Navigation      | ≥ 3 internal links, in and out, to hub + siblings + glossary                   | Audit script       |
+| Maintenance     | Reviewed within 180 days; retirement/merge decision recorded                   | Changelog          |
 
 And the corpus-level rules, which are what clause 2 really asks about:
 
@@ -283,17 +343,17 @@ And the corpus-level rules, which are what clause 2 really asks about:
 
 Reapplying without change is the one move that hardens a refusal. Submit only when all nine are true, with evidence files dated and archived:
 
-| # | Gate | Evidence |
-|---|---|---|
-| 1 | Lessons carry real dates + reviewer + schema | Screenshot of rendered byline + Rich Results test |
-| 2 | `/editorial/changelog` and corrections log published | URLs |
-| 3 | At least one full curation cycle completed and recorded | Changelog entry showing revisions + merges |
-| 4 | Image provenance recorded; zero `unknown` | `docs/image-provenance.md` |
-| 5 | Security lessons carry ethical-use notices | URLs |
-| 6 | Unbuilt programme claims demoted or `noindex`ed | Crawl table |
-| 7 | 13 course pages meet §5 | 13 URLs, word counts |
-| 8 | 60–90 days of real interest data | GSC: impressions, clicks, brand queries; GA4: returning users, organic non-brand |
-| 9 | Off-site presence live | GBP link with reviews, 8 videos, 8+ citations, email list size |
+| #   | Gate                                                    | Evidence                                                                         |
+| --- | ------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| 1   | Lessons carry real dates + reviewer + schema            | Screenshot of rendered byline + Rich Results test                                |
+| 2   | `/editorial/changelog` and corrections log published    | URLs                                                                             |
+| 3   | At least one full curation cycle completed and recorded | Changelog entry showing revisions + merges                                       |
+| 4   | Image provenance recorded; zero `unknown`               | `docs/image-provenance.md`                                                       |
+| 5   | Security lessons carry ethical-use notices              | URLs                                                                             |
+| 6   | Unbuilt programme claims demoted or `noindex`ed         | Crawl table                                                                      |
+| 7   | 13 course pages meet §5                                 | 13 URLs, word counts                                                             |
+| 8   | 60–90 days of real interest data                        | GSC: impressions, clicks, brand queries; GA4: returning users, organic non-brand |
+| 9   | Off-site presence live                                  | GBP link with reviews, 8 videos, 8+ citations, email list size                   |
 
 **Timing:** gates 1–7 are a few focused weeks. Gate 8 requires the calendar — count from when the site became visibly maintained and findable, not from today. Practical answer: earliest credible reapplication is **6–10 weeks after gates 1–7 land**, provided the demand work starts now and runs continuously.
 
@@ -325,13 +385,13 @@ Reapplying without change is the one move that hardens a refusal. Submit only wh
 
 ## 10. Appendix — reading the audit output
 
-| Metric | What it means | Good |
-|---|---|---|
-| `words` | Body words incl. captions | ≥ 600 |
-| `signature` | One letter per block (`p`/`h`/`u`/`f`) — the page's shape | Variety across the corpus is healthy; a single dominant shape across >50% is templating |
-| Near-duplicate pairs | 5-word shingle Jaccard between lessons | 0 pairs ≥ 0.10 |
-| Boilerplate n-grams | 8-word phrases in ≥5% of lessons | 0 |
-| Opening formulas | Repeated first-four-word patterns | Few repeats |
-| Repeated headings | Identical `h2`s across lessons | Individually justified only |
+| Metric               | What it means                                             | Good                                                                                    |
+| -------------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `words`              | Body words incl. captions                                 | ≥ 600                                                                                   |
+| `signature`          | One letter per block (`p`/`h`/`u`/`f`) — the page's shape | Variety across the corpus is healthy; a single dominant shape across >50% is templating |
+| Near-duplicate pairs | 5-word shingle Jaccard between lessons                    | 0 pairs ≥ 0.10                                                                          |
+| Boilerplate n-grams  | 8-word phrases in ≥5% of lessons                          | 0                                                                                       |
+| Opening formulas     | Repeated first-four-word patterns                         | Few repeats                                                                             |
+| Repeated headings    | Identical `h2`s across lessons                            | Individually justified only                                                             |
 
 Current baseline (26 Oct 2026): depth healthy, duplication zero, boilerplate zero, structure varied (84 shapes / 210 lessons), **dates and maintenance absent**, **presence and interest unmeasured**. Fix the second half and the rejection reason no longer describes the site.

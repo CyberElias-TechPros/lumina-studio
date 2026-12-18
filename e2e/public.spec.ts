@@ -5,10 +5,70 @@ test.describe("Public marketing + application journey", () => {
   test("home page loads with core navigation", async ({ page }) => {
     await page.goto("/");
     await expect(
-      page.getByRole("heading", { name: /your next skill changes everything/i }),
+      page.getByRole("heading", { name: /new to computers\? start here/i }),
     ).toBeVisible();
-    await expect(page.getByRole("link", { name: /^courses$/i }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /^free lessons$/i }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /^courses & fees$/i }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: /^apply$/i }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "iDICE guide" })).toHaveAttribute(
+      "href",
+      "/opportunities/idice-skills-to-jobs",
+    );
+    await expect(page.getByRole("link", { name: "Read the iDICE guide" })).toHaveAttribute(
+      "href",
+      "/opportunities/idice-skills-to-jobs",
+    );
+    await expect(page.getByRole("heading", { name: "iDICE Skills-to-Jobs" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Start Lesson 1 — free" })).toHaveAttribute(
+      "href",
+      "/blog/sitting-down-at-a-computer",
+    );
+  });
+
+  test("iDICE guide explains status without claiming an unverified open intake", async ({
+    page,
+  }) => {
+    await page.goto("/opportunities/idice-skills-to-jobs");
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "iDICE Skills-to-Jobs Programme: eligibility and application guide",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", {
+        name: "Check the official portal before preparing an application",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(
+        /has not independently confirmed whether applications are currently being accepted/i,
+      ),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Check the official programme page" }).first(),
+    ).toHaveAttribute("href", "https://www.wootlab.ng/idicebpo");
+    await expect(page.locator("h1")).not.toContainText(/applications are open/i);
+  });
+
+  test("mobile menu shows a few clear places to start", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open menu" }).click();
+
+    const menu = page.getByRole("dialog", { name: "Site menu" });
+    await expect(menu.getByText("Where would you like to start?")).toBeVisible();
+    for (const label of [
+      "Free lessons",
+      "Courses & fees",
+      "Free practice",
+      "iDICE guide",
+      "Visit us",
+    ]) {
+      await expect(menu.getByRole("link", { name: label })).toBeVisible();
+    }
+    await expect(menu.getByRole("link", { name: "Contact us" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Apply to join a class" })).toBeVisible();
   });
 
   for (const path of ["/contact", "/visit", "/visit/info"]) {

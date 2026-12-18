@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { blogPosts } from "@/data/blog";
 import { findCourse, findSession, formatFee } from "@/data/academy";
 import { getDigitalProduct } from "@/data/digital-products";
+import { getCourseToolkit } from "@/data/course-toolkits";
 import { SITE_URL } from "@/lib/site-url";
 import { AI_LESSON_INDEX } from "@/data/ai-lessons-index.generated";
 import { routeManifest, normalizeRoutePath, type RouteManifestEntry } from "./routes.gen";
@@ -77,6 +78,27 @@ function routeSeo(
       } else {
         seo.noIndex = true;
       }
+    }
+  }
+
+  if (pathname.startsWith("/manuals/") && params.courseSlug) {
+    const course = findCourse(params.courseSlug);
+    if (course) {
+      seo.title = `${course.title} Course Manual and Practice Guide — ${SITE_NAME}`;
+      seo.description = `${course.hook} Complete ${course.weeks}-week manual with ${course.sessions.length} class chapters, practice, teaching notes and assessment rubrics.`;
+      seo.type = "article";
+      seo.noIndex = true;
+    }
+  }
+
+  if (pathname.startsWith("/tools/courses/") && params.courseSlug) {
+    const toolkit = getCourseToolkit(params.courseSlug);
+    if (toolkit) {
+      seo.title = `${toolkit.courseTitle} Course Practice Workbench — ${SITE_NAME}`;
+      seo.description = toolkit.description;
+      seo.type = "website";
+    } else {
+      seo.noIndex = true;
     }
   }
 

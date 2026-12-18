@@ -601,12 +601,12 @@ export function TypingTest() {
   return (
     <div
       ref={rootRef}
-      className="border-white/12 relative overflow-hidden rounded-xl border bg-[#070d1d] text-[#eef2fb] shadow-[0_24px_70px_-32px_rgba(0,0,0,0.8)]"
+      className="border-white/12 relative overflow-hidden rounded-xl border bg-brand-panel text-brand-panel-foreground shadow-[0_24px_70px_-32px_rgba(0,0,0,0.8)]"
     >
       {/* Time progress hairline */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-white/5">
         <div
-          className="h-full bg-gradient-to-r from-[#2f6bff] via-[#8ec4ff] to-[#c4b0ff] transition-[width] duration-100 ease-linear"
+          className="h-full bg-gradient-to-r from-brand-accent via-primary to-brand-accent transition-[width] duration-100 ease-linear"
           style={{ width: `${progress * 100}%` }}
         />
       </div>
@@ -629,7 +629,9 @@ export function TypingTest() {
               }}
               className={cn(
                 "h-8 cursor-pointer rounded-full px-3.5 font-mono text-xs font-semibold tracking-[0.18em] uppercase transition-colors",
-                mode === tab.id ? "bg-[#f2f6ff] text-[#0a1120]" : "text-[#8ba3c7] hover:text-white",
+                mode === tab.id
+                  ? "bg-brand-panel-foreground text-brand-panel"
+                  : "text-brand-panel-muted hover:text-white",
               )}
               aria-pressed={mode === tab.id}
             >
@@ -649,8 +651,8 @@ export function TypingTest() {
                 className={cn(
                   "h-8 w-9 cursor-pointer rounded-full font-mono text-xs tabular-nums transition-colors",
                   duration === value
-                    ? "bg-[#2f6bff] text-white"
-                    : "text-[#8ba3c7] hover:text-white",
+                    ? "bg-brand-accent text-brand-accent-foreground"
+                    : "text-brand-panel-muted hover:text-white",
                 )}
                 aria-pressed={duration === value}
               >
@@ -677,8 +679,8 @@ export function TypingTest() {
                   className={cn(
                     "h-8 cursor-pointer rounded-full border px-3 font-mono text-xs uppercase transition-colors",
                     wordSet === set.id
-                      ? "border-[#2f6bff]/60 bg-[#2f6bff]/20 text-[#8ec4ff]"
-                      : "border-white/12 text-[#8ba3c7] hover:text-white",
+                      ? "border-brand-accent/60 bg-brand-accent/20 text-brand-accent"
+                      : "border-white/12 text-brand-panel-muted hover:text-white",
                   )}
                   aria-pressed={wordSet === set.id}
                 >
@@ -691,7 +693,7 @@ export function TypingTest() {
         <button
           type="button"
           onClick={() => setShowHistory((v) => !v)}
-          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-white/12 px-3 font-mono text-xs tracking-[0.18em] text-[#8ba3c7] uppercase transition-colors hover:text-white"
+          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-white/12 px-3 font-mono text-xs tracking-[0.18em] text-brand-panel-muted uppercase transition-colors hover:text-white"
           aria-expanded={showHistory}
         >
           <History className="size-3.5" />
@@ -702,9 +704,9 @@ export function TypingTest() {
 
       {/* History panel */}
       {showHistory && (
-        <div className="border-b border-white/8 bg-[#050b1c] px-4 py-4 sm:px-6">
+        <div className="border-b border-white/8 bg-brand-panel px-4 py-4 sm:px-6">
           <div className="flex items-center justify-between gap-3">
-            <p className="font-mono text-xs tracking-[0.14em] text-[#7d94b5] uppercase">
+            <p className="font-mono text-xs tracking-[0.14em] text-brand-panel-muted uppercase">
               Your last {Math.min(history.length, 8)} runs
             </p>
             {history.length > 0 && (
@@ -718,7 +720,7 @@ export function TypingTest() {
                     /* ignore */
                   }
                 }}
-                className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs tracking-[0.14em] text-[#f87171] uppercase hover:text-[#fca5a5]"
+                className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs tracking-[0.14em] text-error uppercase hover:text-error"
               >
                 <Trash2 className="size-3.5" /> Clear
               </button>
@@ -737,13 +739,13 @@ export function TypingTest() {
                 >
                   <p className="font-display text-xl font-semibold tabular-nums">
                     {entry.wpm}
-                    <span className="ml-1 text-xs font-normal text-[#7d94b5]">wpm</span>
+                    <span className="ml-1 text-xs font-normal text-brand-panel-muted">wpm</span>
                   </p>
-                  <p className="mt-1 font-mono text-xs tracking-wide text-[#8ba3c7] tabular-nums">
+                  <p className="mt-1 font-mono text-xs tracking-wide text-brand-panel-muted tabular-nums">
                     ACC {entry.accuracy}% · RAW {entry.raw} ·{" "}
                     {entry.mode === "time" ? `${entry.duration}s` : "quote"}
                   </p>
-                  <p className="mt-0.5 font-mono text-xs text-[#4b5b7d]">
+                  <p className="mt-0.5 font-mono text-xs text-brand-panel-muted/75">
                     {new Date(entry.date).toLocaleDateString("en-NG", {
                       day: "numeric",
                       month: "short",
@@ -776,10 +778,10 @@ export function TypingTest() {
         {phase !== "done" ? (
           <>
             <div className="flex items-baseline justify-between gap-4">
-              <p className="font-mono text-xs tracking-[0.14em] text-[#7d94b5] uppercase">
+              <p className="font-mono text-xs tracking-[0.14em] text-brand-panel-muted uppercase">
                 {mode === "time" ? `${remaining.toFixed(0)}s remaining` : "Passage"}
               </p>
-              <p className="font-mono text-xs tracking-[0.14em] text-[#7d94b5] uppercase tabular-nums">
+              <p className="font-mono text-xs tracking-[0.14em] text-brand-panel-muted uppercase tabular-nums">
                 {liveWpm} wpm · acc {liveAccuracy}%
               </p>
             </div>
@@ -808,11 +810,11 @@ export function TypingTest() {
                           key={charIndex}
                           className={cn(
                             "rounded-md transition-colors",
-                            !typed && "text-[#4b5b7d]",
-                            correct && "text-[#eef2fb]",
-                            wrong && "bg-[#f87171]/15 text-[#f87171]",
+                            !typed && "text-brand-panel-muted/75",
+                            correct && "text-brand-panel-foreground",
+                            wrong && "bg-error/15 text-error",
                             isCaret &&
-                              "animate-blink shadow-[inset_2.5px_0_0_0_#8ec4ff] text-[#c8d6ef]",
+                              "animate-blink shadow-[inset_2.5px_0_0_0_var(--brand-accent)] text-brand-panel-foreground",
                           )}
                         >
                           {char}
@@ -831,10 +833,11 @@ export function TypingTest() {
                           key={`sp-${wordIndex}`}
                           className={cn(
                             "inline-block",
-                            !typed && "text-[#4b5b7d]",
-                            correct && "text-[#eef2fb]",
-                            wrong && "bg-[#f87171]/15 text-[#f87171]",
-                            isCaret && "animate-blink shadow-[inset_2.5px_0_0_0_#8ec4ff]",
+                            !typed && "text-brand-panel-muted/75",
+                            correct && "text-brand-panel-foreground",
+                            wrong && "bg-error/15 text-error",
+                            isCaret &&
+                              "animate-blink shadow-[inset_2.5px_0_0_0_var(--brand-accent)]",
                           )}
                         >
                           &nbsp;
@@ -846,13 +849,13 @@ export function TypingTest() {
               })}
             </div>
             <div className="mt-5 flex items-center justify-between gap-3">
-              <p className="font-mono text-xs tracking-[0.14em] text-[#4b5b7d] uppercase">
+              <p className="font-mono text-xs tracking-[0.14em] text-brand-panel-muted/75 uppercase">
                 Click the text and type · Tab restarts
               </p>
               <button
                 type="button"
                 onClick={() => restart()}
-                className="grid size-10 cursor-pointer place-items-center rounded-full border border-white/12 text-[#8ba3c7] transition-all hover:rotate-[-40deg] hover:border-white/30 hover:text-white"
+                className="grid size-10 cursor-pointer place-items-center rounded-full border border-white/12 text-brand-panel-muted transition-all hover:rotate-[-40deg] hover:border-white/30 hover:text-white"
                 aria-label="Restart test"
               >
                 <RotateCcw className="size-4.5" />
@@ -901,12 +904,14 @@ function DonePanel({
   return (
     <div className="grid gap-6 py-4 md:grid-cols-[auto_1fr] md:items-center">
       <div className="flex flex-col items-center text-center md:w-64">
-        <p className="font-mono text-xs tracking-[0.14em] text-[#7fb5ff] uppercase">Your speed</p>
+        <p className="font-mono text-xs tracking-[0.14em] text-brand-accent uppercase">
+          Your speed
+        </p>
         <p className="font-display mt-2 text-8xl font-semibold tracking-[-0.05em] text-current tabular-nums">
           {score?.wpm ?? 0}
         </p>
-        <p className="font-mono text-xs tracking-[0.14em] text-[#8ba3c7] uppercase">wpm</p>
-        <p className="mt-3 max-w-45 text-xs leading-relaxed text-[#a9bcd6]">{verdict}</p>
+        <p className="font-mono text-xs tracking-[0.14em] text-brand-panel-muted uppercase">wpm</p>
+        <p className="mt-3 max-w-45 text-xs leading-relaxed text-brand-panel-muted">{verdict}</p>
       </div>
       <div>
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -924,8 +929,8 @@ function DonePanel({
               key={label + value}
               className="border-white/8 rounded-xl border bg-white/[0.03] px-4 py-4 text-center"
             >
-              <Icon className="mx-auto size-4 text-[#5b9dff]" aria-hidden="true" />
-              <dt className="mt-2 font-mono text-xs tracking-[0.14em] text-[#7d94b5] uppercase">
+              <Icon className="mx-auto size-4 text-brand-accent" aria-hidden="true" />
+              <dt className="mt-2 font-mono text-xs tracking-[0.14em] text-brand-panel-muted uppercase">
                 {label}
               </dt>
               <dd className="font-display mt-1 text-lg font-semibold tabular-nums">{value}</dd>
@@ -936,7 +941,7 @@ function DonePanel({
           <button
             type="button"
             onClick={onRestart}
-            className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#f2f6ff] px-6 text-sm font-semibold text-[#0a1120] transition-colors motion-safe:transition-[color,background-color,transform] motion-safe:hover:-translate-y-0.5"
+            className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-brand-panel-foreground px-6 text-sm font-semibold text-brand-panel transition-colors motion-safe:transition-[color,background-color,transform] motion-safe:hover:-translate-y-0.5"
           >
             <RotateCcw className="size-4" /> Test again · Enter
           </button>

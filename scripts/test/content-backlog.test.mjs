@@ -91,6 +91,14 @@ test("backlog deep-links every item to a page a person can open", () => {
   }
 });
 
+test("the existing KB/MB lesson and converter do not create a duplicate-article backlog item", () => {
+  assert.equal(
+    QUERY_GAPS.some((gap) => gap.id === "mb-or-kb-standalone"),
+    false,
+    "storage-size query impressions should inform the existing canonical page, not automatically request a new URL",
+  );
+});
+
 test("a query gap must carry both the query and the demand that justifies it", () => {
   // The whole point of this array is that an idea cannot get in on enthusiasm.
   for (const gap of QUERY_GAPS) {

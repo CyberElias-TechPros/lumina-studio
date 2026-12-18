@@ -22,11 +22,11 @@ const colourModule = await import(
         source.indexOf(
           "/* ------------------------------------------------------------------ tokens */",
         ),
-      ) + "\nexport { oklchToSrgb, luminance, contrast, over };",
+      ) + "\nexport { oklchToSrgb, luminance, contrast, over, mixOklab };",
     )
 );
 
-const { oklchToSrgb, contrast, over } = colourModule;
+const { oklchToSrgb, contrast, over, mixOklab } = colourModule;
 const hex = (c) =>
   "#" +
   c
@@ -67,6 +67,18 @@ test("alpha compositing is done in gamma space, as CSS does it", () => {
   assert.equal(hex(over([0.2, 0.4, 0.6], 1, [1, 1, 1])), hex([0.2, 0.4, 0.6]));
 });
 
+test("OKLab colour mixing matches the shared Button gradient edges", () => {
+  const academyNavy = oklchToSrgb(0.304, 0.117, 259.6);
+  const nearWhite = oklchToSrgb(0.993, 0.003, 252);
+  const darkBlue = oklchToSrgb(0.16, 0.045, 258);
+  const lightBlue = oklchToSrgb(0.78, 0.13, 245);
+
+  assert.equal(hex(mixOklab(academyNavy, [1, 1, 1], 0.12)), "#20437a");
+  assert.equal(hex(mixOklab(lightBlue, [0, 0, 0], 0.1)), "#5ba6de");
+  assert.ok(contrast(nearWhite, mixOklab(academyNavy, [1, 1, 1], 0.12)) >= 4.5);
+  assert.ok(contrast(darkBlue, mixOklab(lightBlue, [0, 0, 0], 0.1)) >= 4.5);
+});
+
 /* ------------------------------------------------------------------ *\n * Parsing the real stylesheet\n * ------------------------------------------------------------------ */
 
 test("the cascade is merged, not read block-by-block", () => {
@@ -102,9 +114,9 @@ test("the gate fails the build when a pair is below AA", () => {
 });
 
 test("--strict gates the themes that promise AA, and only those", () => {
-  // The default light palette is a known, owned failure: the choice was to keep
-  // the vivid brand accents and ship an accessible theme rather than repaint.
-  // So --strict must stay quiet about it — otherwise CI is red forever and the
+  // The default light palette has known status-tone contrast debt. The separate
+  // accessible theme is the explicit AA commitment. So --strict must stay quiet
+  // about the baseline — otherwise CI is red forever and the
   // script becomes noise — while still failing on the accessible and dark
   // themes, which are the ones that promise AA.
   const result = spawnSync(process.execPath, [script, "--json"], { encoding: "utf8" });
@@ -123,10 +135,51 @@ test("--strict gates the themes that promise AA, and only those", () => {
   assert.equal(strictResult.status, 0, "a clean accessible theme must not block the build");
 });
 
+test("declared brand, role, ink and Button gradient stops pass with their actual label tokens", () => {
+  const result = spawnSync(process.execPath, [script, "--json"], { encoding: "utf8" });
+  const report = JSON.parse(result.stdout);
+  const academyPanels = report.results.filter(
+    (r) => r.pair.includes(" on --brand-panel") || r.pair.endsWith(" on --brand-accent"),
+  );
+  const gradients = report.results.filter((r) => r.pair.includes("gradient-"));
+  const inkGradient = gradients.filter((r) => r.pair.includes("--gradient-ink stop"));
+  const buttonGradient = report.results.filter((r) => r.pair.includes("default Button gradient"));
+
+  assert.equal(
+    academyPanels.length,
+    50,
+    "measure all ten Academy panel/accent pairs in every theme",
+  );
+  assert.deepEqual(
+    academyPanels.filter((r) => !r.pass),
+    [],
+    "Academy panel labels must meet AA",
+  );
+  assert.ok(
+    gradients.length >= 80,
+    "measure declared brand, role and ink stops in all five theme blocks",
+  );
+  assert.equal(inkGradient.length, 15, "measure all three OKLab ink stops in every theme block");
+  assert.ok(buttonGradient.length >= 15, "measure all three Button gradient stops in every theme");
+  assert.deepEqual(
+    [...gradients, ...buttonGradient].filter((r) => !r.pass),
+    [],
+    "all measured gradient labels must meet AA in light, dark, marketing and accessible themes",
+  );
+  assert.deepEqual(report.missing, [], "all audited gradient tokens must resolve");
+});
+
+test("Button gradient CSS stays in sync with the audited OKLab mix percentages", () => {
+  const button = readFileSync(resolve(root, "src/components/ui/button.tsx"), "utf8");
+  assert.match(button, /color-mix\(in_oklab,var\(--primary\),white_12%\)/);
+  assert.match(button, /color-mix\(in_oklab,var\(--primary\),black_10%\)/);
+  assert.match(button, /text-primary-foreground/);
+});
+
 test("the audit never claims to cover what it does not", () => {
   // Same principle as audit-accessibility: state the boundary. This one is
-  // static and token-level, so it cannot see colours invented in a component,
-  // gradients, images behind text, or text over photographs.
+  // static and token-level; it checks declared brand, role and ink gradient
+  // stops, but not arbitrary inline/layered gradients or text over images.
   assert.match(source, /static|statically/i, "must say it runs statically");
   assert.match(source, /cannot see|does not cover|boundary/i, "must state its limits");
 });

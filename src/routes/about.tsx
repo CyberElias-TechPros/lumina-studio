@@ -32,7 +32,7 @@ function About() {
             <Eyebrow>01 — The belief</Eyebrow>
             <h1 className="font-display mt-5 max-w-2xl text-4xl font-semibold tracking-tight sm:text-6xl">
               Digital skills should be{" "}
-              <span className="font-serif font-normal text-[#d4572c] italic">learnable.</span>
+              <span className="font-serif font-normal text-primary italic">learnable.</span>
             </h1>
             <p className="text-muted-foreground mt-5 max-w-xl text-base leading-relaxed sm:text-lg">
               People should have a real place to start — a welcoming room with working computers,
@@ -42,7 +42,7 @@ function About() {
             <div className="mt-7 flex flex-wrap gap-4">
               <Link
                 to="/classes"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#101214] px-6 text-sm font-semibold text-[#f4f1e9]"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-panel px-6 text-sm font-semibold text-brand-panel-foreground"
               >
                 Explore courses <ArrowRight className="size-4" />
               </Link>
@@ -66,29 +66,29 @@ function About() {
       <EzoicUnderTitleAd />
 
       {/* Chapters 02 & 03 — The Problem & The Mission */}
-      <section className="border-b border-[#2c333c] bg-[#101214] py-16 text-[#f4f1e9] md:py-20">
+      <section className="border-b border-brand-panel-border bg-brand-panel py-16 text-brand-panel-foreground md:py-20">
         <div className="container-page grid gap-10 md:grid-cols-2 md:gap-16">
-          <div className="rounded-xl border border-[#242a31] bg-[#181c20] p-7">
-            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#f17c52] uppercase">
+          <div className="rounded-xl border border-brand-panel-border/75 bg-brand-panel-raised p-7">
+            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brand-accent uppercase">
               02 — The problem
             </p>
             <h2 className="font-display mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
               Technology keeps expanding, while too many people are locked out at day one.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#c6cdd6] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-brand-panel-muted sm:text-base">
               Most computer centres hand out passive notes or charge vague fees. Most online videos
               assume fast laptops, fast data, and prior jargon. Beginners end up watching rather
               than doing.
             </p>
           </div>
-          <div className="rounded-xl border border-frontier-lime/35 bg-[#181c20] p-7">
-            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-frontier-lime uppercase">
+          <div className="rounded-xl border border-brand-accent/35 bg-brand-panel-raised p-7">
+            <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brand-accent uppercase">
               03 — The mission
             </p>
             <h2 className="font-display mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
               Help people build useful, demonstrable digital capability.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#c6cdd6] sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-brand-panel-muted sm:text-base">
               {flyerCourses.length} core short courses with published Naira fees,{" "}
               {rotatingCourses.length} rotating specialist tracks, {blogIndex.length} free
               self-study Notes, and {CEA_BUILT_IN_LABS.length} browser practice labs — every course
@@ -115,7 +115,7 @@ function About() {
           <ol className="mt-8 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {teachingLoop.map((step, i) => (
               <li key={step} className="border-border bg-card rounded-xl border p-4">
-                <span className="font-mono text-xs font-bold text-[#d4572c]">0{i + 1}</span>
+                <span className="font-mono text-xs font-bold text-primary">0{i + 1}</span>
                 <p className="font-display mt-2 text-base font-semibold">{step}</p>
               </li>
             ))}
@@ -129,7 +129,7 @@ function About() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
             <FounderPhoto className="size-32 shrink-0 rounded-xl md:size-40" />
             <div>
-              <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#d4572c] uppercase">
+              <p className="font-mono text-xs font-semibold tracking-[0.14em] text-primary uppercase">
                 05 — The people
               </p>
               <h2 className="font-display mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">

@@ -70,7 +70,7 @@ export function GlobalSearchTrigger({ className }: { className?: string }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Search Cyber Elias Academy (Command K)"
+        aria-label="Search Cyber Elias Academy"
         className={
           className ??
           "border-border bg-muted/60 text-muted-foreground hover:border-foreground/30 hover:text-foreground inline-flex h-9 items-center gap-2 rounded-full border px-3 text-xs font-medium transition-colors"
@@ -78,9 +78,6 @@ export function GlobalSearchTrigger({ className }: { className?: string }) {
       >
         <Search className="size-3.5" aria-hidden="true" />
         <span className="hidden sm:inline">Search</span>
-        <kbd className="border-border bg-background text-muted-foreground hidden rounded-lg px-1.5 py-0.5 font-mono text-xs sm:inline">
-          ⌘K
-        </kbd>
       </button>
 
       {open && <GlobalSearchModal onClose={() => setOpen(false)} />}
@@ -183,41 +180,41 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="Search Cyber Elias Academy"
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-[#101214]/75 p-4 pt-12 backdrop-blur-sm sm:pt-20"
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-brand-panel/75 p-4 pt-12 backdrop-blur-sm sm:pt-20"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl overflow-hidden rounded-xl border border-[#2c333c] bg-[#101214] text-[#f4f1e9] shadow-2xl"
+        className="w-full max-w-2xl overflow-hidden rounded-xl border border-brand-panel-border bg-brand-panel text-brand-panel-foreground shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-[#2c333c] px-4 py-3.5">
-          <Search className="size-4.5 shrink-0 text-frontier-lime" aria-hidden="true" />
+        <div className="flex items-center gap-3 border-b border-brand-panel-border px-4 py-3.5">
+          <Search className="size-4.5 shrink-0 text-brand-accent" aria-hidden="true" />
           <input
             type="search"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="What do you want to learn, practise, or build?"
-            className="w-full bg-transparent text-sm text-[#f4f1e9] placeholder:text-[#9ea7b4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-frontier-lime focus-visible:ring-inset sm:text-base"
+            className="w-full bg-transparent text-sm text-brand-panel-foreground placeholder:text-brand-panel-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-inset sm:text-base"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="grid size-8 shrink-0 place-items-center rounded-full border border-[#2c333c] text-[#b4bac4] hover:border-[#f4f1e9]/40 hover:text-white"
+            className="grid size-8 shrink-0 place-items-center rounded-full border border-brand-panel-border text-brand-panel-muted hover:border-brand-panel-foreground/40 hover:text-white"
           >
             <X className="size-4" />
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-[#242a31] bg-[#16191d] px-4 py-2.5 text-xs">
-          <span className="mr-1 font-mono text-[#9ea7b4]">Try:</span>
+        <div className="flex flex-wrap items-center gap-1.5 border-b border-brand-panel-border/75 bg-brand-panel-raised px-4 py-2.5 text-xs">
+          <span className="mr-1 font-mono text-brand-panel-muted">Try:</span>
           {QUICK_PROMPTS.map((term) => (
             <button
               key={term}
               type="button"
               onClick={() => setQuery(term)}
-              className="rounded-full border border-[#2c333c] bg-[#242a31] px-2.5 py-0.5 text-xs text-[#f4f1e9] transition-colors hover:border-frontier-lime hover:text-frontier-lime"
+              className="rounded-full border border-brand-panel-border bg-brand-panel-soft px-2.5 py-0.5 text-xs text-brand-panel-foreground transition-colors hover:border-brand-accent hover:text-brand-accent"
             >
               {term}
             </button>
@@ -226,12 +223,12 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
 
         <div className="max-h-[65vh] space-y-5 overflow-y-auto p-4 sm:p-5">
           {!indexData ? (
-            <p className="py-6 text-center font-mono text-xs text-[#9ea7b4]">
+            <p className="py-6 text-center font-mono text-xs text-brand-panel-muted">
               Loading CEA ecosystem index…
             </p>
           ) : total === 0 ? (
             <div className="py-8 text-center">
-              <p className="text-sm text-[#b4bac4]">
+              <p className="text-sm text-brand-panel-muted">
                 No direct match for &ldquo;{query}&rdquo;. Explore courses or browse all{" "}
                 {indexData?.notes.length ?? 0} free lessons.
               </p>
@@ -242,21 +239,21 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
                 <Link
                   to="/search"
                   onClick={onClose}
-                  className="rounded-full bg-frontier-lime px-4 py-2 text-xs font-semibold text-[#101214]"
+                  className="rounded-full bg-brand-accent px-4 py-2 text-xs font-semibold text-brand-accent-foreground"
                 >
                   Search all lesson text
                 </Link>
                 <Link
                   to="/classes"
                   onClick={onClose}
-                  className="rounded-full border border-[#2c333c] px-4 py-2 text-xs font-semibold text-[#f4f1e9]"
+                  className="rounded-full border border-brand-panel-border px-4 py-2 text-xs font-semibold text-brand-panel-foreground"
                 >
                   Browse courses
                 </Link>
                 <Link
                   to="/blog"
                   onClick={onClose}
-                  className="rounded-full border border-[#2c333c] px-4 py-2 text-xs font-semibold text-[#f4f1e9]"
+                  className="rounded-full border border-brand-panel-border px-4 py-2 text-xs font-semibold text-brand-panel-foreground"
                 >
                   Open Notes library
                 </Link>
@@ -266,7 +263,7 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
             <>
               {matches.courses.length > 0 && (
                 <div>
-                  <p className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-frontier-lime uppercase">
+                  <p className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-brand-accent uppercase">
                     <GraduationCap className="size-3.5" aria-hidden="true" />
                     Courses
                   </p>
@@ -277,17 +274,17 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
                           to="/classes/$courseSlug"
                           params={{ courseSlug: course.slug }}
                           onClick={onClose}
-                          className="group flex items-center justify-between gap-3 rounded-xl border border-[#242a31] bg-[#181c20] px-3.5 py-2.5 transition-colors hover:border-frontier-lime/60"
+                          className="group flex items-center justify-between gap-3 rounded-xl border border-brand-panel-border/75 bg-brand-panel-raised px-3.5 py-2.5 transition-colors hover:border-brand-accent/60"
                         >
                           <span className="min-w-0">
-                            <span className="block truncate text-sm font-semibold text-[#f4f1e9] group-hover:text-frontier-lime">
+                            <span className="block truncate text-sm font-semibold text-brand-panel-foreground group-hover:text-brand-accent">
                               {course.title}
                             </span>
-                            <span className="block truncate text-xs text-[#9ea7b4]">
+                            <span className="block truncate text-xs text-brand-panel-muted">
                               {course.weeks} weeks · {course.deliverable.title}
                             </span>
                           </span>
-                          <span className="shrink-0 font-mono text-xs font-semibold text-frontier-lime tabular-nums">
+                          <span className="shrink-0 font-mono text-xs font-semibold text-brand-accent tabular-nums">
                             {indexData.formatFee(course.fee)}
                           </span>
                         </Link>
@@ -299,7 +296,7 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
 
               {matches.labs.length > 0 && (
                 <div>
-                  <p className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-[#7774ff] uppercase">
+                  <p className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-brand-accent uppercase">
                     <Terminal className="size-3.5" aria-hidden="true" />
                     Practice Lab
                   </p>
@@ -309,18 +306,18 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
                         <Link
                           to={lab.to}
                           onClick={onClose}
-                          className="group flex items-center justify-between gap-3 rounded-xl border border-[#242a31] bg-[#181c20] px-3.5 py-2.5 transition-colors hover:border-[#7774ff]/70"
+                          className="group flex items-center justify-between gap-3 rounded-xl border border-brand-panel-border/75 bg-brand-panel-raised px-3.5 py-2.5 transition-colors hover:border-brand-accent/70"
                         >
                           <span className="min-w-0">
-                            <span className="block truncate text-sm font-semibold text-[#f4f1e9] group-hover:text-[#a6a4ff]">
+                            <span className="block truncate text-sm font-semibold text-brand-panel-foreground group-hover:text-brand-accent">
                               {lab.headline}
                             </span>
-                            <span className="block truncate text-xs text-[#9ea7b4]">
+                            <span className="block truncate text-xs text-brand-panel-muted">
                               {lab.badge} · {lab.meta}
                             </span>
                           </span>
                           <ArrowRight
-                            className="size-4 shrink-0 text-[#9ea7b4] group-hover:text-[#a6a4ff]"
+                            className="size-4 shrink-0 text-brand-panel-muted group-hover:text-brand-accent"
                             aria-hidden="true"
                           />
                         </Link>
@@ -332,7 +329,7 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
 
               {matches.notes.length > 0 && (
                 <div>
-                  <p className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-[#f17c52] uppercase">
+                  <p className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-brand-accent uppercase">
                     <BookOpen className="size-3.5" aria-hidden="true" />
                     Learn · Free Notes
                   </p>
@@ -343,18 +340,18 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
                           to="/blog/$slug"
                           params={{ slug: post.slug }}
                           onClick={onClose}
-                          className="group flex items-center justify-between gap-3 rounded-xl border border-[#242a31] bg-[#181c20] px-3.5 py-2.5 transition-colors hover:border-[#f17c52]/70"
+                          className="group flex items-center justify-between gap-3 rounded-xl border border-brand-panel-border/75 bg-brand-panel-raised px-3.5 py-2.5 transition-colors hover:border-brand-accent/70"
                         >
                           <span className="min-w-0">
-                            <span className="block truncate text-sm font-semibold text-[#f4f1e9] group-hover:text-[#f17c52]">
+                            <span className="block truncate text-sm font-semibold text-brand-panel-foreground group-hover:text-brand-accent">
                               Lesson {post.order}: {post.title}
                             </span>
-                            <span className="block truncate text-xs text-[#9ea7b4]">
+                            <span className="block truncate text-xs text-brand-panel-muted">
                               {post.excerpt}
                             </span>
                           </span>
                           <ArrowRight
-                            className="size-4 shrink-0 text-[#9ea7b4] group-hover:text-[#f17c52]"
+                            className="size-4 shrink-0 text-brand-panel-muted group-hover:text-brand-accent"
                             aria-hidden="true"
                           />
                         </Link>
@@ -366,7 +363,7 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
 
               {matches.services.length > 0 && (
                 <div>
-                  <p className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-[#b4bac4] uppercase">
+                  <p className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-brand-panel-muted uppercase">
                     <Briefcase className="size-3.5" aria-hidden="true" />
                     Digital Solutions
                   </p>
@@ -376,18 +373,18 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
                         <Link
                           to={svc.to}
                           onClick={onClose}
-                          className="group flex items-center justify-between gap-3 rounded-xl border border-[#242a31] bg-[#181c20] px-3.5 py-2.5 transition-colors hover:border-white/40"
+                          className="group flex items-center justify-between gap-3 rounded-xl border border-brand-panel-border/75 bg-brand-panel-raised px-3.5 py-2.5 transition-colors hover:border-white/40"
                         >
                           <span className="min-w-0">
-                            <span className="block truncate text-sm font-semibold text-[#f4f1e9]">
+                            <span className="block truncate text-sm font-semibold text-brand-panel-foreground">
                               {svc.title}
                             </span>
-                            <span className="block truncate text-xs text-[#9ea7b4]">
+                            <span className="block truncate text-xs text-brand-panel-muted">
                               {svc.summary}
                             </span>
                           </span>
                           <ArrowRight
-                            className="size-4 shrink-0 text-[#9ea7b4]"
+                            className="size-4 shrink-0 text-brand-panel-muted"
                             aria-hidden="true"
                           />
                         </Link>
@@ -399,7 +396,7 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
 
               {matches.faqHits.length > 0 && (
                 <div>
-                  <p className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-[#b4bac4] uppercase">
+                  <p className="mb-2 flex items-center gap-1.5 font-mono text-xs font-semibold tracking-wider text-brand-panel-muted uppercase">
                     <CircleHelp className="size-3.5" aria-hidden="true" />
                     Questions
                   </p>
@@ -409,12 +406,12 @@ function GlobalSearchModal({ onClose }: { onClose: () => void }) {
                         <Link
                           to="/faq"
                           onClick={onClose}
-                          className="block rounded-xl border border-[#242a31] bg-[#181c20] px-3.5 py-2.5 hover:border-white/40"
+                          className="block rounded-xl border border-brand-panel-border/75 bg-brand-panel-raised px-3.5 py-2.5 hover:border-white/40"
                         >
-                          <span className="block text-sm font-semibold text-[#f4f1e9]">
+                          <span className="block text-sm font-semibold text-brand-panel-foreground">
                             {faq.q}
                           </span>
-                          <span className="mt-0.5 line-clamp-2 block text-xs text-[#9ea7b4]">
+                          <span className="mt-0.5 line-clamp-2 block text-xs text-brand-panel-muted">
                             {faq.a}
                           </span>
                         </Link>

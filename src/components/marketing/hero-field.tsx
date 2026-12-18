@@ -51,18 +51,9 @@ export function HeroField({ className }: { className?: string }) {
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    /*
-     * Read the brand accent from CSS so the field cannot drift from the theme.
-     * `--frontier-lime` is the token the rest of the marketing surface uses; the
-     * old `--cea-lime` is kept as the fallback for the legacy app shell, which
-     * still defines it. The literal is the last resort for a canvas that starts
-     * before the stylesheet has resolved.
-     */
+    /* Read the shared Academy blue from CSS so the field follows the active theme. */
     const rootStyle = getComputedStyle(document.documentElement);
-    const accent =
-      rootStyle.getPropertyValue("--frontier-lime").trim() ||
-      rootStyle.getPropertyValue("--cea-lime").trim() ||
-      "oklch(0.938 0.198 118)";
+    const accent = rootStyle.getPropertyValue("--brand-accent").trim() || "oklch(0.78 0.13 245)";
 
     type Node = { x: number; y: number; vx: number; vy: number; r: number; d: number };
 
@@ -133,7 +124,7 @@ export function HeroField({ className }: { className?: string }) {
           // Opacity falls off with distance and with depth, so the network has
           // a foreground and a background rather than a flat mesh.
           const alpha = (1 - dist / LINK_DISTANCE) * 0.22 * Math.min(a.d, b.d);
-          ctx.strokeStyle = `rgba(244, 241, 233, ${alpha.toFixed(3)})`;
+          ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 0.6;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -166,7 +157,7 @@ export function HeroField({ className }: { className?: string }) {
       }
 
       for (const n of nodes) {
-        ctx.fillStyle = `rgba(244, 241, 233, ${(0.16 + n.d * 0.5).toFixed(3)})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${(0.16 + n.d * 0.5).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx.fill();
@@ -267,5 +258,5 @@ function hexToRgba(colour: string, alpha: number): string {
   }
   // Non-hex token (oklch etc.): fall back to the literal colour with opacity
   // handled by the alpha channel syntax, which every target browser supports.
-  return `color-mix(in oklab, ${hex || "oklch(0.938 0.198 118)"} ${Math.round(alpha * 100)}%, transparent)`;
+  return `color-mix(in oklab, ${hex || "oklch(0.78 0.13 245)"} ${Math.round(alpha * 100)}%, transparent)`;
 }

@@ -213,7 +213,7 @@ function AdminUsers() {
                     key={u.id}
                     className="flex flex-wrap items-center gap-3 py-4 first:pt-0 last:pb-0"
                   >
-                    <div className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-brand font-display text-xs font-extrabold text-white">
+                    <div className="grid size-9 shrink-0 place-items-center rounded-full bg-gradient-brand font-display text-xs font-extrabold text-primary-foreground">
                       {u.name
                         .split(" ")
                         .map((w) => w[0])

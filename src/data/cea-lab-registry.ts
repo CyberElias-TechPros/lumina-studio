@@ -30,6 +30,8 @@ export interface BuiltInLabEntry {
   meta: string;
   linkedCourseSlug: string;
   linkedCourseTitle: string;
+  /** Extra words used only by the public assistant's local resource matcher. */
+  assistantKeywords?: string[];
   isNew?: boolean;
 }
 
@@ -238,6 +240,64 @@ export const CEA_BUILT_IN_LABS: BuiltInLabEntry[] = [
     meta: "Cloud storage · Data cost · Offline",
     linkedCourseSlug: "digital-productivity",
     linkedCourseTitle: "Digital Productivity",
+    isNew: true,
+  },
+  {
+    id: "cv-builder",
+    to: "/tools/cv-builder",
+    track: "design-writing",
+    badge: "Job Application Helper",
+    name: "CV & Job Application Builder",
+    headline: "Make your experience easy to read.",
+    blurb:
+      "Draft a concise, readable CV from your real experience, skills and education. It stays in this browser, is not uploaded or saved, and exports as copyable text.",
+    meta: "CV · Résumé · Skills · Work history",
+    linkedCourseSlug: "business-freelancing",
+    linkedCourseTitle: "Business & Freelancing",
+    assistantKeywords: ["resume", "résumé", "job application", "employment", "career"],
+    isNew: true,
+  },
+  {
+    id: "project-quote-builder",
+    to: "/tools/project-quote-builder",
+    track: "design-writing",
+    badge: "Freelance Planning",
+    name: "Freelance Project Quote Builder",
+    headline: "Show the work behind your price.",
+    blurb:
+      "Add scope, deliverables, quantities, unit rates, an optional reserve and deposit to make a transparent project estimate in naira. No preset tax rate and no upload.",
+    meta: "NGN · Line items · Reserve · Deposit",
+    linkedCourseSlug: "business-freelancing",
+    linkedCourseTitle: "Business & Freelancing",
+    assistantKeywords: [
+      "quote",
+      "quotation",
+      "estimate",
+      "project price",
+      "freelance rate",
+      "costing",
+    ],
+    isNew: true,
+  },
+  {
+    id: "cvss-calculator",
+    to: "/tools/cvss-calculator",
+    track: "assessment-ai",
+    badge: "Cybersecurity Calculator",
+    name: "CVSS v3.1 Base Score Calculator",
+    headline: "Build the vector. Understand the score.",
+    blurb:
+      "Calculate a CVSS v3.1 Base Score from the eight base metrics, see the vector string and severity band, and learn what the score cannot tell you about real-world risk.",
+    meta: "CVSS 3.1 · Base metrics · Vector string",
+    linkedCourseSlug: "cybersecurity",
+    linkedCourseTitle: "Cybersecurity",
+    assistantKeywords: [
+      "severity",
+      "vulnerability score",
+      "base score",
+      "attack vector",
+      "cvss calculator",
+    ],
     isNew: true,
   },
 ];

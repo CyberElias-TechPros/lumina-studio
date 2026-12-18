@@ -1,20 +1,20 @@
 /**
  * Public site assistant (chatbot).
  *
- *   GET  /v1/assistant/faq    suggested questions + greeting
- *   POST /v1/assistant/chat   { messages: [{role, content}] } → { answer }
+ *   GET  /v1/assistant/intro  greeting + starter questions
+ *   POST /v1/assistant/chat   { messages, page? } → { answer, sources? }
  *
  * Public on purpose: prospects do not have accounts. Protection is layered:
  *   1. per-IP rate limit (KV)             — what one visitor can spend;
- *   2. global daily budget (KV)           — what the free AI tier can be made
- *      to spend in a day, so a script against this endpoint cannot exhaust it;
+ *   2. global daily budget (KV)           — bounds total provider requests if a
+ *      script targets this endpoint, independent of the provider's own quota;
  *   3. bounded history + output tokens    — see lib/assistant.ts;
- *   4. no tools, no DB access: the model can only talk, and only from the
- *      generated facts block.
+ *   4. no model tools or student records: the model receives generated course
+ *      facts and at most three retrieved first-party lesson/tool summaries.
  *
- * When the model is unavailable (no key, provider error, budget spent) the
- * caller gets a deterministic, correct fallback answer — the widget never shows
- * a dead end.
+ * The Worker separately writes a bounded question-feedback row. If the model is
+ * unavailable, a safe source summary or factual human hand-off prevents a blank
+ * reply.
  */
 import { Hono } from "hono";
 import type { Context } from "hono";
@@ -27,8 +27,11 @@ import { RateLimitExceeded, hashIdentifier, rateLimit } from "../lib/rate-limit"
 import { verifyTurnstile } from "../lib/turnstile";
 import {
   FALLBACK_ANSWER,
+  MAX_CHARS_PER_MESSAGE,
+  MAX_TURNS,
   SUGGESTED_QUESTIONS,
   assistantReply,
+  findAssistantResources,
   parseAssistantHistory,
 } from "../lib/assistant";
 import { z } from "zod";
@@ -36,14 +39,21 @@ import { z } from "zod";
 export const assistant = new Hono<{ Bindings: AppEnv }>();
 
 const chatSchema = z.object({
-  messages: z.array(
-    z.object({
-      role: z.enum(["user", "assistant"]),
-      content: z.string(),
-    }),
-  ),
-  /** Optional context so the bot can name the course the visitor is reading. */
-  page: z.string().trim().max(120).optional(),
+  messages: z
+    .array(
+      z.object({
+        role: z.enum(["user", "assistant"]),
+        content: z.string().max(MAX_CHARS_PER_MESSAGE),
+      }),
+    )
+    .max(MAX_TURNS),
+  /** The public path only; query strings, arbitrary text and full URLs are rejected. */
+  page: z
+    .string()
+    .trim()
+    .max(120)
+    .regex(/^\/(?!\/)[a-zA-Z0-9._~/-]{0,119}$/)
+    .optional(),
   /**
    * Turnstile token for the *first* message of a conversation. Only enforced
    * when TURNSTILE_SECRET_KEY is configured (see lib/turnstile.ts), so the
@@ -54,7 +64,7 @@ const chatSchema = z.object({
 
 /** One visitor: 30 messages per 10 minutes is generous for a chat. */
 const PER_IP = { limit: 30, windowSeconds: 600 };
-/** Everyone together: protects the free tier. ~800 model calls/day. */
+/** Everyone together: caps provider use at ~800 model calls/day. */
 const DAILY_BUDGET = 800;
 
 function clientIp(c: { req: { header: (name: string) => string | undefined } }): string {
@@ -109,13 +119,13 @@ assistant.post("/chat", async (c) => {
     await rateLimit(c.env.RATE_LIMIT, "assistant", ipHash, PER_IP);
   } catch (err) {
     if (err instanceof RateLimitExceeded) {
-      return reply(
-        c,
+      return c.json(
         {
-          answer:
-            "I've answered quite a few messages from this device — to keep the assistant free for everyone, " +
-            "please continue on WhatsApp: 0905 862 8386 (Mon–Sat, 8:00–20:00).",
-          mock: true,
+          error: {
+            code: "RATE_LIMITED",
+            message:
+              "I've answered quite a few messages from this device. Please wait a little, or continue on WhatsApp: 0905 862 8386 (Mon–Sat, 8:00–20:00).",
+          },
         },
         429,
       );
@@ -141,18 +151,16 @@ assistant.post("/chat", async (c) => {
   }
   await c.env.RATE_LIMIT.put(dayKey, String(used + 1), { expirationTtl: 60 * 60 * 26 });
 
-  // Give the model the page the widget is on, without changing the turn shape.
-  const history = parsed.turns.map((turn, i) =>
-    body.page && i === parsed.turns.length - 1
-      ? {
-          ...turn,
-          content: `${turn.content}\n\n(Context: this visitor is on the page ${body.page}.)`,
-        }
-      : turn,
-  );
-
-  const result = await assistantReply(c, history);
-  const question = parsed.turns.at(-1)?.content ?? "";
+  const history = parsed.turns;
+  const question = history.at(-1)?.content ?? "";
+  const resources = findAssistantResources(question);
+  const result = await assistantReply(c, history, resources, body.page);
+  const sources = resources.map(({ kind, href, title, summary }) => ({
+    kind,
+    href,
+    title,
+    summary,
+  }));
   // Feedback loop: record what was asked and whether we could really answer.
   // Fire-and-forget — logging must never break the reply.
   c.executionCtx.waitUntil?.(
@@ -171,7 +179,7 @@ assistant.post("/chat", async (c) => {
       .run()
       .catch(() => undefined),
   );
-  return c.json({ suggestions: SUGGESTED_QUESTIONS, ...result });
+  return c.json({ suggestions: SUGGESTED_QUESTIONS, ...result, sources });
 });
 
 /* ------------------------------------------------------------------ *
@@ -180,7 +188,8 @@ assistant.post("/chat", async (c) => {
 
 /** Admin: the questions log, plus the ones the bot had to hand to a human. */
 assistant.get("/questions", requireAuth, requireAdmin, async (c) => {
-  const days = Math.min(Math.max(Number(c.req.query("days") ?? 7) || 7, 1), 90);
+  // The public feedback log is retained for 30 days; longer windows add no data.
+  const days = Math.min(Math.max(Number(c.req.query("days") ?? 7) || 7, 1), 30);
   const since = new Date(Date.now() - days * 86_400_000).toISOString();
   const totals = await c.env.DB.prepare(
     `SELECT COUNT(*) AS asked, SUM(fallback) AS fallbacks FROM assistant_questions WHERE created_at >= ?`,
