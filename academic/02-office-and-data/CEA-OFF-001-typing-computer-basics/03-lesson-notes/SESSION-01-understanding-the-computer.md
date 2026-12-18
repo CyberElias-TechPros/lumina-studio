@@ -4,131 +4,184 @@
 | -------------- | --------------------------------------------------------- |
 | Institution    | Cyber Elias Academy                                       |
 | Document ID    | CEA-ACA-NOTE-OFF-001-S1                                   |
-| Version        | 1.0                                                       |
-| Status         | Approved v1.0 — pending pilot                             |
+| Version        | 1.1 (proposed)                                            |
+| Status         | Draft — pending instructor pilot and academic approval    |
+| Prepared by    | CEA academic development                                  |
 | Course         | CEA-OFF-001 Typing & Computer Basics · Week 1 · Session 1 |
 | Duration       | 105 minutes                                               |
-| Effective date | 2026-11-16 · Review date 2027-02-16                       |
+| Reviewed by    | — pending independent academic review —                   |
+| Approved by    | —                                                         |
+| Effective date | Not effective until approved                              |
+| Review date    | Before first pilot; after pilot feedback                  |
 
-**1 — Learning outcomes**
+## 1. Lesson identification
 
-By the end of this session you will be able to:
+**Topic:** Understanding the Computer · **Materials:** academy practice computer, monitor, keyboard,
+mouse or touchpad, and a picture card of common parts. **Before class:** check that the machine may
+be powered on/off, that accounts are classroom practice accounts, and that no learner has to use a
+personal password. **Time:** use the 105-minute sequence below.
 
-1. Name the main parts of a desktop and laptop computer and say what each part does.
-2. Turn a computer on and off correctly using the power button and Start menu.
-3. Log in and log out of Windows with your own account.
-4. Recognise the desktop, the taskbar and the Start menu, and open and close an application.
+| Minutes | Activity                                         |
+| ------: | ------------------------------------------------ |
+|    0–10 | Welcome, access check and learners' expectations |
+|   10–25 | Key concepts and vocabulary                      |
+|   25–45 | Instructor demonstration                         |
+|   45–70 | Guided practice                                  |
+|   70–90 | Independent practice                             |
+|  90–100 | Knowledge check and feedback                     |
+| 100–105 | Summary and A1 assignment                        |
 
-**2 — Prerequisite knowledge**
+## 2. Learning outcomes
 
-None. This is the first session of your first course. If you have used a phone before, you are
-more prepared than you think — a computer is the same idea with a bigger screen and more ways to
-arrange your work.
+By the end of this session, the learner can:
 
-**3 — Introduction**
+1. Point to the monitor, computer body, keyboard and pointing device, and describe their basic jobs.
+2. Reach the Windows desktop, find Start, open a simple program and close it.
+3. Choose the normal sign-out or shut-down command for the situation and explain why pulling power
+   or forcing a shutdown is not the first step.
+4. Follow a safe first check when a screen stays dark and know when to stop and ask for help.
 
-Imagine you are asked to “just send this letter”, and everyone in the office expects you to know
-how. The computer is now the default tool of every job in Nigeria — offices, shops, churches,
-schools, NGOs, hospitals. Nobody is born knowing it either. This session ends the mystery. By the
-last minute of class, you will have switched a machine on and off properly, signed in, and opened
-and closed a program. That is a real, testable skill, and you will practise it until it is boring.
+## 3. Prerequisite knowledge
 
-**4 — Key concepts**
+None. Phone use is welcome but not required. Ask learners what they have seen before; do not treat
+prior experience with a phone as proof that desktop steps are already known.
 
-- **Hardware** — the physical parts you can touch. **Software** — the instructions the hardware runs.
-- **Monitor** — the screen. What it shows is called the **display**.
-- **System unit / CPU** — the “brain” box (or the base of an all-in-one); holds the processor,
-  memory, storage and ports. You never open it.
-- **Keyboard** — the typing part. **Mouse** — the pointing part.
-- **Power supply** — the electricity entry; the cable connects the computer to the wall.
-- **Peripherals** — extra devices: printer, speakers, webcam and USB ports for external drives and
-  flash drives.
-- **USB port** — the flat rectangular socket used to plug in flash drives, keyboards, mice and more.
-- **Operating system (OS)** — the main software that runs everything else; CEA uses **Windows**.
-- **Desktop** — the home screen after login: wallpaper, icons, taskbar.
-- **Taskbar** — the strip across the bottom: Start button, pinned apps, clock, Wi-Fi and sound icons.
-- **Window** — the rectangle an application opens in; it can be moved, resized, minimised, maximised.
-- **Application (app)** — a program: Word, Excel, Chrome, Notepad, File Explorer.
+## 4. Introduction
 
-**5 — Instructor demonstration**
+A computer can look like one complicated object, but you can learn it in small parts. Today you
+will name the pieces, find the power control and reach the desktop. You do not need to remember
+every button. You need to notice what is on the screen and choose one safe next step.
 
-The instructor will (you watch, then repeat):
+## 5. Key concepts
 
-1. Locate the power button on the system unit and the monitor; identify the power cable and
-   display cable; check the back of the unit and name each port you see (USB, HDMI, power).
-2. Power on: press the system-unit button, wait for the desktop to load completely.
-3. Log in with your practice account (username and password written on your card). Point out the
-   password-mask dots.
-4. Tour the screen: wallpaper, icons, taskbar, Start button, search box, clock, notification area.
-5. Open Notepad from Start → type one sentence → open File Explorer → minimise, maximise, close.
-6. Log out (Start → account icon → Sign out) and show the difference between sleep, shut down
-   (Start → Power → Shut down) and simply holding the button (never do this unless forced).
-7. Power the monitor off and the system unit on again; explain "on/off order".
+- **Input:** how information goes in, for example through a keyboard, mouse or touchpad.
+- **Processing:** work done by the computer's processor. The processor is a chip inside the
+  computer; it is not the whole tower.
+- **Storage:** where saved files remain when the computer is off. **Memory/RAM** is temporary work
+  space; unsaved work can be lost if power stops.
+- **Output:** what the computer shows or plays, such as the screen or speakers.
+- **Monitor:** the screen on a desktop. **System unit/computer body:** the tower or main body that
+  holds the computer parts. A laptop joins the screen, keyboard and computer body together.
+- **Desktop:** the main Windows work screen after sign-in. **Taskbar:** the strip with Start and
+  open apps. Its location differs between Windows versions.
+- **Window:** the work area of one program. Minimise hides it; maximise enlarges it; close exits it.
+- **Sign out:** ends the current user's session. **Shut down:** closes programs and turns the
+  computer off. **Restart:** turns it off and starts it again. These are not the same action.
 
-**6 — Guided practice**
+## 6. Instructor demonstration
 
-Working on your machine with the instructor beside you:
+Tell learners what will happen before you press anything. Use the computer in front of the class;
+menu names and button locations can differ by machine.
 
-1. With a partner, name each hardware part out loud, then swap and repeat.
-2. Power on from cold; log in; identify five desktop icons by name.
-3. Open Notepad, type your name and today's date, minimise it, maximise it, close it.
-4. Find the Start menu, the search box, the clock and the Wi-Fi icon — no mouse yet, just point.
-5. Sign out, then sign back in.
+1. **Name the pieces.** Point to the monitor, computer body, keyboard, mouse/touchpad, power button
+   and visible cables. On a laptop, point out that the screen and computer body are joined.
+2. **Check permission and power.** Confirm that the machine is available for practice. Press its
+   computer power button once and release it. If it is a desktop, turn on the monitor as needed.
+   Wait for the sign-in screen; do not keep pressing because a boot takes time.
+3. **Sign in safely.** Use the temporary classroom practice account prepared by the instructor.
+   Learners must not say, write down or reuse a personal password. If the machine needs a secret
+   credential, keep the practice credential private and use the academy's approved handling method.
+4. **Find the desktop.** Point out Start, the taskbar, one icon, the clock and the notification
+   area. Show that Start may be left-aligned or centred; both can be normal.
+5. **Open a program.** Open Start, type `Notepad` or the available basic text editor, and open it.
+   Type a fictional word such as `Practice`.
+6. **Close safely.** Close the text editor and explain any save question. If the work is only a
+   demonstration, choose not to save. Show the Start power menu; distinguish sign out, shut down
+   and restart without claiming that every Windows machine uses identical wording.
+7. **Leave the machine.** On a machine assigned for shutdown practice, choose Shut down and wait
+   until it is off. On a shared computer that must stay running, sign out instead. Never unplug the
+   machine or open its case as a troubleshooting exercise.
 
-**7 — Independent practice**
+**Expected result:** learners can see the desktop, open and close a simple program, and say whether
+they should sign out or shut down in the classroom situation.
 
-Do this alone; raise your hand only if you are stuck for more than two minutes:
+## 7. Guided practice
 
-1. Starting from the powered-off state, complete the full sequence: power on → login → open
-   File Explorer → open Windows Settings → close both → sign out → shut down.
-2. Draw the desktop from memory: where is the Start button? the clock? the taskbar? an icon?
-3. Label your drawing with the words: monitor, desktop, taskbar, Start menu, window, icon.
+In pairs where machines are shared; each learner completes the steps once.
 
-**8 — Real-world example**
+1. Point to the screen, computer body, keyboard and pointing device.
+2. With instructor permission, press the computer power button once and wait for the sign-in
+   screen. A learner who cannot sign in stops and asks; they do not guess passwords.
+3. Find Start and the taskbar. Open the basic text editor from Start search.
+4. Type the fictional word `Practice`, close the window and respond to any save question.
+5. Tell a partner whether this practice machine should be signed out or shut down; follow the
+   instructor's instruction.
 
-Grace Stores (a fictional Port Harcourt provision shop) keeps its price list on a shared computer.
-When the owner “just presses buttons until something works”, the machine freezes and the day's
-records are at risk. The proper habit — power on, sign in, open the program, do the job, close it,
-sign out, shut down — is what the rest of this course builds. Every task in every other CEA course
-starts and ends with this routine.
+## 8. Independent practice
 
-**9 — Knowledge check 1**
+Complete this checklist without step-by-step help. A reminder to pause and look is allowed; the
+instructor does not take over the keyboard.
 
-1. Name three hardware parts and one peripheral.
-2. What is the difference between sleep and shut down?
-3. Where is the Start menu, and what does it open?
-4. What should you never do to “turn off” a computer in normal use?
-5. What is a window, and name two things you can do with one.
+- [ ] I can point to the monitor and computer body (or the joined laptop body).
+- [ ] I can find Start and open the text editor.
+- [ ] I can close the program without pressing the computer's power button.
+- [ ] I can choose sign out or shut down based on the instructor's direction.
 
-_(Answers in the instructor guide; students self-mark with the instructor.)_
+If a machine is locked, unresponsive or not assigned to you, stop and raise your hand.
 
-**10 — Common mistakes and troubleshooting**
+## 9. Real-world example
 
-- **Holding the power button to force off:** corrupts unsaved work. Use Start → Power → Shut down.
-- **Powering the monitor only:** the system unit may still be on; check both.
-- **Wrong password repeatedly:** count to five between tries; after three fails, check caps lock and
-  ask the instructor — the academy can reset practice accounts.
-- **Fear of clicking:** you cannot break the machine by opening programs. You can break nothing
-  in this room that the instructor cannot restore. Click freely — that is how you learn.
-- **Mouse confusion (buttons reversed):** some left-handed mice feel mirrored; tell the instructor
-  and they will switch the setting or the hand.
+Grace Stores is a fictional provision shop. Its staff share one computer. Before anyone leaves,
+they check whether the next person still needs the machine. They sign out of their own account, or
+shut down only when the computer is closing for the day and the owner has said it is safe. This
+prevents one person's files from being left open for the next user.
 
-**11 — Lesson summary**
+## 10. Assessment — Knowledge Check 1
 
-- A computer = hardware (touchable) running software (instructions); Windows is the OS.
-- Power on: system unit → monitor → login. Power off: Start → Power → Shut down.
-- The desktop, taskbar and Start menu are your home base.
-- A window holds every application; you can minimise, maximise, move and close it.
-- Ask early, ask often — that is what the lab is for.
+Answer in your own words. The instructor checks understanding and corrects errors before class
+ends.
 
-**12 — Assignment (due Session 2)**
+1. Name one input device and one output device.
+2. What is the difference between the monitor and the computer body?
+3. What does Start help you find?
+4. When might you sign out instead of shutting down?
+5. What is the safe first response if the screen stays dark after one power press?
 
-A1 — Shut-down drill: At home or in the next open lab slot, perform the full power-off sequence
-from memory. Write down, in order, every step from "I finish my work" to "the machine is off".
-Bring the steps to Session 2. (5% of course marks.)
+**Success criteria:** learner names suitable devices, distinguishes screen from computer body,
+finds Start, recognises shared-machine needs, and waits/checks/asks rather than forcing power or
+opening the case.
 
-**13 — Reflection and progress**
+## 11. Common mistakes and troubleshooting
 
-Check what you can now do: switch on, log in, find Start, open Notepad and File Explorer, sign out,
-shut down. If any of these felt hard, tell the instructor before Session 2 — it will only get
-harder if we skip it. Next session: the mouse and keyboard become your hands.
+- **Pressing the monitor button and expecting the whole desktop to start:** check whether the
+  computer body has its own power button; ask before pressing it.
+- **Pressing the power button repeatedly:** press once, wait and observe. If no expected change,
+  tell the instructor.
+- **Guessing a password:** stop. Use only the classroom access method; never test a personal or
+  guessed password on a shared machine.
+- **Calling the tower the CPU:** the processor is a chip inside the system unit; use “computer
+  body” or “system unit” for the tower.
+- **Using force on a cable or opening the case:** stop and ask the instructor. This is not a repair
+  lesson.
+- **Fear of making a mistake:** explore only the tasks shown on the practice account. Unsaved work
+  can be discarded; do not change settings or delete files to see what happens.
+
+## 12. Lesson summary
+
+- A computer takes input, processes it, stores saved work and produces output.
+- On a desktop, the monitor and computer body are separate; a laptop joins them.
+- Use Start to find a program. Close a program from its window; do not use the power button as a
+  shortcut.
+- Sign out protects a shared session; shut down only when the machine is meant to turn off.
+- When something is unclear, pause and ask instead of forcing a cable, button or password.
+
+## 13. Assignment A1 — Safe start and shutdown (due Session 2)
+
+Put these actions in a safe order using the learner card: check permission, press the computer's
+power button once, wait for sign-in, open the assigned practice account, finish and close work,
+choose sign out or shut down as instructed, wait for shutdown to finish. Add one sentence explaining
+why you should not pull the plug. Practise on a machine only when its owner or instructor has said
+you may. No home computer is required; a printed card is acceptable for preparation.
+
+## 14. Reflection and progress
+
+Circle one: **I can do this alone / I can do this with a reminder / I need another demonstration.**
+Write one question you want answered next time. In Session 2, you will practise mouse control,
+keyboard keys and a typing baseline.
+
+## Change history
+
+| Version        | Change                                                                                                                                                     | Date       |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 1.0            | Original lesson note; historical approval record does not imply systematic QA or pilot testing.                                                            | 2026-11-16 |
+| 1.1 (proposed) | Corrected unsafe/overgeneralised power and account instructions; added expected results, shared-device guidance and observable practice. Not yet approved. | 2026-12-16 |

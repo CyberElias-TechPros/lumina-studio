@@ -4,555 +4,571 @@ import type { SessionLecture } from "../types";
 export const computerBasicsTypingLessonsB: Record<string, SessionLecture> = {
   "files-and-internet": {
     summary:
-      "Losing work because you cannot find it is the most common and most avoidable failure in computing. This session builds a file system you can navigate in the dark, then covers the browser, searching properly, and downloading without breaking anything.",
+      "Files are easier to find when you know their names and locations. Practise a small folder structure, the main file operations, a browser search and a download from a known CEA practice link. Use fictional files only; an extension or padlock icon is not proof that a file is safe.",
     objectives: [
-      "Explain the difference between a file and a folder, and how paths describe location",
-      "Create, rename, move, copy and delete files and folders deliberately",
-      "Recover a deleted file from the Recycle Bin and understand what deleting really does",
-      "Use a USB drive correctly, including ejecting it safely",
-      "Navigate a browser: address bar, tabs, back, refresh, bookmarks and history",
-      "Search the internet effectively instead of typing whole questions",
-      "Download a file safely and recognise an unsafe download",
-      "Upload a file to a website and know what uploading means",
+      "Explain the difference between a file, a folder, a filename and a path",
+      "Create folders and practise rename, copy, move, delete and restore with supplied files",
+      "Use a clean practice USB drive without removing it during a file operation",
+      "Navigate a browser and refine a search using a few specific words",
+      "Find and download the known CEA practice file after checking its source and expected type",
+      "Explain what upload means and why only approved, non-sensitive practice files should be uploaded",
     ],
     blocks: [
       {
         heading: "Files, folders and paths",
         body: [
-          "A **file** is a single stored item: a document, a photo, a song, a program. A **folder** (also called a directory) is a container that holds files and other folders, which is what lets you organise rather than pile. Every file has a **name** and an **extension** — the part after the last dot — and the extension tells Windows what kind of file it is: .docx is a Word document, .xlsx a spreadsheet, .pdf a fixed-layout document, .jpg and .png images, .mp4 video, .mp3 audio, .zip a compressed archive. Windows often hides extensions by default, which is why two files can look identical and behave differently. Turn them on: File Explorer → View → Show → File name extensions.",
-          "A **path** is a file's full address, shown in the address bar at the top of File Explorer: `C:\\Users\\YourName\\Documents\\CEA\\notes.docx`. Read it left to right as a set of nested folders ending in the file. The important drives are **C:** where Windows and your programs live, and whatever letter Windows assigns to an inserted USB drive — usually D: or E:. Understanding paths is what stops the panic of 'I saved it but I cannot find it', because you can always look at the address bar and know exactly where you are.",
+          "A **file** is one saved item: a text note, photograph or spreadsheet. A **folder** holds files and other folders. On a Windows computer, File Explorer lets you see and organise them. A path shows where an item is. In `Documents\\CEA-Practice\\Notes\\class-note.txt`, the folders are `CEA-Practice` and `Notes`; `class-note.txt` is the file.",
+          "A filename often has an **extension** after the last dot, such as `.txt`, `.jpg` or `.pdf`. It gives a clue about the type of file, but it does not prove that the contents are safe or that the name is honest. Windows may hide extensions. If the instructor turns them on, use the setting for the Windows version in the lab; the menu may look different.",
+          "Start in the folder named for the task. Look at the address/path area to check where you are. If you cannot find an item, pause and read the path before searching everywhere or saving another copy.",
         ],
+        remember:
+          "A path is the file's address. Check the folder location before you save or move anything.",
       },
       {
-        heading: "The five file operations",
+        heading: "Six useful file operations",
         body: [
-          "**Create** a folder with Ctrl+Shift+N inside File Explorer, or right-click → New → Folder. Name it immediately — 'New folder' is how work gets lost. **Rename** with F2 on a selected item, or right-click → Rename; never rename by deleting and retyping the whole name, because F2 lets you edit just the part you want. **Move** by cutting (Ctrl+X) and pasting (Ctrl+V) into the destination, or by dragging. **Copy** with Ctrl+C then Ctrl+V leaves the original in place and puts a duplicate at the destination — and be careful, because copying instead of moving is how you end up with two versions and edit the wrong one.",
-          "**Delete** sends an item to the **Recycle Bin**, where it stays until you empty the bin. This is your safety net: right-click the Recycle Bin → Open, find the item, right-click → Restore, and it returns to its original folder. Note the important exception — files deleted from a USB drive, or deleted with Shift+Delete, bypass the Recycle Bin entirely and are gone immediately. And understand what deleting really does: it removes the pointer to the file, not necessarily the data, which is why 'deleted' files can sometimes be recovered and why you should never assume a sensitive file is truly erased just because you deleted it.",
+          "**Create** makes a new folder or file. **Rename** changes its name. **Copy** creates another version and leaves the first one where it was. **Move** changes where the item is stored. **Delete** removes it from its current folder. On many Windows computers, a file deleted from the internal drive can be restored from the Recycle Bin; removable-drive and permanent-delete behaviour may differ.",
+          "Practise these actions only with the supplied fictional files. After a copy, check both locations. After a move, check that the file appears in its new location. If something was deleted, ask the instructor before emptying the Recycle Bin. The Recycle Bin is not a backup and does not guarantee secure erasure.",
+          'A clear name helps another person recognise the file later. A simple pattern is date, subject and version, for example `2026-12-16_class-note_v1.txt`. Spaces are usually acceptable; use a short, consistent name and avoid characters Windows does not allow, such as `\\ / : * ? " < > |`.',
         ],
+        remember:
+          "Copy leaves an original; move changes its location. Verify the result before deleting a practice item.",
       },
       {
-        heading: "Naming: the habit that saves hours",
+        heading: "USB drives: wait, close, follow the lab steps",
         body: [
-          'Name files so a stranger could understand them in six months and so they sort correctly. The pattern that works: **date, then subject, then version** — `2026-09-13_CEA-Notes_Session-03.docx`. Dates first in YYYY-MM-DD format sort chronologically in every file manager; putting the day first sorts September after January incorrectly. Avoid spaces if you can, because some websites and systems mangle them in uploads. Never use the characters `\\ / : * ? " < > |` — Windows forbids them and other systems handle them badly.',
-          "Then avoid the version-naming trap. `final.docx`, `final2.docx`, `final-FINAL.docx` and `final-real.docx` tell nobody anything. Either use dates, or use v1/v2/v3 consistently, and keep only one current version in the working folder with older ones moved to an `Archive` sub-folder. Build the structure once — a top folder for the year or course, with sub-folders by subject — and use it every single time. A file saved in the right place the first time is a file you never have to search for.",
+          "A USB drive is removable storage. Open File Explorer to see whether Windows recognises it. Copy the instructor's harmless practice file, wait for the copy to finish, close any file opened from the drive, and use the Windows Eject option if the lab's procedure calls for it. Follow any on-screen message before removing the drive.",
+          "Windows settings and drive types differ, so do not assume every computer shows the same icon or message. The important habits are: use a clean practice drive, do not pull it out while copying or while a file is open, and ask for help if Windows says it is still in use. A USB copy is useful practice, but one removable copy is not a complete backup plan.",
         ],
+        remember:
+          "Wait for transfers to finish, close files, and follow the lab's safe-removal procedure.",
       },
       {
-        heading: "USB drives and downloads",
+        heading: "Browser and search",
         body: [
-          "Plug a USB drive in and Windows assigns it a letter and usually announces it. Open File Explorer, find the drive, and copy files to or from it like any other folder. The critical step is **ejecting before removal**: click the USB icon in the taskbar notification area and choose Eject, wait for the confirmation, then pull it out. Windows caches writes in memory, so a copy that appears finished may not have reached the drive yet — pulling early is how files arrive corrupted or missing. If Windows says the drive is in use, close whatever program is touching it rather than forcing removal.",
-          "**Downloading** is copying a file from the internet to your machine; the browser puts it in your Downloads folder by default and shows progress at the top or bottom of the window. Download safely by checking three things before you click: is the site the one you intended (look at the address, not the page design), does the link say what you expect, and does the file extension match what you asked for. A file you wanted as .pdf arriving as .exe or .zip is a warning — executables run code on your machine, and that is how malware arrives. Never download from a pop-up you did not ask for, and treat any file that arrives as an attachment from someone you do not know as hostile until proven otherwise.",
-          "**Uploading** is the reverse: sending a file from your machine to a website. Every upload control works the same way — click Choose File or Browse, navigate to the file, select it, then confirm. Know your file sizes, because Nigerian mobile data is expensive and many services reject files above a limit. If a form rejects your upload, the cause is almost always size or format, and the fix is to compress the file or export it in an accepted format.",
+          "A **browser** opens websites. Its **address bar** shows the current web address and can also accept search words. A **tab** holds one page; Back returns to the previous page. Use the controls shown in your browser—the exact icons and shortcuts can differ.",
+          "A search works better when you choose a few useful words. For example, search `CEA computer basics practice file` rather than typing a long request. Add a location or year only when it matters. If results are poor, change the words and check who published the page before using it.",
+          "Read the website address, not only the page design. HTTPS means the connection is encrypted; it does not prove that the website is genuine. If the address is unexpected or you are not sure who owns it, stop and ask the instructor.",
         ],
+        remember:
+          "Check the website address and who published the page. A polished page or HTTPS alone is not a trust check.",
       },
       {
-        heading: "The browser and searching properly",
+        heading: "Download and upload safely",
         body: [
-          "A **browser** is the program that displays websites — Chrome, Edge, Firefox, Safari, Opera. Know its parts. The **address bar** at the top shows where you are and is where you type a web address; it is also the search box in modern browsers. **Tabs** let you hold several pages at once — Ctrl+T opens one, Ctrl+W closes it, Ctrl+Tab switches, and Ctrl+Shift+T reopens one you closed by accident. **Back** and **Forward** move through your history, **Refresh** (F5) reloads the current page, and the **bookmark** or star icon saves a page so you can return without searching again. Your **history** (Ctrl+H) lists everywhere you have been, which is how you find a page you read yesterday and did not save.",
-          "Then the skill most people never learn: searching. A search engine is a keyword matcher, not a person, so typing 'please how can I find out what time the CEA class starts on Saturday' works worse than `CEA Port Harcourt class timetable`. Use specific nouns, drop the polite filler, add a location or a year when it matters, and put an exact phrase in quotation marks. Add `-` before a word to exclude it. If the first page of results is unhelpful, change your words rather than scrolling — the tenth result for a bad query is worse than the first result for a better one. And when you need something from an official source, search for the organisation's name and go to its own site rather than trusting a third-party page that may be outdated.",
+          "A **download** copies a file from a website to your device. For this lesson, use the known CEA file: [download the fictional practice attachment](/files/computer-basics/practice-attachment.txt). Check that you are on the CEA course page, that the expected name is `practice-attachment.txt`, and that the type matches the task. Find it in Downloads before opening it. If the source, name or type differs, stop and ask. If internet is unavailable, use the clean offline copy supplied by the instructor and schedule the live source/download check for later; do not substitute an unfamiliar file.",
+          "An extension such as `.txt` or `.pdf` is only one clue. Do not open an unexpected attachment or run an installer just because its name looks familiar. Do not install software in this course. The supplied text file is fictional and intended for the practice activity.",
+          "An **upload** sends a file from your device to a website. A Choose File or Browse button lets you locate an item before confirming. Sites may set file-size or format limits; read their instructions rather than guessing. For class, use only the fictional file and a CEA practice destination. Never upload personal, customer, bank, health or employer information into an unknown service.",
         ],
+        remember:
+          "Use the known CEA sample, check its source and expected name/type, and never use private data in practice.",
       },
     ],
     demonstration: {
       intro:
-        "The instructor builds a folder structure live, deliberately loses a file and recovers it, then demonstrates a safe download and a search that gets refined three times.",
+        "The instructor creates a small folder structure, demonstrates one file operation at a time, then downloads the known CEA practice attachment. The example uses only fictional material.",
       steps: [
         {
-          step: "Turn on file extensions",
+          step: "Create a folder and read its path",
           detail:
-            "File Explorer → View → Show → tick File name extensions. Show a .docx and a .pdf with the same base name and explain why hiding extensions causes confusion.",
+            "In Documents, create `CEA-Practice`, then `Notes` inside it. Point to the path and read it left to right so learners can see where the folder lives.",
         },
         {
-          step: "Build a folder structure",
+          step: "Save a practice note",
           detail:
-            "In Documents, create CEA-2026, then inside it Week-01 and Week-02. Narrate the naming pattern — date, subject, version — as each folder is created.",
+            "Open the text editor, type `Practice note`, and save it as `class-note.txt` in the Notes folder. Reopen the folder and check the location.",
         },
         {
-          step: "Create, rename and move files",
+          step: "Copy, rename and move a duplicate",
           detail:
-            "Create three text files in Week-01. Use F2 to rename one, changing only part of the name. Cut and paste one into Week-02. Copy another so a duplicate exists, and point out the danger of having two versions.",
+            "Use a supplied duplicate: copy it to Downloads, rename the copy `practice-copy.txt`, move that copy to Notes, and verify the original remains in its starting location.",
         },
         {
-          step: "Delete and recover",
+          step: "Restore a practice file",
           detail:
-            "Delete a file, open the Recycle Bin, restore it, and show that it returned to its original folder. Then explain that Shift+Delete and USB deletions skip the bin entirely.",
+            "Delete only the instructor-provided duplicate, then check whether it appears in the Recycle Bin and restore it. Explain that removable drives and permanent deletion can behave differently.",
         },
         {
-          step: "Read a path aloud",
+          step: "Use a clean USB drive",
           detail:
-            "Click into a nested file and read the address bar left to right, naming each level. Then click each part of the address bar to jump up a level.",
+            "Copy the harmless sample, wait until the operation has finished, close the file and follow the lab's Eject/removal procedure. Do not remove it during a transfer.",
         },
         {
-          step: "Use a USB drive correctly",
+          step: "Check the CEA source and download the known file",
           detail:
-            "Insert the drive, note the letter Windows assigns, copy a file onto it, then eject from the notification area and wait for the confirmation before removal. Show what Windows says if you try to eject while a file is open.",
-        },
-        {
-          step: "Browser basics",
-          detail:
-            "Open three tabs with Ctrl+T, switch with Ctrl+Tab, close one with Ctrl+W and reopen it with Ctrl+Shift+T. Bookmark a page, then find it again through Ctrl+H history.",
-        },
-        {
-          step: "Refine a search three times",
-          detail:
-            "Search a vague question and show the poor results. Strip it to keywords, then add a year, then add an exact phrase in quotes. Compare the first results at each stage and discuss what changed.",
-        },
-        {
-          step: "Download safely",
-          detail:
-            "Download a real PDF from an official site, checking the address first. Then show what a suspicious download looks like — a .exe offered where a document was promised — and explain why that is refused.",
-        },
-        {
-          step: "Upload a file",
-          detail:
-            "Use a form's Choose File control to select and upload the downloaded PDF. Show where the file size is displayed and explain the common rejection reasons.",
+            "When online, open the CEA course page, point to its address and practice link, then download the fictional text file and locate it in Downloads. Check its expected name/type before opening. If internet is unavailable, demonstrate with the clean instructor-provided copy and mark the live source/download check pending for a connected session.",
         },
       ],
     },
     practice: {
-      title: "Find it, fix it, fetch it",
+      title: "Create, place, find",
       brief:
-        "A timed practical: build a folder structure, deliberately lose and recover a file, transfer files via USB with correct ejection, then find and download three specific pieces of information from the internet using refined searches.",
+        "Use the supplied practice file to build a two-folder structure, perform the named file operations and download one known CEA file. Practise safely and check the result after each action.",
       steps: [
-        "In Documents, create CEA-2026 with Week-01 and Week-02 sub-folders.",
-        "Create five text files in Week-01 named with the date-subject-version pattern.",
-        "Move two to Week-02 and copy one back, then delete the copy.",
-        "Delete one file permanently to the Recycle Bin, then restore it.",
-        "Copy two files to a USB drive and eject it safely before removal.",
-        "Open three browser tabs and find: the current exchange rate from an official source, the opening hours of a named Port Harcourt business, and one news item from today.",
-        "Write down the search terms you actually used for each, including any you abandoned.",
-        "Download one PDF from an official site, checking the address before clicking.",
-        "Upload that PDF back to any form that accepts a file, and confirm it succeeded.",
-        "Save your search notes into your Week-02 folder.",
+        "In Documents, create `CEA-Practice` with `Notes` and `Downloads` inside it.",
+        "Save a short fictional note in Notes and read its path.",
+        "Copy the supplied attachment to Downloads, rename the copy, and move it to Notes.",
+        "Delete and restore only the instructor-provided duplicate, if the lab machine supports it.",
+        "When online, download the known CEA practice file, check its source/name/type, and show where it was saved. If offline, use the instructor-provided copy and record the live download check as pending.",
+        "If a clean USB drive is available, copy the practice file and follow the lab's removal steps.",
       ],
       standard:
-        "Every file correctly named and located, the deleted file recovered without help, the USB ejected safely, all three pieces of information found from credible sources within the time limit, and the search notes show at least one query that was refined rather than repeated.",
+        "The final folder names and file paths match the task; the learner can distinguish copy from move, finds the downloaded CEA sample and checks its source/name/type before opening it. Any USB task is performed without interrupting a transfer.",
     },
+    exercises: [
+      {
+        title: "Read a file path",
+        kind: "Recognition",
+        prompt:
+          "Look at `Documents\\CEA-Practice\\Notes\\class-note.txt`. Name the folder that directly contains the file and the filename.",
+        expected:
+          "The `Notes` folder directly contains `class-note.txt`; it is inside `CEA-Practice` under Documents.",
+        solution:
+          "Read the path left to right. `Documents` contains `CEA-Practice`, which contains `Notes`, which contains `class-note.txt`.",
+      },
+      {
+        title: "Copy or move?",
+        kind: "Guided",
+        prompt:
+          "Grace Stores wants one copy of a fictional stock note in the Archive folder and wants to keep the working note in Notes. Should you copy or move it?",
+        hint: "Which action leaves the original in Notes?",
+        expected:
+          "Copy the note, then check that one version remains in Notes and a second is in Archive.",
+        solution:
+          "Copy, because Grace Stores needs both the working file and an archived copy. Move would take the only item out of Notes. Use only the supplied fictional example.",
+      },
+      {
+        title: "Check a known download",
+        kind: "Variation",
+        prompt:
+          "The instructor asks you to download `practice-attachment.txt` from the CEA course page. What source, name and type will you check before opening it?",
+        expected:
+          "The learner checks the CEA address, the expected filename `practice-attachment.txt`, and `.txt`; if any detail differs, they stop and ask.",
+        solution:
+          "Start from the CEA course page, check the address and link, then confirm the name and expected text-file type. Those checks lower risk but do not make every download automatically safe; ask if it differs from the task.",
+      },
+      {
+        title: "What does upload mean?",
+        kind: "Mini-task",
+        prompt:
+          "A practice form has a Choose File button. In one sentence, explain what happens when you select the supplied fictional text file and confirm the upload.",
+        expected:
+          "The file is sent from the computer to the website; the learner knows to use only an approved practice destination and fictional data.",
+        solution:
+          "Uploading sends a file from your device to a website. Check the destination and instructions first, and use only a supplied fictional file for class.",
+      },
+      {
+        title: "A missing file",
+        kind: "Challenge",
+        prompt:
+          "You saved `class-note.txt` but cannot see it in the folder you expected. Name two calm checks before you save another copy.",
+        expected:
+          "The learner checks the current path/location, Downloads or the Save dialog location, and uses File Explorer search only if needed.",
+        solution:
+          "Read the path in File Explorer and check the location shown in the Save dialog. Look in the named practice folders or Downloads; if you still cannot find it, search by the exact filename or ask the instructor before making duplicates.",
+      },
+    ],
     pitfalls: [
       {
-        problem: "You saved a file and now cannot find it",
-        fix: "Look at the address bar of the folder you are in, or use File Explorer's search box. In future, check the location shown in the Save dialog before clicking Save — most 'lost' files are sitting in Downloads or on the Desktop.",
+        problem: "You save a file and cannot find it",
+        fix: "Read the path and check the Save dialog's location. Look in the named folder or Downloads before saving another copy.",
       },
       {
-        problem: "You have two versions of a file and do not know which is current",
-        fix: "This is the copy-instead-of-move problem. Sort by Date modified, keep the newest, move older versions into an Archive folder, and use dates in filenames so the ordering is visible without opening anything.",
+        problem: "You are not sure whether an action copied or moved the file",
+        fix: "Check both the original and destination folders. Copy should leave the original; move changes its location.",
       },
       {
-        problem: "You pulled a USB drive out and the files are missing or corrupted",
-        fix: "You removed it before the cached writes reached the drive. Always eject from the notification area and wait for the confirmation. If the drive now asks to be formatted, do not format it — try it in another machine first.",
+        problem: "A file is missing after removal of a USB drive",
+        fix: "Do not format the drive or keep trying random repairs. Tell the instructor, who can check the practice file and drive safely.",
       },
       {
-        problem: "Your searches return nothing useful",
-        fix: "You are typing a sentence. Strip it to specific keywords, add a year or a location, and put exact phrases in quotes. If results are still poor, change your vocabulary — different people call the same thing different names.",
+        problem: "The download name or source differs from the lesson",
+        fix: "Do not open it. Stop and ask the instructor; extension and page appearance are not proof of safety.",
       },
       {
-        problem: "You downloaded something and your machine started behaving oddly",
-        fix: "You ran an executable you did not intend to. Do not click anything else in the window. Disconnect from the internet, then run a scan with Windows Defender (Start → search 'Virus & threat protection'). Session four covers this in full.",
-      },
-      {
-        problem: "An upload keeps failing",
-        fix: "Almost always size or format. Check the file size against the site's stated limit, and check the accepted extensions. A photo straight from a phone is often 5–10MB when the limit is 2MB — compress or resize it rather than retrying.",
+        problem: "A form asks you to upload a personal document",
+        fix: "Do not use it for this practice. Use only the supplied fictional file and approved CEA practice destination.",
       },
     ],
     expertNotes: [
-      "Adopt one folder structure and never deviate from it. The structure matters less than the consistency: if you always know where a file belongs, you never have to decide, and you never have to search. Most people's file chaos is not a system failure, it is a habit failure.",
-      "Search with the vocabulary of the person who wrote the answer, not your own. If you are looking for a Nigerian government process, use the official term rather than how you would describe it to a friend — and add the year, because procedures change and old pages stay online forever.",
-      "Bookmarked is better than remembered, and written down is better than bookmarked. Keep a single text file of the addresses you use weekly; bookmarks get lost when you switch browsers or machines, and a text file can be copied anywhere.",
-      "Check the address bar before you trust a page, not the page's appearance. A convincing design proves nothing. The address is the only thing on a webpage that is hard to fake, and reading it takes two seconds.",
+      "Demonstrate one file action at a time and ask learners to predict where the file will appear before clicking.",
+      "Do not use learner-owned files, customer data or real account documents. Reset the practice folder and browser after the cohort.",
+      "Use the static CEA sample link as the known source. Confirm the link and filename still work before class; if not, mark the live download evidence pending and reschedule it.",
+      "USB removal policy and Recycle Bin behaviour vary across Windows versions and drive settings. Teach the lab's actual steps, close files and never interrupt a transfer.",
+      "HTTPS encrypts a connection but does not certify the publisher. Keep the lesson focused on the known source, expected task and asking when something differs.",
     ],
     vocabulary: [
+      { term: "File", meaning: "One saved item, such as a text note or photograph." },
+      { term: "Folder", meaning: "A container for files and other folders." },
+      { term: "Path", meaning: "The location of a file, read from its drive/folder to its name." },
       {
-        term: "File extension",
-        meaning:
-          "The letters after the last dot in a filename, identifying the file type. Turn them on in File Explorer's View menu.",
+        term: "Extension",
+        meaning: "The filename ending that gives a clue about file type; not proof of safety.",
       },
+      { term: "Copy / move", meaning: "Make another version / change where the item is stored." },
       {
-        term: "Path",
-        meaning:
-          "A file's full address showing every folder from the drive down to the file, displayed in the address bar.",
+        term: "Download / upload",
+        meaning: "Copy from a website to your device / send a file from your device to a website.",
       },
+      { term: "Browser", meaning: "A program used to visit websites." },
       {
-        term: "Recycle Bin",
+        term: "Source",
         meaning:
-          "Where deleted files wait until the bin is emptied. Files deleted from USB drives or with Shift+Delete skip it entirely.",
-      },
-      {
-        term: "Eject",
-        meaning:
-          "Telling Windows to finish writing and release a removable drive so it can be removed without corrupting files.",
-      },
-      {
-        term: "Download",
-        meaning:
-          "Copying a file from the internet to your machine, normally into the Downloads folder.",
-      },
-      {
-        term: "Upload",
-        meaning:
-          "Sending a file from your machine to a website through a Choose File or Browse control.",
-      },
-      {
-        term: "Tab",
-        meaning:
-          "An additional page held open in the same browser window. Ctrl+T opens, Ctrl+W closes, Ctrl+Shift+T reopens.",
-      },
-      {
-        term: "Search query",
-        meaning:
-          "The words you give a search engine. Specific keywords outperform full sentences every time.",
+          "The website or person that provides a page or file; check that it is the intended one.",
       },
     ],
     homework: [
       {
-        task: "Build your permanent folder structure",
+        task: "Practise the folder path",
         detail:
-          "Create the folder tree you will actually use for the next year — by year or course, then by subject — and move your existing loose files into it. Report how many files you had sitting on the Desktop.",
+          "If you have access to a practice computer, make `CEA-Practice\\Notes` and `CEA-Practice\\Downloads` with the supplied fictional files. If not, draw the folder tree in your workbook and arrange a supervised practice time. Do not reorganise personal or work files.",
       },
       {
-        task: "Rename twenty files properly",
+        task: "Refine one safe search",
         detail:
-          "Take twenty badly named files and rename them with the date-subject-version pattern using F2. Note how much faster finding things becomes.",
-      },
-      {
-        task: "Practise three refined searches",
-        detail:
-          "Pick three questions you genuinely need answers to. For each, write your first search, the result quality, and the refined search that worked. Bring the comparisons to class.",
-      },
-      {
-        task: "Download and upload a real file",
-        detail:
-          "Download a document from an official source, verify its size and extension, then upload it somewhere that accepts files. Confirm both directions worked before you finish.",
+          "Write a broad search phrase for the CEA practice file, then a shorter phrase using its name. Compare which helps you identify the intended CEA link. Do not click unfamiliar results or sign in to a service.",
       },
     ],
     rubric: [
       {
-        criterion: "File management",
-        passing: "Creates, renames, moves, copies and deletes correctly.",
+        criterion: "File and folder management",
+        passing:
+          "Creates the named folders and performs the requested file operation with supplied files.",
         excellent:
-          "Uses a consistent naming pattern, understands paths, and recovers a deleted file from the Recycle Bin unaided.",
+          "Reads the path, explains copy versus move, checks the result and uses a clear filename without changing unrelated files.",
       },
       {
-        criterion: "Removable media",
-        passing: "Transfers files to and from a USB drive.",
-        excellent: "Ejects safely every time and can explain why premature removal corrupts files.",
+        criterion: "USB handling",
+        passing:
+          "Copies the practice file and follows the lab's removal steps without interrupting a transfer.",
+        excellent:
+          "Closes the file, waits for the transfer and can explain why the lab uses its eject procedure.",
       },
       {
-        criterion: "Browser control",
-        passing: "Opens, switches and closes tabs; uses back, refresh and bookmarks.",
+        criterion: "Browser and source check",
+        passing: "Finds the CEA practice link, downloads the expected file and locates it.",
         excellent:
-          "Uses keyboard tab control, history and bookmarks as a working system rather than by accident.",
+          "Checks the CEA source, expected filename/type and saved location; stops if any detail differs.",
       },
       {
-        criterion: "Searching",
-        passing: "Finds the requested information.",
+        criterion: "Upload concept and privacy",
+        passing:
+          "Explains that upload sends a file to a website and selects only approved fictional practice data.",
         excellent:
-          "Demonstrably refines queries, uses quotes and exclusions, and judges source credibility rather than taking the first result.",
-      },
-      {
-        criterion: "Safe downloading",
-        passing: "Downloads a file and locates it afterwards.",
-        excellent:
-          "Checks the address and the file extension before downloading and can identify a suspicious download.",
+          "Checks the destination and stated requirements before confirming; refuses to upload private data to an unknown service.",
       },
     ],
     faqs: [
       {
-        q: "I deleted something important and emptied the Recycle Bin. Is it gone?",
-        a: "Not necessarily. Deleting removes the pointer, not always the data, so recovery software can sometimes retrieve it — but only if you stop writing to that disk immediately, because new data overwrites the space. Stop using the machine and ask for help rather than installing several recovery tools and making it worse.",
+        q: "Why did my downloaded file open in the browser instead of saving?",
+        a: "Some browsers display a text or PDF file. Use the browser's download control or right-click/save option if available, then check the Downloads folder. The exact control varies by browser.",
       },
       {
-        q: "Why does Windows hide file extensions?",
-        a: "To make filenames look cleaner, on the assumption that the icon already tells you the type. It is a convenience that costs you information, and it is genuinely dangerous because it lets a file called invoice.pdf.exe appear as invoice.pdf. Turn extensions on and leave them on.",
+        q: "Does a `.txt` or `.pdf` ending prove a file is safe?",
+        a: "No. It is a clue about the expected type, not proof. Check the intended source and task; ask the instructor if anything differs.",
       },
       {
-        q: "Which browser should I use?",
-        a: "Whichever one you will keep updated. Chrome, Edge and Firefox are all fine and all free. What matters more is that you update it, do not install random extensions, and know how to use tabs, bookmarks and history — those skills are identical in every browser.",
+        q: "Should I empty the Recycle Bin?",
+        a: "Not during practice. The instructor may need to restore a supplied sample. Ask before deleting or emptying anything you do not recognise.",
       },
       {
-        q: "How do I know a website is genuine?",
-        a: "Read the address, not the design. Check that the domain is the organisation's real one and not a near-miss spelling, that it begins with https, and that there is no strange text before or after the real name. A padlock icon means the connection is encrypted; it does not mean the site is trustworthy. Session four goes through this properly.",
+        q: "When can I remove a USB drive?",
+        a: "Wait for copying to finish, close files from the drive and follow the lab's safe-removal instructions. Settings can vary by computer.",
       },
       {
-        q: "My Downloads folder is full of things I do not recognise",
-        a: "Normal — every browser download lands there and nobody cleans it. Sort by date, delete what you do not need, and move what you do into your proper folder structure. Make it a monthly habit; an unmanaged Downloads folder is where people lose files and where unwanted programs hide.",
+        q: "Can I use my own customer or family files to practise?",
+        a: "No. Use the fictional files supplied for class. Do not upload or share private information during a practice task.",
       },
     ],
   },
 
   "digital-independence": {
     summary:
-      "The final session, and the one that makes everything else usable. You create and use a real email account with attachments, fill in online forms, join an online meeting, store files in the cloud, and learn to recognise the scams that cost Nigerians money every day — then you prove independence by doing it all unaided.",
+      "Practise a safe message, a simple form and a response to a suspicious request without using a personal account. The CEA pages are local simulations: they do not send email or submit answers. Finish by showing a short computer workflow on fictional practice files.",
     objectives: [
-      "Create an email account with a strong password and a recovery option",
-      "Compose, send, reply to and organise email, including attachments both ways",
-      "Fill in an online form correctly and handle the errors it throws back",
-      "Join and participate in an online meeting, including sharing your screen",
-      "Store and share files using cloud storage",
-      "Create passwords that resist guessing and explain why reuse is dangerous",
-      "Recognise phishing, advance-fee and fake-support scams on sight",
-      "Complete a full set of computer tasks independently, unaided",
+      "Identify the recipient, subject, message and attachment in an email",
+      "Attach a supplied fictional file and complete a simulated send to an example.test address",
+      "Complete a mock form using supplied fictional details and read its confirmation",
+      "Explain why passwords and one-time codes must stay private",
+      "Recognise a pressure or credential request and choose a safe way to verify it",
+      "Complete the short final computer workflow independently",
     ],
     blocks: [
       {
-        heading: "Creating and using email properly",
+        heading: "Email has four parts to check",
         body: [
-          "Email is still the identity layer of the internet: almost every account you will ever create is tied to one, and password recovery runs through it. Create one with a provider you trust — Gmail and Outlook are the practical choices in Nigeria because they are free, reliable and work well on slow connections. Use a professional address built from your real name, such as `adebayo.okafor@gmail.com`, because `sweetbaby2019@` on a job application costs you credibility before anyone reads the CV. Set a **recovery email and phone number** during setup; without one, a forgotten password means a lost account and every account attached to it.",
-          "The parts of an email: **To** is the recipient, **Cc** copies others visibly, **Bcc** copies others invisibly — use Bcc when emailing a group who do not know each other, so you do not hand out everyone's address. The **subject line** is the most important field you write and the one most people waste; 'Application for Data Entry Position — Adebayo Okafor' will be read, while 'Hello' will not. **Attachments** are added with the paperclip icon, and you should attach before you write the body so you do not send without them. To save a received attachment, open the message and use the download or Save option, then note where it lands — usually your Downloads folder.",
-          "Then organisation, because an inbox you cannot search is an inbox you have lost. Use **labels or folders** to file by subject, **archive** rather than delete for anything you may need, and **search** rather than scroll — the search box finds any message you have ever received in seconds. Learn the difference between Reply (sender only), Reply All (everyone, use sparingly) and Forward. And write for the reader: a greeting, one clear purpose, the action you need, and a sign-off. Four short paragraphs beat one long one, and a request buried in the middle of paragraph three does not get actioned.",
+          "A message has a **recipient** (To), a **subject**, a **body** and sometimes an **attachment**. The recipient decides who sees it. The subject tells them what it is about. The body contains the message. The attachment is a separate file included with it. Before sending, check all four. A clear subject such as `Practice file attached` is easier to understand than `Hello`.",
+          "The academy has a [local email practice page](/files/computer-basics/email-practice.html). It has a sample inbox, a compose form and a simulated Sent folder. It does **not** connect to an email provider. It does not send or save your message, read the contents of your file, or need a password. When you close or reload it, the practice message disappears.",
+          "Download the fictional `practice-attachment.txt` from the sample inbox. Use the file the instructor names; do not choose a photo or document from your own device. In the compose form, use the fictional `practice.partner@example.test` address, write a short subject and message, attach the practice file, then check the recipient and filename before you select **Send simulated email**. The confirmation means the practice steps worked; it does not mean a real person received anything.",
+          "In a real email service, the buttons may look different. The order still helps: choose the recipient, write a useful subject, write the message, attach the intended file and check everything before sending. Never use a personal inbox during this class, and never type a password or verification code into a message.",
         ],
+        remember:
+          "Check To, subject, body and attachment. The CEA practice page simulates sending; it does not send mail.",
       },
       {
-        heading: "Online forms, meetings and cloud storage",
+        heading: "Forms: read the label, then check the result",
         body: [
-          "**Online forms** are how you apply for things, and most failures are mechanical rather than personal. Required fields are usually marked with an asterisk and the form will refuse to submit until they are complete — read the error message, it names the problem. Enter dates and phone numbers in the exact format requested, because validation is often strict about leading zeros and separators. Use **Tab** to move between fields, which is far faster than clicking each one. Where a form asks you to upload a document, check the accepted format and size limit first. And before submitting anything important, copy your answers into a text file — forms time out, connections drop, and re-typing a long application from memory is a miserable experience.",
-          "**Online meetings** on Zoom or Google Meet follow the same pattern: join from the link, allow microphone and camera access when prompted, and stay muted until you speak. Know the three controls that matter — mute and unmute, camera on and off, and **share screen** for showing your work. Test your microphone and camera in the settings before the meeting, not during it. If audio fails, leave and rejoin before troubleshooting anything else, because that fixes it most of the time. Use a stable connection or move closer to the router, and turn off video if the connection is poor — audio matters more.",
-          "**Cloud storage** — Google Drive, OneDrive, Dropbox — keeps your files on someone else's servers so they survive a lost, stolen or dead machine, and lets you open them from anywhere. Upload by dragging files into the folder in your browser, organise them into folders exactly as you would locally, and **share** by generating a link with the permission you choose: view only, comment, or edit. Understand the sharing setting every time, because 'anyone with the link' is public. The free tiers are enough for documents — 15GB on Google covers a great deal of text — and cloud storage is the single cheapest protection against the most common way Nigerians lose work.",
+          "A form collects answers in fields. A text box takes words; a menu offers choices; a checkbox records a yes/no selection. An asterisk often means a field is required. Read the label before typing, complete only the information the practice asks for, and check your answers before selecting Submit.",
+          "The [CEA form practice page](/files/computer-basics/practice-form.html) is local. It uses fictional sample details and displays a confirmation in the browser. It does not transmit or store the answers. If you see a validation message, read it and correct one field at a time. That is normal; it is not a sign that you have broken the computer.",
+          "Real forms can request sensitive information. Before entering it, check that you are on the intended website and that the information is necessary. Do not enter bank details, passwords or private records into an unfamiliar form. If a field or request does not make sense, stop and ask a trusted person before submitting.",
         ],
+        remember:
+          "A confirmation on a practice page confirms only the practice. Use fictional details, and check a real form before sharing sensitive information.",
       },
       {
-        heading: "Passwords: the one habit that matters most",
+        heading: "Keep passwords and codes private",
         body: [
-          "A password's job is to resist guessing, and length does that better than complexity. 'CorrectHorseBatteryStaple' style passphrases — four unrelated words — are far harder to crack than 'P@ssw0rd1' and far easier to remember. Aim for at least twelve characters, never use your name, birthday, phone number or any word tied to you, and never use the same password twice. Reuse is the actual danger: when a small site you registered on years ago is breached, attackers try that email-and-password pair everywhere else, and your bank and email fall with it.",
-          "The practical answer is a **password manager** — Bitwarden and KeePass are free — which generates and stores a unique long password for every site behind one master passphrase. You then remember exactly one thing. Enable **multi-factor authentication (MFA)** on your email first, since email is the key to everything else; MFA asks for a second factor, usually a code from an app, so a stolen password alone is useless. And never share a verification code with anyone, ever — no legitimate organisation will ever ask you for one, and that request is the single most reliable sign of a scam in Nigeria today.",
+          "A **password** or **passphrase** is a secret that helps prove you may use an account. Keep it private and use a different one for each important account. Long, hard-to-guess passwords are generally easier to protect with a reputable password manager than by reusing one short password everywhere. Service rules differ, so do not rely on a fixed mix of capital letters and symbols as the only test of strength.",
+          "A **password manager** can help generate and store unique passwords behind one master secret. Use one only if you understand the product and can protect its master secret; the academy does not ask learners to install one during this beginner course. Never write your personal master secret in this workbook or tell it to an instructor.",
+          "**Multi-factor authentication (MFA)** adds another way to confirm that it is you, such as an authenticator prompt, security key or one-time code. It can make an account safer, but a code is still private. Do not read a code to a caller or type it into a page opened from an unexpected message. The instructor will explain the idea; learners do not change security settings on their personal accounts during class.",
         ],
+        remember:
+          "A real support worker should not need you to reveal your password or one-time code. Keep both private, even when a message sounds urgent.",
       },
       {
-        heading: "Recognising the scams that actually work",
+        heading: "Pause and verify suspicious messages",
         body: [
-          "**Phishing** is a message pretending to be from an organisation you trust, pushing you to click a link and enter credentials. The tells are consistent: urgency ('your account will be closed within 24 hours'), a generic greeting, spelling errors, and most reliably an address that is not the real one — `secure-bank-verify.com` instead of your bank's actual domain. Never click through to a login; type the address yourself or use the official app.",
-          "**Advance-fee fraud** is the classic Nigerian scam in both directions: a job offer requiring you to pay for training or a 'verification fee', a scholarship requiring a processing payment, a buyer overpaying and asking you to forward the difference. The rule is absolute — legitimate opportunities pay you, they do not ask you to pay first. **Fake support** arrives as a pop-up or a call claiming your computer is infected and offering to fix it for a fee, sometimes asking you to install remote-access software; that software hands them your machine. Real companies do not cold-call about your computer.",
-          "Then the general defences. Keep your operating system and browser updated, because updates close the holes attackers use. Do not install software from pop-ups. Read every permission a phone app requests and refuse ones that make no sense — a torch app does not need your contacts. Back up your important files to cloud storage so that a successful attack costs you money rather than everything. And slow down: nearly every successful scam depends on you acting quickly out of fear or excitement, which is why the single best defence is refusing to act within the first five minutes.",
+          "**Phishing** is a message that pretends to be from someone trustworthy so you will share information, send money or open a link or file. Warning signs can include an unexpected request, pressure to act immediately, a request for a password or code, an unfamiliar sender, or a link whose address does not match the organisation. A mistake-free message can still be fake, and a spelling error alone does not prove a scam.",
+          "If a message says an account will close, a prize is waiting or a fee must be paid now, pause. Do not reply, use the message's link or share a code. Open the official app you already use, type a known address yourself, or contact the organisation through a number or address you found independently. If you are unsure, ask the instructor or a trusted adult before acting.",
+          "Class examples are fictional cards, not real screenshots. Do not bring a private message to class or show someone else's account. If you receive a real suspicious message, follow the organisation's official reporting instructions and avoid forwarding private information to classmates.",
         ],
+        remember:
+          "Pause → do not share a secret → verify through a contact route you choose independently.",
+      },
+      {
+        heading: "Optional next steps: meetings and cloud storage",
+        body: [
+          "An online meeting lets people talk or see a shared screen. Cloud storage keeps files on a provider's computers so they can be reached from another device. These are useful topics, but this short course does not assess account setup, sharing permissions or meeting controls. Do not upload a real file or create a cloud account for today's practice.",
+          "When you learn those tools later, use fictional practice files, check who can view a shared link and ask before sharing a screen. Never assume that a file is private just because it is stored in a cloud folder.",
+        ],
+        remember:
+          "Meetings and cloud storage are optional orientation here, not a skill this course certifies.",
       },
     ],
     demonstration: {
       intro:
-        "The instructor creates an email account live, sends and receives an attachment, joins a meeting and shares a screen, uploads to cloud storage, then works through real scam examples with the class identifying the tells.",
+        "The instructor demonstrates the local email and form simulations with fictional information, then models how to pause before responding to a suspicious request. No personal inbox or account is opened.",
       steps: [
         {
-          step: "Create an email account",
+          step: "Read the privacy notice",
           detail:
-            "Walk through signup with a professional name-based address. Show the password strength indicator, deliberately set a recovery email and phone number, and explain why skipping recovery locks you out permanently.",
+            "Open `/files/computer-basics/email-practice.html`. Point out that it has no password box, accepts only an `@example.test` address and states that nothing is sent or stored.",
         },
         {
-          step: "Send an email with an attachment",
+          step: "Download the sample attachment",
           detail:
-            "Compose with a specific subject line, attach the document from session three, write a four-line professional body, and send. Show the sent folder afterwards.",
+            "Open the sample inbox message, select `Download practice-attachment.txt`, and locate the harmless text file in the browser's Downloads folder. Do not open an unexpected file.",
         },
         {
-          step: "Receive, reply and download an attachment",
+          step: "Compose and check",
           detail:
-            "Reply to a message, then download its attachment and confirm where it landed. Show the difference between Reply and Reply All, and explain when Reply All causes problems.",
+            "Use `practice.partner@example.test`, subject `Practice file attached`, a short fictional body and the supplied file. Before selecting Send simulated email, read the address and attachment filename aloud.",
         },
         {
-          step: "Organise the inbox",
+          step: "Verify the simulation result",
           detail:
-            "Create two labels or folders, file messages into them, archive one, and find a specific old message using search rather than scrolling.",
+            "Show the confirmation and simulated Sent folder. Repeat that no message or file left the browser and that the page resets when closed or reloaded.",
         },
         {
-          step: "Fill an online form",
+          step: "Complete a mock form",
           detail:
-            "Complete a real registration form using Tab to move between fields. Deliberately leave a required field blank to show the error message, then read it and fix it. Upload a document where asked.",
+            "Open `/files/computer-basics/practice-form.html`, use its fictional sample values, explain the required marker and submit. Read the local confirmation and say what would be different on a real website.",
         },
         {
-          step: "Join an online meeting",
+          step: "Respond to a fictional code request",
           detail:
-            "Open a meeting link, grant microphone and camera permission, test both in settings, mute and unmute, then share the screen. Show what the other participants see.",
-        },
-        {
-          step: "Upload and share from cloud storage",
-          detail:
-            "Drag a file into Google Drive, organise it into a folder, generate a share link, and show the permission options — emphasising that 'anyone with the link' means public.",
-        },
-        {
-          step: "Set up a password manager",
-          detail:
-            "Install a free password manager, generate a long random password for one account, and show the master passphrase concept. Explain why remembering one strong secret beats remembering twenty weak ones.",
-        },
-        {
-          step: "Enable MFA on email",
-          detail:
-            "Turn on two-step verification using an authenticator app, and show the backup codes. Explain that email is the master key and must be protected first.",
-        },
-        {
-          step: "Dissect real scams",
-          detail:
-            "Show four safe, reproduced examples — a phishing email, an advance-fee job offer, a fake support pop-up, and a message requesting a verification code. The class identifies the tell in each before the instructor confirms it.",
+            "Show the scenario card: `Your account will close now. Tell us the code we sent you.` Think aloud: pause, do not share the code or use the link, and verify independently.",
         },
       ],
     },
     practice: {
-      title: "Final practical: independent task set",
+      title: "Email and form practice — fictional data only",
       brief:
-        "You perform a full sequence of computer tasks alone, with the instructor observing and not helping. This is the deliverable for the course — demonstrated independence, not a written test.",
+        "Use the two local CEA simulations with the sample details. If the files have not been downloaded before an offline class, use the instructor's printed sequence for teaching, then schedule computer practice; do not substitute a real inbox.",
       steps: [
-        "Power on the machine, log in and open the programs you need.",
-        "Create a folder named with your surname and today's date.",
-        "Create a document, write four sentences about yourself, and save it into that folder with a correct filename.",
-        "Attach that document to an email with a clear subject line and send it to the instructor's address.",
-        "Download an attachment from the reply and save it into the same folder.",
-        "Copy both files to a USB drive and eject it safely.",
-        "Upload the document to cloud storage and generate a view-only share link.",
-        "Fill in a short online form, handling any validation errors, and submit it.",
-        "Join an online meeting link, unmute, say your name, share your screen for ten seconds, then leave.",
-        "Identify the tells in three scam examples shown to you and state what you would do in each case.",
-        "Shut the machine down correctly.",
+        "Download the sample attachment from the simulated inbox and save it in the instructor's named practice folder.",
+        "Compose to `practice.partner@example.test` with a clear subject and short fictional body.",
+        "Attach the supplied text file, check the recipient and filename, simulate sending, and find the message in Sent.",
+        "Complete the local mock form with its sample details and read the confirmation.",
+        "Read the fictional one-time-code request and describe a safe response without sharing a code.",
       ],
       standard:
-        "Every task completed without prompting, filenames and subject lines professionally formed, the USB ejected safely, the share link set to view-only rather than edit, and all three scams correctly identified with a stated response. Hesitation is acceptable; asking for the step is not.",
+        "The learner checks the recipient and attachment, uses only fictional data, identifies the result as a simulation, and refuses to disclose a password or code. No real account or external email is used.",
     },
+    exercises: [
+      {
+        title: "Name the email parts",
+        kind: "Recognition",
+        prompt:
+          "On the practice page, point to or name the recipient, subject, message body and attachment. Which item tells the other person who should receive it?",
+        expected:
+          "The learner identifies To, subject, body and attached file; To names the recipient.",
+        solution:
+          "To names the recipient. The subject is a short description, the body is the message, and the attachment is a separate file included with it. The CEA page shows only a simulated message.",
+      },
+      {
+        title: "Check before simulated send",
+        kind: "Guided",
+        prompt:
+          "Use the fictional address and sample file. Compose a message, then pause before sending. What three details will you check?",
+        hint: "Read the recipient, the subject/body and the attachment filename.",
+        expected:
+          "The learner uses an `@example.test` address, a relevant subject and fictional message, and the supplied attachment. They check the fields before selecting the simulation button.",
+        solution:
+          "Check who receives the message, whether the subject/body say what you intend, and whether the correct file is attached. The practice page will reject a non-example.test address and will say that nothing was transmitted.",
+      },
+      {
+        title: "Fix a form validation message",
+        kind: "Variation",
+        prompt:
+          "On the local form page, ask the instructor to show one required-field error. Read the message, correct only that field using fictional information, and submit again.",
+        expected:
+          "The learner follows the label and validation message, uses the sample information, and sees a local confirmation.",
+        solution:
+          "A required field or selection may be missing. Read the prompt, correct that field, check the sample values and submit again. The page is local and does not send or save your answers.",
+      },
+      {
+        title: "Pause before sharing a code",
+        kind: "Challenge",
+        prompt:
+          "A fictional caller says they are from support and need the one-time code on your screen to stop your account closing. What do you do next?",
+        expected:
+          "The learner refuses to share the code, ends the interaction or pauses, and checks through a separate known route or asks a trusted person.",
+        solution:
+          "Do not read, type or forward the code. Do not use the caller's link or number to verify. Open the known official app/site or contact the organisation using a number/address you found independently; ask a trusted person if unsure.",
+      },
+    ],
     pitfalls: [
       {
-        problem: "You forget your email password and have no recovery option",
-        fix: "Set a recovery email and phone number the day you create the account. If you already have an account without one, add them now — this is the most common irreversible loss in this whole course.",
+        problem: "You start entering a real email address or password",
+        fix: "Stop and clear it. Use only the fictional `@example.test` address. The page needs no password and sends nothing.",
       },
       {
-        problem: "You send an email and realise the attachment is missing",
-        fix: "Attach first, then write. Most email clients now warn you if your message mentions an attachment but has none, but the habit is what actually prevents it.",
+        problem: "You click Send and assume a real person received the message",
+        fix: "Read the notice and confirmation. The local simulator does not connect to an email service or store messages.",
       },
       {
-        problem: "You used Reply All and embarrassed everyone",
-        fix: "Reply goes to the sender only; Reply All includes every recipient. Default to Reply and only use Reply All when everyone genuinely needs your response.",
+        problem: "The attachment is missing or has the wrong name",
+        fix: "Choose the supplied practice text file again and check its filename before simulated send.",
       },
       {
-        problem: "A form keeps rejecting what you typed",
-        fix: "Read the error — it names the field and the reason. Usually it is a format problem: a phone number with a leading zero or spaces, a date in the wrong order, or a required tick box you missed.",
+        problem: "The mock form shows an error",
+        fix: "Read the field label and message, change one sample answer, and try again. Do not add real personal information.",
       },
       {
-        problem: "Nobody can hear you in the meeting",
-        fix: "Check the microphone is unmuted in the meeting and selected as the input device in settings. If that is correct, leave and rejoin — that resolves most audio failures immediately.",
+        problem: "A message looks professional, so you trust its link",
+        fix: "A polished design is not proof. Pause and verify through a known app, address or contact you choose independently.",
       },
       {
-        problem: "You shared a cloud link and strangers can edit the file",
-        fix: "Check the permission every time you share. 'Anyone with the link can edit' is public write access. Set view-only unless you specifically need collaboration.",
+        problem: "You think every message with urgency or a spelling error is definitely fake",
+        fix: "Those are warning signs, not proof by themselves. Do not act through the message; check independently and ask if unsure.",
       },
       {
-        problem: "You use one password everywhere",
-        fix: "This is the most dangerous habit in the course. A breach at any small site hands attackers your email and banking. Move to a password manager and enable MFA on your email this week.",
+        problem: "You feel pressure to set up MFA or a password manager during class",
+        fix: "Today's lesson explains the idea only. Do not change personal security settings or reveal a master secret in the classroom.",
       },
     ],
     expertNotes: [
-      "Protect your email before anything else, because it is the recovery path for every other account you own. Strong unique password, MFA enabled, recovery contact set. Do those three things and you are ahead of most working professionals.",
-      "Never share a one-time verification code, with anyone, for any reason, no matter how official they sound. Banks, telcos, Google and the police will never ask for one. That single rule blocks a large share of the fraud targeting Nigerians.",
-      "Back up to cloud storage the same day you create something important. The failure mode is not dramatic — a phone goes into water, a laptop is stolen, a disk dies on a Tuesday — and the only reliable protection is a copy that is not on the machine.",
-      "When anything creates urgency, stop. Every effective scam is built on making you act before you think. Waiting five minutes costs nothing and defeats almost all of them, because the pressure cannot survive a pause.",
+      "Never ask learners to create personal accounts, sign in to a private inbox, disclose a password, expose a verification code or record credentials in a workbook.",
+      "The local tools are simulations, not email providers or secure form services. State that limit before and after practice; do not describe a simulated send as delivery.",
+      "Use fictional scam scenarios. Do not ask learners to disclose real scam messages, bank details or family experiences in front of the class.",
+      "If the simulator or download link fails, teach with the supplied offline copy and arrange any required live browser evidence later. Record pending rather than inventing a successful result.",
+      "The course does not certify live account creation, MFA setup, cloud sharing or video-meeting operation. Keep those as optional orientation or a later lesson.",
     ],
     vocabulary: [
       {
+        term: "Recipient (To)",
+        meaning:
+          "The fictional or real address selected to receive an email. Check it before sending.",
+      },
+      { term: "Subject", meaning: "A short line describing the message." },
+      { term: "Body", meaning: "The words written in the message." },
+      {
         term: "Attachment",
-        meaning:
-          "A file sent with an email. Attach before writing the body so you do not send without it.",
+        meaning: "A file included with a message; check its name and recipient.",
       },
       {
-        term: "Cc / Bcc",
+        term: "Simulation",
         meaning:
-          "Copy others visibly, or invisibly. Use Bcc for groups who do not know each other.",
-      },
-      {
-        term: "Cloud storage",
-        meaning:
-          "Files kept on remote servers, accessible anywhere and surviving loss of your device.",
-      },
-      {
-        term: "Share link permission",
-        meaning:
-          "The access level attached to a shared file — view, comment or edit. Check it every time.",
+          "A practice activity that resembles a real task but does not send or store information.",
       },
       {
         term: "Passphrase",
-        meaning:
-          "A password built from several unrelated words. Length resists guessing better than symbols do.",
+        meaning: "A longer secret used to protect an account; keep it private and unique.",
       },
-      {
-        term: "Password manager",
-        meaning:
-          "Software that generates and stores a unique password per site behind one master passphrase.",
-      },
-      {
-        term: "Multi-factor authentication",
-        meaning:
-          "A second verification step beyond the password, making a stolen password alone useless.",
-      },
+      { term: "MFA", meaning: "An extra way to confirm identity beyond a password." },
       {
         term: "Phishing",
         meaning:
-          "A message impersonating a trusted organisation to steal credentials. Recognisable by urgency and a wrong address.",
+          "A deceptive message that pressures someone to share information, send money or open a harmful link/file.",
       },
     ],
     homework: [
       {
-        task: "Secure your email account",
+        task: "Reflect on the message workflow",
         detail:
-          "Set a strong unique password, add a recovery email and phone number, and enable two-step verification. Save the backup codes somewhere safe offline. This is the single highest-value thirty minutes in the course.",
+          "Without using a real account, write the four checks you would make before sending a message and one safe response to a request for a code. Bring the notes to your next class if you want feedback.",
       },
       {
-        task: "Install a password manager",
+        task: "Continue typing practice",
         detail:
-          "Set up a free password manager, move at least five accounts into it with generated passwords, and change each one so no two are alike.",
+          "Repeat one five-minute accuracy-first drill when you have access to a suitable computer. If you do not have a device, ask about supervised practice. No account or paid site is required.",
       },
-      {
-        task: "Back up your important files",
-        detail:
-          "Upload everything you would be upset to lose to cloud storage, organised into folders. Note how much space you used and how much remains.",
-      },
-      {
-        task: "Report three scams you have received",
-        detail:
-          "Write down three scam messages or calls you have personally received, identify the tell in each, and say what you did or would do. Bring them to the final session — real examples teach the class more than any slide.",
-      },
+    ],
+    mastery: [
+      "I can name the recipient, subject, body and attachment.",
+      "I can explain that the CEA email/form pages are simulations and do not send or store data.",
+      "I keep passwords and one-time codes private.",
+      "I can pause and name an independent way to verify an urgent request.",
     ],
     rubric: [
       {
-        criterion: "Email competence",
-        passing: "Creates an account, sends and receives with attachments.",
+        criterion: "Email workflow in simulation",
+        passing:
+          "Uses the fictional recipient, a relevant subject/body, attaches the supplied file and identifies the Sent result as simulated.",
         excellent:
-          "Professional address and subject lines, recovery contacts set, inbox organised with labels, and search used rather than scrolling.",
+          "Checks all four fields before simulated send, finds the temporary Sent item and explains that no message or file was transmitted.",
       },
       {
-        criterion: "Online tasks",
-        passing: "Completes a form, joins a meeting and uploads a file.",
+        criterion: "Mock form",
+        passing:
+          "Uses the sample details, completes required items and reads the local confirmation.",
         excellent:
-          "Handles validation errors calmly, tests audio and camera before joining, and sets share permissions deliberately.",
+          "Uses a validation message to correct one field calmly and explains the form's no-send/no-storage limit.",
       },
       {
-        criterion: "Security practice",
-        passing: "Creates a strong password and knows not to reuse it.",
+        criterion: "Credential and scam safety",
+        passing: "Does not share a password or one-time code and names a safe verification route.",
         excellent:
-          "Uses a password manager, has MFA enabled on email, and can explain why reuse is the real danger.",
+          "Recognises pressure without overgeneralising, pauses, refuses to use the message's link and explains how to verify independently.",
       },
       {
-        criterion: "Scam recognition",
-        passing: "Identifies the obvious scam examples.",
+        criterion: "Independent workflow",
+        passing: "Completes the required file and simulator steps with no step-by-step help.",
         excellent:
-          "Identifies the tell in each example, states the correct response, and can explain why urgency is the mechanism.",
-      },
-      {
-        criterion: "Independence",
-        passing: "Completes the practical with occasional hesitation.",
-        excellent:
-          "Completes every task unaided, in order, and explains what they are doing while doing it.",
+          "Checks the saved file and source, corrects a mistake safely and explains one decision in their own words.",
       },
     ],
     faqs: [
       {
-        q: "Which email provider should I use?",
-        a: "Gmail or Outlook. Both are free, reliable on slow Nigerian connections, well supported on every device, and neither will disappear. Whichever you choose, create the account in your real name and set recovery contacts immediately.",
+        q: "Does this practice page send a real email?",
+        a: "No. It is a local simulation. The confirmation appears only in the browser and disappears when the page is closed or reloaded.",
       },
       {
-        q: "Is cloud storage safe? Could someone read my files?",
-        a: "Files are stored encrypted and access requires your account credentials, so the practical risk is your password being weak rather than the provider being broken. The bigger real-world risk is sharing a link with edit access by mistake. For genuinely sensitive documents, keep the master copy offline as well.",
+        q: "Do I need to create an email account for class?",
+        a: "No. The course uses fictional `@example.test` addresses. Do not share a personal password or verification code with the academy.",
       },
       {
-        q: "I received a message saying my bank account is blocked and I must click a link. What do I do?",
-        a: "Nothing. Do not click. Close the message, then open your banking app or type your bank's address yourself and check there. If the concern is real it will be visible in your actual account. Banks do not resolve account problems through emailed links, and urgency is the giveaway.",
+        q: "Is every urgent message a scam?",
+        a: "Urgency is a warning sign, not proof. Do not use the message's link or share a code; verify through an official app/site or contact you choose independently.",
       },
       {
-        q: "Someone called offering to fix my computer remotely. Is that legitimate?",
-        a: "Almost certainly not. No reputable company cold-calls to tell you your computer has a problem. Never install remote-access software at a stranger's request — it hands them full control of your machine, including your banking sessions. Hang up.",
+        q: "What should I do if a page asks for more information than the exercise needs?",
+        a: "Stop before entering it. Check that you are on the intended site and ask a trusted instructor or adult if you are unsure.",
       },
       {
-        q: "I am finished with the course. What should I do next?",
-        a: "Pick the course that matches what you want to be able to do. Microsoft Office if you need documents and spreadsheets for work, Data Entry if you want paid data work, Graphic Design or Content Creation for visual work, Web Design if you want to build websites. Keep the fifteen-minute daily typing drill going regardless — it makes every other course faster.",
+        q: "What do I learn next?",
+        a: "Choose a course that matches your goal, such as Microsoft Office or Data Entry. Keep practising the safe file and typing routines, and ask for help before installing unfamiliar software.",
       },
     ],
   },

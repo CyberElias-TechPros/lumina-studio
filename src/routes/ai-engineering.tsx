@@ -392,9 +392,9 @@ function AiEngineeringPage() {
       </section>
 
       {/* ── How CEA learners should use it ─────────────────────────────── */}
-      <section className="bg-aurora-soft bg-[#070d1d] py-16 text-[#eef2fb] md:py-24">
+      <section className="bg-aurora-soft bg-brand-panel py-16 text-brand-panel-foreground md:py-24">
         <div className="container-page relative">
-          <Eyebrow className="border-white/15 bg-white/5 text-[#a8c8f7]">
+          <Eyebrow className="border-white/15 bg-white/5 text-brand-accent">
             <ShieldCheck className="size-3.5" aria-hidden="true" /> The CEA method
           </Eyebrow>
           <h2 className="font-display mt-4 max-w-2xl text-4xl leading-[1.0] font-semibold tracking-[-0.04em] text-balance sm:text-5xl">
@@ -427,9 +427,9 @@ function AiEngineeringPage() {
                 key={index}
                 className="border-white/10 bg-white/[0.04] rounded-xl border p-5 backdrop-blur-sm"
               >
-                <p className="font-mono text-xs tracking-[0.24em] text-[#5b9dff]">{index}</p>
+                <p className="font-mono text-xs tracking-[0.24em] text-brand-accent">{index}</p>
                 <h3 className="mt-3 text-base leading-snug font-semibold text-white">{title}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-[#a9bcd6]">{body}</p>
+                <p className="mt-2 text-[13px] leading-relaxed text-brand-panel-muted">{body}</p>
               </li>
             ))}
           </ol>

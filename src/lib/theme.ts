@@ -3,9 +3,9 @@
  *
  * There are three choices, not two:
  *
- *   "light"       warm paper, the vivid brand accents — the default
- *   "dark"        obsidian, the same vivid accents (they already pass AA here)
- *   "accessible"  warm paper, accents darkened until every text role clears
+ *   "light"       white canvas, Academy navy and blue accents — the default
+ *   "dark"        deep navy surfaces with bright-blue actions
+ *   "accessible"  white canvas, with status accents adjusted for AA text contrast
  *                 WCAG 2.2 AA — see the `.is-accessible` block in styles.css
  *
  * "accessible" is a light theme, so it is modelled as one: `dark` stays a

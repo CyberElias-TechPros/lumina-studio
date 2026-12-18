@@ -1,10 +1,18 @@
 import { apiFetch } from "@/lib/api/client";
 
-/** Public site assistant — see backend/src/routes/assistant.ts */
+/** Public site assistant — see backend/src/routes/assistant.ts. */
 
 export interface AssistantTurn {
   role: "user" | "assistant";
   content: string;
+}
+
+export interface AssistantSource {
+  kind: "lesson" | "tool" | "page";
+  /** Same-origin public route, never a provider-supplied URL. */
+  href: string;
+  title: string;
+  summary?: string;
 }
 
 export interface AssistantIntro {
@@ -17,10 +25,12 @@ export interface AssistantIntro {
 
 export interface AssistantReply {
   answer: string;
-  /** True when the model was unavailable — the UI shows a "preview" note. */
+  /** True when a deterministic, non-provider fallback was returned. */
   mock: boolean;
   disabled?: boolean;
   budgetExhausted?: boolean;
+  suggestions?: string[];
+  sources?: AssistantSource[];
 }
 
 export function fetchAssistantIntro(): Promise<AssistantIntro> {
@@ -30,10 +40,15 @@ export function fetchAssistantIntro(): Promise<AssistantIntro> {
 export function askAssistant(
   messages: AssistantTurn[],
   turnstileToken?: string,
+  page?: string,
 ): Promise<AssistantReply> {
   return apiFetch<AssistantReply>("/v1/assistant/chat", {
     method: "POST",
-    body: { messages, ...(turnstileToken ? { turnstileToken } : {}) },
+    body: {
+      messages,
+      ...(turnstileToken ? { turnstileToken } : {}),
+      ...(page ? { page } : {}),
+    },
   });
 }
 

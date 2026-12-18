@@ -26,7 +26,7 @@ export const Route = createFileRoute("/app/assistant-insights")({
   component: AssistantInsights,
 });
 
-const RANGES = [7, 30, 90] as const;
+const RANGES = [7, 30] as const;
 
 function AssistantInsights() {
   const [days, setDays] = useState<(typeof RANGES)[number]>(7);
@@ -50,7 +50,7 @@ function AssistantInsights() {
               className="font-semibold"
               onClick={() => setDays(range)}
             >
-              {range === 7 ? "7 days" : range === 30 ? "30 days" : "90 days"}
+              {range === 7 ? "7 days" : "30 days"}
             </Button>
           ))}
         </div>
@@ -181,9 +181,10 @@ function AssistantInsights() {
                   <BarChart3 className="size-4" /> How to use this
                 </p>
                 <p className="text-muted-foreground mt-2 text-xs leading-relaxed">
-                  Set aside ten minutes a week: read the repeated questions, then either add the
-                  answer to the course page or the FAQ. The assistant reads the same facts, so the
-                  next visitor gets the answer without you typing it.
+                  Set aside ten minutes a week: read the repeated questions, then add a supported
+                  answer to the course page or FAQ. The feedback log expires after 30 days and is
+                  not linked to a learner account; do not copy passwords, payment details or other
+                  sensitive information into a content ticket.
                 </p>
               </CardContent>
             </Card>

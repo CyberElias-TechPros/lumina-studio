@@ -3,9 +3,22 @@
 | Field       | Value                                          |
 | ----------- | ---------------------------------------------- |
 | Document ID | CEA-ACA-NOTE-OFF-002-S5                        |
-| Version     | 1.0                                            |
+| Version     | 1.1 (proposed)                                            |
+| Status  | Draft — not approved for delivery; independent review and pilot pending |
 | Course      | CEA-OFF-002 · Week 3 · Session 5 · 105 minutes |
 | Effective   | 2026-11-16                                     |
+
+**Session timing (105 minutes)**
+
+| Time | Activity |
+| --- | --- |
+| 0–10 | Check-in and retrieval (S4: Excel Fundamentals) |
+| 10–25 | Topic and key concepts |
+| 25–45 | Instructor demonstration |
+| 45–70 | Guided practice |
+| 70–90 | Independent practice |
+| 90–100 | Knowledge check and feedback |
+| 100–105 | Summary and exit |
 
 **1 — Outcomes**
 Sort and filter data; convert ranges to Tables; compute basic percentages; use relative references;
@@ -23,24 +36,25 @@ Sort A→Z / Z→A / multi-level (Data → Sort); filter (Data → Filter — dr
 contains); Tables (Ctrl+T — auto-format, structured references, auto-expanding totals); percentages
 (`=part/total`, format %; increase/decrease % = (new-old)/old); relative vs absolute references
 (A1 shifts when dragged, $A$1 stays — name the dollar sign as "fence"); charts (select data →
-Insert → chart; bar for comparison, pie for parts-of-whole ≤6 slices, line for trend; title, axis
+Insert → chart; bar for comparison, pie for parts-of-whole with five or fewer slices, line for trend; title, axis
 labels, legend); printing (Page Layout → size, orientation, print area, fit to 1 page wide, print
 gridlines).
 
 **5 — Demonstration**
-Open the sales sheet from S4: convert to Table (Ctrl+T); sort by Total descending; filter to items
-with qty ≥ 5; compute % of total column (=E2/$E$10 — point out the fence); build a bar chart
-(top sellers), a pie chart (revenue share) and a line chart (sales over days); Page Layout → fit to
-width one page; print preview; save PDF.
+Open `GraceStores-inventory.xlsx`: convert the range to a Table (Ctrl+T); sort by current stock;
+filter for items below reorder level; compute each item's share of total stock with one fixed total
+reference; create one labelled bar/column chart of current stock; set print area and fit-to-width;
+preview and export PDF. Optional stretch: compare when a pie or line chart would be appropriate.
 
 **6 — Guided practice**
-Using a provided 12-row inventory dataset: students convert to Table, sort by reorder level, filter
-out-of-stock rows, compute reorder percentages, build one chart, print to PDF landscape.
+Using the supplied 12-row fictional inventory dataset, students convert to Table, sort by reorder
+level, filter out-of-stock rows, compute one share-of-total percentage, build one appropriate chart,
+and print/export to PDF landscape.
 
 **7 — Independent practice**
-Your own dataset (expenses, or Grace Stores inventory): Table-convert, one sort, one filter, one
-% column with a fenced reference, one chart with title and labelled axes, print preview screenshot
-plus PDF export.
+Use the supplied fictional `GraceStores-inventory.xlsx`: Table-convert, sort, filter, add one
+share-of-total column with a fixed reference, create one chart with title and labels, and export a PDF.
+No screenshot or learner-owned dataset is required.
 
 **8 — Real-world example**
 A tailor in New Benin kept stock counts on paper and ran out of Ankara mid-December at peak; the
@@ -50,7 +64,7 @@ formula grid saved her busiest month.
 **9 — Knowledge check 5**
 
 1. What does Ctrl+T create? 2. How to fence a reference? 3. Which chart for parts of a whole?
-2. Sort vs filter — difference? 5. How to make a wide sheet print legibly?
+4. Sort vs filter — difference? 5. How to make a wide sheet print legibly?
 
 **10 — Common mistakes**
 Pie charts with 14 slices (group the rest into "Other"); unfenced totals producing 0.00% errors;
@@ -62,9 +76,11 @@ Table-convert before analysing. Sort for ranking, filter for subsets. Fence tota
 with titles and labels. Print: landscape + fit to width + print preview always.
 
 **12 — Assignment**
-A2 due: expense tracker with table, one chart, PDF, printed. 7.5%. A1 PDF/print check happens here too.
+A2 due: mini expense sheet for one fictional shop week, with at least eight data rows, live SUM, one
+appropriate chart, and a landscape PDF checked in preview. 7.5% total. A1 was due and marked in S3;
+no second A1 submission is required here.
 
 **13 — Reflection**
 Bring questions about charts you have seen — next session is PowerPoint; your Excel finds its home there.
 
-**Control:** CEA-ACA-NOTE-OFF-002-S5 · v1.0 · © CEA.
+**Control:** CEA-ACA-NOTE-OFF-002-S5 · v1.1 (proposed) · © CEA.

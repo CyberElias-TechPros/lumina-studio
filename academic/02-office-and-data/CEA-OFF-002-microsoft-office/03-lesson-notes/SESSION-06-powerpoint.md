@@ -3,9 +3,20 @@
 | Field       | Value                                          |
 | ----------- | ---------------------------------------------- |
 | Document ID | CEA-ACA-NOTE-OFF-002-S6                        |
-| Version     | 1.0                                            |
+| Version     | 1.1 (proposed)                                            |
+| Status  | Draft — not approved for delivery; independent review and pilot pending |
 | Course      | CEA-OFF-002 · Week 3 · Session 6 · 105 minutes |
 | Effective   | 2026-11-16                                     |
+
+**Assessment-wave timing (105 minutes; maximum five learners per assessor/station)**
+
+| Time | Activity |
+| --- | --- |
+| 0–5 | Device/file setup and check-in |
+| 5–10 | Task and scoring-criteria briefing |
+| 10–70 | Timed production task (60 minutes) |
+| 70–95 | Five individual 3–4 minute talks plus one-minute rationales |
+| 95–105 | Feedback and close |
 
 **1 — Outcomes**
 Create a presentation; manage slides and layouts; apply themes; add text, images, shapes and icons;
@@ -28,19 +39,19 @@ F5 show from start / Shift+F5 from current, Esc to exit; deck flow: Hook → Con
 Ask/Close. Rule of thirds-ish: title left or centred, generous margins, contrast.
 
 **5 — Demonstration**
-Build from blank: slide 1 title + your name; slide 2 "Why this matters" (context); slides 3–4 two
-key points with one image each; slide 5 numbers from your expense sheet (screenshot or chart copy);
-slide 6 close + thank-you + question invitation. Theme: pick one, restrict palette. Add speaker
+Build from blank: slide 1 title + fictional presenter label; slide 2 "Why this matters" (context);
+slides 3–4 two key points with one supplied fictional visual each; slide 5 a result from the fictional
+Grace Stores inventory dataset; slide 6 close + thank-you + question invitation. Theme: pick one, restrict palette. Add speaker
 notes to each slide; run F5; demonstrate Esc; export to PDF (print handout 2-up optional).
 
 **6 — Guided practice**
-Students draft their own deck for a fictional business pitch (Grace Stores wants to sell online
-vs the owner wants staff training — pick a side, 5 slides max): title, problem, solution, numbers,
-ask. Instructor checks each slide's word count and type size out loud.
+Students draft a deck for the supplied fictional Grace Stores case (online sales or staff training):
+title, problem, solution, fictional numbers, ask. Use no personal or real business records. Instructor
+checks each slide's word count and type size.
 
 **7 — Independent practice**
-Finish the final-project deck: 5–7 slides on a real goal (your CV walk-through, a club proposal, a
-business pitch). Rehearse aloud once; record nothing yet — delivery comes in assessment.
+Finish the final-project deck: 5–7 slides on the supplied fictional Grace Stores case or another
+non-sensitive fictional scenario. Rehearse for 3–4 minutes; do not record or upload the presentation.
 
 **8 — Real-world example**
 A church in Rumuola lost its only silent projector to a "full of text" deck; the projector didn't
@@ -50,7 +61,7 @@ not a slide. Speak; let the slide support, never duplicate.
 **9 — Knowledge check 6**
 
 1. Max words/lines per slide (rule of thumb)? 2. Title slide contents? 3. Transition vs animation?
-2. What do speaker notes do? 5. F5 vs Shift+F5?
+4. What do speaker notes do? 5. F5 vs Shift+F5?
 
 **10 — Common mistakes**
 Wall of text; animations on every element; unreadable contrast; clip-art collage; "thank you" as
@@ -61,12 +72,14 @@ Six slides, one idea each, big type, one accent colour, real images, notes for y
 PDF to share. Your voice is the show — the deck is the backdrop.
 
 **12 — Final practical**
-The observed "Three artefacts" demonstration happens in this session's second half or at the
-scheduled catch-up: CV/letter PDF, expense sheet with live SUM + chart (printed), and 5–7 slide
-presentation delivered aloud. See CEA-ACA-FP-OFF-002 and rubric CEA-ACA-RUB-OFF-002.
+The observed "Three artefacts" production block is 60 minutes per learner, followed by the 3–4 minute
+deck talk and separate one-minute show-and-tell. Use the five-learner assessment-wave plan in the
+instructor guide; larger cohorts require separate waves or parallel staffed stations. The task uses a
+fictional CV/letter, an eight-row sheet with three live formulas and one chart, and a 5–7 slide deck.
+See CEA-ACA-FP-OFF-002 and CEA-ACA-RUB-OFF-002.
 
 **13 — Reflection**
 You just built a complete professional toolkit. Data Entry (CEA-OFF-003) deepens the spreadsheet
 side; Digital Marketing (CEA-BIZ-001) uses this deck to sell.
 
-**Control:** CEA-ACA-NOTE-OFF-002-S6 · v1.0 · © CEA.
+**Control:** CEA-ACA-NOTE-OFF-002-S6 · v1.1 (proposed) · © CEA.

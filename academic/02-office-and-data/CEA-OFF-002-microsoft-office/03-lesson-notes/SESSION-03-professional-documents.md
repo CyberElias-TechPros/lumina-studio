@@ -3,9 +3,22 @@
 | Field       | Value                                          |
 | ----------- | ---------------------------------------------- |
 | Document ID | CEA-ACA-NOTE-OFF-002-S3                        |
-| Version     | 1.0                                            |
+| Version     | 1.1 (proposed)                                            |
+| Status  | Draft — not approved for delivery; independent review and pilot pending |
 | Course      | CEA-OFF-002 · Week 2 · Session 3 · 105 minutes |
 | Effective   | 2026-11-16                                     |
+
+**Session timing (105 minutes)**
+
+| Time | Activity |
+| --- | --- |
+| 0–10 | Check-in and retrieval (S2: Document Formatting) |
+| 10–25 | Topic and key concepts |
+| 25–45 | Instructor demonstration |
+| 45–70 | Guided practice |
+| 70–90 | Independent practice |
+| 90–100 | Knowledge check and feedback |
+| 100–105 | Summary and exit |
 
 **1 — Outcomes**
 Set page size, margins, orientation; add headers, footers and page numbers; insert tables, images,
@@ -35,24 +48,25 @@ survived. Then a 2-line header/footer with page number on the circular from S2.
 
 **6 — Guided practice**
 
-1. Create a letterhead block (name, address, phone, email) using a table with hidden borders.
+1. Create a fictional letterhead block with placeholder name/address/phone/email values using a table with hidden borders.
 2. Insert a fake logo shape; add footer with page number right-aligned.
 3. Table exercise: an inventory table for Grace Stores with shaded header row and 5 rows.
 4. Export to PDF and reopen it.
 
 **7 — Independent practice**
-Design your own CV page in Word: name, contact, one-line personal statement, 3 sections with
-headings (Experience, Education, Skills), footer with page number, printed.
+Design a one-page CV for the supplied fictional applicant: placeholder contact details, one-line
+statement, three sections (Experience, Education, Skills), footer with page number, printed.
 
 **8 — Real-world example**
-A school in Rumuola sends circulars without page numbers; parents lose the second page and blame the
-school. A two-line footer fixes it permanently. The same CV that got Blessing no interview for 3
-months started getting callbacks when she added a skills section and a one-page constraint.
+Fictional example: a school sends a multi-page circular without page numbers, making pages harder to
+keep in order; a footer can help readers identify them. In a separate fictional CV example, Blessing
+adds a relevant skills section and concise layout. Clearer presentation may help an application, but
+no formatting change guarantees an interview.
 
 **9 — Knowledge check 3**
 
 1. Default A4 margins? 2. How to number pages from page 2? 3. Table: which row gets the shading?
-2. Why PDF for sharing? 5. Three things every CV needs in order.
+4. Why PDF for sharing? 5. Three things every CV needs in order.
 
 **10 — Common mistakes**
 Portrait certificates (landscape reads better); images stretched (always corner-drag); footers
@@ -64,10 +78,10 @@ Page setup first, then content. Tables for letterheads and inventories, footer p
 CV one page, certificates landscape, PDF to share, print preview to verify, 100% scale.
 
 **12 — Assignment**
-A1 PDF due and printed in class. 10% total.
+A1 PDF due and printed in class. 7.5% total; the S2 draft was formative only.
 
 **13 — Reflection**
-If your CV page felt hard, our career talks help; Microsoft Excel starts next — bring a price list
-or sales ledger (photos are fine).
+If the fictional CV page felt hard, ask for help. Microsoft Excel starts next; use the supplied
+fictional Grace Stores sales file rather than bringing or photographing a real price list or ledger.
 
-**Control:** CEA-ACA-NOTE-OFF-002-S3 · v1.0 · © CEA.
+**Control:** CEA-ACA-NOTE-OFF-002-S3 · v1.1 (proposed) · © CEA.

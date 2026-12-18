@@ -530,11 +530,11 @@ export function ScrollCue({ label = "Scroll", className }: { label?: string; cla
 
 /** Palette of the light field, in sRGB (canvas cannot read oklch tokens). */
 const LIGHT_PALETTE = [
-  "226, 74, 55", // ember
-  "124, 16, 52", // burgundy
-  "240, 190, 110", // gold
-  "122, 84, 200", // violet
-  "58, 168, 150", // teal
+  "2, 42, 104", // Academy navy
+  "26, 83, 151", // deep Academy blue
+  "60, 126, 198", // blue
+  "117, 171, 228", // sky blue
+  "190, 218, 250", // pale blue
 ];
 
 /**
@@ -620,9 +620,9 @@ export function LightField({
       const py = pointerLight.y * height;
       const pr = 0.42 * Math.max(width, height);
       const pGrad = ctx.createRadialGradient(px, py, 0, px, py, pr);
-      pGrad.addColorStop(0, "rgba(255, 214, 170, 0.34)");
-      pGrad.addColorStop(0.5, "rgba(226, 74, 55, 0.14)");
-      pGrad.addColorStop(1, "rgba(226, 74, 55, 0)");
+      pGrad.addColorStop(0, "rgba(210, 232, 255, 0.34)");
+      pGrad.addColorStop(0.5, "rgba(60, 126, 198, 0.14)");
+      pGrad.addColorStop(1, "rgba(60, 126, 198, 0)");
       ctx.fillStyle = pGrad;
       ctx.fillRect(0, 0, width, height);
       ctx.globalCompositeOperation = "source-over";

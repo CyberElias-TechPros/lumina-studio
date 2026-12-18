@@ -44,12 +44,12 @@
     },
     {
       "source": "/glossary/siem",
-      "destination": "/blog/the-soc-room",
+      "destination": "/blog/siem-in-ordinary-words",
       "permanent": true
     },
     {
       "source": "/glossary/soc",
-      "destination": "/blog/the-soc-room",
+      "destination": "/blog/what-a-soc-room-is",
       "permanent": true
     },
     {

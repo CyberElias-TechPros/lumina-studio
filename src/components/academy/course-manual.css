@@ -1,0 +1,132 @@
+/* Import this file from the shared global stylesheet; these rules affect printed manuals only. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 15mm 18mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #111827 !important;
+    font-size: 9.5pt !important;
+  }
+
+  .marketing-shell {
+    display: block !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  .marketing-shell > header,
+  .marketing-shell > footer,
+  .marketing-shell main > [data-ad-slot],
+  .marketing-shell main > [data-ezoic-slot],
+  .cea-no-print,
+  .manual-no-print,
+  .manual-cover button {
+    display: none !important;
+  }
+
+  .course-manual {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: #111827 !important;
+  }
+
+  .manual-print-only {
+    display: block !important;
+  }
+
+  .manual-cover {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .manual-session {
+    display: block !important;
+    break-before: page;
+    page-break-before: always;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .manual-session > summary {
+    display: block !important;
+    padding: 0 0 5mm !important;
+    border-bottom: 1px solid #94a3b8;
+  }
+
+  .manual-session > summary > span:last-child {
+    display: none !important;
+  }
+
+  .manual-session:not([open]) > :not(summary),
+  .manual-session[open] > :not(summary) {
+    display: block !important;
+  }
+
+  .manual-session details:not([open]) > :not(summary),
+  .manual-session details[open] > :not(summary) {
+    display: block !important;
+  }
+
+  .manual-chapter-content {
+    display: block !important;
+    padding: 5mm 0 0 !important;
+    border: 0 !important;
+  }
+
+  .manual-section,
+  .manual-block,
+  .manual-exercise,
+  .manual-figure,
+  .manual-code,
+  .manual-faq,
+  table,
+  tr {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  .manual-section {
+    margin-top: 7mm !important;
+  }
+
+  .manual-code pre {
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .manual-sequence,
+  .manual-overview,
+  .manual-instructor,
+  .manual-assessment,
+  .manual-course-faq,
+  .manual-footer {
+    break-inside: avoid-page;
+  }
+
+  .manual-sessions > div:first-child {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .course-manual a {
+    color: #111827 !important;
+    text-decoration: underline;
+  }
+
+  .course-manual * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

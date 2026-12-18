@@ -43,8 +43,8 @@ export default function GlobalError({
           display: "grid",
           placeItems: "center",
           padding: "1.5rem",
-          background: "#faf9f7",
-          color: "#1c1b1a",
+          background: "#f6f8ff",
+          color: "#102a4d",
           fontFamily:
             "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
         }}
@@ -57,7 +57,7 @@ export default function GlobalError({
               fontWeight: 700,
               letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#6b6a67",
+              color: "#526782",
             }}
           >
             Cyber Elias Academy
@@ -73,7 +73,7 @@ export default function GlobalError({
             The site could not start
           </h1>
           <p
-            style={{ marginTop: "0.75rem", fontSize: "0.9rem", lineHeight: 1.6, color: "#4a4846" }}
+            style={{ marginTop: "0.75rem", fontSize: "0.9rem", lineHeight: 1.6, color: "#465a76" }}
           >
             This is a fault on our side, not something you did. Reloading often clears it. If it
             does not, the pages below are served separately and should still work.
@@ -84,7 +84,7 @@ export default function GlobalError({
               style={{
                 marginTop: "1rem",
                 fontSize: "0.75rem",
-                color: "#6b6a67",
+                color: "#526782",
                 fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
               }}
             >
@@ -108,7 +108,7 @@ export default function GlobalError({
                 cursor: "pointer",
                 border: "none",
                 borderRadius: "0.5rem",
-                background: "#1c1b1a",
+                background: "#022A68",
                 color: "#ffffff",
                 padding: "0.6rem 1.1rem",
                 fontSize: "0.875rem",
@@ -123,9 +123,9 @@ export default function GlobalError({
               href="/"
               style={{
                 borderRadius: "0.5rem",
-                border: "1px solid #d6d3ce",
+                border: "1px solid #d9e3f2",
                 background: "#ffffff",
-                color: "#1c1b1a",
+                color: "#102a4d",
                 padding: "0.6rem 1.1rem",
                 fontSize: "0.875rem",
                 fontWeight: 600,
@@ -138,9 +138,9 @@ export default function GlobalError({
               href="/contact"
               style={{
                 borderRadius: "0.5rem",
-                border: "1px solid #d6d3ce",
+                border: "1px solid #d9e3f2",
                 background: "#ffffff",
-                color: "#1c1b1a",
+                color: "#102a4d",
                 padding: "0.6rem 1.1rem",
                 fontSize: "0.875rem",
                 fontWeight: 600,
@@ -151,7 +151,7 @@ export default function GlobalError({
             </a>
           </div>
 
-          <p style={{ marginTop: "1.5rem", fontSize: "0.8rem", color: "#6b6a67" }}>
+          <p style={{ marginTop: "1.5rem", fontSize: "0.8rem", color: "#526782" }}>
             WhatsApp 0905 862 8386 · help@cea.ng
           </p>
         </main>

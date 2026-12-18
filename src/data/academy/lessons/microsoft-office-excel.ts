@@ -23,23 +23,23 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
       {
         heading: "Data entry: the rules that prevent broken sheets",
         body: [
-          "The most important rule in Excel is: **one fact per cell**. Never type 'Adebayo Okafor — 0803 456 7890' into one cell; put the name in one column and the phone number in another. Never type '₦45,000' as text; type 45000 and format it as currency. Never leave a blank row in the middle of a data list — Excel reads contiguous blocks, and a blank row silently truncates your range. And never merge cells in a data table; merging breaks sorting, filtering and formulas. Merge cells for display headings only.",
-          "Dates deserve particular care in Nigeria because of format confusion. Type dates in an unambiguous form and let formatting handle display. Excel stores dates as serial numbers, which is why it can calculate the difference between them — but only if it recognises what you typed as a date. If a date appears left-aligned, Excel read it as text and no date maths will work. Right-aligned numbers and dates are real values; left-aligned entries are text. That single visual cue will save you hours.",
-          "Editing: double-click a cell or press F2 to edit inside it. Press Enter to commit and move down, Tab to commit and move right, Escape to abandon the edit. Ctrl+; inserts today's date. Ctrl+' copies the value from the cell directly above, which is enormously useful when filling a column.",
+          "The most important rule in Excel is: **one fact per cell**. Keep a fictional name and a placeholder phone field in separate columns; do not enter real contact details for practice. Never type '₦45,000' as text; type 45000 and format it as currency. Avoid blank rows in the middle of a list because they can interrupt range selection. Avoid merged cells in data tables because they interfere with sorting, filtering and formulas; merge only for display headings.",
+          "Dates deserve particular care because of format confusion. Type dates in an unambiguous form and let formatting handle display. Excel stores recognised dates as serial numbers, so it can calculate differences. Alignment is only a default and can be changed; do not use it alone to identify data types. Check the formula bar or test a cell with `=ISNUMBER(A2)` when unsure.",
+          "Editing: double-click a cell or press F2 to edit inside it. Press Enter to commit and move down, Tab to commit and move right, Escape to abandon the edit. Ctrl+; inserts today's date. Ctrl+' copies the formula from the cell directly above; check the formula bar because relative references adjust when copied.",
         ],
       },
       {
         heading: "Formatting: number formats, borders and dimensions",
         body: [
           "Number formatting changes how a value **displays** without changing what it **is**. The same number 45000 can show as 45000, 45,000, ₦45,000, 45000.00 or 4.5E+04 depending on format. Home → Number Format dropdown gives you General, Number, Currency, Accounting, Date, Percentage and Text. Use Accounting for financial columns because it aligns the currency symbol at the left of the cell and negatives in brackets, which is what Nigerian financial statements use. Use Percentage when the underlying value is a decimal (0.15 displays as 15%).",
-          "The trap: formatting does not change the stored value. If a cell holds 45000.678 and you format it to zero decimals, it displays 45001 but any formula using it still uses 45000.678. When displayed totals do not add up to the sum of displayed rows, this is almost always why. Use ROUND() in the formula when the rounded-lg value is the real business value.",
+          "The trap: formatting does not change the stored value. If a cell holds 45000.678 and you format it to zero decimals, it displays 45001 but any formula using it still uses 45000.678. When displayed totals do not add up to the sum of displayed rows, this is almost always why. Use ROUND() in the formula when the rounded value is the real business value.",
           "Then the visual layer: **borders** (Home → Borders) draw lines around cells — Excel's faint gridlines never print, so if you want lines on paper you must add borders. **Column width** is adjusted by double-clicking the boundary between column headers to auto-fit, or dragging it manually. **Row height** works the same way. **Wrap Text** makes long content flow onto multiple lines within its cell, and after enabling it you usually need to auto-fit the row height. Finally, **Freeze Panes** (View → Freeze Panes) locks your header row and first column in place so a long list stays readable as you scroll — set this on every table longer than a screen.",
         ],
       },
       {
         heading: "Formulas: the point of the whole exercise",
         body: [
-          "Every formula begins with `=`. What follows can be arithmetic (`=B2*C2`), a function (`=SUM(B2:B20)`), or a mix. The critical discipline is that you reference cells, not values. `=B2*0.15` is fragile; `=B2*$E$1` where E1 holds the VAT rate is maintainable — change E1 once and every row updates.",
+          "Every formula begins with `=`. What follows can be arithmetic (`=B2*C2`), a function (`=SUM(B2:B20)`), or a mix. The critical discipline is that you reference cells, not values. A typed rate such as `=B2*0.15` is hard to update consistently; a later session shows how to store a fixed input in a cell and lock its reference.",
           "Operators in order of precedence: parentheses first, then exponent `^`, then multiplication and division `*` `/`, then addition and subtraction `+` `-`. Use parentheses liberally; `=(B2+C2)*0.15` and `=B2+C2*0.15` give completely different answers and only one of them is what you meant.",
           "The five functions that carry most everyday work: **SUM** adds a range (`=SUM(D2:D40)`); **AVERAGE** computes the mean (`=AVERAGE(D2:D40)`); **MIN** and **MAX** return the smallest and largest values; **COUNT** counts cells containing numbers — note the difference from **COUNTA**, which counts any non-empty cell including text. Choosing COUNT when you meant COUNTA, or the reverse, is one of the most common beginner errors. All of these ignore empty cells and text within the range, which is usually what you want but occasionally is not.",
         ],
@@ -47,27 +47,27 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
     ],
     demonstration: {
       intro:
-        "The instructor builds a personal monthly expense sheet live, from a blank workbook to a formatted, formula-driven sheet with totals.",
+        "The instructor builds a fictional Grace Stores sales sheet live, from a blank workbook to a formatted, formula-driven sheet with totals.",
       steps: [
         {
           step: "Set up the table structure",
           detail:
-            "Rename Sheet1 to 'September' by double-clicking the tab. In row 1 type headers: Date, Description, Category, Amount. Say out loud that row 1 is headers and data starts at row 2 — this is the convention every tool expects.",
+            "Rename Sheet1 to 'Sales Practice'. In row 1 type headers: Date, Item, Qty, Unit Price, Line Total. Row 1 is headers; data starts in row 2. Use the supplied fictional Grace Stores sales rows.",
         },
         {
-          step: "Enter twelve rows of real expenses",
+          step: "Enter eight fictional sales rows",
           detail:
-            "Use realistic entries: transport, data subscription, fuel, food, rent contribution. Type dates as 01/09/2026 style, amounts as plain numbers with no currency symbol and no comma. Watch how dates and numbers right-align — confirm they are real values, not text.",
+            "Use eight invented rows from `GraceStores-sales.xlsx`: date, item, quantity and unit price. Do not enter personal spending or real customer information. Type numbers without currency symbols; check values in the formula bar or with ISNUMBER.",
         },
         {
           step: "Demonstrate the one-fact-per-cell rule",
           detail:
-            "Deliberately type 'Transport - 08034567890' into one cell, then split it into two columns and explain why the split version can be sorted, filtered and summed while the combined version cannot.",
+            "Use a fictional item and a placeholder identifier to demonstrate one fact per cell; do not put a real person's contact information in the workbook.",
         },
         {
           step: "Format the amount column as currency",
           detail:
-            "Select D2:D13, Home → Number Format → Accounting, choose the Naira symbol, 2 decimal places. Show that the underlying value did not change by clicking a cell and reading the formula bar.",
+            "Select D2:D9, Home → Number Format → Accounting, choose the Naira symbol and 2 decimal places. Show that formatting changes display, not the stored value.",
         },
         {
           step: "Auto-fit columns and wrap the description",
@@ -77,47 +77,47 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
         {
           step: "Add borders and freeze the header",
           detail:
-            "Select A1:D13, Home → Borders → All Borders. Then View → Freeze Panes → Freeze Top Row. Scroll down and show that the headers stay visible.",
+            "Select A1:E9, Home → Borders → All Borders. Then View → Freeze Panes → Freeze Top Row. Scroll down and show that the headers stay visible.",
         },
         {
           step: "Write the SUM formula",
           detail:
-            "In A15 type 'Total'. In D15 type `=SUM(D2:D13)` and press Enter. Then click D15 and drag the fill handle — the small square at the bottom-right corner — to show how formulas copy. Explain that D2:D13 becomes D3:D14 as it moves, which is relative referencing.",
+            "In E2 type `=C2*D2`; drag the fill handle down to E9. Explain that the copied formula changes to `=C3*D3` because those references are relative. In E10 type `=SUM(E2:E9)` and label D10 'Total'.",
         },
         {
-          step: "Add AVERAGE, MIN, MAX and COUNT",
+          step: "Add summary functions",
           detail:
-            "In D16 type `=AVERAGE(D2:D13)`, D17 `=MIN(D2:D13)`, D18 `=MAX(D2:D13)`, D19 `=COUNT(D2:D13)`. Label each in column A. Discuss what each number tells you about the month.",
+            "Below the total, use `=AVERAGE(E2:E9)`, `=MIN(E2:E9)`, `=MAX(E2:E9)` and `=COUNT(E2:E9)` in separate cells. Label each result and explain what it describes in this fictional dataset.",
         },
         {
-          step: "Break it on purpose, then fix it",
+          step: "Change an input and verify recalculation",
           detail:
-            "Type '₦5,000' as text into D14 and show that SUM ignores it and COUNT does not count it. Delete it and explain the lesson: text in a number column is invisible to maths.",
+            "Change the quantity in C2. Confirm E2 and the SUM total update. If they do not, inspect the formula and range before changing anything else.",
         },
         {
           step: "Save and print",
           detail:
-            "Save as `Session-04_Expenses_YourName.xlsx`. Page Layout → set to fit one page wide, add borders, then Ctrl+P to preview. Export a PDF copy.",
+            "Save as `Session-04_GraceStores-Practice.xlsx`. Page Layout → set to fit one page wide, then Ctrl+P to preview. Export a PDF copy of the fictional sheet.",
         },
       ],
     },
     practice: {
-      title: "Personal or business expense sheet",
+      title: "Fictional Grace Stores sales sheet",
       brief:
-        "Build a working expense sheet for a real month — yours, your family's, or a small business you know. Twelve entries minimum, properly formatted, with the five summary functions and a percentage breakdown of your three largest categories.",
+        "Build a formula-driven sheet from the supplied fictional sales dataset. Use no learner, family, customer or business records. Add SUM, AVERAGE and MIN or MAX.",
       steps: [
-        "Create headers in row 1: Date, Description, Category, Amount.",
-        "Enter at least twelve real transactions with correct data types.",
-        "Format the Amount column as Naira accounting format.",
-        "Auto-fit columns, wrap descriptions, add all borders, freeze the header row.",
+        "Use headers: Date, Item, Qty, Unit Price, Line Total.",
+        "Enter at least ten supplied fictional rows with correct data types.",
+        "Calculate Line Total with `=C2*D2` and fill down; format Unit Price and Line Total as Naira accounting format.",
+        "Auto-fit columns, add borders and freeze the header row.",
         "Add a Total row using SUM.",
         "Add AVERAGE, MIN, MAX and COUNT rows with labels.",
-        "Add a small summary block calculating each category's share as a percentage of the total.",
-        "Change one amount and confirm every figure updates automatically.",
-        "Save the .xlsx and export a one-page PDF.",
+        "Optional extension after the core work: try a share-of-total formula if the instructor has introduced fixed references; this is not assessed in Session 4.",
+        "Change one quantity and confirm dependent figures update.",
+        "Save the .xlsx; use print preview to check pagination and readability, then export and inspect a PDF copy.",
       ],
       standard:
-        "Every amount is a real number formatted as currency (not text), no merged cells in the data, the header row is frozen, all five functions return correct values, and editing one input updates every dependent figure.",
+        "The fictional rows use formulas that reference cells, the header row is frozen, and changing an input updates the relevant total. Verify values in the formula bar rather than relying on alignment alone.",
     },
     pitfalls: [
       {
@@ -130,7 +130,7 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
       },
       {
         problem: "Your displayed total does not equal the sum of the displayed rows",
-        fix: "Display rounding. The cells hold decimals but show whole numbers. Use =ROUND(value, 2) in the formula if the rounded-lg figure is the true business value.",
+        fix: "Display rounding. The cells hold decimals but show whole numbers. Use =ROUND(value, 2) in the formula if the rounded figure is the true business value.",
       },
       {
         problem: "Sorting scrambles your data",
@@ -147,9 +147,9 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
     ],
     expertNotes: [
       "Learn Ctrl+arrow keys immediately. Ctrl+Down jumps to the last populated cell in a column, Ctrl+Right to the last in a row. Add Shift to select everything in between. This is how professionals navigate 5,000-row sheets, and it takes one afternoon to become automatic.",
-      "Convert real data tables into Excel Tables (Ctrl+T). You get automatic banded rows, filter buttons, a header row that repeats, and — most valuable — formulas that expand automatically when you add rows. It also gives your ranges readable names like Table1[Amount].",
-      "Name your important cells. Select the cell holding the VAT rate, type a name in the Name Box (say `VAT_Rate`), press Enter. Now `=B2*VAT_Rate` is self-documenting and cannot be broken by someone inserting a row. This is a five-second habit that makes sheets readable by other people.",
-      "Press Ctrl+` (the backtick) to toggle formula view, which shows every formula in the sheet instead of results. It is the fastest way to audit a spreadsheet you did not build — and to check your own work before you send it.",
+      "Convert a well-formed fictional practice range into an Excel Table (Ctrl+T). You get banded rows, filter buttons, automatic expansion and structured references like Table1[Amount].",
+      "Optional extension: name a fixed input cell in the supplied fictional sheet, then use that name in a formula. This is not required for sign-off.",
+      "Press Ctrl+` (the backtick) to toggle formula view, which shows every formula in the sheet instead of results. It is a fast way to audit a spreadsheet and check the supplied fictional practice file before sharing it.",
     ],
     vocabulary: [
       {
@@ -194,9 +194,9 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
     ],
     homework: [
       {
-        task: "Track real spending for one week",
+        task: "Practise on the supplied fictional expense rows",
         detail:
-          "Record every expense for seven days in the sheet you built, then total it, average it and identify your largest category. Bring the numbers to the next session.",
+          "Use `GraceStores-expenses.xlsx` to total, average and identify the largest category. Do not record personal or family spending for class or homework.",
       },
       {
         task: "Practise cell references until they are automatic",
@@ -206,12 +206,12 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
       {
         task: "Build a class attendance sheet",
         detail:
-          "Create a sheet with student names down the rows and five session dates across the columns. Use COUNT to total attendance per student and per session.",
+          "Create a sheet with invented learner labels (Learner 01, Learner 02, etc.) and five fictional session dates. Use COUNT to total attendance; do not include real student names or attendance records.",
       },
       {
-        task: "Break your own sheet and diagnose it",
+        task: "Diagnose a copy of the fictional practice sheet",
         detail:
-          "Deliberately introduce a text value in a number column and a blank row inside a data range. Observe how SUM and COUNT respond, then fix both. Being able to diagnose is more valuable than never making the error.",
+          "On the supplied fictional data, deliberately enter a word in a numeric practice cell and insert a blank row in a copy of the sheet. Observe what SUM and COUNT do, then restore the clean file.",
       },
     ],
     rubric: [
@@ -225,7 +225,7 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
         criterion: "Data types",
         passing: "Amounts are real numbers, dates are real dates.",
         excellent:
-          "Can demonstrate right-versus-left alignment as the text test and explain how date serial numbers work.",
+          "Can inspect the formula bar or use ISNUMBER to verify a numeric/date value and explain date serial numbers; alignment alone is not proof.",
       },
       {
         criterion: "Formatting",
@@ -247,7 +247,7 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
       },
       {
         q: "Why does Excel keep changing my phone numbers into scientific notation?",
-        a: "It is treating the number as a numeric value and abbreviating a long one. Format the column as Text **before** typing, or prefix the entry with an apostrophe ('08034567890). Phone numbers, account numbers and ID numbers are identifiers, not quantities — they should always be text so leading zeros survive.",
+        a: "It is treating the number as a numeric value and abbreviating a long one. Format the column as Text **before** typing, or prefix the entry with an apostrophe ('080X XXX XXXX). Phone numbers, account numbers and ID numbers are identifiers, not quantities — they should always be text so leading zeros survive.",
       },
       {
         q: "What is the difference between =SUM(A1:A10) and =A1+A2+A3...?",
@@ -266,12 +266,12 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
 
   "practical-excel": {
     summary:
-      "The Excel skills that turn a list into a report. Sorting and filtering to interrogate data, tables for structure, percentages and calculations for insight, relative references for scale, and charts for communicating the result — finished with printing that actually fits the page.",
+      "The core Excel skills that turn supplied fictional data into a report: sorting, filtering, Tables, one share-of-total percentage, relative references, one appropriate chart and print setup.",
     objectives: [
       "Sort data by one or several columns without scrambling rows",
       "Filter a list to answer a specific question",
       "Convert a range into an Excel Table and use its features",
-      "Calculate percentages, VAT, discounts and growth correctly",
+      "Calculate a share-of-total percentage with an absolute reference",
       "Use relative and absolute references deliberately",
       "Choose and build the right chart — bar, pie or line",
       "Set up a spreadsheet to print cleanly",
@@ -287,9 +287,9 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
       {
         heading: "Tables, percentages and calculations",
         body: [
-          "Select any data range and press **Ctrl+T** to convert it to an Excel Table. You gain filter buttons, banded rows, automatic expansion, a repeating header on every printed page, and structured references. It also means new rows inherit the column's format and formulas automatically. For any list you will keep adding to, this is the first thing to do.",
-          "**Percentages** are where most spreadsheet errors live. A percentage is a ratio, and Excel stores ratios as decimals: 15% is 0.15. To find what share one item is of a total, divide: `=D2/$D$15`, then format the result as Percentage. To add VAT of 7.5% to an amount, multiply by 1.075 (`=D2*1.075`) — not by 0.075, which gives you only the VAT. To remove VAT from a VAT-inclusive figure, divide by 1.075. Learn these three patterns cold; they cover most Nigerian financial spreadsheet work, and 7.5% VAT appears in almost all of it.",
-          "Then the everyday calculations: discount `=Price*(1-DiscountRate)`; margin `=(Selling-Cost)/Selling`; growth between two periods `=(New-Old)/Old`; running total `=SUM($D$2:D2)` filled down, where the mixed reference locks the start and lets the end move.",
+          "Select a well-formed data range and press **Ctrl+T** to convert it to an Excel Table. You gain filter buttons, banded rows, automatic expansion and structured references. Practice with the supplied fictional data.",
+          "A percentage is a ratio; Excel stores 15% as 0.15. For a share of total, divide a row value by a fixed total (for example `=C2/$C$14`) and format the result as Percentage. Check that the same total is used in each row and that the result is sensible. Tax rates and tax advice are outside this course; do not use a practice formula as tax guidance.",
+          "Optional extension after the assessed task: practise a discount or running-total formula with invented sample values. These extensions are not assessed and are not tax or accounting advice.",
         ],
       },
       {
@@ -310,48 +310,48 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
         heading: "Printing spreadsheets that fit",
         body: [
           "Spreadsheets print badly by default because they are wide. Fix it deliberately: Page Layout → Orientation → Landscape for wide tables; Scale → 'Fit All Columns on One Page' so nothing spills onto a second sheet; Margins → Narrow if needed; and Page Layout → Print Area → Set Print Area to print only the table rather than the empty grid. Print Titles (Page Layout → Print Titles → Rows to repeat at top) makes your header row appear on every printed page, which is essential for multi-page reports.",
-          "Before printing anything, Ctrl+P and read the preview page by page. Check that no column is split across pages, that totals appear on the last page, and that gridlines and headers are on if you want them (Page Layout → Sheet Options → Print → tick Gridlines and Row & Column Headings). Then export a PDF and send that, because a PDF preserves the layout you just fought for.",
+          "Before printing anything, Ctrl+P and read the preview page by page. Check that no column is split across pages, that totals appear on the last page, and that gridlines and headers are on if you want them (Page Layout → Sheet Options → Print → tick Gridlines and Row & Column Headings). Then export a PDF and inspect it in a second viewer; PDF reduces reflow differences but still needs checking.",
         ],
       },
     ],
     demonstration: {
       intro:
-        "Starting from last session's expense sheet, the instructor produces a one-page monthly report with a summary table and two charts.",
+        "Starting from the supplied fictional Grace Stores inventory file, the instructor builds a print-ready report fitted to one page wide, with a summary and one chart.",
       steps: [
         {
           step: "Convert to a table",
           detail:
-            "Click any cell in the data, Ctrl+T, confirm the range includes headers. Note the filter arrows and banded rows. Add three more rows and show that formatting and formulas carried down automatically.",
+            "Open `GraceStores-inventory.xlsx`, click in the 12-row fictional dataset, press Ctrl+T and confirm the range includes headers. Note the filter arrows and banded rows.",
         },
         {
           step: "Sort and filter to answer a question",
           detail:
-            "Sort by Amount descending to find the biggest expenses. Then filter Category to 'Transport' and read the count and sum from the status bar. Clear the filter and confirm no data was lost.",
+            "Sort Current Stock to find low-stock items. Filter to show items below their reorder level, then clear the filter and confirm no row was deleted.",
         },
         {
-          step: "Build a category summary with percentages",
+          step: "Calculate one share-of-total percentage",
           detail:
-            "Create a small summary block listing each category. Use SUMIF to total each category's amount, then divide by the grand total using an absolute reference to the total cell, and format as Percentage. Show what happens without the dollar signs — this is the F4 lesson made visible.",
+            "In C14 enter `=SUM(C2:C13)`. In E2 enter `=C2/$C$14`, fill down and format as Percentage. Explain why every row must use the same fixed total.",
         },
         {
-          step: "Add a VAT calculation",
+          step: "Validate the percentage column",
           detail:
-            "Add a column showing 7.5% VAT on each amount using `=D2*0.075`, and another showing the VAT-inclusive total using `=D2*1.075`. Explain the difference between adding VAT and extracting it.",
+            "Check that each percentage uses the same total cell, then change one fictional stock value and confirm the percentage and total respond. Tax-rate calculations are outside the assessed lesson.",
         },
         {
           step: "Build a column chart",
           detail:
-            "Select the summary block's categories and amounts, Insert → Column Chart. Retitle it to state the finding. Add data labels. Delete the legend since the axis already names the categories.",
+            "Select Item and Current Stock from the summary, Insert → Column Chart. Give it a descriptive title and axis labels. This is the single required chart for the core task.",
         },
         {
-          step: "Build a pie chart correctly",
+          step: "Discuss optional chart comparisons",
           detail:
-            "Same data, Insert → Pie Chart. Show what it looks like with eight categories and discuss why it fails, then group the smallest three into 'Other' and show the improvement.",
+            "Optional extension only: compare a pie chart for a small parts-of-a-whole set; learners do not need to build a second chart for sign-off.",
         },
         {
           step: "Build a line chart from dated data",
           detail:
-            "Summarise spending by date, select date and amount, Insert → Line Chart. Contrast this with the pie chart of the same data and explain why the line is the only honest choice.",
+            "Optional extension only: discuss when a line chart is suitable for a time trend. No additional chart is required.",
         },
         {
           step: "Set up printing",
@@ -366,21 +366,21 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
       ],
     },
     practice: {
-      title: "Sales or expense report",
+      title: "Fictional inventory report",
       brief:
-        "Produce a one-page monthly report from a raw dataset: a category summary with percentages, at least two correctly chosen charts, and a three-sentence written summary of what the data shows.",
+        "Produce a print-ready report from `GraceStores-inventory.xlsx`, fitted to one page wide: sort and filter the fictional rows, calculate one share-of-total percentage, build one appropriate labelled chart, and export a print-ready PDF. Written interpretation or a second chart is optional enrichment, not a pass requirement.",
       steps: [
         "Convert the raw data into an Excel Table.",
-        "Sort and filter to identify the three largest items.",
-        "Build a category summary with amounts and percentage shares.",
-        "Add VAT or discount calculations where relevant to the data.",
-        "Create one bar or column chart and one line or pie chart, chosen for the question each answers.",
-        "Title each chart with its finding, not its topic.",
-        "Write three sentences interpreting the results in plain language.",
-        "Set up the page and export a one-page PDF.",
+        "Sort by Current Stock and filter for items below their Reorder Level.",
+        "Enter `=SUM(C2:C13)` in C14; enter `=C2/$C$14` in E2, fill down and format as Percentage.",
+        "Optional extension: add a discount formula using invented values; this is not assessed.",
+        "Create one bar or column chart that answers the supplied question; justify the choice.",
+        "Give the chart a descriptive title and label its axes.",
+        "Optional extension: write one or two sentences interpreting the result.",
+        "Set landscape orientation, fit to one page wide, set the print area, preview and export a PDF.",
       ],
       standard:
-        "The report fits one page, every chart type is justified by the question it answers, percentages sum to 100%, references use absolute locking where required, and the written summary states findings rather than describing the chart.",
+        "The report is fitted to one page wide; its single chart matches the question; the share-of-total formula uses a fixed denominator; and the PDF opens for checking. Optional extensions are not required for sign-off.",
     },
     pitfalls: [
       {
@@ -388,20 +388,20 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
         fix: "Always sort the whole table. When Excel asks, choose 'Expand the selection'. If you use an Excel Table, this cannot happen.",
       },
       {
-        problem: "Percentages do not add up to 100%",
-        fix: "Either the denominator differs between rows (you forgot the absolute reference) or categories overlap. Check every percentage divides by the same total cell, written as $D$15.",
+        problem: "Your percentage shares do not add to the expected total",
+        fix: "Check that rows are mutually exclusive, the denominator uses the same fixed total in every row, and no item was omitted. Do not infer a business or tax conclusion from an unverified sheet.",
       },
       {
-        problem: "You added VAT by multiplying by 0.075 and got a tiny number",
-        fix: "0.075 gives you the VAT alone. Multiply by 1.075 to get the VAT-inclusive total. To reverse a VAT-inclusive figure, divide by 1.075 — never multiply by 0.925.",
+        problem: "A percentage share is unexpected",
+        fix: "Check the numerator, fixed denominator, selected range and percentage format. Use the fictional practice data and ask the instructor before treating a result as a business conclusion.",
       },
       {
         problem: "A pie chart with twelve slices is unreadable",
         fix: "Group the small categories into 'Other' or switch to a bar chart sorted descending. If you cannot read the slices, the reader cannot either.",
       },
       {
-        problem: "A line chart of monthly data was drawn as a bar chart",
-        fix: "Time belongs on a line chart. Bar and column charts compare separate categories; a line shows a trend, which is the actual point of monthly data.",
+        problem: "A trend over time was shown with a category chart",
+        fix: "Use a line chart when the question is change over time; use a bar or column chart to compare separate categories. Choose for the question, not decoration.",
       },
       {
         problem: "The report prints across four pages and columns are split",
@@ -409,7 +409,7 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
       },
     ],
     expertNotes: [
-      'Learn SUMIF and COUNTIF this session even though they are not on the topic list — `=SUMIF(CategoryRange,"Transport",AmountRange)` replaces an entire manual filter-and-add workflow. They are the most-used functions in real Nigerian business spreadsheets after SUM itself.',
+      'Optional extension: demonstrate SUMIF and COUNTIF on the supplied fictional dataset after the assessed sort/filter/chart task. They are not required for sign-off.',
       "Use Paste Special → Values when you have finished with a calculation and want to freeze the results. Copy, then right-click → Paste Special → Values. The formulas become static numbers, which prevents someone editing an input and silently changing your delivered report.",
       "Duplicate a worksheet (right-click the tab → Move or Copy → Create a copy) before making experimental changes. It costs nothing and it means you can always compare against the original — the spreadsheet equivalent of keeping a backup.",
       "Name your charts' source ranges and keep chart data adjacent to the chart. When a chart is built from a range on another sheet, nobody can audit it six months later. Keep the summary block visible next to the chart it feeds.",
@@ -454,24 +454,24 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
     ],
     homework: [
       {
-        task: "Analyse a real dataset",
+        task: "A2 — fictional one-week expense sheet (due S5)",
         detail:
-          "Take your own month of spending, or ask a small business you know for an anonymised sales list, and produce the full report: summary, percentages, two charts, three findings.",
+          "Use `GraceStores-expenses.xlsx` to build a mini expense sheet for one fictional shop week: at least eight data rows, a live SUM total, one appropriate chart, and a checked landscape PDF. Do not use personal, family, customer or private business records. A2 is worth 7.5% of the course total.",
       },
       {
         task: "Master F4",
         detail:
-          "Build a small table where one formula must reference a fixed rate cell. Fill it down with and without absolute references and compare. Write down what F4 does in one sentence.",
+          "Use invented values to reference a fixed total cell. Fill a share-of-total formula down with and without an absolute reference, compare the results, and note what F4 does.",
       },
       {
-        task: "Deliberately choose the wrong chart and defend it",
+        task: "Optional extension — compare chart types",
         detail:
-          "Make a pie chart of twelve categories and a line chart of a single comparison. Explain in writing why each is wrong and what the correct choice would be. Recognising a bad chart is a professional skill.",
+          "Use fictional sample values to discuss one unsuitable chart and a better choice. This is optional enrichment; no additional chart is required for sign-off.",
       },
       {
-        task: "Print a real report",
+        task: "Print the fictional report",
         detail:
-          "Configure page setup so your report prints on exactly one A4 page, then actually print it or export the PDF. Verify no column is split and the header repeats.",
+          "Configure landscape page setup and fit the fictional report to one page wide. Preview it, check that no column is split, then print or export the PDF.",
       },
     ],
     rubric: [
@@ -483,21 +483,21 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
       },
       {
         criterion: "Calculation accuracy",
-        passing: "Percentages and VAT calculations are correct.",
+        passing: "The share-of-total percentage uses the right numerator and fixed denominator.",
         excellent:
-          "Uses absolute and mixed references deliberately and can explain the difference between adding and extracting VAT.",
+          "Uses absolute and mixed references deliberately and can explain how to verify the result.",
       },
       {
         criterion: "Chart selection",
-        passing: "Charts are built and readable.",
+        passing: "One appropriate chart is built and readable.",
         excellent:
           "Each chart type is justified by the question, titled with its finding, and honestly represents the data.",
       },
       {
         criterion: "Reporting",
-        passing: "Report fits one page with a header and totals.",
+        passing: "One-chart report fits one page with a title and totals.",
         excellent:
-          "Print area, titles and scale configured, plus a written interpretation stating findings rather than describing charts.",
+          "Print area, titles and scale are configured; optional written interpretation is clear and based only on the fictional data.",
       },
     ],
     faqs: [
@@ -522,7 +522,7 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
 
   powerpoint: {
     summary:
-      "The final session, and the one that puts you in front of a room. You learn to build a presentation that supports a speaker rather than replacing one: slides, layouts, themes, text, images, shapes, icons, transitions, animations, speaker notes and presentation mode — then you deliver a 5–7 slide presentation to the class.",
+      "The final session, and the one that puts you in front of a room. You learn to build a presentation that supports a speaker rather than replacing one: slides, layouts, themes, text, images, shapes, icons, transitions, animations, speaker notes and presentation mode — then you deliver a 5–7 slide presentation in the assessed 3–4 minute window.",
     objectives: [
       "Create a presentation and choose or build a coherent theme",
       "Use layouts instead of dragging text boxes around",
@@ -551,7 +551,7 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
         heading: "Text, images, shapes and icons",
         body: [
           "Text on a slide follows hierarchy rules: one heading, one level of body text, bullet fragments rather than sentences, and no more than six lines. If you need more, you need another slide. Use bold for the key phrase in a bullet rather than making everything bold.",
-          "**Images** (Insert → Pictures) should be large and relevant — one strong image beats four small ones. Use Picture Format → Crop to remove the irrelevant parts, and Correct/Color to fix exposure. Always compress images (Picture Format → Compress Pictures) or your file becomes enormous and slow on a borrowed laptop. **Shapes** (Insert → Shapes) build diagrams, highlight regions and create simple flow charts; use Align (Shape Format → Align) to distribute them evenly rather than eyeballing. **Icons** (Insert → Icons) are vector graphics that scale cleanly and can be recoloured to match your theme — they look far more professional than clip art, and they are the modern replacement for it.",
+          "**Images** (Insert → Pictures) should be large and relevant — one strong image beats four small ones. Use Picture Format → Crop to remove the irrelevant parts, and Correct/Color to fix exposure. Always compress images (Picture Format → Compress Pictures) or your file becomes enormous and slow on a borrowed laptop. **Shapes** (Insert → Shapes) build diagrams, highlight regions and create simple flow charts; use Align (Shape Format → Align) to distribute them evenly rather than eyeballing. **Icons** are vector graphics that scale cleanly and can be recoloured to match your theme. Use Insert → Icons only if the installed Office version provides them locally; otherwise use a simple diagram built with Shapes or a supplied/licensed image. Do not depend on an internet connection or use identifiable photos without consent.",
         ],
       },
       {
@@ -566,7 +566,7 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
         body: [
           "**Speaker notes** (View → Notes, or the Notes pane at the bottom) hold what you will say, not what the slide says. Write them as prompts, not scripts — a script makes you read, and reading loses a room. Three or four keywords per slide are enough if you know the material.",
           "Then the delivery mechanics. **F5** starts from the beginning; **Shift+F5** starts from the current slide. Arrow keys and the space bar advance; Esc exits; the **B** key blacks the screen when you want attention back on you; **Ctrl+P** turns the cursor into a pen for drawing on slides. If you have a second screen, Presenter View (Slide Show → Use Presenter View) shows you the current slide, the next slide, your notes and a timer while the audience sees only the slide — practise with it, because it changes how you present.",
-          "Finally, the habits that make delivery work: arrive early and test on the actual projector; carry your file on a USB drive **and** in your email **and** as a PDF backup, because fonts and layouts do break on unfamiliar machines; keep it to one minute per slide; and rehearse aloud at least twice, timing yourself, because a presentation that has never been spoken always runs long.",
+          "Finally, the habits that make delivery work: arrive early and test on the actual projector; keep a local copy on academy-approved storage and a PDF backup; do not email sensitive work to yourself or use an unapproved account. Rehearse aloud at least twice and time yourself.",
         ],
       },
     ],
@@ -582,7 +582,7 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
         {
           step: "Build the title slide with the correct layout",
           detail:
-            "Home → Layout → Title Slide. Type the title and a subtitle with your name and the date. Note that you typed into placeholders rather than inserting text boxes.",
+            "Home → Layout → Title Slide. Type the fictional presentation title and placeholder presenter/date. Note that you typed into placeholders rather than inserting text boxes.",
         },
         {
           step: "Add a section and content slides",
@@ -602,7 +602,7 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
         {
           step: "Add icons and a simple diagram",
           detail:
-            "Insert → Icons, choose three related icons, recolor them to the theme accent, and arrange them in a row. Select all three, Shape Format → Align → Distribute Horizontally.",
+            "Build three related symbols from simple shapes, recolour them to the theme accent, and arrange them in a row. Select them, Shape Format → Align → Distribute Horizontally. If local built-in icons are available, they are an optional substitute.",
         },
         {
           step: "Edit the slide master",
@@ -629,21 +629,21 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
     practice: {
       title: "Final project: a 5–7 slide presentation, delivered",
       brief:
-        "Build a 5–7 slide presentation on a topic you know well — your course, your trade, your business, your community — and deliver it to the class in five minutes, using speaker notes rather than reading the slides.",
+        "Build a 5–7 slide presentation for the supplied fictional Grace Stores case or another non-sensitive fictional scenario. Deliver it in 3–4 minutes using speaker notes rather than reading the slides.",
       steps: [
-        "Choose a topic you can speak about without research.",
+        "Use the supplied fictional Grace Stores scenario card; do not use personal or private business information.",
         "Write your message as one sentence before opening PowerPoint.",
         "Choose a theme and build a title slide from the Title Slide layout.",
-        "Build 4–6 content slides, one idea each, maximum five bullet fragments per slide.",
+        "Build 3–5 content slides, one idea each, maximum five bullet fragments per slide.",
         "Add at least one image, one icon set or one simple shape diagram.",
         "Add a closing slide with a clear call to action or summary.",
         "Apply one transition to all slides and animate bullets on at most one slide.",
         "Write keyword speaker notes for every slide.",
-        "Rehearse aloud twice, timing yourself to five minutes.",
+        "Rehearse aloud twice, timing yourself to 3–4 minutes.",
         "Deliver to the class, then accept one round of feedback.",
       ],
       standard:
-        "Every slide is readable from the back of the room, no slide is a paragraph, the presenter speaks rather than reads, timing lands within five minutes, and the file opens correctly on a different machine as both .pptx and PDF.",
+        "Every slide is readable, no slide is a paragraph, the presenter speaks rather than reads, timing lands within 3–4 minutes, and the fictional deck opens in PowerPoint and as a checked PDF.",
     },
     pitfalls: [
       {
@@ -652,7 +652,7 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
       },
       {
         problem: "Fonts change or the layout breaks on another computer",
-        fix: "File → Options → Save → tick 'Embed fonts in the file', and always carry a PDF export as backup. The PDF will never break, and you can present from it in a pinch.",
+        fix: "File → Options → Save → tick 'Embed fonts in the file', and always carry a PDF export as backup. A checked PDF is a useful backup, but inspect it in another viewer before presenting.",
       },
       {
         problem: "Images make the file huge and slow",
@@ -675,7 +675,7 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
       "Write the presentation on paper first. One sentence for the overall message, then one line per slide. Only then open PowerPoint. Building slides before you know your argument is why most presentations wander, and no amount of design fixes a structure problem.",
       "Use the 10/20/30 discipline as a sanity check, adapted: no more than about ten slides, no more than twenty minutes, no font smaller than thirty points for a projected talk in a bright room. Nigerian halls and projectors are unforgiving — test your smallest text from the back.",
       "Design for the worst room you will present in. Low contrast dies under fluorescent light, thin fonts vanish on a cheap projector, and dark backgrounds with light text often reverse badly when printed as handouts. High contrast, heavy weights, and a light background are the safe defaults.",
-      "Always carry three copies: the .pptx on a USB drive, the .pptx emailed to yourself, and a PDF export. Presenters who present reliably are not lucky — they are simply the ones with backups.",
+      "Keep a local .pptx copy and a PDF export on academy-approved storage. Do not email work to personal accounts or upload it to unapproved services.",
     ],
     vocabulary: [
       {
@@ -719,22 +719,22 @@ export const microsoftOfficeExcelLessons: Record<string, SessionLecture> = {
       {
         task: "Rewrite an existing presentation",
         detail:
-          "Find any text-heavy presentation you own or have received, and rebuild it to the standard taught in class. Count how many words you removed. That number is the lesson.",
+          "Use the supplied fictional Grace Stores scenario brief to build a new deck or revise the supplied practice outline. Do not use or redistribute another person's private slides.",
       },
       {
         task: "Practise delivery twice, timed",
         detail:
-          "Deliver your presentation aloud twice with a timer. Record yourself on your phone the second time and watch it. Note where you looked at the screen instead of the room.",
+          "Practise the fictional presentation aloud twice with a timer and use your notes to identify one improvement. Do not record or upload the presentation.",
       },
       {
         task: "Build a reusable master",
         detail:
-          "Edit a Slide Master with your name or organisation in the footer and save the file as a .potx template for future presentations.",
+          "Edit a Slide Master with a fictional organisation label in the footer and save it as a .potx template. Do not use another learner's name or contact details.",
       },
       {
         task: "Assemble your course portfolio",
         detail:
-          "Collect your Word document, your Excel report and this presentation into one portfolio folder with a PDF of each. This is the deliverable for the Microsoft Office course and the evidence you attach to applications.",
+          "Save the three fictional practice artefacts and checked PDFs in one portfolio folder. This is a training portfolio; do not present placeholders or invented content as real employment history or client work.",
       },
     ],
     rubric: [

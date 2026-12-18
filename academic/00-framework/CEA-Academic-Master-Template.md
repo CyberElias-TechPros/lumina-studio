@@ -1,18 +1,18 @@
 # CEA Academic Master Template
 
-| Field          | Value                                                  |
-| -------------- | ------------------------------------------------------ |
-| Institution    | Cyber Elias Academy                                    |
-| Document title | CEA Academic Master Template                           |
-| Course code    | — (institution-wide)                                   |
-| Document ID    | CEA-ACA-TPL-000                                        |
-| Version        | 1.0                                                    |
-| Status         | Approved v1.0 — pending pilot                          |
-| Prepared by    | CEA academic development                               |
-| Reviewed by    | Cyber Elias (Owner), 2026-11-16                        |
-| Approved by    | Cyber Elias (Owner), 2026-11-16                        |
-| Effective date | 2026-11-16                                             |
-| Review date    | 2027-02-16 (or after first pilot, whichever is sooner) |
+| Field          | Value                                       |
+| -------------- | ------------------------------------------- |
+| Institution    | Cyber Elias Academy                         |
+| Document title | CEA Academic Master Template                |
+| Course code    | — (institution-wide)                        |
+| Document ID    | CEA-ACA-TPL-000                             |
+| Version        | 1.1 (proposed)                              |
+| Status         | Draft — timing correction; not yet approved |
+| Prepared by    | CEA academic development                    |
+| Reviewed by    | — pending independent academic review —     |
+| Approved by    | —                                           |
+| Effective date | Not effective until approved                |
+| Review date    | Before use; then after first pilot          |
 
 **Purpose.** This is the single reference for every CEA academic document: the course
 specification, the course manual, the session lesson notes, the instructor guide, the practical
@@ -103,8 +103,10 @@ student is looking at.
 - Course objectives and instructor responsibilities.
 - Preparation checklist: room, machines, accounts, files, tested demos.
 - Lesson delivery sequence per session (default 105 minutes):
-  `0–10 welcome/attendance/review · 10–25 topic · 25–45 demonstrate · 45–70 guided practice ·
-70–95 independent practice · 95–110 assessment and corrections · 110–120 summary and assignment`
+  `0–10 welcome/retrieval · 10–25 concise teaching · 25–45 demonstration · 45–70 guided practice ·
+70–90 independent practice · 90–100 assessment and feedback · 100–105 summary/assignment`.
+  These blocks total 105 minutes. Course-specific plans may reallocate them, but must show a total
+  that matches the stated contact time and preserve demonstration, practice, assessment and feedback.
 - Required equipment and files; known failure points.
 - Common misconceptions; suggested questions; expected answers.
 - Differentiation: students who need more practice vs those progressing faster.
@@ -177,14 +179,23 @@ tree. Offline-first: compressed videos, downloadable notes, text instructions, r
 
 ## 11. Quality assurance before publication
 
-Ask of every lesson: accurate? aligned to an outcome? beginner-understandable? contains a practical
-activity? deliverable in the allocated time? software instructions tested? examples appropriate?
-images/resources legally usable? assessment aligned? skill independently demonstrable? If several
-answers are "no", the lesson is not ready.
+Ask of every lesson: accurate? aligned to an outcome? beginner-understandable? contains scaffolded
+practice and feedback? deliverable in the allocated time? software instructions tested? examples
+appropriate? resources legally usable and accessible? privacy-safe (no real passwords or unnecessary
+personal data in exercises)? assessment aligned? skill independently demonstrable? instructor and
+student documents consistent? If several answers are "no", the lesson is not ready. Record any
+item that cannot be checked at desk review as a pilot-verification requirement; do not mark it passed.
 
 ## 12. Document control footer (copy into every document)
 
 ```
-Document ID: CEA-ACA-___-___ · Version 1.0 · Status: <Draft | Approved> ·
+Document ID: CEA-ACA-___-___ · Version <major.minor> · Status: <Draft | Approved> ·
 Effective date: ____ · Review date: ____ · © Cyber Elias Academy. For enrolled students of this course.
 ```
+
+## Change history
+
+| Version        | Change                                                                                                                                           | Date       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
+| 1.0            | Earlier approved baseline; its sign-off does not cover this proposed revision.                                                                   | 2026-11-16 |
+| 1.1 (proposed) | Corrected the 105-minute teaching sequence, clarified total-time requirements, and added privacy/accessibility checks. Not yet approved for use. | 2026-12-16 |

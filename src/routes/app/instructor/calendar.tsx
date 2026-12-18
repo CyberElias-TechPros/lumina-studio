@@ -129,7 +129,7 @@ function InstructorCalendar() {
                                 className={cn(
                                   "mx-auto grid size-6 place-items-center rounded-full text-xs font-bold",
                                   day === 12
-                                    ? "bg-gradient-brand text-white"
+                                    ? "bg-gradient-brand text-primary-foreground"
                                     : "text-muted-foreground",
                                 )}
                               >

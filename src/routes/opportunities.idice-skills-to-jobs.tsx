@@ -26,8 +26,8 @@ const faqs = [
     a: "No. Applying is free. Never pay anyone to apply, to fill the form for you, or to be selected. If someone asks for money, do not pay and report it.",
   },
   {
-    q: "Where do I apply?",
-    a: `Only on the official iDICE application form: ${OFFICIAL_LINK}. Cyber Elias Academy and other organisations sharing this opportunity do not collect or submit applications on anyone's behalf.`,
+    q: "Where can I check the current status or apply?",
+    a: `Check the official iDICE programme page for the current intake and requirements: ${OFFICIAL_LINK}. If applications are open, submit only through the official form there. Cyber Elias Academy and other organisations sharing this opportunity do not collect or submit applications on anyone's behalf.`,
   },
   {
     q: "Do I need a degree or work experience?",
@@ -158,7 +158,9 @@ const sections = [
   },
 ];
 
-const shareMessage = `📢 FREE: iDICE Skills-to-Jobs Programme (South-South) — applications open
+const shareMessage = `📢 FREE: iDICE Skills-to-Jobs Programme (South-South) — check the official site for current intake status
+
+Programme details below reflect information shared in October 2026; confirm current intake, deadline and requirements on the official portal.
 
 For Nigerians aged 15–35 living in Akwa Ibom, Bayelsa, Cross River, Delta, Edo or Rivers State.
 
@@ -170,25 +172,26 @@ Pick a pathway: get matched to a job now, train then get matched, or get assesse
 
 Have ready: NIN, passport photo, a valid ID, phone/WhatsApp/email, address and education details.
 
-Apply ONLY on the official form 👉 ${OFFICIAL_LINK}
+Check current intake status; if open, apply only on the official form 👉 ${OFFICIAL_LINK}
 
 Applying is FREE. Never pay anyone to apply or be selected. Women and persons with disabilities are encouraged to apply.`;
 
 export const Route = createFileRoute("/opportunities/idice-skills-to-jobs")({
   head: () =>
     getPageHead({
-      title: "iDICE Skills-to-Jobs Programme South-South: how to apply",
+      title: "iDICE Skills-to-Jobs South-South: eligibility and guide",
       description:
-        "Free iDICE skills-to-jobs applications for Nigerians aged 15–35 in Akwa Ibom, Bayelsa, Cross River, Delta, Edo and Rivers: tracks, documents and the official link.",
+        "A guide to iDICE Skills-to-Jobs eligibility, tracks and application preparation in six South-South states. Check the official portal for current intake status.",
       path: "/opportunities/idice-skills-to-jobs",
       type: "article",
       structuredData: [
         {
           "@context": "https://schema.org",
           "@type": "Article",
-          headline: "iDICE Skills-to-Jobs Programme (South-South): who can apply and how",
+          headline:
+            "iDICE Skills-to-Jobs Programme (South-South): eligibility and application guide",
           description:
-            "A plain-language guide to the free iDICE Skills-to-Jobs beneficiary application for young people in the South-South region of Nigeria.",
+            "A plain-language guide to programme eligibility, tracks and application preparation. Check the official portal for current intake status.",
           author: { "@type": "Organization", name: "Cyber Elias Academy" },
           publisher: {
             "@type": "Organization",
@@ -211,7 +214,7 @@ export const Route = createFileRoute("/opportunities/idice-skills-to-jobs")({
   component: IdiceOpportunity,
 });
 
-function ApplyButton({ label = "Apply on the official form" }: { label?: string }) {
+function ApplyButton({ label = "Check the official programme page" }: { label?: string }) {
   return (
     <Button asChild size="lg" className="h-auto min-h-12 px-5 py-3 text-center whitespace-normal">
       <a href={OFFICIAL_LINK} target="_blank" rel="noopener noreferrer">
@@ -259,10 +262,10 @@ function IdiceOpportunity() {
     <PageShell>
       <PageHero
         eyebrow="Opportunity · South-South"
-        title="Free skills-to-jobs training for young people in the South-South: iDICE applications are open"
-        description="The iDICE Skills-to-Jobs Programme is recruiting Nigerians aged 15–35 across six South-South states for training in creative and digital skills and links to jobs. Applying is free and takes one online form. This page explains who qualifies, what you will be asked, and what to have ready before you start."
+        title="iDICE Skills-to-Jobs Programme: eligibility and application guide"
+        description="A plain-language guide to the iDICE Skills-to-Jobs Programme, based on beneficiary-form information shared in October 2026. See the eligible states, training tracks and preparation checklist; check the official portal for current intake status. Cyber Elias Academy does not collect applications."
         meta={[
-          "Ages 15–35",
+          "Ages 15–35 · based on October 2026 form information",
           STATES.join(" · "),
           "Free to apply",
           "Women and persons with disabilities encouraged",
@@ -275,7 +278,7 @@ function IdiceOpportunity() {
           </Button>
         </div>
         <p className="text-muted-foreground mt-4 text-sm">
-          Official application link:{" "}
+          Official programme page:{" "}
           <a
             href={OFFICIAL_LINK}
             target="_blank"
@@ -286,6 +289,39 @@ function IdiceOpportunity() {
           </a>
         </p>
       </PageHero>
+
+      <section aria-labelledby="intake-status-heading" className="container-page pt-6">
+        <div
+          role="note"
+          className="border-border bg-muted/40 rounded-lg border p-5 sm:flex sm:items-center sm:justify-between sm:gap-6"
+        >
+          <div className="max-w-3xl">
+            <p className="text-primary text-xs font-semibold tracking-[0.12em] uppercase">
+              Current intake status
+            </p>
+            <h2
+              id="intake-status-heading"
+              className="font-display mt-2 text-lg font-semibold tracking-tight sm:text-xl"
+            >
+              Check the official portal before preparing an application
+            </h2>
+            <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+              Programme status can change. The details below reflect form information shared in
+              October 2026; this page has not independently confirmed whether applications are
+              currently being accepted. The official programme page controls current intake dates
+              and requirements.
+            </p>
+          </div>
+          <a
+            href={OFFICIAL_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary mt-4 inline-flex min-h-11 shrink-0 items-center font-semibold underline underline-offset-4 sm:mt-0"
+          >
+            Check the official portal <ExternalLink className="ml-1 size-4" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
 
       {/* At a glance */}
       <section className="container-page py-14 md:py-16">
@@ -433,7 +469,7 @@ function IdiceOpportunity() {
           <SectionHeading
             eyebrow="Before you open the form"
             title="What to have ready"
-            description="Gather these first. The form has file uploads and required fields, and it is easier to finish in one sitting when everything is on your phone already."
+            description="This checklist reflects the form information shared in October 2026. Confirm the current requirements on the official portal before preparing documents; if an intake is open, gathering these in advance can make the form easier to complete."
           />
           <ul className="mt-8 grid gap-3 md:grid-cols-2">
             {checklist.map((c) => (
@@ -485,7 +521,7 @@ function IdiceOpportunity() {
           ))}
         </ol>
         <div className="mt-10">
-          <ApplyButton label="I'm ready — open the official form" />
+          <ApplyButton label="Check current intake on the official portal" />
         </div>
       </section>
 
@@ -593,9 +629,10 @@ function IdiceOpportunity() {
             ))}
           </div>
           <p className="text-muted-foreground mt-8 max-w-3xl text-xs leading-relaxed">
-            This page summarises the official beneficiary application form as shared with partner
-            organisations in October 2026. No closing date was stated in that information, so apply
-            early. If anything here differs from the official form, the official form is correct.{" "}
+            This page summarises beneficiary-form information shared with partner organisations in
+            October 2026. The current intake status, deadline and requirements have not been
+            independently verified here. Check the official programme page before preparing or
+            submitting anything; it is the source of truth if details differ.{" "}
             <Link to="/editorial" className="text-primary hover:underline">
               How we handle corrections
             </Link>
@@ -605,10 +642,11 @@ function IdiceOpportunity() {
       </section>
 
       <CTASection
-        title="Ready? It takes one form."
-        description="Have your NIN, passport photo, ID and contact details on your phone, then apply on the official iDICE form. It is free."
-        primary={{ label: "Apply on the official form", to: OFFICIAL_LINK }}
-        secondary={{ label: "Back to what you need", to: `${PATH}#checklist` }}
+        title="Check the official portal for the next step."
+        description="Intake dates and form requirements can change. If applications are open, use only the official programme portal to apply. Applying is free; Cyber Elias Academy does not collect forms."
+        primary={{ label: "Check the official programme page", to: OFFICIAL_LINK }}
+        secondary={{ label: "Review the preparation checklist", to: `${PATH}#checklist` }}
+        footerNote="Programme intake dates and eligibility are set by iDICE · CEA does not collect applications"
       />
     </PageShell>
   );

@@ -3,9 +3,22 @@
 | Field       | Value                                          |
 | ----------- | ---------------------------------------------- |
 | Document ID | CEA-ACA-NOTE-OFF-002-S4                        |
-| Version     | 1.0                                            |
+| Version     | 1.1 (proposed)                                            |
+| Status  | Draft — not approved for delivery; independent review and pilot pending |
 | Course      | CEA-OFF-002 · Week 2 · Session 4 · 105 minutes |
 | Effective   | 2026-11-16                                     |
+
+**Session timing (105 minutes)**
+
+| Time | Activity |
+| --- | --- |
+| 0–10 | Check-in and retrieval (S3: Professional Documents) |
+| 10–25 | Topic and key concepts |
+| 25–45 | Instructor demonstration |
+| 45–70 | Guided practice |
+| 70–90 | Independent practice |
+| 90–100 | Knowledge check and feedback |
+| 100–105 | Summary and exit |
 
 **1 — Outcomes**
 Explain workbook vs worksheet; navigate rows, columns, cells, ranges; understand cell references;
@@ -35,22 +48,23 @@ as DD/MM/YY; autofit columns; border the table; freeze top row (View → Freeze)
 `sales-2026-11.xlsx`.
 
 **6 — Guided practice**
-Students replicate the sheet from a printed handout with 8 rows of data. Steps verified cell by
-cell: type, format, formulas, autofit. Instructor circulates. Everyone ends with a working total.
+Students open `GraceStores-sales.xlsx` from the fictional practice pack (use the first 8 data rows for this guided task). They verify
+cell by cell: data types, formatting, formulas and autofit. Instructor circulates; everyone ends with
+a working total. The file is also printable if the lab has no individual screen.
 
 **7 — Independent practice**
-Build your own 10-row list (expenses, marks, inventory — your choice) with at least one SUM, one
-AVERAGE and one MIN or MAX; format currency where money; save to `CEA-2026\Office\`.
+Use at least 10 fictional rows from `GraceStores-sales.xlsx` or the supplied practice card; add one
+SUM, one AVERAGE and one MIN or MAX; format currency where appropriate; save to `CEA-2026\Office\`.
 
 **8 — Real-world example**
-A catering business in Rumuola paid staff on "rough-rough" estimation until her niece built the
-same sheet we built today; the first month it caught ₦18,000 of overpayment. A formula is a
-politician who never lies.
+A fictional catering business replaces rough estimates with a checked spreadsheet and catches a
+calculation discrepancy. Formulas recalculate consistently, but they can still be wrong; check the
+inputs, ranges and results before relying on them.
 
 **9 — Knowledge check 4**
 
 1. Workbook vs worksheet? 2. Cell C7 means? 3. Which symbol starts a formula?
-2. What does Currency format show that General doesn't? 5. Write the formula for the total of cells E2 to E11.
+4. What does Currency format show that General doesn't? 5. Write the formula for the total of cells E2 to E11.
 
 **10 — Common mistakes**
 Forgetting the `=`; typing ₦ into a number and getting text (let the format add it); blaming Excel
@@ -63,10 +77,11 @@ Workbook>sheet>cell>range. Formats make numbers readable — don't type symbols.
 = and update when dragged. SUM/AVERAGE/MIN/MAX/COUNT cover 90% of beginner needs.
 
 **12 — Assignment**
-A2 begins: this session's sheet becomes your expense tracker — add one more week of data and a
-chart next session; due end of S5. 7.5%.
+A2 begins as a formative plan using the supplied fictional Grace Stores one-week expense dataset.
+Outline the table, live SUM and one suitable chart; do not use personal spending. Final A2 is due at
+S5 and is worth 7.5% total.
 
 **13 — Reflection**
 Formulas click slowly for some; that is normal. By S5 you sort, filter and chart — by S6 you present.
 
-**Control:** CEA-ACA-NOTE-OFF-002-S4 · v1.0 · © CEA.
+**Control:** CEA-ACA-NOTE-OFF-002-S4 · v1.1 (proposed) · © CEA.

@@ -409,7 +409,7 @@ function Figure({
 }) {
   return (
     <figure className={className}>
-      <div className="border-border overflow-hidden rounded-2xl border">
+      <div className="border-border overflow-hidden rounded-xl border">
         <Image
           src={src}
           alt={alt}
@@ -430,7 +430,7 @@ function Figure({
 
 function FeatureCard({ icon: Icon, title, body }: Feature) {
   return (
-    <div className="border-border bg-card h-full rounded-2xl border p-6">
+    <div className="border-border bg-card h-full rounded-xl border p-6">
       <span className="bg-primary/10 text-primary grid size-10 place-items-center rounded-xl">
         <Icon className="size-5" aria-hidden="true" />
       </span>
@@ -459,7 +459,12 @@ function BizzPage() {
         <div className="container-page py-14 md:py-20">
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
-              <a href="/products" className="text-muted-foreground mb-5 inline-block text-sm underline underline-offset-4">All product profiles</a>
+              <a
+                href="/products"
+                className="text-muted-foreground mb-5 inline-block text-sm underline underline-offset-4"
+              >
+                All product profiles
+              </a>
               <Eyebrow>CEA product · Bizz</Eyebrow>
               {/* `text-4xl` on the smallest screens is deliberate: at 320px the
                   longest word still fits, and the clamp-free size keeps the
@@ -513,7 +518,7 @@ function BizzPage() {
               </p>
             </div>
 
-            <div className="border-border bg-card relative overflow-hidden rounded-3xl border p-6 sm:p-8">
+            <div className="border-border bg-card relative overflow-hidden rounded-xl border p-6 sm:p-8">
               <Image
                 src="/images/bizz/bizz-logo.png"
                 alt="The Bizz logo: an orange shopping bag with a stylised B, beside the wordmark Bizz"
@@ -545,7 +550,7 @@ function BizzPage() {
         />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {problems.map((p) => (
-            <div key={p.title} className="border-border bg-card rounded-2xl border p-6">
+            <div key={p.title} className="border-border bg-card rounded-xl border p-6">
               <span className="bg-primary/10 text-primary grid size-10 place-items-center rounded-xl">
                 <p.icon className="size-5" aria-hidden="true" />
               </span>
@@ -555,7 +560,7 @@ function BizzPage() {
           ))}
         </div>
 
-        <div className="border-border my-12 overflow-x-auto rounded-2xl border">
+        <div className="border-border my-12 overflow-x-auto rounded-xl border">
           {/* `min-w` inside an overflow container: on a narrow phone the table
               scrolls sideways instead of crushing four columns into 90px each. */}
           <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
@@ -613,7 +618,7 @@ function BizzPage() {
           />
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {steps.map((s) => (
-              <li key={s.n} className="border-border bg-card relative rounded-2xl border p-6">
+              <li key={s.n} className="border-border bg-card relative rounded-xl border p-6">
                 <span className="font-mono text-muted-foreground text-xs font-semibold tracking-widest">
                   {s.n}
                 </span>
@@ -707,7 +712,7 @@ function BizzPage() {
           description="Two different jobs: help the seller write the listing, then make sure a search engine can find it once it exists. Neither one is a substitute for a decent photograph and an honest price."
         />
         <FeatureGrid items={aiFeatures} />
-        <div className="border-border bg-card mt-8 rounded-2xl border p-6 sm:p-8">
+        <div className="border-border bg-card mt-8 rounded-xl border p-6 sm:p-8">
           <div className="flex flex-wrap items-start gap-3">
             <ShieldAlert
               className="text-muted-foreground mt-0.5 size-5 shrink-0"
@@ -767,7 +772,7 @@ function BizzPage() {
               </p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <div className="border-border bg-card rounded-2xl border p-5">
+                <div className="border-border bg-card rounded-xl border p-5">
                   <Smartphone className="text-primary size-5" aria-hidden="true" />
                   <h3 className="font-display mt-3 text-base font-semibold">Android app</h3>
                   <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
@@ -775,7 +780,7 @@ function BizzPage() {
                     offline drafts, built in Kotlin on the same API.
                   </p>
                 </div>
-                <div className="border-border bg-card rounded-2xl border p-5">
+                <div className="border-border bg-card rounded-xl border p-5">
                   <Globe className="text-primary size-5" aria-hidden="true" />
                   <h3 className="font-display mt-3 text-base font-semibold">Web storefront</h3>
                   <p className="text-muted-foreground mt-1.5 text-sm leading-relaxed">
@@ -814,7 +819,7 @@ function BizzPage() {
         />
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
           {limits.map((l) => (
-            <div key={l.title} className="border-border bg-card rounded-2xl border p-6">
+            <div key={l.title} className="border-border bg-card rounded-xl border p-6">
               <ShieldAlert className="text-muted-foreground size-5" aria-hidden="true" />
               <h3 className="font-display mt-3 text-lg leading-snug font-semibold">{l.title}</h3>
               <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{l.body}</p>
@@ -822,7 +827,7 @@ function BizzPage() {
           ))}
         </div>
 
-        <div className="border-border bg-muted/30 mt-10 rounded-2xl border p-6 sm:p-8">
+        <div className="border-border bg-muted/30 mt-10 rounded-xl border p-6 sm:p-8">
           <div className="flex flex-wrap items-start gap-4">
             <ShieldAlert className="text-foreground mt-0.5 size-6 shrink-0" aria-hidden="true" />
             <div className="min-w-0 flex-1">
@@ -844,7 +849,7 @@ function BizzPage() {
       <section className="bg-muted/30 border-border border-y">
         <div className="container-page py-14 md:py-20">
           <SectionHeading eyebrow="Questions" title="The questions sellers ask first" />
-          <div className="border-border bg-card mt-8 divide-y rounded-2xl border">
+          <div className="border-border bg-card mt-8 divide-y rounded-xl border">
             {faqs.map((f) => (
               <details key={f.q} className="group px-5 py-4 sm:px-6">
                 <summary className="text-foreground flex cursor-pointer list-none items-start justify-between gap-4 text-sm font-semibold">
@@ -863,7 +868,7 @@ function BizzPage() {
             ))}
           </div>
 
-          <div className="border-border bg-card mt-10 rounded-2xl border p-6 sm:p-8">
+          <div className="border-border bg-card mt-10 rounded-xl border p-6 sm:p-8">
             <div className="flex flex-wrap items-center gap-3">
               <BadgeCheck className="text-primary size-5" aria-hidden="true" />
               <h3 className="font-display text-lg font-semibold">Start with one item</h3>

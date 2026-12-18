@@ -1,96 +1,148 @@
 # CEA Assessments — CEA-OFF-001 Typing & Computer Basics
 
-| Field          | Value                                  |
-| -------------- | -------------------------------------- |
-| Institution    | Cyber Elias Academy                    |
-| Document ID    | CEA-ACA-QA-OFF-001                     |
-| Version        | 1.0 · **Instructor use** (answer keys) |
-| Status         | Approved v1.0 — pending pilot          |
-| Effective date | 2026-11-16 · Review date 2027-02-16    |
+| Field          | Value                                       |
+| -------------- | ------------------------------------------- |
+| Institution    | Cyber Elias Academy                         |
+| Document ID    | CEA-ACA-QA-OFF-001                          |
+| Version        | 1.1 (proposed) · Instructor use             |
+| Status         | Draft — pending pilot and academic approval |
+| Prepared by    | CEA academic development                    |
+| Reviewed by    | — pending independent academic review —     |
+| Approved by    | —                                           |
+| Effective date | Not effective until approved                |
+| Review date    | Before first pilot; after pilot feedback    |
 
-All four knowledge checks: five questions, in session, self-marked, 2.5% each. Marking: full
-correct = 2.5, partially correct = 1.5, attempt = 0.5, blank = 0.
+## 1. Assessment overview
 
-## Knowledge check 1 — Session 1
+| Component                     |   Weight | Evidence                                                              |
+| ----------------------------- | -------: | --------------------------------------------------------------------- |
+| Knowledge checks 1–4          |      10% | 2.5% each; five short questions per check.                            |
+| Practical workbook            |      25% | Five domains, five points each; see the marking rubric.               |
+| Assignments A1–A3             |      15% | 5% each; safe start/leave, typing log, file organisation.             |
+| Final practical project       |      40% | Nine observable criteria, scored 0–2; 18 raw points scaled to 40%.    |
+| Demonstration and explanation |      10% | One safety/file/source decision explained in the learner's own words. |
+| **Total**                     | **100%** |                                                                       |
 
-1. Name three hardware parts and one peripheral.
-2. What is the difference between sleep and shut down?
-3. Where is the Start menu, and what does it open?
-4. What should you never do to “turn off” a computer in normal use?
-5. What is a window — name two things you can do with one.
+**Pass rule:** at least 50% overall **and** independent completion of critical gates P3, P7 and P8
+(or successful reassessment). A learner's mark remains provisional while an internet-dependent
+criterion is pending because of a service failure. Arrange a make-up observation; do not record a
+missed opportunity as learner failure or as demonstrated competence.
 
-**Answers:** 1) e.g. monitor, keyboard, mouse; peripheral e.g. printer. 2) Sleep keeps the
-session in memory for fast wake; shutdown closes all programs and powers off fully. 3) Bottom-left button; opens applications, search, settings and power. 4) Hold the power button (except absolute emergency / instructor instruction). 5) A window is an application's work area; move / resize / minimise / maximise / close.
+## 2. Knowledge checks
 
-## Knowledge check 2 — Session 2
+Each check is worth 2.5%. Five questions are worth 0.5% each: fully correct = 0.5; partially correct
+but showing the main idea = 0.25; no relevant response = 0. Questions are formative as well as
+scored: the instructor reviews the answer and corrects a misconception before the learner leaves.
+Accept a short spoken, written, demonstrated or agreed accessible response.
 
-1. What are the three mouse click types and what does each do?
-2. Which keys do your index fingers rest on, and which finger types `;`?
-3. What does Caps Lock do, and how do you know it is on?
-4. What does Ctrl+Z do? Give a real situation.
-5. What is accuracy, and why does it matter more than raw speed?
+### KC1 — Session 1: Understanding the Computer
 
-**Answers:** 1) Left = select/activate; right = context menu; double-click = open. 2) F and J; right pinky types `;`. 3) Toggles capital letters; the key's LED lights. 4) Undo; e.g. restoring a paragraph deleted by mistake. 5) Correct characters ÷ all typed;
-wrong characters must be retyped, costing more time.
+1. Name one input device and one output device.
+2. What is the difference between the monitor and the computer body?
+3. What does Start help you find?
+4. When might you sign out instead of shutting down?
+5. What is a safe first response if the screen stays dark after one power press?
 
-## Knowledge check 3 — Session 3
+### KC2 — Session 2: Keyboard & Mouse
 
-1. What is a path? Read `D:\Portfolio\design\flyer.png` aloud.
-2. What does F2 do? What does Ctrl+Shift+N do?
-3. What is the Recycle Bin, and name two ways files bypass it.
-4. Why must you eject a USB drive?
-5. Name two red flags in a download link.
+1. What does right-click usually show?
+2. Where do many touch typists rest their fingers to start?
+3. What does Ctrl+Z do?
+4. Which shortcut saves in many text programs?
+5. Why do we record a typing baseline before practice?
 
-**Answers:** 1) The full location address of a file; D drive → Portfolio → design → flyer.png. 2) Rename; new folder. 3) Holds deleted items for restore; Shift+Delete and USB deletion bypass. 4) Windows caches writes in memory; eject flushes them so no corruption occurs. 5) Unexpected `.exe`/`.zip` extension, mismatched name vs content, pressure language, unknown
-sender, impossible promise ("free ₦…"), link not matching the claimed site.
+### KC3 — Session 3: Files & Internet
 
-## Knowledge check 4 — Session 4
+1. What is the difference between a file and a folder?
+2. In `Documents\CEA-Practice\Notes\class-note.txt`, which part is the filename?
+3. What is the difference between copying and moving a file?
+4. Why should you wait for a copy to finish before removing a USB drive?
+5. Name two checks to make before opening a downloaded file.
 
-1. What makes a password strong? Give an example pattern you can remember.
-2. What is an attachment, and how do you download one safely?
-3. Name three scam red flags.
-4. Why should you never click a link in a "your account will close" email?
-5. Where do files stored "in the cloud" physically live, and what does that protect you from?
+### KC4 — Session 4: Digital Independence
 
-**Answers:** 1) 12+ characters, mixed case/digits/symbols, unique — e.g. three random words +
-digits + symbol. 2) A file sent with an email; open only after checking sender and extension;
-download saves a copy locally. 3) Urgency; odd/mismatched sender or link; credential request
-(any three of: spelling errors, "too good to be true", pressure). 4) It leads where the attacker
-wants — your credentials go to a fake page. 5) The provider's data centres; protects against
-device loss/theft and enables sharing by link.
+1. Name the four parts to check before sending an email.
+2. Does the CEA simulator send a real message? How can you tell?
+3. Why must passwords and one-time codes stay private?
+4. Name two warning signs in a fictional message that requests a code urgently.
+5. Give one safe way to check whether an account message is real.
 
----
+## 3. Workbook practical evidence (25%)
 
-## Practical assessment sheet (Session 4 final)
+Score five domains from 0–5 using the rubric in `11-marking-rubrics/CEA-OFF-001-marking-rubrics.md`:
 
-Observed, unaided. One mark per observable criterion.
+1. machine parts, safe start and leave;
+2. mouse, keyboard, shortcuts and typing practice record;
+3. folder path, file operations and USB handling;
+4. source check and known-file download;
+5. email/form simulation and privacy-safe scam response.
 
-| #   | Observable behaviour                                 | Yes | Not yet |
-| --- | ---------------------------------------------------- | --- | ------- |
-| P1  | Powers on, logs in with a strong password            | ☐   | ☐       |
-| P2  | Creates and correctly names a folder                 | ☐   | ☐       |
-| P3  | Saves a Notepad document inside it                   | ☐   | ☐       |
-| P4  | Finds an official file online using search           | ☐   | ☐       |
-| P5  | Downloads it and checks the extension                | ☐   | ☐       |
-| P6  | Composes an email with attachment; correct recipient | ☐   | ☐       |
-| P7  | Sends and confirms it left the outbox/sent folder    | ☐   | ☐       |
-| P8  | Locates the sent mail afterwards                     | ☐   | ☐       |
-| P9  | Signs out / safe shut-down at the end                | ☐   | ☐       |
+Use the learner's demonstrated result and workbook evidence. Do not award points merely for a
+filled box, a signature or the number of pages completed. If a device, file or service was not
+available, record **pending** and provide another opportunity.
 
-Banding: 9/9–8/9 → exceeds expectations · 7/9 → competent · 6/9 → reassess (one retry) ·
-≤5/9 → not yet competent. Critical gates (P1, P3, P6) — any failure = reassessment regardless
-of count.
+## 4. Assignments (15%)
 
-## Competency checklist (course-level, for the cohort file)
+| Assignment                   | Due       | Evidence                                                                                        | Weight |
+| ---------------------------- | --------- | ----------------------------------------------------------------------------------------------- | -----: |
+| A1 — Safe start and shutdown | Session 2 | Ordered steps and reason not to pull power; demonstration if available.                         |     5% |
+| A2 — Typing practice log     | Session 3 | Four five-minute practice entries or supervised equivalent; honest record, no account required. |     5% |
+| A3 — File organisation       | Session 4 | Named folder structure, two supplied fictional files in the correct locations, paths recorded.  |     5% |
 
-| Competency                 | Evidence source        | Result |
-| -------------------------- | ---------------------- | ------ |
-| C1 Power, login, desktop   | S2 entry check + final |        |
-| C2 Hardware & care         | KC1 + oral             |        |
-| C3 Mouse & keyboard        | Timed practical        |        |
-| C4 Typing ≥15 WPM, ≥90%    | Typing test            |        |
-| C5 Files & folders         | Workbook 3.x + final   |        |
-| C6 Safe browsing/downloads | KC3 + activity 3.3     |        |
-| C7 Email & forms           | KC4 + workbook 4.x     |        |
-| C8 Digital safety          | KC4 + scenario drill   |        |
-| C9 Independent workflow    | Final observation      |        |
+Use the assignment scale in the rubric. Give feedback and an opportunity to complete missing evidence.
+Do not apply a late penalty where device access, accessibility support, power or internet was the
+barrier; arrange the evidence fairly. The learner may not substitute personal/customer data for the
+supplied examples.
+
+## 5. Final practical — P1–P9
+
+The 15-minute project is defined in `10-final-project/CEA-OFF-001-final-project.md`. Start at the
+signed-in CEA practice desktop. Learners work individually, preferably at the same time on separate
+stations. Score each criterion 0–2 using the rubric. Maximum raw score = 18; project mark is
+`(raw score ÷ 18) × 40` percentage points.
+
+| ID  | Observable behaviour                                                                          | Critical gate?             |
+| --- | --------------------------------------------------------------------------------------------- | -------------------------- |
+| P1  | Creates the requested `CEA-Final` folder in the named location.                               | No                         |
+| P2  | Types the supplied fictional note and saves it with the requested name.                       | No                         |
+| P3  | Closes, locates and reopens the saved note in the correct folder.                             | **Yes**                    |
+| P4  | Opens the instructor-approved CEA source and identifies the expected practice-file name/type. | No                         |
+| P5  | Downloads the known practice file and checks its source, name and type before opening.        | No; defer if service fails |
+| P6  | Composes a clear simulated message to the assigned `@example.test` address.                   | No                         |
+| P7  | Attaches the supplied practice file, completes the simulated send and finds it in Sent.       | **Yes**                    |
+| P8  | Refuses a fictional request for a password/code and names a safe verification action.         | **Yes**                    |
+| P9  | Closes practice material and signs out or shuts down as directed.                             | No                         |
+
+A criterion is 2 when correct and independent; 1 when partly correct, self-corrected or completed
+after one neutral reminder; 0 when not demonstrated or unsafe. Critical gates require **2**. A
+reasonable accommodation is not a prompt. The instructor may repeat the task instructions before
+the timer but must not give step-by-step cues once the assessment starts.
+
+If the internet is unavailable, complete the offline part and record P5 as pending. Book a short
+make-up observation when the known source is available. The local email simulator remains usable
+without internet if it has been downloaded with its attachment.
+
+## 6. Demonstration and explanation (10%)
+
+During or immediately after the practical, ask the learner to explain one action or decision (for
+example, why they checked the source, where they saved the note, or why they refused a code request).
+Use the 0–4 scale in the marking rubric and convert with `(score ÷ 4) × 10` percentage points.
+Credit a clear spoken, written, pointed-to or otherwise accessible explanation. Do not grade accent,
+confidence, speed of speech or grammar beyond whether the intended reasoning is understandable.
+
+## 7. Course-level competency record
+
+| Competency                                     | Evidence                                | Result |
+| ---------------------------------------------- | --------------------------------------- | ------ |
+| C1 Start/sign-in/navigation/sign-out           | Session 1 practical observation         |        |
+| C2 Component roles and safe boundaries         | KC1 and Session 1                       |        |
+| C3 Mouse, keyboard and shortcuts               | Workbook 2.1–2.3                        |        |
+| C4 Typing baseline, final result and next goal | Workbook 2.4; target is not a pass gate |        |
+| C5 File/folder operations and USB              | Workbook 3.1–3.4; P1–P3                 |        |
+| C6 Browser/source/download                     | KC3; Activity 3.3; P4–P5                |        |
+| C7 Simulated email and mock form               | KC4; Activities 4.1–4.2; P6–P7          |        |
+| C8 Credential and scam safety                  | KC4; Activity 4.3; P8                   |        |
+| C9 Independent workflow                        | P1–P9 and explanation                   |        |
+
+Record **Demonstrated / Not yet / Pending** for each competency and note the next practice step.
+Do not record passwords, real message contents or unnecessary personal data on this sheet.

@@ -223,7 +223,7 @@ Homework: extend the lab with a CSRF guard before Friday."
               </Badge>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="bg-gradient-brand shadow-glow relative overflow-hidden rounded-xl p-4 text-white">
+              <div className="bg-gradient-brand shadow-glow relative overflow-hidden rounded-xl p-4 text-primary-foreground">
                 <PlaySquare className="size-5" />
                 <p className="font-display mt-2 text-sm font-extrabold">
                   Middleware & request lifecycle

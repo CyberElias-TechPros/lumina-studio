@@ -31,16 +31,15 @@ const verbose = process.argv.includes("--verbose");
 const SRC = join(root, "src");
 
 /**
- * The one brand colour that must never be a literal: it is a token, it has an
- * accessible-on-paper sibling, and it appears in 80+ places. Anything else that
- * is genuinely one-off (the WhatsApp green, print styles) is intentionally not
- * listed — a blunt "no hex ever" rule would be ignored within a week.
+ * Retired brand literals that must not creep back into source. The live Academy
+ * palette is tokenized in styles.css; standalone recovery pages, teaching
+ * examples and service-brand colours may still need carefully scoped literals.
  */
 const BANNED_HEX = [
   {
     hex: "#d6fe52",
-    replacement: "frontier-lime",
-    why: "the brand lime has an oklch token; as text it is 1.03:1 on warm paper",
+    replacement: "brand-accent",
+    why: "retired lime from the former palette; use the Academy blue token instead",
   },
 ];
 

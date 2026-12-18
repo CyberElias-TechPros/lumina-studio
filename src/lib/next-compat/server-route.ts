@@ -1,7 +1,8 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { blogPosts } from "@/data/blog";
 import { getDigitalProduct } from "@/data/digital-products";
-import { findSession } from "@/data/academy";
+import { findCourse, findSession } from "@/data/academy";
+import { getCourseToolkit } from "@/data/course-toolkits";
 import { resolveBlogSlugRedirect } from "@/lib/legacy-redirects";
 import { AI_LESSON_INDEX } from "@/data/ai-lessons-index.generated";
 
@@ -19,6 +20,18 @@ export function checkServerRoute(pathname: string, params: Record<string, string
 
   if (pathname.startsWith("/classes/") && params.courseSlug && params.sessionSlug) {
     if (!findSession(params.courseSlug, params.sessionSlug)) notFound();
+  }
+
+  if (pathname.startsWith("/manuals/") && params.courseSlug && !findCourse(params.courseSlug)) {
+    notFound();
+  }
+
+  if (
+    pathname.startsWith("/tools/courses/") &&
+    params.courseSlug &&
+    !getCourseToolkit(params.courseSlug)
+  ) {
+    notFound();
   }
 
   if (pathname.startsWith("/shop/") && params.slug && !getDigitalProduct(params.slug)) {

@@ -6,24 +6,28 @@
 | Document title | Course Specification — Microsoft Office                                       |
 | Course code    | CEA-OFF-002                                                                   |
 | Document ID    | CEA-ACA-SPEC-OFF-002                                                          |
-| Version        | 1.0                                                                           |
-| Status         | Approved v1.0 — pending pilot                                                 |
-| Prepared by    | CEA academic development                                                      |
-| Reviewed by    | Cyber Elias (Owner), 2026-11-16 · Approved by Cyber Elias (Owner), 2026-11-16 |
-| Effective date | 2026-11-16 · Review date 2027-02-16                                           |
+| Version        | 1.1 (proposed)                                                        |
+| Status         | Draft — not approved for delivery pending pilot and academic sign-off |
+| Prepared by    | CEA academic development                                               |
+| Reviewed by    | — pending independent academic review —                               |
+| Approved by    | —                                                                      |
+| Effective date | Not effective until approved                                           |
+| Review date    | Before first pilot; after pilot feedback                               |
 
 ## 1. Identity
 
-- **Title:** Microsoft Office · **Department:** Office & Data · **Level:** Absolute beginner
+- **Title:** Microsoft Office · **Department:** Office & Data · **Level:** Beginner (basic computer confidence required)
 - **Duration:** 3 weeks · 6 sessions · 2 sessions/week · 105 min each · **630 guided minutes**
 - **Independent practice target:** 3–6 hours · **Fee:** ₦30,000 · **Cohort:** max 15
-- **Delivery:** On-site, Windows machines with Microsoft Office (academy licence) or Word/Excel/PowerPoint trial
+- **Delivery:** On-site, Windows machines with Microsoft Office (academy licence) or a verified learner licence.
+- **Assessment capacity:** Up to 15 learners may enrol, but final assessments must be scheduled in waves of no
+  more than five learners per assessor/station; do not attempt 15 sequential presentations in one 105-minute block.
 
 ## 2. Description
 
 The most requested skill in Nigerian job adverts: "computer literate" means able to produce a clean
-Word document, a working Excel sheet and a decent PowerPoint. Three weeks take an absolute beginner
-from opening the apps to leaving with three finished artefacts — a CV or business document exported
+Word document, a working Excel sheet and a decent PowerPoint. Three weeks take a computer-confident learner with no Office experience
+from opening the apps to leaving with three finished artefacts — a fictional CV or business document exported
 to PDF, a sales/expense sheet with live formulas and a chart, and a presentation delivered aloud.
 
 ## 3. Purpose
@@ -40,7 +44,7 @@ skills without practice decay instantly; this course is built around producing f
 
 ## 5. Entry requirements
 
-- **CEA-OFF-001 Typing & Computer Basics** or observed equivalent (power on, files, typing ≥ 15 WPM)
+- **CEA-OFF-001 Typing & Computer Basics** or observed equivalent (power on/log in, mouse and keyboard use, and basic file/folder tasks; no speed threshold)
 - A practice machine at the academy (no laptop needed)
 - Software: Microsoft Word, Excel, PowerPoint (any 2016+ or Microsoft 365)
 
@@ -72,15 +76,17 @@ By the end, the student can:
 | 2   | 1    | Document Formatting    | document-formatting    |
 | 3   | 2    | Professional Documents | professional-documents |
 | 4   | 2    | Excel Fundamentals     | excel-fundamentals     |
-| 5   | 2    | Practical Excel        | practical-excel        |
+| 5   | 3    | Practical Excel        | practical-excel        |
 | 6   | 3    | PowerPoint             | powerpoint             |
 
 Week themes (site-aligned): Week 1 — Microsoft Word · Week 2 — Professional Word + Excel fundamentals · Week 3 — Practical Excel + PowerPoint.
 
 ## 9. Practical exercises
 
-Workbook CEA-ACA-WB-OFF-002: typed business letter, CV, formatted report page, expense sheet with
-formulas, chart from data, 6-slide deck, print/PDF export checklist.
+Workbook CEA-ACA-WB-OFF-002 and the fictional practice pack in `07-practice-files/`: typed business
+letter, CV, formatted report page, formula-driven expense sheet, one chart from supplied data, a 6-slide
+deck, and a print/PDF export checklist. Do not require real personal, family, customer or business records;
+use fictional examples and placeholder contact details.
 
 ## 10. Assessment plan (100%)
 
@@ -92,15 +98,23 @@ formulas, chart from data, 6-slide deck, print/PDF export checklist.
 | Final practical project (document + spreadsheet + presentation) | 40%    |
 | Practical demonstration & explanation (show-and-tell)           | 10%    |
 
-Pass ≥ 50% **and** critical gate: a printed/PDF Word document opened in a different application and a
-spreadsheet cell whose formula is live (edit a number, totals change). One reassessment per
-component within two weeks; +1 grade boundary max.
+Scoring: six 5-item knowledge checks give 30 raw marks, scaled as `raw / 30 × 10`; 26 workbook
+checklist items are scaled as `completed / 26 × 25`; A1 and A2 are each marked out of 7.5; final
+criteria P1–P8 are each scored 0–2 (16 raw marks), scaled as `raw / 16 × 40`; show-and-tell is a
+separate score out of 10 and is not also counted in P8. The final practical passes at 10/16 or higher
+with both P2 and P4 gates passed.
+
+Pass the course at ≥ 50% overall **and** pass the final practical: export the Word artefact to PDF and
+open it in a different application or on another device (P2); edit a spreadsheet input and demonstrate
+a live formula updating (P4). One reassessment per component within two weeks; +1 grade boundary max.
 
 ## 11. Final project
 
 **"Three artefacts, one sitting"** (brief CEA-ACA-FP-OFF-002): under observation, produce (a) a
-formatted CV or business letter exported to PDF; (b) an expense/sales sheet with a live SUM total
-and one chart, printed; (c) deliver a 5–7 slide presentation aloud. Marked with CEA-ACA-RUB-OFF-002.
+fictional CV or business letter exported to PDF; (b) a sheet with at least eight rows and three live
+formulas including SUM, plus one labelled chart; and (c) a 5–7 slide presentation delivered aloud in
+3–4 minutes. Use only the supplied fictional scenario and placeholder details. The production block is
+60 minutes per learner; oral presentations and the separately marked one-minute show-and-tell follow.
 
 ## 12. Completion & certification
 
@@ -110,11 +124,13 @@ hands-on completion; not an external qualification.
 
 ## 13. Further learning
 
-Data Entry (CEA-OFF-003) → Digital Marketing (CEA-BIZ-001) or Web Design (CEA-WEB-001).
-Progression: Advanced Excel/spreadsheets and data analytics (CEA-OFF-006, rotating).
+Data Entry (CEA-OFF-003) → Digital Marketing (CEA-BUS-002) or Web Design (CEA-WEB-002).
+Progression: Advanced Excel/spreadsheets and Data Analytics (CEA-OFF-005, rotating). These codes follow
+the current internal course index and must be confirmed by the academic lead before external use.
 
 ## 14. Change history
 
-| Version | Change        | Date       |
-| ------- | ------------- | ---------- |
-| 1.0     | Initial draft | 2026-11-16 |
+| Version | Change                                                                 | Date       |
+| ------- | ---------------------------------------------------------------------- | ---------- |
+| 1.0     | Initial owner-directed v1.0 draft; approved to pilot, not pilot-tested | 2026-11-16 |
+| 1.1     | Proposed desk-review corrections; not independently reviewed or approved | 2026-12-16 |

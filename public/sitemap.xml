@@ -160,6 +160,15 @@
     <loc>https://www.cea.ng/tools/cloud-explainer</loc>
   </url>
   <url>
+    <loc>https://www.cea.ng/tools/cv-builder</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/project-quote-builder</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/cvss-calculator</loc>
+  </url>
+  <url>
     <loc>https://www.cea.ng/tools/security-assessment</loc>
   </url>
   <url>
@@ -1538,5 +1547,71 @@
   </url>
   <url>
     <loc>https://www.cea.ng/classes/it-support/support-simulation</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/microsoft-office</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/computer-basics-typing</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/data-entry</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/graphic-design</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/web-design</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/web-development</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/digital-marketing</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/social-media-management</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/computer-repairs</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/cybersecurity</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/business-freelancing</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/content-creation</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/online-teaching</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/digital-productivity</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/ai-productivity</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/mobile-app-development</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/photography</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/video-editing</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/wordpress</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/data-analytics</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/computer-networking</loc>
+  </url>
+  <url>
+    <loc>https://www.cea.ng/tools/courses/it-support</loc>
   </url>
 </urlset>

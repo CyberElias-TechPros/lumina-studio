@@ -3,14 +3,15 @@
 | Field       | Value                         |
 | ----------- | ----------------------------- |
 | Document ID | CEA-ACA-NOTE-OFF-003-S1       |
-| Version     | 1.0                           |
+| Version     | 1.1 (proposed)                           |
 | Session     | 1 of 4 · 105 minutes · Week 1 |
-| Status      | Approved v1.0 — pending pilot |
+| Status      | Draft — proposed v1.1; independent review, pilot and approval pending |
 
 ## 0–10 · Review & warm-up
 
-Welcome. Quick demo: two typists race 30 seconds on a messy register excerpt at the board. Class
-counts errors in each. Takeaway: this course is about being trusted with records, not fast fingers.
+Welcome. Instructor shows two short fictional entry examples with different errors; learners
+identify the mismatch, not who typed faster. Takeaway: this course practises careful verification,
+not speed competition.
 
 ## 10–25 · Teaching block
 
@@ -23,55 +24,62 @@ structured record → verification.
 is a field (surname, phone, date joined). Never merge cells in a raw data sheet. Never leave a blank
 where a field belongs — flag it.
 
-**Data types.** Text (names, addresses, phone numbers with leading zeros — always text!), number
-(quantities, amounts — no "₦" typed into the cell; format does the symbol), date (DD/MM/YYYY in
-our locale; Excel stores internally as a serial number), boolean/yes-no (paid? yes/no, not maybe).
-Wrong type = poisoned data downstream: "0123456789" stored as number becomes 123456789.
+**Data types.** Text (names, addresses and identifiers), number (quantities and amounts — do not
+type "₦" into the value; apply a number format), date (use the stated unambiguous format), and
+yes/no values. Phone-like practice values such as `080X0000001` are invented, non-dialable
+placeholders and must be stored as text so the leading zero remains. A numeric-looking identifier
+such as `00001234` is not a quantity.
 
-**Accuracy mindset & detail discipline.** 98% accuracy is the professional bar — 2 errors per 100
-cells hidden in a thousand-row sheet is still 20 wrong phone numbers. Habits: eyes source→cell,
-fingers land, verify by reading back; one record at a time; flag & move on; never "fix" by guessing.
+**Accuracy mindset & detail discipline.** For this course's fixed test, accuracy is correct cells
+divided by 200. The 98% course gate means at least 196 correct cells; it is a training threshold,
+not a universal industry standard. Habits: eyes source→cell, one record at a time, verify in batches,
+flag uncertainty and never "fix" by guessing.
 
-**Speed is the third skill, not the first.** Professional data-entry roles quote 40–70 WPM. Speed
-comes from rhythm and posture, learned after accuracy is automatic.
+**Speed is reported, not gated.** Job measures vary by task and field count; this course sets no
+universal WPM or records-per-hour target. We practise a repeatable timing method in S4 and report
+its result beside accuracy.
 
 ## 25–45 · Guided demonstration
 
-Instructor demonstrates a 10-row entry from a paper form at deliberate pace, narrating eye
-movements. Then converts a copied "bad register" on screen into field-consistent rows: surname
-separated from first name, phone as text with leading zero, date as real date.
+Instructor demonstrates a 10-row entry from the supplied fictional `S1-register-source.csv`,
+narrating the source-to-cell check. Then opens a separate copy of `S1-register-errors.csv` and
+shows how to correct the seven planted issues without changing the clean source.
 
 ## 45–70 · Guided practice
 
-In pairs on machines: type the 12-row **Grace Stores stock-card** paper sheet into Excel. Then,
-as a class, find all 7 planted problems in the projected answer (two missing phones, one date in
-MM/DD, one capitalised all-caps name, one ₦ typed into a number cell, one merged cell, one blank
-row used as "spacing").
+In pairs on machines: type the 12 fictional records from `S1-register-source.csv` into a new
+spreadsheet. Then inspect a separate copy of `S1-register-errors.csv` and find the seven planted
+issues: two missing phone placeholders, one ambiguous date, one inconsistent name case, one amount
+stored as text, one duplicate record and one blank row.
 
-## 70–95 · Independent practice
+## 70–90 · Independent practice
 
-Solo: your **neighbourhood-shop inventory** sheet (course practice file) — 25 rows, six fields.
-Instructor circulates with the yellow-flag rule: unsure → yellow fill → move on → raise hand at end.
+Solo: make a working copy of `S1-register-errors.csv`, locate and correct the seven planted
+issues against the clean source, and write a short check note. Instructor circulates with the
+flag-and-ask rule: unsure → mark the cell as a query → continue → raise it before submission.
 
-## 95–110 · Correction & check
+## 90–100 · Correction & check
 
-KC1: (1) A record and a field — define each. (2) Why is a phone number text, not a number?
-(3) 98% accuracy means what in a 500-row sheet? (4) What do you do with a cell you can't read?
-(5) Name two reasons speed comes after accuracy. Self-mark; discuss Q4.
+KC1: (1) A record and a field — define each. (2) Why is a phone placeholder text, not a number?
+(3) What is the Block A denominator and the minimum passing count? (4) What do you do with an
+unclear practice value? (5) Why does this course report speed without setting a pass threshold?
+Self-mark; discuss Q3–Q4.
 
-## 110–120 · Summary & next session
+## 100–105 · Summary & next session
 
 Accuracy first, verifiable second, fast third. Next: the spreadsheet home of data entry — formatting,
 sort, filter and de-duplication.
 
 ## Answers — KC1
 
-1. Record = one row/one entity. Field = one attribute column. 2) Leading zeros + never computed
-   on; Excel strips leading zero from numbers. 3) Up to 10 wrong cells — sounds small, is a bad address
-   book. 4) Yellow-flag it; never guess; raise at end. 5) Bad data costs more to fix than slow entry;
-   speed built on wrong habits compounds errors.
+1. Record = one row/one entity; field = one attribute. 2) The leading zero is part of the
+   fictional identifier; phone placeholders are stored as text. 3) Block A has 200 scored cells;
+   at least 196 must be correct (no more than four errors). 4) Mark it as a query, continue, and ask;
+   never guess. 5) Speed expectations vary by task; the course records a practice result and method
+   without gating speed.
 
 ## Homework (30 min)
 
-Type your own grocery list (10+ items) into a fresh sheet with fields Item/Qty/Price/Date; bring
-it to S2.
+Create a small fictional list with ten invented items and quantities, or re-use a copy of
+`S1-register-source.csv`; use no household purchases or real contact/business data. Bring the
+practice workbook to S2.

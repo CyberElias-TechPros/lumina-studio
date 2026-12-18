@@ -9,7 +9,6 @@ export type SkillWorld = {
   id: string;
   code: string;
   title: string;
-  accent: "lime" | "iris" | "orange";
   tagline: string;
   summary: string;
   skills: string[];
@@ -25,7 +24,6 @@ export const SKILL_WORLDS: SkillWorld[] = [
     id: "compute",
     code: "COMPUTE",
     title: "Computer Basics & Office",
-    accent: "lime",
     tagline: "From touching a mouse to producing real work.",
     summary:
       "Master files, folders, calm typing, Word documents, Excel spreadsheets and clean presentations for everyday work.",
@@ -47,7 +45,6 @@ export const SKILL_WORLDS: SkillWorld[] = [
     id: "create",
     code: "CREATE",
     title: "Graphic Design & Content",
-    accent: "orange",
     tagline: "Visual communication that looks deliberate.",
     summary:
       "Design posters, flyers, social carousels and short-form photo/video content with clear layout, typography and hierarchy.",
@@ -66,7 +63,6 @@ export const SKILL_WORLDS: SkillWorld[] = [
     id: "build",
     code: "BUILD",
     title: "Web Design & Development",
-    accent: "iris",
     tagline: "Write real HTML, CSS and JavaScript that ships.",
     summary:
       "Go from semantic markup and responsive Flexbox/Grid layouts to interactive pages and real deployed websites.",
@@ -85,7 +81,6 @@ export const SKILL_WORLDS: SkillWorld[] = [
     id: "analyze",
     code: "ANALYZE",
     title: "Data, Spreadsheets & SQL",
-    accent: "lime",
     tagline: "Turn messy rows into decisions you can trust.",
     summary:
       "Clean records, write SUMIF/VLOOKUP spreadsheet formulas, and query multi-table databases with SQL.",
@@ -107,7 +102,6 @@ export const SKILL_WORLDS: SkillWorld[] = [
     id: "connect",
     code: "CONNECT",
     title: "Hardware, Repairs & Security",
-    accent: "orange",
     tagline: "Keep machines, networks and accounts safe.",
     summary:
       "Diagnose hardware faults, manage Wi-Fi/LAN connectivity, practise strong passwords and spot phishing links.",
@@ -126,7 +120,6 @@ export const SKILL_WORLDS: SkillWorld[] = [
     id: "grow",
     code: "GROW",
     title: "Marketing & Freelancing",
-    accent: "iris",
     tagline: "Price work fairly and reach real customers.",
     summary:
       "Package a skill, communicate with clients, run structured social campaigns, and deliver work reliably.",
@@ -145,7 +138,6 @@ export const SKILL_WORLDS: SkillWorld[] = [
     id: "intelligence",
     code: "INTELLIGENCE",
     title: "AI Engineering & Prompting",
-    accent: "iris",
     tagline: "Use modern AI carefully — and understand how it works.",
     summary:
       "Work through CEA's 542-lesson open AI engineering curriculum: structured prompting, Python foundations, evaluation and building real tools.",
@@ -162,47 +154,30 @@ export const SKILL_WORLDS: SkillWorld[] = [
   },
 ];
 
-const ACCENT_STYLES: Record<
-  SkillWorld["accent"],
-  { chip: string; badge: string; dot: string; border: string }
-> = {
-  lime: {
-    chip: "border-frontier-lime bg-frontier-lime text-[#101214]",
-    badge: "bg-frontier-lime/15 text-frontier-lime border-frontier-lime/35",
-    dot: "bg-frontier-lime",
-    border: "border-frontier-lime/40",
-  },
-  iris: {
-    chip: "border-[#7774ff] bg-[#7774ff] text-white",
-    badge: "bg-[#7774ff]/20 text-[#b7b5ff] border-[#7774ff]/40",
-    dot: "bg-[#7774ff]",
-    border: "border-[#7774ff]/45",
-  },
-  orange: {
-    chip: "border-[#f17c52] bg-[#f17c52] text-[#101214]",
-    badge: "bg-[#f17c52]/20 text-[#ffb094] border-[#f17c52]/40",
-    dot: "bg-[#f17c52]",
-    border: "border-[#f17c52]/45",
-  },
+const ACCENT_STYLE = {
+  chip: "border-brand-accent bg-brand-accent text-brand-accent-foreground",
+  badge: "bg-brand-accent/15 text-brand-accent border-brand-accent/35",
+  dot: "bg-brand-accent",
+  border: "border-brand-accent/40",
 };
 
 export function HeroSkillCore() {
   const [selectedId, setSelectedId] = useState<string>("compute");
   const active = SKILL_WORLDS.find((w) => w.id === selectedId) ?? SKILL_WORLDS[0];
-  const style = ACCENT_STYLES[active.accent];
+  const style = ACCENT_STYLE;
 
   return (
-    <div className="rounded-xl border border-[#2c333c] bg-[#161a1f]/95 p-5 shadow-2xl sm:p-6">
-      <div className="flex items-center justify-between gap-3 border-b border-[#242a31] pb-4">
+    <div className="rounded-xl border border-brand-panel-border bg-brand-panel-raised/95 p-5 shadow-2xl sm:p-6">
+      <div className="flex items-center justify-between gap-3 border-b border-brand-panel-border/75 pb-4">
         <div>
-          <p className="font-mono text-xs font-semibold tracking-[0.14em] text-frontier-lime uppercase">
+          <p className="font-mono text-xs font-semibold tracking-[0.14em] text-brand-accent uppercase">
             CEA Skill Core · 07 Worlds
           </p>
-          <p className="mt-0.5 text-xs text-[#9ea7b4]">
+          <p className="mt-0.5 text-xs text-brand-panel-muted">
             Tap or hover a territory to inspect what you can learn and build
           </p>
         </div>
-        <span className="hidden rounded-full border border-[#2c333c] bg-[#242a31] px-2.5 py-1 font-mono text-xs text-[#f4f1e9] sm:inline-block">
+        <span className="hidden rounded-full border border-brand-panel-border bg-brand-panel-soft px-2.5 py-1 font-mono text-xs text-brand-panel-foreground sm:inline-block">
           LIVE PATHWAYS
         </span>
       </div>
@@ -215,7 +190,7 @@ export function HeroSkillCore() {
       >
         {SKILL_WORLDS.map((world) => {
           const isSelected = world.id === active.id;
-          const s = ACCENT_STYLES[world.accent];
+          const s = ACCENT_STYLE;
           return (
             <button
               key={world.id}
@@ -228,7 +203,7 @@ export function HeroSkillCore() {
                 "inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border px-3.5 font-mono text-xs font-semibold tracking-wider transition-all",
                 isSelected
                   ? s.chip
-                  : "border-[#2c333c] bg-[#1e2329] text-[#d6dce4] hover:border-[#f4f1e9]/40 hover:text-white",
+                  : "border-brand-panel-border bg-brand-panel-soft text-brand-panel-muted hover:border-brand-panel-foreground/40 hover:text-white",
               )}
             >
               <span
@@ -243,7 +218,7 @@ export function HeroSkillCore() {
 
       {/* Active world preview readout */}
       <div
-        className={cn("mt-5 rounded-xl border bg-[#101214] p-5 transition-colors", style.border)}
+        className={cn("mt-5 rounded-xl border bg-brand-panel p-5 transition-colors", style.border)}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span
@@ -254,39 +229,39 @@ export function HeroSkillCore() {
           >
             {active.code}
           </span>
-          <span className="font-mono text-xs text-[#9ea7b4]">{active.course.meta}</span>
+          <span className="font-mono text-xs text-brand-panel-muted">{active.course.meta}</span>
         </div>
 
-        <h2 className="font-display mt-3 text-xl font-semibold tracking-tight text-[#f4f1e9] sm:text-2xl">
+        <h2 className="font-display mt-3 text-xl font-semibold tracking-tight text-brand-panel-foreground sm:text-2xl">
           {active.title}
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#c6cdd6]">{active.summary}</p>
+        <p className="mt-2 text-sm leading-relaxed text-brand-panel-muted">{active.summary}</p>
 
         <div className="mt-4 flex flex-wrap gap-1.5">
           {active.skills.map((skill) => (
             <span
               key={skill}
-              className="rounded-lg border border-[#242a31] bg-[#181c20] px-2.5 py-1 text-xs text-[#d6dce4]"
+              className="rounded-lg border border-brand-panel-border/75 bg-brand-panel-raised px-2.5 py-1 text-xs text-brand-panel-muted"
             >
               {skill}
             </span>
           ))}
         </div>
 
-        <div className="mt-5 grid gap-2.5 border-t border-[#242a31] pt-4 sm:grid-cols-2">
+        <div className="mt-5 grid gap-2.5 border-t border-brand-panel-border/75 pt-4 sm:grid-cols-2">
           <Link
             to={active.course.to}
-            className="group flex min-h-[44px] items-center justify-between rounded-xl bg-frontier-lime px-4 py-2 text-xs font-bold text-[#101214] transition-opacity hover:opacity-95"
+            className="group flex min-h-[44px] items-center justify-between rounded-xl bg-brand-accent px-4 py-2 text-xs font-bold text-brand-accent-foreground transition-opacity hover:opacity-95"
           >
             <span>Course: {active.course.label}</span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>
           <Link
             to={active.lab.to}
-            className="group flex min-h-[44px] items-center justify-between rounded-xl border border-[#2c333c] bg-[#242a31] px-4 py-2 text-xs font-semibold text-[#f4f1e9] transition-colors hover:border-[#f4f1e9]/40"
+            className="group flex min-h-[44px] items-center justify-between rounded-xl border border-brand-panel-border bg-brand-panel-soft px-4 py-2 text-xs font-semibold text-brand-panel-foreground transition-colors hover:border-brand-panel-foreground/40"
           >
             <span>Lab: {active.lab.label}</span>
-            <ArrowRight className="size-4 text-frontier-lime" />
+            <ArrowRight className="size-4 text-brand-accent" />
           </Link>
         </div>
       </div>
@@ -297,14 +272,14 @@ export function HeroSkillCore() {
 export function SkillUniverseExplorer() {
   const [selectedId, setSelectedId] = useState<string>("analyze");
   const active = SKILL_WORLDS.find((w) => w.id === selectedId) ?? SKILL_WORLDS[0];
-  const style = ACCENT_STYLES[active.accent];
+  const style = ACCENT_STYLE;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[0.42fr_0.58fr] lg:items-start">
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
         {SKILL_WORLDS.map((world) => {
           const isSelected = world.id === active.id;
-          const s = ACCENT_STYLES[world.accent];
+          const s = ACCENT_STYLE;
           return (
             <button
               key={world.id}
@@ -313,8 +288,8 @@ export function SkillUniverseExplorer() {
               className={cn(
                 "flex min-h-[58px] items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all",
                 isSelected
-                  ? "border-frontier-lime/60 bg-[#242a31] text-white"
-                  : "border-[#242a31] bg-[#161a1f] text-[#b4bac4] hover:border-[#3a424d] hover:text-white",
+                  ? "border-brand-accent/60 bg-brand-panel-soft text-white"
+                  : "border-brand-panel-border/75 bg-brand-panel-raised text-brand-panel-muted hover:border-brand-panel-border hover:text-white",
               )}
             >
               <span className="min-w-0">
@@ -322,14 +297,14 @@ export function SkillUniverseExplorer() {
                   <span className={cn("size-2 rounded-full", s.dot)} aria-hidden="true" />
                   {world.code}
                 </span>
-                <span className="font-display mt-0.5 block truncate text-base font-semibold text-[#f4f1e9]">
+                <span className="font-display mt-0.5 block truncate text-base font-semibold text-brand-panel-foreground">
                   {world.title}
                 </span>
               </span>
               <ArrowRight
                 className={cn(
                   "size-4 shrink-0 transition-transform",
-                  isSelected ? "translate-x-0.5 text-frontier-lime" : "opacity-40",
+                  isSelected ? "translate-x-0.5 text-brand-accent" : "opacity-40",
                 )}
                 aria-hidden="true"
               />
@@ -338,7 +313,7 @@ export function SkillUniverseExplorer() {
         })}
       </div>
 
-      <div className={cn("rounded-xl border bg-[#161a1f] p-6 sm:p-8", style.border)}>
+      <div className={cn("rounded-xl border bg-brand-panel-raised p-6 sm:p-8", style.border)}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span
             className={cn(
@@ -348,20 +323,22 @@ export function SkillUniverseExplorer() {
           >
             {active.code} TERRITORY
           </span>
-          <span className="font-mono text-xs text-[#9ea7b4]">{active.course.meta}</span>
+          <span className="font-mono text-xs text-brand-panel-muted">{active.course.meta}</span>
         </div>
 
-        <h3 className="font-display mt-4 text-2xl font-semibold tracking-tight text-[#f4f1e9] sm:text-3xl">
+        <h3 className="font-display mt-4 text-2xl font-semibold tracking-tight text-brand-panel-foreground sm:text-3xl">
           {active.tagline}
         </h3>
-        <p className="mt-3 text-sm leading-relaxed text-[#c6cdd6] sm:text-base">{active.summary}</p>
+        <p className="mt-3 text-sm leading-relaxed text-brand-panel-muted sm:text-base">
+          {active.summary}
+        </p>
 
-        <div className="mt-6 grid gap-4 border-y border-[#242a31] py-5 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 border-y border-brand-panel-border/75 py-5 sm:grid-cols-2">
           <div>
-            <p className="font-mono text-xs font-semibold tracking-wider text-[#9ea7b4] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-wider text-brand-panel-muted uppercase">
               Skills you build
             </p>
-            <ul className="mt-2.5 space-y-1.5 text-sm text-[#f4f1e9]">
+            <ul className="mt-2.5 space-y-1.5 text-sm text-brand-panel-foreground">
               {active.skills.map((s) => (
                 <li key={s} className="flex items-center gap-2">
                   <span className={cn("size-1.5 rounded-full", style.dot)} aria-hidden="true" />
@@ -371,21 +348,21 @@ export function SkillUniverseExplorer() {
             </ul>
           </div>
           <div>
-            <p className="font-mono text-xs font-semibold tracking-wider text-[#9ea7b4] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-wider text-brand-panel-muted uppercase">
               Tools &amp; finished work
             </p>
             <div className="mt-2.5 flex flex-wrap gap-1.5">
               {active.tools.map((t) => (
                 <span
                   key={t}
-                  className="rounded-lg border border-[#2c333c] bg-[#101214] px-2.5 py-1 font-mono text-xs text-[#d6dce4]"
+                  className="rounded-lg border border-brand-panel-border bg-brand-panel px-2.5 py-1 font-mono text-xs text-brand-panel-muted"
                 >
                   {t}
                 </span>
               ))}
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-[#b4bac4]">
-              <strong className="text-[#f4f1e9]">Output: </strong>
+            <p className="mt-3 text-xs leading-relaxed text-brand-panel-muted">
+              <strong className="text-brand-panel-foreground">Output: </strong>
               {active.output}
             </p>
           </div>
@@ -394,35 +371,35 @@ export function SkillUniverseExplorer() {
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           <Link
             to={active.course.to}
-            className="flex flex-col justify-between rounded-xl border border-frontier-lime/40 bg-frontier-lime/10 p-3.5 transition-colors hover:bg-frontier-lime/18"
+            className="flex flex-col justify-between rounded-xl border border-brand-accent/40 bg-brand-accent/10 p-3.5 transition-colors hover:bg-brand-accent/18"
           >
-            <GraduationCap className="size-4 text-frontier-lime" aria-hidden="true" />
-            <span className="mt-2 block text-xs font-semibold text-[#f4f1e9]">
+            <GraduationCap className="size-4 text-brand-accent" aria-hidden="true" />
+            <span className="mt-2 block text-xs font-semibold text-brand-panel-foreground">
               {active.course.label}
             </span>
-            <span className="mt-0.5 block font-mono text-xs text-frontier-lime">
+            <span className="mt-0.5 block font-mono text-xs text-brand-accent">
               View syllabus →
             </span>
           </Link>
           <Link
             to={active.lab.to}
-            className="flex flex-col justify-between rounded-xl border border-[#2c333c] bg-[#101214] p-3.5 transition-colors hover:border-[#7774ff]/60"
+            className="flex flex-col justify-between rounded-xl border border-brand-panel-border bg-brand-panel p-3.5 transition-colors hover:border-brand-accent/60"
           >
-            <Terminal className="size-4 text-[#7774ff]" aria-hidden="true" />
-            <span className="mt-2 block text-xs font-semibold text-[#f4f1e9]">
+            <Terminal className="size-4 text-brand-accent" aria-hidden="true" />
+            <span className="mt-2 block text-xs font-semibold text-brand-panel-foreground">
               {active.lab.label}
             </span>
-            <span className="mt-0.5 block font-mono text-xs text-[#a6a4ff]">Open lab →</span>
+            <span className="mt-0.5 block font-mono text-xs text-brand-accent">Open lab →</span>
           </Link>
           <Link
             to={active.note.to}
-            className="flex flex-col justify-between rounded-xl border border-[#2c333c] bg-[#101214] p-3.5 transition-colors hover:border-[#f17c52]/60"
+            className="flex flex-col justify-between rounded-xl border border-brand-panel-border bg-brand-panel p-3.5 transition-colors hover:border-brand-accent/60"
           >
-            <BookOpen className="size-4 text-[#f17c52]" aria-hidden="true" />
-            <span className="mt-2 block text-xs font-semibold text-[#f4f1e9]">
+            <BookOpen className="size-4 text-brand-accent" aria-hidden="true" />
+            <span className="mt-2 block text-xs font-semibold text-brand-panel-foreground">
               {active.note.label}
             </span>
-            <span className="mt-0.5 block font-mono text-xs text-[#f17c52]">Read free →</span>
+            <span className="mt-0.5 block font-mono text-xs text-brand-accent">Read free →</span>
           </Link>
         </div>
       </div>

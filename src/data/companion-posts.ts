@@ -1303,15 +1303,16 @@ export const companionPosts: BlogPost[] = [
   },
 
   /* ================================================================
-   * 14. "soc room" — 190 impressions at position 12.97, zero clicks.
+   * 14. "soc room" — 190 impressions at position 12.97 in the earlier export, zero clicks.
    *
-   * This is the largest single impression block in the export after the
-   * megabyte cluster. The two meanings are genuinely different questions:
+   * The earlier query cluster had two genuinely different meanings:
    *   "soc room"        -> the security operations centre (190 imp, pos 12.97)
    *   "soc room design" -> an interior design brief (15 imp, position 1.0)
-   * The site's existing SOC article answers neither reliably, because it never
-   * says which question it is answering. This one answers the first and hands
-   * the second somewhere honest.
+   * This explainer answers the direct security-operations question and identifies
+   * the design-intent mismatch. A later user-supplied Search Console view reports
+   * 605 impressions and no clicks for "soc room" but gives no landing-page split.
+   * Keep this as the canonical definition; the older SOC lesson now focuses on
+   * tiered work and shift handovers rather than duplicating the same title.
    * ================================================================ */
   {
     slug: "what-a-soc-room-is",

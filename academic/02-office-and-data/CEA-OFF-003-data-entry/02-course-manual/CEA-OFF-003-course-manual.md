@@ -3,46 +3,56 @@
 | Field       | Value                         |
 | ----------- | ----------------------------- |
 | Document ID | CEA-ACA-MAN-OFF-003           |
-| Version     | 1.0                           |
-| Status      | Approved v1.0 — pending pilot |
-| Effective   | 2026-11-16                    |
+| Version     | 1.1 (proposed)                           |
+| Status      | Draft — proposed v1.1; independent review, pilot and approval pending |
+| Effective   | Not effective — proposed draft pending approval |
 
 ## What you will walk out with
 
-A measured, verifiable skill set: your accuracy rate on two timed tests, a cleaned real-world
-spreadsheet to take to interviews, a file-organisation system, and an honest one-page report of
-your own numbers. Not a vague promise that you are "good at data entry" — evidence.
+A measured course practice result, a cleaned fictional spreadsheet, a file-organisation routine and
+an anonymous one-page report of the test method and outcome. These are classroom exercises, not
+client deliverables, employment credentials or proof of performance on real records.
+
+**Practice-data rule:** use only the supplied fictional pack. Do not bring, type, upload, photograph or
+submit real personal, family, student, staff, customer, financial, health, school, church or business
+records. No personal Google account is required.
 
 ## The four sessions
 
+Proposed delivery: two weeks, four 105-minute sessions (420 guided minutes). S4 is scheduled in
+105-minute waves of no more than five learners per assessor/station.
+
 ### S1 — Data Discipline
 
-What data entry really is: independent records, not typing. Fields (name, date, phone, amount),
-data types (text, number, date, boolean), the accuracy mindset, attention to detail, forms vs
-tables vs spreadsheets. Speed is meaningless below 98% accuracy; we build accuracy first, speed second.
+What data entry is: moving values from a source into structured records, not typing for its own
+sake. Fields (name, date, placeholder, amount), data types (text, number, date, boolean), accuracy
+habits and forms vs tables vs spreadsheets. The course gate is ≥98% on the fixed 200-cell fictional
+test; speed is recorded for practice only, with no WPM pass threshold.
 
 ### S2 — Spreadsheets for Data Work
 
-Rows and columns as records and fields. Entering and formatting data — dates DD/MM/YYYY, phone
-numbers stored as text with leading zeros, names in Title Case. Sorting, filtering, removing
-duplicates, freeze panes. You will clean a 200-row messy sheet.
+Rows and columns as records and fields. Importing the 200-row fictional CSV, formatting dates as
+`YYYY-MM-DD`, keeping the non-dialable phone placeholders as text, sorting, filtering and reviewing
+duplicates. The supplied file includes 12 duplicate rows; five are in the first 40 data rows.
 
 ### S3 — Transcription & Validation
 
-Copying accurately from source documents: forms, receipts, paper registers. Double-keying
-spot-check technique. File naming conventions (`2026-11-member-register-v2.xlsx`), folder
-organisation hierarchies, validation rules (required fields, formats, ranges), error checking
-against source — flag, never guess.
+Copying accurately from the supplied fictional form and practice records. Double-keying and
+spot-check techniques. File naming (`2026-12-16-PracticeDataset-v1.xlsx`), folder organisation,
+validation rules (required fields, formats, ranges), and source checks — flag uncertainty, never
+guess. No real forms or records are used.
 
 ### S4 — Accuracy & Speed Practical
 
-The measured day: accuracy test and speed test on realistic data, a full spreadsheet cleanup, and
-the one-page report — rows processed, errors found, accuracy %, speed, what you'd improve next.
+Block A: a 15-minute entry check on 40 fictional records × five fields (200 cells); the gate is at
+least 196 correct. Block B: a five-minute text-speed sample, reported only. The 500-record fictional
+cleanup and anonymous one-page report are portfolio practice due within seven days, not timed work.
 
 ## Assessment weighting
 
-KCs 10% · workbook 25% · A1 cleaned register 15% · accuracy/speed final 40% · show-and-tell 10%.
-Your accuracy final must reach 98% — that is the certificate gate. Speed is reported honestly, not gated.
+Knowledge checks 10% · workbook 25% · A1 fictional cleaned register 15% · final assessment package
+F1–F7 40% · separate show-and-tell 10%. The final practical gate is ≥ 98% on Block A (at least 196/200 correct).
+Speed is reported with its method and is not gated; the 500-row cleanup is a non-timed portfolio task due within seven days.
 
 ## Classroom rules
 

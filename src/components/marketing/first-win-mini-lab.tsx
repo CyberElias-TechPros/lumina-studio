@@ -71,7 +71,7 @@ export function FirstWinMiniLab() {
   const [offerLine, setOfferLine] = useState(
     "Fresh meat pies & celebration cakes delivered in 45 mins.",
   );
-  const [accentChoice, setAccentChoice] = useState<"lime" | "iris" | "orange">("lime");
+  const [accentChoice, setAccentChoice] = useState<"navy" | "sky" | "white">("navy");
 
   // Task 3: Calm 1-sentence keyboard warmup
   const [typed, setTyped] = useState("");
@@ -303,9 +303,9 @@ export function FirstWinMiniLab() {
                   <div className="mt-1.5 flex flex-wrap gap-2">
                     {(
                       [
-                        ["lime", "Electric Lime"],
-                        ["iris", "Digital Iris"],
-                        ["orange", "Signal Orange"],
+                        ["navy", "Academy Navy"],
+                        ["sky", "Academy Blue"],
+                        ["white", "White"],
                       ] as const
                     ).map(([key, label]) => (
                       <button
@@ -326,30 +326,30 @@ export function FirstWinMiniLab() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#2c333c] bg-[#101214] p-6 text-[#f4f1e9]">
-                <p className="font-mono text-xs tracking-widest text-[#9ea7b4] uppercase">
+              <div className="rounded-xl border border-brand-panel-border bg-brand-panel p-6 text-brand-panel-foreground">
+                <p className="font-mono text-xs tracking-widest text-brand-panel-muted uppercase">
                   Live Browser Preview
                 </p>
                 <h3 className="font-display mt-2 text-xl font-semibold tracking-tight">
                   {shopName || "Your Business Name"}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#c6cdd6]">
+                <p className="mt-2 text-sm leading-relaxed text-brand-panel-muted">
                   {offerLine || "Describe what your customers get clearly in one sentence."}
                 </p>
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                   <span
                     className={cn(
-                      "inline-flex min-h-[38px] items-center rounded-full px-4 text-xs font-bold text-[#101214]",
-                      accentChoice === "lime" && "bg-frontier-lime",
-                      accentChoice === "iris" && "bg-[#7774ff] text-white",
-                      accentChoice === "orange" && "bg-[#f17c52]",
+                      "inline-flex min-h-[38px] items-center rounded-full px-4 text-xs font-bold",
+                      accentChoice === "navy" && "bg-brand-panel text-brand-panel-foreground",
+                      accentChoice === "sky" && "bg-brand-accent text-brand-accent-foreground",
+                      accentChoice === "white" && "bg-brand-panel-foreground text-brand-panel",
                     )}
                   >
                     Order on WhatsApp →
                   </span>
                   <Link
                     to="/tools/code-studio"
-                    className="font-mono text-xs font-semibold text-frontier-lime hover:underline"
+                    className="font-mono text-xs font-semibold text-brand-accent hover:underline"
                   >
                     Continue in Code Studio →
                   </Link>

@@ -4,129 +4,166 @@
 | -------------- | --------------------------------------------------------- |
 | Institution    | Cyber Elias Academy                                       |
 | Document ID    | CEA-ACA-NOTE-OFF-001-S2                                   |
-| Version        | 1.0                                                       |
-| Status         | Approved v1.0 — pending pilot                             |
+| Version        | 1.1 (proposed)                                            |
+| Status         | Draft — pending instructor pilot and academic approval    |
+| Prepared by    | CEA academic development                                  |
 | Course         | CEA-OFF-001 Typing & Computer Basics · Week 1 · Session 2 |
 | Duration       | 105 minutes                                               |
-| Effective date | 2026-11-16 · Review date 2027-02-16                       |
+| Reviewed by    | — pending independent academic review —                   |
+| Approved by    | —                                                         |
+| Effective date | Not effective until approved                              |
+| Review date    | Before first pilot; after pilot feedback                  |
 
-**1 — Learning outcomes**
+## 1. Lesson identification
 
-By the end of this session you will be able to:
+**Materials:** practice computer, mouse or touchpad, keyboard, short printed typing passage, timer,
+workbook typing log. Use the same passage and timing at baseline and at the end of the course. Do
+not require a typing website account or install a typing program.
 
-1. Perform the core mouse actions: left/right click, double-click, drag-and-drop, scroll.
-2. Name the key groups on a keyboard: letters, numbers, function keys, modifiers and navigation keys.
-3. Use modifier keys correctly — Shift, Ctrl, Alt, Caps Lock, Enter, Backspace, Delete, Spacebar,
-   arrow keys, Home/End.
-4. Apply the correct home-row finger placement and type 15+ WPM at 90%+ accuracy (stretch: 25 WPM).
+| Minutes | Activity                                   |
+| ------: | ------------------------------------------ |
+|    0–10 | A1 check-in and safe start retrieval       |
+|   10–25 | Mouse, keyboard and home-row concepts      |
+|   25–45 | Instructor demonstration                   |
+|   45–70 | Guided mouse, shortcut and typing practice |
+|   70–90 | Independent practice and baseline record   |
+|  90–100 | Knowledge check and feedback               |
+| 100–105 | Summary and A2 assignment                  |
 
-**2 — Prerequisite knowledge**
+## 2. Learning outcomes
 
-Session 1 (all of it). You must be able to log in and open Notepad unaided. Session 2 begins with a
-three-minute "power drill" to check exactly that — if it is shaky, we fix it first.
+By the end of this session, the learner can:
 
-**3 — Introduction**
+1. Use a single click, double-click, right-click, scroll and drag-and-drop on a practice task.
+2. Locate common letter, number, modifier, editing and navigation keys on the learner's keyboard.
+3. Place fingers on the home row (or use an agreed accessible alternative) and practise without
+   rushing.
+4. Use Ctrl+C, Ctrl+V, Ctrl+Z, Ctrl+S and Alt+Tab on non-sensitive practice text.
+5. Record a low-pressure typing baseline using the class passage and explain that accuracy comes
+   before speed.
 
-Watch your phone for a minute: your thumbs already know where every letter is without looking. The
-keyboard is the same skill — _muscle memory_. Nobody types fast because they see the keys; they
-type fast because their fingers learned the map. Today we install that map properly: correct
-position, correct fingers, deliberate practice. By the end of this course, typing is not something
-you do — it is how you think onto the screen.
+## 3. Prerequisite knowledge
 
-**4 — Key concepts**
+Session 1: reach the Windows desktop, open a text editor and close it. If the learner needs more
+practice, give them a brief supported start before adding new skills; do not shame or leave them
+idle.
 
-- **Mouse actions.** Left click = select/activate. Right click = context menu. Double-click = open.
-  Drag-and-drop = move something by holding the left button. Scroll wheel = move the page up/down.
-- **Keyboard layout.** Left block: function keys (F1–F12), letters (QWERTY), numbers row (1–0),
-  Tab, Caps Lock, Shift, Ctrl, Alt, Spacebar, Enter, Backspace, Delete, arrows, Home/End.
-- **Home row.** A–S–D–F (left hand) and J–K–L–; (right hand). Thumbs rest on the spacebar.
-  Every other key is reached from home row and returns to it.
-- **Modifier keys.** Shift = capitals and symbols. Ctrl = shortcuts ("control"). Alt = menu access
-  ("alternate"). Caps Lock = toggle capitals (watch the indicator light; it surprises everyone once).
-- **Shortcuts you now know.** Ctrl+C (copy), Ctrl+X (cut), Ctrl+V (paste), Ctrl+Z (undo), Ctrl+S
-  (save), Ctrl+P (print), Alt+Tab (switch windows), Ctrl+W (close window), Ctrl+A (select all).
-- **WPM and accuracy.** Words per minute counts five characters as one word. Speed without
-  accuracy is useless — a fast wrong letter is slower than a slower right one because you retype.
+## 4. Introduction
 
-**5 — Instructor demonstration**
+The keyboard is a map. You do not need to memorise every key today. Learn where your hands start,
+find the keys you need, and look at the words you are typing. A short, accurate practice is more
+useful than a fast drill full of mistakes.
 
-1. **Mouse lab.** The instructor demonstrates each action on screen projected; students replicate
-   on their machines: left click the Start button; right-click the desktop for the context menu;
-   double-click the Recycle Bin; drag a desktop icon into a new position; scroll a Notepad window.
-2. **Keyboard map.** Point out letters (left hand QWET zone vs right hand), numbers row, Enter,
-   and the modifiers in the bottom corners. Locate F, J (the bumps), and the spacebar.
-3. **Finger placement.** Both hands on home row, fingers slightly curved, wrists floating.
-   Index fingers on F and J. Tap keys diagonally (return to home each time).
-4. **First drill.** `fff jjj fff jjj fjfj fjfj` then `asdf jkl;` slowly, watching NOT the keyboard.
-   Emphasise: look at the screen or the card, never down at the keys.
-5. **Shortcut drill.** In Notepad: type a sentence → select it with the mouse → Ctrl+C → new line →
-   Ctrl+V. Then Ctrl+Z to undo. Feel how a shortcut replaces three menu visits.
-6. **WPM baseline.** Students take a 2-minute baseline typing test (untimed pressure-free) to see
-   today's starting speed and accuracy. Recorded on the workbook log — it is for you, not a grade.
+## 5. Key concepts
 
-**6 — Guided practice**
+- **Mouse/touchpad:** a single click selects or activates; a double-click commonly opens a desktop
+  item; a right-click opens a menu of actions; dragging holds and moves; scrolling moves through a
+  page. A touchpad may use taps or two-finger scrolling instead.
+- **Keyboard layout:** letter and number keys, function keys, modifier keys (Shift, Ctrl, Alt and
+  sometimes the Windows key), editing keys (Backspace/Delete), Enter, Spacebar, arrows and other
+  navigation keys. Layouts and labels can differ; point at the learner's actual keyboard.
+- **Home row:** commonly A–S–D–F for the left hand and J–K–L–; for the right, with thumbs near the
+  spacebar. Small raised marks on F and J help some typists find the starting position by touch.
+  Adapt hand position for comfort, disability, keyboard layout or assistive technology.
+- **Shortcuts:** Ctrl+C copies selected practice text; Ctrl+V pastes; Ctrl+Z undoes; Ctrl+S saves;
+  Alt+Tab switches between open programs. Shortcuts can vary by program.
+- **Words per minute (WPM):** use one test method consistently. For the class log,
+  `net WPM = (correct characters ÷ 5) ÷ minutes`; record accuracy separately as
+  `correct characters ÷ total typed characters × 100`. A correction method or typing site may
+  calculate differently, so note the method and do not compare unlike tests.
 
-1. Mouse obstacle course (5 min): open three windows, switch between them, move and resize, close
-   all — without using Alt+Tab until the last round (then compare).
-2. Home-row anchoring (10 min): place fingers, close eyes, find F and J by touch. Repeat until
-   instant.
-3. Drill set A (15 min): `asdf jkl;` → `as df jk l;` with spaces; letters added one at a time in
-   order e–i–o–u. Slow, even rhythm beats fast, uneven tapping. The instructor circulates and
-   corrects finger assignment.
-4. Shortcut chain (10 min): open Notepad, type "Cyber Elias Academy", select all (Ctrl+A), copy
-   (Ctrl+C), paste twice (Ctrl+V ×2), undo once (Ctrl+Z), save (Ctrl+S) as `session2.txt` on the
-   Desktop.
+## 6. Instructor demonstration
 
-**7 — Independent practice**
+1. Show single-click, double-click, right-click, scroll and drag on harmless desktop items. Explain
+   that a touchpad can perform similar actions with taps and gestures.
+2. Point out the learner's letter keys, number row, Shift, Ctrl, Alt, Enter, Spacebar,
+   Backspace/Delete and arrows. Demonstrate a key combination slowly: hold Ctrl, tap C, release.
+3. Place hands comfortably on the home row. Show the F/J marks where available. Keep wrists
+   relaxed and shoulders loose; no posture is identical for every body.
+4. Open the basic text editor. Type the supplied fictional practice sentence slowly while looking
+   at the screen. Correct one mistake with Backspace; do not restart the whole passage.
+5. Demonstrate Ctrl+A, Ctrl+C, Ctrl+V and Ctrl+Z using only the sample sentence. Save a harmless
+   file as `session-2-practice.txt`; show where it is saved.
+6. Run the one-minute baseline with the class passage. Explain the timer, accuracy record and
+   formula. Say aloud that this is a starting point, not a grade.
 
-1. **Drill set B (15 min)** from the workbook: `g h t y n m` added, then `r u`, then full alphabet
-   sentences: “the cat sat on the mat” typed repeatedly, then “she sells sea shells…”.
-2. **Accuracy check:** take a 1-minute typing test; record WPM and accuracy in the log.
-3. **Self-assessment:** on a scale 1–5, rate (a) mouse control, (b) finding keys without looking,
-   (c) modifier awareness — and write one sentence on what you will drill this week.
+**Expected result:** learners can perform the mouse actions, locate useful keys and save a simple
+practice file. The baseline is recorded even if the learner is slow or makes errors.
 
-**8 — Real-world example**
+## 7. Guided practice
 
-A church secretary typing the weekly bulletin from a Word document is not paid to hunt keys —
-they are paid to produce the bulletin. Two volunteers type the same 60-word paragraph: one at
-18 WPM with errors, one at 35 WPM clean. The second finishes in under two minutes and goes to help
-with chairs. Same keyboard, same alphabet; the difference is deliberate home-row practice.
+1. **Mouse or touchpad (5 minutes):** select an icon, open the assigned text editor, scroll a page,
+   and open a context menu. Use the learner's available device.
+2. **Keyboard map (5 minutes):** point to the keys in Section 5. Each learner names one key and says
+   what it does.
+3. **Home-row practice (10 minutes):** start with `asdf jkl;`, then add short letter groups from
+   the instructor card. Pause when hands or eyes feel tired.
+4. **Shortcut practice (5 minutes):** copy one line, paste it, undo once and save. The instructor
+   checks that the text changed as expected.
 
-**9 — Knowledge check 2**
+## 8. Independent practice
 
-1. What are the three mouse click types and what does each do?
-2. Which keys do your index fingers rest on, and which finger uses `;`?
-3. What does Caps Lock do, and how do you know it is on?
-4. What does Ctrl+Z do? Give a real situation.
-5. What is accuracy, and why does it matter more than raw speed?
+1. Type the provided two-line fictional passage for one minute. Record the result as **baseline**;
+   do not erase a lower score or retake until it looks better.
+2. Save the passage as `session-2-practice.txt` in the workbook's named practice folder.
+3. Circle one focus for the next practice: home-row starting position, looking at the screen,
+   accurate spaces, or a comfortable pace.
 
-**10 — Common mistakes and troubleshooting**
+## 9. Real-world example
 
-- **Looking down at the keys:** the single biggest cause of slow typing. Cover the keyboard with the
-  card if needed; retrain the fingers, not the eyes.
-- **Wrong finger for a key:** faster to relearn now than to perpetuate; instructor will reset your
-  finger map on request.
-- **Caps Lock surprises:** if everything comes out capitalised, press Caps Lock once — the small LED
-  on the key tells you its state.
-- **Pain or tension:** wrists must float, shoulders down, breaks every 15 minutes; report pain —
-  we stop the drill, no heroics.
-- **Mouse grip and double-click speed:** some mice are tuned fast; Windows Settings → Bluetooth &
-  devices → Mouse slows the double-click threshold. Say so rather than struggle.
+A fictional shop assistant uses a keyboard to update a short stock list. If the assistant checks the
+screen and corrects one typo before saving, the file is more useful than a faster list with errors.
 
-**11 — Lesson summary**
+## 10. Assessment — Knowledge Check 2
 
-- Mouse: left = select, right = context, double = open, drag = move, wheel = scroll.
-- Keyboard map: letters centre-left, numbers above, modifiers at the edges, spacebar centre.
-- Home row A–S–D–F | J–K–L–; — fingers always return there.
-- Accuracy before speed; drills little and often.
-- Shortcuts are multipliers: Ctrl+C/V/Z/S, Alt+Tab.
+1. What does right-click usually show?
+2. Where do many touch typists rest their fingers to start?
+3. What does Ctrl+Z do?
+4. Which shortcut saves in many text programs?
+5. Why do we record a baseline before practising?
 
-**12 — Assignment (due Session 3)**
+**Success criteria:** learner describes or demonstrates the relevant mouse action, home-row start,
+undo/save and baseline purpose. Accept a demonstration or an accessible alternative where speech,
+vision or hand movement makes the written form unsuitable.
 
-A2 — Practise one drill row per day (workbook log). By Session 3, type "the quick brown fox jumps
-over the lazy dog" three times; log your best WPM and accuracy. (Counts toward practical marks.)
+## 11. Common mistakes and troubleshooting
 
-**13 — Reflection and progress**
+- **Looking down constantly:** pause, find the home-row position again and type more slowly. Do not
+  cover the keyboard unless the learner chooses that strategy.
+- **Pressing several keys at once:** show one modifier at a time and let the learner repeat.
+- **Unexpected text or a closed window:** use Undo where available; restore the supplied sample if
+  needed. Do not practise on personal or important files.
+- **Double-click does not open:** one click selects; double-click speed and touchpad settings vary.
+  Use the method available on that computer rather than blaming the learner.
+- **Pain, numbness or strain:** stop the drill, adjust the setup and ask what support is needed.
+  Do not require “wrists floating” or continued typing through discomfort.
+- **Pressure about the score:** explain that one short test is a baseline. The next step is steady,
+  comfortable practice, not chasing another learner's number.
 
-Compare your Session 1 baseline with today's test. Even a 5-WPM gain with cleaner accuracy is a
-result. Bring your drill log to Session 3 — we build on it while adding files and the internet.
+## 12. Lesson summary
+
+- Use the mouse or touchpad action the task needs; the device may behave differently by model.
+- Start on the home row where comfortable and return to it between short drills.
+- Learn a few useful shortcuts through practice, not memorisation alone.
+- Accuracy, comfort and regular short practice come before speed.
+- Record the baseline honestly; compare it only with a later test using the same method.
+
+## 13. Assignment A2 — Typing practice log (due Session 3)
+
+Complete four **five-minute** practice sessions before Session 3, if you have access to a suitable
+computer. Use the supplied passage or a harmless practice sentence. Record date, minutes and one
+result in the workbook; do not include personal information. If you do not have a device, tell the
+instructor and complete these short drills in supervised lab time. No account, app installation or
+paid website is required.
+
+## 14. Reflection and progress
+
+Write: “One thing that felt easier was…” and “One thing I will practise next is…”. Session 3 uses
+the same patience to organise files and search safely.
+
+## Change history
+
+| Version        | Change                                                                                                                             | Date       |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 1.0            | Original lesson note; historical approval record does not imply systematic QA or pilot testing.                                    | 2026-11-16 |
+| 1.1 (proposed) | Added accessible mouse/keyboard options, a reproducible typing measure, and privacy-safe, low-pressure practice. Not yet approved. | 2026-12-16 |

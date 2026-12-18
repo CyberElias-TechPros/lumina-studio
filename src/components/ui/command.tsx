@@ -27,10 +27,8 @@ const CommandDialog = ({ children, ...props }: DialogProps) => {
   return (
     <Dialog {...props}>
       <DialogContent className="glass-panel overflow-hidden rounded-xl p-0">
-        <DialogTitle className="sr-only">Search your workspace</DialogTitle>
-        <DialogDescription className="sr-only">
-          Search available pages and open a destination.
-        </DialogDescription>
+        <DialogTitle className="sr-only">Search pages</DialogTitle>
+        <DialogDescription className="sr-only">Find a page and open it.</DialogDescription>
         <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
           {children}
         </Command>

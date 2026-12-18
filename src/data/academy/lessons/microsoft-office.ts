@@ -1,7 +1,7 @@
 import type { SessionLecture } from "../types";
 
 /**
- * Microsoft Office — ₦15,000 · 3 weeks · 6 sessions.
+ * Microsoft Office — ₦30,000 · 3 weeks · 6 sessions.
  * Full class lectures, one per session.
  */
 export const microsoftOfficeLessons: Record<string, SessionLecture> = {
@@ -20,7 +20,7 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
       {
         heading: "What Word is actually for",
         body: [
-          "Microsoft Word is a word processor — software for producing text documents that other people will read, print or edit. That sounds obvious, but the distinction matters because it tells you when Word is the wrong tool. Word is excellent for anything with a beginning, a middle and an end that flows down a page: letters, reports, CVs, proposals, minutes, church bulletins, contracts, school assignments. It is poor for lists you need to calculate over (that is Excel), for pages you need to design visually (that is graphic design or a layout tool), and for anything more than a few pages where the layout must never move (that is a PDF, which you make by exporting from Word).",
+          "Microsoft Word is a word processor — software for producing text documents that other people will read, print or edit. That sounds obvious, but the distinction matters because it tells you when Word is the wrong tool. Word is excellent for anything with a beginning, a middle and an end that flows down a page: letters, reports, CVs, proposals, minutes, church bulletins, contracts, school assignments. It is poor for lists you need to calculate over (that is Excel), for pages you need to design visually (that is graphic design or a layout tool), and for documents whose page layout should be preserved for sharing. Export those to PDF, then check the result because fonts, viewers and print settings can still affect the output.",
           "In Nigerian workplaces Word is the default. Job applications arrive as .docx or PDF. Minutes of meetings are Word documents. Church programmes, school notices, quotations and memos are Word documents. Learning Word is not about learning software; it is about being able to produce the artefacts that work actually consists of.",
         ],
       },
@@ -35,13 +35,13 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
         heading: "Creating, saving and the file formats that matter",
         body: [
           "There are two save commands and beginners constantly confuse them. **Save** (Ctrl+S) overwrites the current file — it keeps your changes in the same place, with the same name. **Save As** (F12, or File → Save As) creates a new file: a new name, a new location, or a new format. You use Save As the first time you save anything, and every time you want a copy rather than a replacement. The most common beginner disaster is opening an old document, changing it, pressing Save, and destroying the original — always use Save As to make a working copy first.",
-          "The formats you must know: **.docx** is the modern Word format and the one you work in. **.pdf** is a fixed-layout format that looks identical on every device and cannot be casually edited — you send PDFs to clients, employers and printers, never .docx, because a .docx can shift when opened on someone else's machine. **.doc** is the pre-2007 format; you will receive these from older offices and should convert them to .docx. **.rtf** and **.txt** are plain formats used for moving text between systems without formatting. **.odt** is the open format used by LibreOffice, which matters if you ever work on a machine without Microsoft Office.",
+          "The formats you must know: **.docx** is the modern Word format and the one you work in. **.pdf** is designed to preserve page layout across viewers and is usually the safer sharing format; still open your exported PDF in another app/device and check fonts, page breaks and images before sending. A .docx can reflow when opened on another machine. **.doc** is the pre-2007 format; convert a copy to .docx when needed. **.rtf** and **.txt** move text between systems with limited formatting. **.odt** is the open format used by LibreOffice.",
         ],
       },
       {
         heading: "Files and folders: the habit that saves you",
         body: [
-          "Every document lives somewhere, and 'somewhere' is either deliberate or accidental. Create a folder structure the first day and use it forever: a top folder named for the year or the course, with sub-folders by subject — `2026/CEA-Office/Word`, `2026/CEA-Office/Excel`, and so on. Name files so a stranger could understand them in six months: `2026-09-12_CV_Adebayo-Okafor.docx` beats `cv final final 2.docx` every time. Dates first, then subject, then version — that pattern sorts correctly and never confuses you.",
+          "Every document lives somewhere, and 'somewhere' is either deliberate or accidental. Create a folder structure the first day and use it consistently: `Documents/CEA-2026/Office/Word`, with sibling `Excel` and `PowerPoint` folders. Name files so a classmate can identify a fictional practice artefact later: `2026-12-16_Practice-CV_v1.docx` beats `cv final final 2.docx`. Do not put a real learner's name or personal details in shared filenames.",
           "Windows makes this easy: right-click in any folder → New → Folder. Use Ctrl+N inside File Explorer for the same thing. Learn the difference between a file (a document, a picture, a program) and a folder (a container for files and other folders). Then learn to move between them with the address bar and the back button, because hunting through double-clicks is the slowest way to work.",
         ],
       },
@@ -49,7 +49,7 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
         heading: "Selecting text: the skill nobody teaches",
         body: [
           "Almost every formatting mistake begins with a selection mistake. You cannot format what you have not selected, and Word offers six ways to select, each faster for a different job. Click and drag for a phrase. Double-click a word to select the word. Triple-click anywhere in a paragraph to select the paragraph. Click at the start, hold Shift, click at the end to select everything between two points — this is the professional method and it is precise. Ctrl+A selects the entire document. And clicking once in the left margin beside a line selects that whole line.",
-          "Then the four operations that run on selections: **Copy** (Ctrl+C) duplicates, **Cut** (Ctrl+X) removes and stores, **Paste** (Ctrl+V) inserts. Use **Paste Options** (Ctrl+V then Ctrl, or the clipboard icon) when you want to paste text only without dragging someone else's formatting into your document — this single habit prevents most 'why does my document look broken' problems. And **Undo** (Ctrl+Z) is unlimited: if you are unsure whether something will work, do it and undo it if it does not. **Redo** (Ctrl+Y) brings it back.",
+          "Then the four operations that run on selections: **Copy** (Ctrl+C) duplicates, **Cut** (Ctrl+X) removes and stores, **Paste** (Ctrl+V) inserts. Use **Paste Options** (Ctrl+V then Ctrl, or the clipboard icon) when you want to paste text only without dragging someone else's formatting into your document. **Undo** (Ctrl+Z) has a deep history, but it is not unlimited; save at milestones. **Redo** (Ctrl+Y) brings back an undone operation.",
         ],
       },
     ],
@@ -68,24 +68,24 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
             "Click each ribbon tab in turn and look at what is grouped there. Point at the status bar and read the page and word count aloud. Drag the zoom slider at bottom-right and watch the page change size — note that zoom changes your view only, never the printed output.",
         },
         {
-          step: "Type a paragraph about yourself",
+          step: "Type a paragraph for a fictional learner",
           detail:
-            "Write four or five sentences: your name, where you are from, why you are taking this course, what you want to be able to do in three weeks. Do not format anything yet.",
+            "Use the supplied fictional profile and write four or five sentences about that learner's background and course goal. Do not include your own name, location or contact details, and do not format anything yet.",
         },
         {
           step: "Create the folder",
           detail:
-            "Open File Explorer (Windows key + E), go to Documents, right-click → New → Folder, name it `CEA-Office`. Inside it create `Word`, `Excel` and `PowerPoint`. This is where everything from this course lives.",
+            "Open File Explorer (Windows key + E), go to Documents, right-click → New → Folder, name it `CEA-2026`. Inside it create `Office`, then `Word`, `Excel` and `PowerPoint`. This is where the fictional course files live.",
         },
         {
           step: "Save properly with Save As",
           detail:
-            "Press F12. Navigate into the Word folder. Name the file `Session-01_Profile_YourName.docx`. Confirm 'Word Document (*.docx)' is the format. Click Save. Look at the title bar — it should now show your filename, not 'Document1'.",
+            "Press F12. Navigate into the Word folder. Name the file `Session-01_Profile_PracticeLearner.docx`. Confirm 'Word Document (*.docx)' is the format. Click Save. Look at the title bar — it should now show your filename, not 'Document1'.",
         },
         {
           step: "Change something and Save",
           detail:
-            "Add a sentence to your paragraph. Press Ctrl+S. Notice how fast that is and how nothing else happens — Save silently updates the same file. Now press F12 and save a copy as `Session-01_Profile_YourName_v2.docx`. You now have two files, which is exactly what Save As does.",
+            "Add a sentence to your paragraph. Press Ctrl+S. Notice how fast that is and how nothing else happens — Save silently updates the same file. Now press F12 and save a copy as `Session-01_Profile_PracticeLearner_v2.docx`. You now have two files, which is exactly what Save As does.",
         },
         {
           step: "Select with each method",
@@ -110,17 +110,17 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
       ],
     },
     practice: {
-      title: "Personal profile document",
+      title: "Fictional learner profile document",
       brief:
-        "Produce a one-page personal profile and save it correctly. This is not a formatting exercise — Session 2 handles formatting. This is about producing, naming, saving and organising a real file.",
+        "Use the fictional facts in the supplied `about-me.docx` practice sample to type a fresh one-page profile. This is a save-and-reopen exercise, not the formatting task for Session 2. Keep the sample unchanged and use no real names or contact details.",
       steps: [
-        "Create the folder structure: CEA-Office with Word, Excel and PowerPoint sub-folders.",
-        "Open a blank document and write your full name as the first line.",
-        "Write a heading line: 'Personal Profile'.",
-        "Write four short paragraphs: background, education, skills, goals.",
-        "Add a contact line with your phone number and email address.",
-        "Save as `Session-01_Profile_YourName.docx` into the Word folder.",
-        "Use Save As to make a PDF copy called `Session-01_Profile_YourName.pdf`.",
+        "Create the folder structure: Documents\CEA-2026\Office with Word, Excel and PowerPoint sub-folders.",
+        "Open a blank document and use the fictional learner name supplied in the practice pack.",
+        "Write a heading line: 'Learner Profile'.",
+        "Write three short paragraphs: fictional background, learning goal and skills.",
+        "Do not include a phone number, email address, home address or other real identifier.",
+        "Save as `Session-01_Profile_PracticeLearner.docx` in `Documents/CEA-2026/Office/Word`.",
+        "Use Save As to make `Session-01_Profile_PracticeLearner.pdf`.",
         "Close Word, reopen the file from File → Open → Recent, and confirm both files exist in your folder.",
       ],
       standard:
@@ -149,11 +149,11 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
       },
       {
         problem: "You send a .docx to a client and it looks different on their screen",
-        fix: "Send a PDF. That is what PDF is for: fixed layout that renders identically everywhere. Keep the .docx as your editable master.",
+        fix: "Export a PDF and open it in another application or on another device. Check the page breaks and fonts; keep the .docx as your editable master.",
       },
     ],
     expertNotes: [
-      "Set AutoRecover to five minutes (File → Options → Save). Power cuts are common and AutoSave is the cheapest insurance in computing. If you use OneDrive or SharePoint, turn on the AutoSave switch in the title bar so every keystroke is stored.",
+      "Set AutoRecover to five minutes (File → Options → Save), then save at milestones. If the academy's licensed installation provides an approved AutoSave location, ask the instructor before using it; this course does not require a personal cloud account.",
       "Pin Word to your taskbar and learn to open it with Windows key + the pinned number. Two seconds saved on every single session adds up to real time across a course.",
       "Turn on 'Show formatting marks' (the ¶ button on Home) while you learn. It reveals spaces, tabs and paragraph marks, which makes invisible layout problems visible. Turn it off once you are comfortable.",
       "Never rely on the spacebar to push text around. Every alignment problem in a beginner document comes from spaces and tabs used for layout. Sections 2 and 3 give you the proper tools — alignment, indents, tables — and you will never go back.",
@@ -185,7 +185,7 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
       {
         term: "PDF",
         meaning:
-          "Portable Document Format. Fixed layout that looks the same on every device; used for sending finished work.",
+          "Portable Document Format. Designed to preserve page layout; open an export in another viewer and check it before sharing.",
       },
       {
         term: "Clipboard",
@@ -195,19 +195,19 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
       {
         term: "Undo stack",
         meaning:
-          "The running history of operations Word can reverse with Ctrl+Z. It is deep, and it is your safety net.",
+          "The running history of operations Word can reverse with Ctrl+Z. It is deep but finite; save important milestones as well.",
       },
     ],
     homework: [
       {
         task: "Build your folder system",
         detail:
-          "Create CEA-Office with Word, Excel and PowerPoint sub-folders. Inside Word, create this week's folder. Confirm you can navigate there from the Start menu without hunting.",
+          "Use `Documents/CEA-2026/Office` with `Word`, `Excel` and `PowerPoint` sub-folders. Confirm you can navigate to the practice folder from File Explorer without hunting.",
       },
       {
         task: "Write a 300-word document from memory",
         detail:
-          "Without looking at notes, create and save a document about a topic you know well. Save it, close Word, reopen it, add two sentences, save again. The point is the save-and-reopen cycle, not the writing.",
+          "Use the supplied fictional learner profile. Save it, close Word, reopen it, add two fictional sentences, and save again. Do not add personal contact details; the point is the save-and-reopen cycle, not the writing.",
       },
       {
         task: "Learn twelve shortcuts",
@@ -217,7 +217,7 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
       {
         task: "Convert one document to PDF",
         detail:
-          "Take any document you have saved, use File → Export → Create PDF, and open the result. Compare it side by side with the .docx and note what changed and what did not.",
+          "Use a supplied fictional practice document, export it with File → Export → Create PDF, then open the result in another viewer. Compare it with the .docx and note what changed.",
       },
     ],
     rubric: [
@@ -249,7 +249,7 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
     faqs: [
       {
         q: "Is Word free?",
-        a: "The desktop application requires a Microsoft 365 subscription or a one-time Office licence, though the free trial covers the course duration. Word on the web at office.com is free with a Microsoft account and handles most of this course, with a few advanced features missing. Many Nigerian students also use LibreOffice Writer, which is free and opens .docx files — the concepts are the same, the button positions differ.",
+        a: "The desktop application requires an eligible Microsoft 365 subscription or Office licence. Trial availability and account requirements change, so do not rely on a trial for class. The academy provides licensed practice machines; Word on the web and LibreOffice Writer can be useful alternatives, but menus and some features differ.",
       },
       {
         q: "My document says 'Compatibility Mode'. What does that mean?",
@@ -377,23 +377,22 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
       ],
     },
     practice: {
-      title: "A properly formatted one-page document",
+      title: "Format the fictional learner profile",
       brief:
-        "You are given an unformatted page of raw text — a church announcement, a business memo or a school notice. Rebuild it to a professional standard in 45 minutes using nothing but the tools from this session.",
+        "Make a working copy of the supplied fictional `about-me.docx` and format it for readability. Keep the source file unchanged; use no real learner or organisation details.",
       steps: [
-        "Clear all formatting and set one base font at 11pt.",
-        "Format the title: larger, bold, centred, with spacing after.",
-        "Format section headings consistently — same size, same weight, same spacing.",
-        "Set paragraph spacing after to 8pt and remove all double returns.",
-        "Convert any hand-typed lists into real bulleted or numbered lists.",
-        "Apply one accent colour to headings only, and remove all highlighting.",
-        "Use Format Painter to make every heading identical.",
-        "Use Find and Replace to correct at least three deliberate errors planted in the text.",
-        "Add one border or shading element where it genuinely helps — and justify the choice aloud.",
-        "Save as `Session-02_Formatted_YourName.docx` and export a PDF copy.",
+        "Set one base font at 11pt and format the title at 20pt, bold and centred.",
+        "Apply consistent heading styles and a clear hierarchy to the sections.",
+        "Set body text to 1.15 line spacing and 8pt after paragraphs; remove double returns.",
+        "Format the six skills lines as a real bulleted list.",
+        "Format the three First Steps lines as a real numbered list.",
+        "Use Format Painter to make matching headings consistent.",
+        "Use Find and Replace to correct the planted `adn` → `and` typo.",
+        "Apply one accent colour to headings only; justify any border or shading you add.",
+        "Save as `Session-02_Formatted_PracticeLearner.docx`, export a PDF and inspect it in a second viewer.",
       ],
       standard:
-        "One font family, consistent heading hierarchy, no double returns used for spacing, real lists, no stray highlighting, corrections applied, and a printed or PDF version that looks like it came from an office rather than a classroom.",
+        "One font family, consistent heading hierarchy, 1.15 spacing, 8pt paragraph spacing, real bullet and numbered lists, no stray highlighting, seeded typo corrected, and a checked PDF with no clipped content.",
     },
     pitfalls: [
       {
@@ -471,9 +470,9 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
     ],
     homework: [
       {
-        task: "Reformat a real document",
+        task: "Reformat a fictional sample document",
         detail:
-          "Find any poorly formatted document you own — an old assignment, a church notice, a receipt template — and reformat it to professional standard. Save before and after versions and compare them.",
+          "Use the supplied fictional notice or sample document; do not upload or share a personal, customer or employer document. Reformat it to professional standard and compare before/after copies.",
       },
       {
         task: "Build a reusable letterhead",
@@ -531,7 +530,7 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
       },
       {
         q: "Why does my document look different on another computer?",
-        a: "Usually because the other machine does not have your font and Word substituted one. Either stick to universally installed fonts, or export to PDF, which embeds the fonts and always renders identically. This is precisely why you send PDFs to clients.",
+        a: "Usually because the other machine does not have your font and Word substituted one. Use widely available fonts or export to PDF, then open it in a second viewer and check fonts and page breaks. A checked PDF is usually safer to share than an unchecked editable file.",
       },
       {
         q: "Is 1.5 line spacing unprofessional?",

@@ -77,7 +77,9 @@ test("Solo-founder and beginner focus improvements stay wired into Admin, Studen
   assert.doesNotMatch(behavioralHub, /7 live experiments|3 wins this quarter/);
 
   const appShell = read("src/components/app/app-shell.tsx");
-  assert.match(appShell, /More tools \(/);
+  assert.match(appShell, /mainNavItems\.slice\(0, 5\)/);
+  assert.match(appShell, /Show all pages/);
+  assert.match(appShell, /isInsideMoreRoute/);
 
   const home = read("src/routes/index.tsx");
   assert.match(home, /<FirstWinMiniLab\s*\/>/);

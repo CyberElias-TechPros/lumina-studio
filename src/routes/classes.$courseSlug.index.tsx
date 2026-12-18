@@ -186,6 +186,16 @@ function CoursePage() {
                   <Button asChild variant="outline">
                     <Link to="/contact">Ask a question</Link>
                   </Button>
+                  <Button asChild variant="outline">
+                    <Link to="/manuals/$courseSlug" params={{ courseSlug: course.slug }}>
+                      Read the course manual
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline">
+                    <Link to="/tools/courses/$courseSlug" params={{ courseSlug: course.slug }}>
+                      Open practice workbench
+                    </Link>
+                  </Button>
                 </div>
               </div>
               <FeeReceipt
@@ -379,9 +389,8 @@ function CoursePage() {
               </h2>
               <p className="text-foreground/75 mt-4 text-body-lg text-pretty">
                 {course.weeks} weeks, {course.sessions.length} practical sessions.{" "}
-                {course.publishedCount} of {course.sessions.length} sessions currently have a full
-                lecture; each session link is labelled so you can tell a complete lesson from a
-                topic outline before opening it.
+                {course.publishedCount} of {course.sessions.length} sessions have a full lecture;
+                the course manual collects those notes into one printable, teachable sequence.
               </p>
             </div>
 

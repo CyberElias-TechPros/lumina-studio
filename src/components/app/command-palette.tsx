@@ -20,10 +20,10 @@ type NavigationItem = {
 };
 
 const commonItems = [
-  { label: "Calendar", icon: <CalendarDays className="size-4" />, to: "/app/calendar" },
+  { label: "Class dates", icon: <CalendarDays className="size-4" />, to: "/app/calendar" },
   { label: "Messages", icon: <MessageSquare className="size-4" />, to: "/app/messages" },
-  { label: "Notifications", icon: <Bell className="size-4" />, to: "/app/notifications" },
-  { label: "Account & security", icon: <Settings className="size-4" />, to: "/app/account" },
+  { label: "New updates", icon: <Bell className="size-4" />, to: "/app/notifications" },
+  { label: "Your account", icon: <Settings className="size-4" />, to: "/app/account" },
 ];
 
 export function CommandPalette({
@@ -49,10 +49,10 @@ export function CommandPalette({
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <CommandInput placeholder="Search your workspace…" aria-label="Search pages and actions" />
+      <CommandInput placeholder="Search pages" aria-label="Search pages and actions" />
       <CommandList>
-        <CommandEmpty>No matching pages. Try another search.</CommandEmpty>
-        <CommandGroup heading={`${workspaceLabel} workspace`}>
+        <CommandEmpty>No pages found. Try another word.</CommandEmpty>
+        <CommandGroup heading={`${workspaceLabel} pages`}>
           {workspaceItems.map((item) => (
             <CommandItem key={item.to} onSelect={() => goTo(item.to)}>
               {item.icon}

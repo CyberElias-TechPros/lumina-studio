@@ -20,7 +20,7 @@ export const Route = createFileRoute("/privacy")({
 });
 
 function PrivacyPage() {
-  const lastUpdated = "24 November 2026";
+  const lastUpdated = "16 December 2026";
 
   return (
     <PageShell>
@@ -77,6 +77,11 @@ function PrivacyPage() {
               or your browser settings.
             </p>
             <p className="text-muted-foreground mt-3 leading-relaxed">
+              The CV draft and freelance quote tools format only the text and numbers you enter on
+              the page. They do not send that form content to CEA or save it in browser storage;
+              copying or printing happens only when you choose those controls.
+            </p>
+            <p className="text-muted-foreground mt-3 leading-relaxed">
               If optional analytics is enabled and you consent, we may count lab starts, lab
               completions and lesson-check uses to understand whether the activities are useful.
               These events do not include your answers or typed practice text. Analytics providers
@@ -102,12 +107,26 @@ function PrivacyPage() {
               <li>Essential cookies: session, security, your light/dark preference</li>
               <li>Server logs: IP address, browser, pages requested, timestamps</li>
               <li>
+                Public assistant feedback log: the question (up to 500 characters), a short answer
+                preview (up to 200 characters), whether a fallback was used, the public page path
+                and the time. The log has no separate account ID or email field, but details you
+                type into the question itself may be included in its stored text.
+              </li>
+              <li>
                 When enabled, Cloudflare Turnstile checks technical request data to help prevent
                 automated form abuse
               </li>
               <li>Optional analytics cookies, only if you press Accept on the cookie banner</li>
               <li>Advertising and consent-management cookies, described in §6</li>
             </ul>
+            <p className="text-muted-foreground mt-4 leading-relaxed">
+              If you use the public assistant, the bounded conversation (up to eight messages and
+              4,000 characters) and the public page path may be sent to our hosted AI inference
+              provider to generate a reply. Do not enter passwords, payment details, NIN/BVN or
+              private student records. The assistant keeps the chat in this browser tab only and
+              clears it after 30 minutes without chat activity; use its Clear button to remove it
+              sooner. The separate feedback log is described in §08.
+            </p>
           </Reveal>
 
           <Reveal delay={0.1}>
@@ -122,6 +141,10 @@ function PrivacyPage() {
               </li>
               <li>Issue and later check a certificate for work produced here</li>
               <li>Keep the site working and secure</li>
+              <li>
+                Use public assistant questions to monitor service health, abuse and unanswered
+                topics
+              </li>
               <li>Show advertisements and measure page performance, as described below</li>
             </ul>
             <p className="text-muted-foreground mt-4 leading-relaxed">
@@ -146,6 +169,12 @@ function PrivacyPage() {
               <li>A parent or sponsor, if you named them on an application</li>
               <li>Authorities, if the law requires it</li>
             </ul>
+            <p className="text-muted-foreground mt-4 leading-relaxed">
+              When the hosted AI assistant is enabled and its provider is configured, that service
+              receives the bounded conversation and public page path so it can generate a reply. The
+              current default is NVIDIA NIM; processing is subject to the provider’s own terms and
+              privacy notice. We do not send a learner account record as assistant context.
+            </p>
             <p className="text-muted-foreground mt-4 leading-relaxed">
               Some of those companies store data outside Nigeria. If you want more detail, email
               help@cea.ng.
@@ -315,6 +344,13 @@ function PrivacyPage() {
               <li>
                 Learner accounts: while the account is used, then deleted or anonymised after two
                 years of silence
+              </li>
+              <li>
+                Public assistant feedback logs: rows are deleted in the daily cleanup once they are
+                older than 30 days, so a row may remain until the next cleanup (just under 31 days
+                total). Cleanup removes the question, short answer preview, fallback flag and page
+                path. You can ask us to delete a log sooner by emailing the question and approximate
+                date to help@cea.ng; the log is not attached to a learner account.
               </li>
             </ul>
           </Reveal>

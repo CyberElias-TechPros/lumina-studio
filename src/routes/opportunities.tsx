@@ -21,10 +21,11 @@ const opportunities = [
     slug: "idice-skills-to-jobs",
     title: "iDICE Skills-to-Jobs Programme (South-South)",
     summary:
-      "Free training in creative and digital skills, with links to jobs, for Nigerians aged 15–35 in Akwa Ibom, Bayelsa, Cross River, Delta, Edo and Rivers State.",
-    status: "Applications open",
+      "A guide to the free creative and digital skills programme, based on form information shared in October 2026. Check the official portal for current intake status and requirements.",
+    status: "Check current intake",
     where: "Akwa Ibom · Bayelsa · Cross River · Delta · Edo · Rivers",
-    deadline: "No closing date stated. Apply early.",
+    deadline:
+      "Confirm dates on the official portal; none were stated in the October 2026 information.",
     cost: "Free to apply",
   },
 ];
@@ -35,11 +36,13 @@ function OpportunitiesPage() {
       <PageHero
         eyebrow="Opportunities"
         title="Free opportunities we are sharing with young people"
-        description="We share programmes that can help young people build skills and find work. Each one links to its official application page. Read it before you apply."
+        description="We share programmes that can help young people build skills and find work. Each guide points to the official source and explains what to check before taking action."
       />
 
       <section className="container-page py-14 md:py-16">
-        <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">Open now</h2>
+        <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+          Featured programme guide
+        </h2>
         <ul className="mt-8 grid gap-6">
           {opportunities.map((o) => (
             <li
@@ -71,7 +74,7 @@ function OpportunitiesPage() {
               <div>
                 <Button asChild>
                   <Link to={`/opportunities/${o.slug}`}>
-                    Read how to apply <ArrowRight className="size-4" />
+                    Read the programme guide <ArrowRight className="size-4" />
                   </Link>
                 </Button>
               </div>

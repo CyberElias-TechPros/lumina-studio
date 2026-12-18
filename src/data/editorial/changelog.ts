@@ -29,6 +29,21 @@ export const CHANGELOG_STARTED = "2026-10-26";
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-16",
+    kind: "revised",
+    title: "iDICE is easy to find, and the programme status is not guessed",
+    detail:
+      "The iDICE Skills-to-Jobs guide is back in the homepage feature and the main/mobile navigation. The guide now dates its form details to October 2026 and tells readers to check the official portal for current intake status; we do not claim applications are open without a current confirmation. Search Console reporting now separates the November export from the later user-supplied view. To avoid competing pages for 'SOC room', the direct explainer owns the definition while the older lesson focuses on shift handovers, and the glossary routes to the matching explainers. The existing KB/MB guides and converter stay the destination for storage-size questions; no duplicate article was added.",
+    affected: [
+      { label: "iDICE Skills-to-Jobs guide", href: "/opportunities/idice-skills-to-jobs" },
+      { label: "Homepage", href: "/" },
+      { label: "What a SOC room is", href: "/blog/what-a-soc-room-is" },
+      { label: "Inside a security operations centre", href: "/blog/the-soc-room" },
+      { label: "SIEM, in ordinary words", href: "/blog/siem-in-ordinary-words" },
+      { label: "Storage-size converter", href: "/tools/data-size-converter" },
+    ],
+  },
+  {
     date: "2026-11-27",
     kind: "published",
     title: "Four doors on the front page, and a hero that moves",

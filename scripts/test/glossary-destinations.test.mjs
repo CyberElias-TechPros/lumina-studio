@@ -54,6 +54,8 @@ test("the two rankings that were being thrown away now go somewhere real", () =>
   );
   assert.equal(glossaryDestination("zero-trust"), "/blog/zero-trust-in-plain-words");
   assert.equal(glossaryDestination("digital-signature"), "/blog/signed-or-just-a-picture");
+  assert.equal(glossaryDestination("soc"), "/blog/what-a-soc-room-is");
+  assert.equal(glossaryDestination("siem"), "/blog/siem-in-ordinary-words");
 });
 
 test("no destination is the neutral fallback", () => {

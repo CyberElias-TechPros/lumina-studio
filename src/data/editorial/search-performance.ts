@@ -1,5 +1,10 @@
 /**
- * What Search Console actually said — six months of real data, November 2026.
+ * What Search Console reported in a 109-day export through November 2026.
+ *
+ * A separate user-supplied screenshot, labelled "Last 12 months", showed daily
+ * rows from 2026-08-07 through 2026-12-14. Its page totals and device totals do
+ * not match the older export's full-property totals; keep the views separate.
+ * See `docs/gsc-search-console-audit-2026-11.md` for the dated reconciliation.
  *
  * ## Why this file exists
  *
@@ -59,7 +64,7 @@ export type CountryRow = {
   avgPosition: number;
 };
 
-/** The whole property, six months. */
+/** The whole property in the 109-day 2026-08-07 to 2026-11-23 export. */
 export const PERIOD: Period = {
   from: "2026-08-07",
   to: "2026-11-23",
@@ -104,7 +109,7 @@ export const WEEKLY_TRAJECTORY: readonly {
 export const COHORTS: readonly Cohort[] = [
   {
     label: "The Notes library (/blog/)",
-    note: "The corpus the whole strategy was built around. Ranks in striking distance and converts almost nobody.",
+    note: "Historical 109-day export: 9 clicks from 4,016 impressions (0.22%) across 210 notes at that time. The follow-up screenshot does not include a blog-only cohort, so do not treat this as a current rate.",
     clicks: 9,
     impressions: 4016,
     ctrPct: 0.22,
@@ -112,7 +117,7 @@ export const COHORTS: readonly Cohort[] = [
   },
   {
     label: "Glossary terms (/glossary/)",
-    note: "Highest positions on the site, lowest clicks. Every URL is 301'd to /classes by vercel.json, so no entered click can be earned.",
+    note: "Historical 109-day export: 506 impressions and 0 clicks. Since that snapshot, selected glossary terms have been mapped to relevant blog guides instead of /classes; see the current destination table.",
     clicks: 0,
     impressions: 506,
     ctrPct: 0,
@@ -120,7 +125,7 @@ export const COHORTS: readonly Cohort[] = [
   },
   {
     label: "Legacy trees that 301 to /classes",
-    note: "Glossary, programs, library, resources and career guides together. 8.8% of all impressions, 1 click, landing on a page that earned 34 impressions itself.",
+    note: "Historical 109-day export: these legacy trees together represented 8.8% of impressions and 1 click. Several glossary destinations have since been repaired; do not read this cohort as a current routing report.",
     clicks: 1,
     impressions: 601,
     ctrPct: 0.17,
@@ -134,8 +139,8 @@ export const COHORTS: readonly Cohort[] = [
     ctrPct: 0.38,
   },
   {
-    label: "One partner page",
-    note: "/opportunities/idice-skills-to-jobs. Not content, not a course, and 57.7% of every click the site received.",
+    label: "iDICE opportunity guide (/opportunities/idice-skills-to-jobs)",
+    note: "Historical 109-day export: 56 of 97 clicks (57.7%). A separate user-supplied view through 2026-12-14 reports 95 page clicks and 185 device clicks overall (~51.4%); do not combine these views. See docs/gsc-search-console-audit-2026-11.md.",
     clicks: 56,
     impressions: 701,
     ctrPct: 7.99,
@@ -143,7 +148,7 @@ export const COHORTS: readonly Cohort[] = [
   },
   {
     label: "Homepage",
-    note: "The only page with a healthy CTR. Tiny volume, which means almost nobody is reaching the site by its own name.",
+    note: "Historical 109-day export: 14 clicks from 92 impressions (15.22%). The separate screenshot through 2026-12-14 reports 18 clicks from 1,351 impressions (1.33%); do not infer the homepage queries without the query-to-page view.",
     clicks: 14,
     impressions: 92,
     ctrPct: 15.22,
@@ -179,10 +184,10 @@ export const DEVICES: readonly {
 ];
 
 /**
- * The query we rank #1 for, and the page it lands on.
- *
- * Recorded because it is the single clearest illustration in the whole export:
- * first position, 140 impressions, zero clicks, on a URL that 301s.
+ * Historical SOC-related query rows from the 109-day export. The newer supplied
+ * screenshot reports 605 impressions and 0 clicks for “soc room”, but does not
+ * include the landing-page split. Current content has a direct explainer and a
+ * separate shift-work lesson; see the December addendum before proposing more URLs.
  */
 export const SOC_ROOM = {
   query: "soc room",
@@ -191,16 +196,17 @@ export const SOC_ROOM = {
   avgPosition: 15.26,
   landingPage: "/glossary/soc",
   landingPagePosition: 71.75,
-  /** A variant that did reach position 1. */
+  /** A variant that reached position 1 in the earlier export. */
   bestPositionQuery: "socroom",
   bestPosition: 1,
 } as const;
 
 /**
- * Queries that return the site and cannot be answered by any indexable page.
+ * Query clusters that lacked an appropriate indexable destination in the earlier
+ * export. Several now route to canonical blog explainers; the figures below remain
+ * historical, not a current list of missing pages.
  *
- * Each one is either a 301ing glossary term, a noIndexed AI lesson, or a lesson
- * that ranks but is not shaped like a question.
+ * Each entry records the older gap that motivated a redirect or editorial decision.
  */
 export const UNANSWERABLE_CLUSTERS: readonly {
   cluster: string;
@@ -212,31 +218,31 @@ export const UNANSWERABLE_CLUSTERS: readonly {
     cluster: "Zero trust",
     queries: ["what is zero trust security"],
     impressions: 189,
-    why: "One entry in glossary.ts, and /glossary/zero-trust 301s to /classes. The position is 4.13 — the site already earns the ranking and then throws it away.",
+    why: "In the earlier export, /glossary/zero-trust redirected to /classes at position 4.13. It now routes to /blog/zero-trust-in-plain-words; the query count remains historical.",
   },
   {
     cluster: "Vulnerability assessment",
     queries: ["vulnerability assessment"],
     impressions: 172,
-    why: "Position 2.04 and the page redirects. This is the best ranking in the entire export and it is unconditionally wasted.",
+    why: "The earlier export showed position 2.04 while the glossary URL redirected to /classes. It now routes to /blog/what-a-vulnerability-assessment-is; the ranking and query totals are historical.",
   },
   {
     cluster: "SOC room",
     queries: ["soc room", "soc", "socroom", "what is soc in chat"],
     impressions: 149,
-    why: "Ambiguous: could be a literal security-operations room, or 'soc room' as a place. No page distinguishes them, and the glossary entry that might 301s.",
+    why: "The earlier export mixed several meanings. A direct explainer now answers what a SOC room is, while /blog/the-soc-room covers shift work; the latest screenshot has 605 impressions and no clicks but supplies no landing-page split.",
   },
   {
     cluster: "Digital signature",
     queries: ["what is a digital signature"],
     impressions: 35,
-    why: "Glossary term at position 3.91 that redirects.",
+    why: "Earlier export: the term ranked at position 3.91. It now redirects to the related signature explainer; this remains a historical query row.",
   },
   {
     cluster: "Agile methodology",
     queries: ["agile methodology"],
     impressions: 30,
-    why: "Glossary term at position 10.6 that redirects.",
+    why: "Earlier export: the glossary term appeared at position 10.6. A related explain-once article already exists, so check the current destination and query page before adding anything.",
   },
   {
     cluster: "Masked language modelling",
@@ -308,11 +314,10 @@ export function cohort(label: string): Cohort {
 }
 
 /**
- * The single sentence that should be quoted from this audit, if only one can be.
- *
- * Kept as data so the report and any summary cannot drift from each other.
+ * A sentence describing the earlier export only. It is retained as historical
+ * context, not as a claim about the current site or current traffic.
  */
 export const HEADLINE =
-  "The site does not have a traffic problem. It has a destination problem: 8.8% of its " +
-  "impressions land on URLs that are permanently redirected, and the corpus that holds " +
-  "61% of the rest converts at 0.22%.";
+  "The November 2026 export showed 8.8% of impressions on legacy redirects and a 0.22% CTR " +
+  "for the then-210-note blog cohort; several high-ranking glossary routes have since been " +
+  "mapped to relevant lessons, and the later Search Console view is reported separately.";

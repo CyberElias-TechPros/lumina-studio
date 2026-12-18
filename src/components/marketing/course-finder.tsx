@@ -292,16 +292,16 @@ export function CourseFinder({ id = "course-finder" }: { id?: string }) {
                 and compare their fees and requirements.
               </p>
             )}
-            <div className="mt-8 overflow-hidden rounded-xl bg-[#101f34] p-5 text-white sm:p-6">
+            <div className="mt-8 overflow-hidden rounded-xl bg-brand-panel p-5 text-brand-panel-foreground sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#a4dce7]">
+                  <p className="text-xs font-semibold tracking-[0.14em] uppercase text-brand-accent">
                     Your discovery journey
                   </p>
                   <p className="font-display mt-2 text-xl font-semibold">
                     Explore at your own pace.
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-300">
+                  <p className="mt-1 text-sm leading-relaxed text-brand-panel-muted">
                     No scores, no timer. Every answer is a step forward.
                   </p>
                 </div>
@@ -319,7 +319,7 @@ export function CourseFinder({ id = "course-finder" }: { id?: string }) {
                 className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/15"
               >
                 <div
-                  className="h-full rounded-full bg-[#8ed9e4] transition-[width] duration-300 motion-reduce:transition-none"
+                  className="h-full rounded-full bg-brand-accent transition-[width] duration-300 motion-reduce:transition-none"
                   style={{ width: `${completed * 25}%` }}
                 />
               </div>
@@ -330,11 +330,11 @@ export function CourseFinder({ id = "course-finder" }: { id?: string }) {
                 {(["Interest", "Goal", "Try one", "Try two"] as const).map((label, index) => (
                   <li
                     key={label}
-                    className="flex min-w-0 flex-col items-start gap-2 text-xs text-slate-200"
+                    className="flex min-w-0 flex-col items-start gap-2 text-xs text-brand-panel-foreground/85"
                   >
                     <span
                       aria-hidden="true"
-                      className={`grid size-8 place-items-center rounded-full border text-xs font-bold ${checkpoints[index] ? "border-[#8ed9e4] bg-[#8ed9e4] text-[#101f34]" : "border-white/35 text-white"}`}
+                      className={`grid size-8 place-items-center rounded-full border text-xs font-bold ${checkpoints[index] ? "border-brand-accent bg-brand-accent text-brand-accent-foreground" : "border-white/35 text-white"}`}
                     >
                       {checkpoints[index] ? (
                         <Check className="size-4" strokeWidth={3} />
@@ -419,7 +419,7 @@ export function CourseFinder({ id = "course-finder" }: { id?: string }) {
                 <div className="mt-4 grid gap-4 rounded-xl border border-border bg-card p-4 sm:grid-cols-[10rem_1fr] sm:p-5">
                   <div
                     aria-hidden="true"
-                    className="relative flex min-h-28 items-center justify-center overflow-hidden rounded-xl bg-[#e8f2f7] text-[#194587] dark:bg-[#263b4e] dark:text-[#b6d7ff]"
+                    className="relative flex min-h-28 items-center justify-center overflow-hidden rounded-xl bg-accent text-accent-foreground"
                   >
                     <span className="absolute top-3 left-3 text-xs font-bold tracking-widest uppercase opacity-70">
                       SCENARIO 0{index + 1}
@@ -431,7 +431,7 @@ export function CourseFinder({ id = "course-finder" }: { id?: string }) {
                       ) : (
                         <Folder className="size-8" strokeWidth={1.4} />
                       )}
-                      <span className="absolute -right-3 -bottom-2 grid size-8 place-items-center rounded-full bg-[#194587] text-white">
+                      <span className="absolute -right-3 -bottom-2 grid size-8 place-items-center rounded-full bg-primary text-primary-foreground">
                         {question.key === "typing" ? (
                           <MousePointer2 className="size-4" />
                         ) : (
