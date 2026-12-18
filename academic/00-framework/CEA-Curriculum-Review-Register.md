@@ -53,13 +53,18 @@ approval to pilot dated 2026-11-16. The scope-limited desk review below does not
 signoff as systematic quality assurance, establish independent review or pilot/device-test evidence,
 or grant current delivery approval. No independent OFF-002 reviewer or pilot result is recorded here.
 
+CEA-OFF-003 received an authoring source/document reconciliation for proposed v1.1 materials on
+2026-12-16. This records draft alignment and source-level checks only; it is not an independent
+academic review, actual software/accessibility test, pilot, or approval. The current catalogue fee
+also remains subject to academic-lead confirmation.
+
 ## Package status
 
 | Course                                 | Desk review                                                                                                        | Pilot verification                                                                                                                              | Current disposition                                |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | CEA-OFF-001 — Typing & Computer Basics | Authoring desk review completed 2026-12-16; public Session 1 rechecked against its academic note and the catalogue | Sandbox source checks and HTTP route smoke passed; browser interaction, academy-machine testing and instructor/learner pilot remain outstanding | **Draft v1.1; not approved for delivery at scale** |
 | CEA-OFF-002 — Microsoft Office         | Scope-limited desk review recorded 2026-12-16; proposed v1.1 corrections applied; focused tests, typecheck, lesson-contract checks and print generation pass; independent re-review remains outstanding | Not done; software/device checks and instructor/learner pilot remain outstanding                                                                 | Proposed draft; independent review, verification and approval still required |
-| CEA-OFF-003 — Data Entry               | Not reviewed                                                                                                       | Not done                                                                                                                                        | Queued; no quality conclusion                      |
+| CEA-OFF-003 — Data Entry               | Authoring source/document reconciliation recorded 2026-12-16; proposed v1.1 package, public lessons and fictional assets aligned; independent review outstanding | Not done; software/device, accessibility/print, scoring-time/LMS checks and instructor/learner pilot remain outstanding | Proposed draft only; fee confirmation, independent review and approval pending |
 | CEA-OFF-004 — AI Productivity          | Not reviewed                                                                                                       | Not done                                                                                                                                        | Queued; no quality conclusion                      |
 | CEA-OFF-005 — Data Analytics           | Not reviewed                                                                                                       | Not done                                                                                                                                        | Queued; no quality conclusion                      |
 | CEA-OFF-006 — Digital Productivity     | Not reviewed                                                                                                       | Not done                                                                                                                                        | Queued; no quality conclusion                      |
@@ -207,6 +212,50 @@ Independent academic review, pilot feedback and an authorised current dispositio
 The non-rendered `microsoft-office.ts` course comment has been corrected to match the catalogue fee; this
 source-hygiene check does not change the unapproved status of the proposed package.
 
+## CEA-OFF-003 proposed v1.1 authoring reconciliation
+
+Scope: the authoring pass reconciled the specification, manual, four session notes, instructor guide,
+workbook, practice pack, assessment sheet, final project, rubrics, glossary, LMS map, version history,
+public catalogue and published session lessons. This was source/document work during drafting, not an
+independent review; it did not test software or equipment in the academy or operate a production LMS.
+
+### Reconciled in the proposed draft
+
+- S1–S4 retain 105-minute plans and the catalogue's two-week/four-session structure. The beginner
+  prerequisite is basic keyboard, mouse and file confidence; CEA-OFF-001 is recommended, not required.
+- The assessment map totals 100%. F1–F7 form the 40-point/40% final package; the 10-point/10%
+  show-and-tell is separate. Block A has 40 records × five fields (200 cells), a fixed ≥196/200
+  accuracy gate, and one reassessment. Speed is reported without a pass threshold.
+- The 500-record fictional cleanup is non-timed portfolio work due within seven days, separate from
+  the S4 timed blocks. The public practice key is openly available and must not be treated as a secure
+  live-assessment bank.
+- Practice materials use invented values and placeholders. The S1 duplicate is intentionally copied
+  from a clean source row, so its duplicate defect is separable from the other planted S1 issues.
+- The displayed ₦20,000 catalogue fee remains unconfirmed by the academic lead. No independent review,
+  pilot, or approval is claimed for v1.1.
+
+### Source checks recorded
+
+Focused academic review tests pass 18/18; typecheck passes; lesson validation reports zero contract
+errors and 672 warnings across 287 public lessons; the course-page audit reports all 22 pages meet the
+site standard; and the academic print generator builds 373 documents. These are automated/source
+checks, not independent academic review, software compatibility, accessibility, print-quality, LMS,
+assessment-timing, pilot or approval evidence.
+
+### Verification still outstanding
+
+- Assign an independent academic reviewer who did not author the proposed package; record findings
+  and the response to each finding.
+- Confirm the approved fee and the spreadsheet version/licence actually available in the lab.
+- Verify CSV import, formulas, sorting/filtering and answer-key controls on the academy software.
+- Review accessible source formats and alternatives with representative users; inspect printed or
+  exported materials on actual equipment.
+- Verify LMS access controls, downloads, submission workflow and privacy for learner results.
+- Time the five-learner station/marking workflow, then conduct instructor and learner pilots with the
+  intended equipment and record observed defects, timing and feedback.
+- Only after the above, obtain and record the authorised academic approval. No current delivery
+  approval is implied by the draft, tests or this register entry.
+
 ## Review log
 
 | Date       | Course      | Work recorded                                                                                                                                                                                                                                                                                                                                                                 | Decision                                                                                                                           |
@@ -214,6 +263,7 @@ source-hygiene check does not change the unapproved status of the proposed packa
 | 2026-12-16 | CEA-OFF-001 | Authoring desk review of the specification, manual, four lesson notes, instructor guide, workbook, assessment, final brief, rubrics, glossary, LMS map, version history and public course/lesson record; follow-up comparison reconciled public Session 1 with its academic note. Added simulator source checks and sandbox HTTP smoke checks. Draft v1.1 revisions prepared. | Keep in draft; independent review, browser interaction, academy-machine testing, pilot and authorised approval remain outstanding. |
 | 2026-12-16 | CEA-OFF-002 | Initial scope-limited review of all 16 package Markdown files plus public catalogue and six lessons; recorded assessment, timing, privacy, prerequisite/code, missing-input and public/internal scope findings. No device/software test or pilot was performed. | Desk triage only; historical owner-directed approval-to-pilot remains provenance, not independent review, pilot evidence, or current delivery approval. |
 | 2026-12-16 | CEA-OFF-002 | Applied proposed v1.1 corrections; aligned public/academic Word sample workflow and PDF wording; generated fictional practice assets; ran focused tests (13/13), typecheck, lesson validation (0 errors/672 warnings), academic print (369 docs) and OOXML structure checks. | Proposed draft only; independent review, course-code confirmation, desktop Office/render/print and accessibility checks, and learner/instructor pilot remain outstanding. |
+| 2026-12-16 | CEA-OFF-003 | Reconciled the proposed package with the catalogue and public lessons; added fictional practice assets and focused consistency/structure checks (18/18), typecheck, lesson validation, course audit and print generation. Source checks only; no software/device or pilot verification. | Proposed v1.1 only; fee confirmation, independent review, software/accessibility/print/LMS/timing checks, learner/instructor pilot and authorised approval remain outstanding. |
 
 Update this register after each course review. Never mark a package complete until the review scope,
 remaining verification and approver are explicit.

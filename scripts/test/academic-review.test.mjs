@@ -118,7 +118,7 @@ test("practice assets are local-only and contain no credential or network submis
   assert.equal(readFileSync(join(root, assetDir, localAttachment[1]), "utf8"), attachment);
 });
 
-test("review register distinguishes two draft reviews from the 20 unreviewed packages", () => {
+test("review register separates authoring reconciliation from independent review and queued packages", () => {
   const register = read("academic/00-framework/CEA-Curriculum-Review-Register.md");
   assert.match(
     register,
@@ -126,8 +126,17 @@ test("review register distinguishes two draft reviews from the 20 unreviewed pac
   );
   assert.match(register, /not an independent\s+academic review, pilot, or approval/i);
   assert.match(register, /CEA-OFF-002 — Microsoft Office.*proposed v1\.1 corrections applied/s);
-  assert.equal((register.match(/Not reviewed/g) ?? []).length, 20);
+  const off003Row = register.split("\n").find((line) => line.startsWith("| CEA-OFF-003 — Data Entry"));
+  assert.ok(off003Row, "OFF-003 should have an explicit register entry");
+  assert.match(off003Row, /authoring source\/document reconciliation/i);
+  assert.match(off003Row, /proposed v1\.1/i);
+  assert.match(off003Row, /independent review outstanding/i);
+  assert.match(off003Row, /fee confirmation/i);
+  assert.match(off003Row, /Not done/);
+  assert.equal((register.match(/Not reviewed/g) ?? []).length, 19);
   assert.match(register, /no quality conclusion/);
+  assert.match(register, /no current delivery\s+approval is implied/i);
+  assert.match(read("academic/README.md"), /other 19 packages have not yet entered/i);
 });
 
 test("public Session 1 matches the proposed classroom note and avoids unsupervised equipment steps", () => {

@@ -87,8 +87,11 @@ Reviewed by · Approved by · Effective date · Review date · Change history`
   proposed v1.1 draft and is not approved for delivery at scale. CEA-OFF-002 received a scope-limited
   source/document desk review on 2026-12-16; proposed v1.1 corrections and a fictional practice pack
   have since been prepared, but they are not independently reviewed, device-tested, piloted or approved
-  for current delivery. Its findings and remaining checks, along with OFF-001's, are tracked in
-  `00-framework/CEA-Curriculum-Review-Register.md`. The other 20 packages have not yet entered the
+  for current delivery. CEA-OFF-003 received an authoring source/document reconciliation for its
+  proposed v1.1 package on 2026-12-16; this is not an independent review, software/device or
+  accessibility test, pilot or approval. Its catalogue fee still needs academic-lead confirmation.
+  Findings and remaining checks for OFF-001–OFF-003 are tracked in
+  `00-framework/CEA-Curriculum-Review-Register.md`. The other 19 packages have not yet entered the
   staged quality-review process. No external accreditation, licence or endorsement is implied.
 - **Publication statuses** (used on the site and in the LMS):
   - **Outline** — topics and objectives only. Not a complete note.
