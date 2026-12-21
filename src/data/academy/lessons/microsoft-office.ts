@@ -114,7 +114,7 @@ export const microsoftOfficeLessons: Record<string, SessionLecture> = {
       brief:
         "Use the fictional facts in the supplied `about-me.docx` practice sample to type a fresh one-page profile. This is a save-and-reopen exercise, not the formatting task for Session 2. Keep the sample unchanged and use no real names or contact details.",
       steps: [
-        "Create the folder structure: Documents\CEA-2026\Office with Word, Excel and PowerPoint sub-folders.",
+        "Create the folder structure: Documents/CEA-2026/Office with Word, Excel and PowerPoint sub-folders.",
         "Open a blank document and use the fictional learner name supplied in the practice pack.",
         "Write a heading line: 'Learner Profile'.",
         "Write three short paragraphs: fictional background, learning goal and skills.",

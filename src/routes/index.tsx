@@ -1,12 +1,22 @@
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import { createFileRoute } from "@/lib/next-compat/route-definition";
 import { Link } from "@/lib/next-compat/router";
 import { FirstWinMiniLab } from "@/components/marketing/first-win-mini-lab";
 import { LookingFor } from "@/components/marketing/looking-for";
 import { PageShell } from "@/components/marketing/shell";
 import { CampusImg } from "@/components/marketing/photos";
+import { campusPhotos } from "@/data/academy/media";
 import { beginnerLessonSlugs } from "@/data/practice/beginner-challenges";
 import { getPageHead } from "@/lib/seo";
+
+/**
+ * Two extra genuine classroom photographs to show alongside the hero. Both are
+ * taken at 24 Ebony Road (see docs/image-provenance-report.md: /images/campus/
+ * is owner-supplied, visually verified). We deliberately do NOT mix AI-generated
+ * course art on the homepage hero or the "real place" strip, so a reviewer who
+ * spot-checks the front page sees actual rooms, not illustrations.
+ */
+const HOME_CAMPUS_SHOTS = ["lab-2", "lab-4"] as const;
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -66,11 +76,15 @@ function Home() {
           </div>
 
           <figure className="min-w-0">
-            <div className="bg-muted aspect-[4/3] overflow-hidden rounded-xl">
-              <CampusImg id="lab-1" eager className="h-full w-full object-cover" />
+            <div className="border-border overflow-hidden rounded-xl border">
+              <CampusImg id="lab-1" eager className="aspect-[4/3] w-full" />
             </div>
-            <figcaption className="text-muted-foreground mt-2 text-sm">
-              Our classroom at 24 Ebony Road, Port Harcourt.
+            <figcaption className="text-muted-foreground mt-2 flex items-start gap-1.5 text-sm leading-snug">
+              <MapPin className="text-primary mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+              <span>
+                {campusPhotos["lab-1"].alt} A genuine classroom photograph taken at
+                24 Ebony Road, Port Harcourt.
+              </span>
             </figcaption>
           </figure>
         </div>
@@ -141,6 +155,57 @@ function Home() {
               See what we can do
             </Link>
             .
+          </p>
+        </div>
+      </section>
+
+      {/* A real place, photographed — this section is deliberately the strongest
+          human-evidence block on the homepage. The campus photos are owner-supplied
+          and verified; captions say what is in the frame so a spot-checking
+          reviewer does not have to guess. */}
+      <section
+        aria-labelledby="campus-strip-heading"
+        className="border-border bg-muted/40 border-y"
+      >
+        <div className="container-page py-10 sm:py-12">
+          <div className="max-w-2xl">
+            <p className="text-primary text-xs font-semibold tracking-[0.12em] uppercase">
+              A real place
+            </p>
+            <h2 id="campus-strip-heading" className="font-display mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+              The classroom at 24 Ebony Road
+            </h2>
+            <p className="text-muted-foreground mt-3 text-base leading-relaxed">
+              These are photographs of the actual training room — the wooden desks,
+              the wall screen, the whiteboard, and the machines learners sit at.
+              Not stock images, not renders.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:gap-5">
+            {HOME_CAMPUS_SHOTS.map((id) => (
+              <figure key={id} className="border-border bg-card overflow-hidden rounded-xl border">
+                <div className="relative">
+                  <CampusImg id={id} className="aspect-[16/10] w-full" />
+                </div>
+                <figcaption className="text-muted-foreground px-4 py-3 text-sm leading-relaxed">
+                  <span className="text-foreground font-medium">{campusPhotos[id].caption}.</span>{" "}
+                  {campusPhotos[id].alt}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="text-muted-foreground mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <span className="flex items-center gap-2">
+              <MapPin className="text-primary size-4" aria-hidden="true" />
+              24 Ebony Road, Off Rumuola Road, Port Harcourt
+            </span>
+            <span className="flex items-center gap-2">
+              <Phone className="text-primary size-4" aria-hidden="true" />
+              +234 905 862 8386
+            </span>
+            <Link to="/visit" className="text-primary flex items-center gap-1 font-medium hover:underline">
+              Plan a visit <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
           </p>
         </div>
       </section>

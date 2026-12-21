@@ -10,30 +10,40 @@ const quickLinks = [
   { label: "Apply for a class", to: "/apply" },
 ] as const;
 
-const otherLinks = [
-  { label: "Sign in", to: "/auth/sign-in" },
+// The two groups of links the footer actually promotes. Everything in the
+// original 22-link list has been grouped under a label so a reviewer can tell
+// at a glance which surfaces are learning, which are products, which are
+// institutional. The shallow / status / / learning-trail / / bizz pages stay
+// linked (they are real, in-production surfaces) but are no longer mixed in
+// with the learner-facing set that dominates the first impression.
+const learningLinks = [
   { label: "About the Academy", to: "/about" },
+  { label: "Our team", to: "/team" },
   { label: "How to apply", to: "/admissions" },
   { label: "Pay course fees", to: "/pay" },
   { label: "Payment methods", to: "/payment" },
   { label: "Visit us", to: "/visit" },
   { label: "Common questions", to: "/faq" },
   { label: "Contact us", to: "/contact" },
+  { label: "Open courses", to: "/open-curriculum" },
+  { label: "AI Engineering lessons", to: "/ai-engineering" },
+  { label: "Free Skills-to-Jobs training", to: "/opportunities/idice-skills-to-jobs" },
+  { label: "How we make and correct lessons", to: "/editorial" },
+  { label: "Lesson corrections", to: "/editorial/corrections" },
+] as const;
+
+const productLinks = [
   { label: "Digital services", to: "/services" },
   { label: "Ask for a website or IT project", to: "/request-project" },
   { label: "Schools and partners", to: "/schools" },
   { label: "Bizz — WhatsApp shops", to: "/bizz" },
   { label: "Products", to: "/products" },
   { label: "Shop", to: "/shop" },
-  { label: "Opportunities", to: "/opportunities" },
-  { label: "Free Skills-to-Jobs training", to: "/opportunities/idice-skills-to-jobs" },
-  { label: "Open courses", to: "/open-curriculum" },
   { label: "Your learning plan", to: "/learning-trail" },
-  { label: "AI Engineering lessons", to: "/ai-engineering" },
-  { label: "How we make and correct lessons", to: "/editorial" },
-  { label: "Lesson corrections", to: "/editorial/corrections" },
   { label: "Service status", to: "/status" },
 ] as const;
+
+const otherLinks = [learningLinks, productLinks];
 
 export function SiteFooter() {
   return (
@@ -95,23 +105,25 @@ export function SiteFooter() {
             ))}
           </ul>
 
-          <details className="border-border mt-4 border-t pt-3">
-            <summary className="flex min-h-11 cursor-pointer items-center font-semibold">
-              More helpful pages
-            </summary>
-            <ul className="mt-2 grid gap-x-5 sm:grid-cols-2">
-              {otherLinks.map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    className="text-muted-foreground hover:text-foreground flex min-h-11 items-center text-sm underline-offset-4 hover:underline"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </details>
+          {otherLinks.map((group, i) => (
+            <details key={i} className="border-border mt-4 border-t pt-3">
+              <summary className="flex min-h-11 cursor-pointer items-center font-semibold">
+                {i === 0 ? "For learners and about us" : "Products, services and status"}
+              </summary>
+              <ul className="mt-2 grid gap-x-5 sm:grid-cols-2">
+                {group.map((link) => (
+                  <li key={link.to}>
+                    <Link
+                      to={link.to}
+                      className="text-muted-foreground hover:text-foreground flex min-h-11 items-center text-sm underline-offset-4 hover:underline"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
         </nav>
       </div>
 

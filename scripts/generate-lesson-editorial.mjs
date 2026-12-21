@@ -93,7 +93,7 @@ if (nodeMajor < 22 || (nodeMajor === 22 && nodeMinor < 18)) {
   process.exit(1);
 }
 
-const { blogPosts } = await import(join(root, "src/data/blog.ts"));
+const { blogPosts } = await import(new URL("../src/data/blog.ts", import.meta.url).href);
 
 const reviews = existsSync(REVIEWS_FILE) ? JSON.parse(readFileSync(REVIEWS_FILE, "utf8")) : {};
 

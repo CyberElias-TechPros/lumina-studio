@@ -18,6 +18,8 @@ for (const full of await walk(path.join(root, "src/routes"))) {
   if (match) routes.push({ route: match[1], source: path.relative(root, full) });
 }
 routes.sort((a, b) => a.route.localeCompare(b.route));
+// Normalize path separators to forward slashes for cross-platform consistency
+routes.forEach((r) => (r.source = r.source.replace(/\\/g, "/")));
 const data =
   JSON.stringify(
     {

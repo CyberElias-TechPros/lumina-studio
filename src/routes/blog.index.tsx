@@ -270,6 +270,76 @@ function Blog() {
 
       <EzoicUnderTitleAd />
 
+      {/* Server-rendered opening block. The index is auto-flipped to the client
+          runtime (the filter/search use hooks), so a no-JS crawler previously
+          saw only the hero and an empty shell. This block names exactly what is
+          in the library and lists the first ten lessons with real titles and
+          links, rendered into the initial HTML. The interactive app on top of it
+          adds the full 227-lesson filter when JavaScript is available. */}
+      <noscript>
+        <section
+          className="border-border bg-card/50 border-b"
+          aria-label="What is in the notes library"
+        >
+          <div className="container-page py-12 md:py-16">
+            <p className="text-primary text-xs font-semibold tracking-[0.16em] uppercase">
+              What is here
+            </p>
+            <h2 className="font-display mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+              {blogIndex.length} free lessons in {noteChapters.length} chapters
+            </h2>
+            <p className="text-muted-foreground mt-3 max-w-2xl text-sm leading-relaxed">
+              Every lesson is a short, practical guide to one everyday computer task — written
+              by Ellis Dennis Graham at Cyber Elias Academy and published for free. They are
+              organised as a learning path: start at lesson 1, each chapter builds on the one
+              before it. Search the library by task, or open a lesson directly.
+            </p>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              <div>
+                <h3 className="font-display text-lg font-semibold tracking-tight">
+                  The first ten lessons
+                </h3>
+                <ol className="mt-4 space-y-2">
+                  {notesInLearningOrder.slice(0, 10).map((post, i) => (
+                    <li key={post.slug} className="text-sm">
+                      <Link
+                        to="/blog/$slug"
+                        params={{ slug: post.slug }}
+                        className="text-foreground font-medium hover:text-primary hover:underline"
+                      >
+                        {i + 1}. {post.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div>
+                <h3 className="font-display text-lg font-semibold tracking-tight">
+                  Browse by chapter
+                </h3>
+                <ul className="mt-4 space-y-2">
+                  {noteChapters.slice(0, 8).map((ch) => (
+                    <li key={ch.slug} className="text-sm">
+                      <Link
+                        to="/blog"
+                        search={{ chapter: ch.slug }}
+                        className="text-foreground hover:text-primary hover:underline"
+                      >
+                        {ch.title}
+                      </Link>
+                      <span className="text-muted-foreground">
+                        {" "}
+                        · {notesInChapter(ch).length} lessons
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </noscript>
+
       {/* Mobile and tablet: horizontal chapter chips */}
       <div className="border-border bg-background sticky top-16 z-20 border-b lg:hidden">
         <nav aria-label="Chapters" className="container-page">

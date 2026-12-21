@@ -112,6 +112,15 @@ function CourseCard({ course, index }: { course: ResolvedCourse; index: number }
       >
         <div className="bg-muted relative aspect-[16/9] overflow-hidden">
           <CourseCover slug={course.slug} />
+          {/* Honest labelling: the course cover art is AI-generated
+              (see docs/image-provenance-report.md), not a photograph of the
+              academy. The caption states what the image depicts so a
+              reviewer does not mistake generated art for the 24 Ebony Road
+              facility. The genuine classroom photographs live on /
+              about, /team and /visit. */}
+          <span className="text-foreground/55 absolute top-3 left-3 inline-flex items-center gap-1 rounded-full border border-foreground/10 bg-background/85 px-2 py-0.5 text-[10px] font-medium tracking-wide uppercase shadow-sm backdrop-blur-sm">
+            Illustration
+          </span>
           <span
             className={cn(
               "absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold shadow-sm backdrop-blur-sm",
@@ -641,6 +650,63 @@ function Classes() {
       )}
 
       <CourseFinder id="course-finder" />
+
+      {/* Server-rendered course list. This page is auto-flipped to the client
+          runtime (the finder uses hooks), so without this a no-JS crawler would
+          see only the "needs JavaScript" notice. The static list below is what
+          a spot-checking AdSense reviewer should see: the actual courses, fees,
+          and deliverables, rendered into the initial HTML. The <noscript> wrapper
+          keeps it out of the way when the interactive finder is available. */}
+      <noscript>
+        <section className="border-border bg-card/50 border-b" aria-label="All courses, static list">
+          <div className="container-page py-12 md:py-16">
+            <p className="text-primary text-xs font-semibold tracking-[0.16em] uppercase">
+              All {resolvedCourses.length} courses, at a glance
+            </p>
+            <h2 className="font-display mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+              Browse the catalogue without the interactive finder
+            </h2>
+            <p className="text-muted-foreground mt-3 max-w-2xl text-sm leading-relaxed">
+              Every course CEA runs, with its published fee, length and the work you leave
+              with. Open any course for the week-by-week outline, entry requirements and
+              published class lectures.
+            </p>
+            <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {resolvedFlyerCourses.map((course) => (
+                <li key={course.slug} className="border-border bg-card flex flex-col rounded-xl border p-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-foreground font-semibold">{course.title}</span>
+                    <span className="text-primary font-mono text-sm font-bold tabular-nums">
+                      {formatFee(course.fee)}
+                    </span>
+                  </div>
+                  <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                    {course.hook}
+                  </p>
+                  <p className="text-foreground/70 mt-3 text-sm">
+                    <span className="text-foreground/55">You practise toward:</span>{" "}
+                    {course.deliverable.title}
+                  </p>
+                  <div className="text-muted-foreground mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                    <span>{course.weeks} weeks</span>
+                    <span>·</span>
+                    <span>{course.level}</span>
+                    <span>·</span>
+                    <span>{course.sessions.length} sessions</span>
+                  </div>
+                  <Link
+                    to="/classes/$courseSlug"
+                    params={{ courseSlug: course.slug }}
+                    className="text-primary mt-4 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
+                  >
+                    View course <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      </noscript>
 
       <section className="border-border border-b" aria-labelledby="browse-areas">
         <div className="container-page py-12 md:py-16">

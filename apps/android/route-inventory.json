@@ -1430,6 +1430,14 @@
       "source": "src/routes/library.$category.tsx"
     },
     {
+      "route": "/manuals/",
+      "source": "src/routes/manuals.index.tsx"
+    },
+    {
+      "route": "/manuals/$courseSlug",
+      "source": "src/routes/manuals.$courseSlug.tsx"
+    },
+    {
       "route": "/marketplace",
       "source": "src/routes/marketplace.tsx"
     },
@@ -1638,6 +1646,34 @@
       "source": "src/routes/privacy.tsx"
     },
     {
+      "route": "/products/",
+      "source": "src/routes/products.index.tsx"
+    },
+    {
+      "route": "/products/aceminds",
+      "source": "src/routes/products.aceminds.tsx"
+    },
+    {
+      "route": "/products/iris-code",
+      "source": "src/routes/products.iris-code.tsx"
+    },
+    {
+      "route": "/products/live-in-jesus-name",
+      "source": "src/routes/products.live-in-jesus-name.tsx"
+    },
+    {
+      "route": "/products/mark-the-date",
+      "source": "src/routes/products.mark-the-date.tsx"
+    },
+    {
+      "route": "/products/sporteefied",
+      "source": "src/routes/products.sporteefied.tsx"
+    },
+    {
+      "route": "/products/terapia",
+      "source": "src/routes/products.terapia.tsx"
+    },
+    {
       "route": "/programs/",
       "source": "src/routes/programs.index.tsx"
     },
@@ -1750,8 +1786,20 @@
       "source": "src/routes/tools.color-contrast.tsx"
     },
     {
+      "route": "/tools/courses/$courseSlug",
+      "source": "src/routes/tools.courses.$courseSlug.tsx"
+    },
+    {
       "route": "/tools/css-layout-lab",
       "source": "src/routes/tools.css-layout-lab.tsx"
+    },
+    {
+      "route": "/tools/cv-builder",
+      "source": "src/routes/tools.cv-builder.tsx"
+    },
+    {
+      "route": "/tools/cvss-calculator",
+      "source": "src/routes/tools.cvss-calculator.tsx"
     },
     {
       "route": "/tools/data-size-converter",
@@ -1776,6 +1824,10 @@
     {
       "route": "/tools/password-strength",
       "source": "src/routes/tools.password-strength.tsx"
+    },
+    {
+      "route": "/tools/project-quote-builder",
+      "source": "src/routes/tools.project-quote-builder.tsx"
     },
     {
       "route": "/tools/security-assessment",
