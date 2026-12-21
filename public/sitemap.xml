@@ -4,12 +4,6 @@
     <loc>https://www.cea.ng/</loc>
   </url>
   <url>
-    <loc>https://www.cea.ng/ai-engineering</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/ai-engineering/lessons</loc>
-  </url>
-  <url>
     <loc>https://www.cea.ng/open-curriculum</loc>
   </url>
   <url>
@@ -26,24 +20,6 @@
   </url>
   <url>
     <loc>https://www.cea.ng/bizz</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/products</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/products/iris-code</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/products/aceminds</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/products/sporteefied</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/products/mark-the-date</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/products/live-in-jesus-name</loc>
   </url>
   <url>
     <loc>https://www.cea.ng/certificates/verify</loc>
@@ -104,12 +80,6 @@
   </url>
   <url>
     <loc>https://www.cea.ng/shipping</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/shop</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/shop/gadgets</loc>
   </url>
   <url>
     <loc>https://www.cea.ng/team</loc>
@@ -1547,71 +1517,5 @@
   </url>
   <url>
     <loc>https://www.cea.ng/classes/it-support/support-simulation</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/microsoft-office</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/computer-basics-typing</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/data-entry</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/graphic-design</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/web-design</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/web-development</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/digital-marketing</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/social-media-management</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/computer-repairs</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/cybersecurity</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/business-freelancing</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/content-creation</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/online-teaching</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/digital-productivity</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/ai-productivity</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/mobile-app-development</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/photography</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/video-editing</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/wordpress</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/data-analytics</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/computer-networking</loc>
-  </url>
-  <url>
-    <loc>https://www.cea.ng/tools/courses/it-support</loc>
   </url>
 </urlset>

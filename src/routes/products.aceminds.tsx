@@ -9,6 +9,7 @@ export const Route = createFileRoute("/products/aceminds")({
       description:
         "AceMinds is a browser-based CBT practice platform for Nigerian students preparing for JAMB UTME, WAEC SSCE, NECO SSCE, Post-UTME and selected university papers.",
       path: "/products/aceminds",
+      noIndex: true,
     }),
   component: ProductPage,
 });

@@ -8,6 +8,7 @@ export const Route = createFileRoute("/products/iris-code")({
       title: "Iris Code — Code checks for AI-assisted teams",
       description: "Iris Code reviews changes in the editor, terminal and CI.",
       path: "/products/iris-code",
+      noIndex: true,
     }),
   component: ProductPage,
 });

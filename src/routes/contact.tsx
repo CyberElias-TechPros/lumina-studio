@@ -227,7 +227,18 @@ function Contact() {
                 full course directory
               </Link>{" "}
               first — every core track publishes its Naira fee and weekly schedule openly so you do
-              not have to wait for a quote.
+              not have to wait for a quote. Common questions about payment plans, certificates and
+              studying while working are answered in the{" "}
+              <Link to="/faq" className="text-primary font-medium underline">
+                FAQ
+              </Link>
+              , and{" "}
+              <Link to="/visit/info" className="text-primary font-medium underline">
+                directions, transport and what the classroom looks like
+              </Link>{" "}
+              are on the visit page. When you do message, name the course you mean and the question
+              you need answered in the first line, and we can reply with dates, the fee, and what to
+              bring without a round of follow-ups.
             </p>
           </div>
           <div>

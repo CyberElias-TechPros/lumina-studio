@@ -16,6 +16,7 @@ export const Route = createFileRoute("/shop/")({
       description:
         "Shop laptops, phones, accessories and digital products from Cyber Elias Academy.",
       path: "/shop",
+      noIndex: true,
       structuredData: [
         {
           "@context": "https://schema.org",

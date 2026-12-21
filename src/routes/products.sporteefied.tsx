@@ -9,6 +9,7 @@ export const Route = createFileRoute("/products/sporteefied")({
       description:
         "Sporteefied brings together sports headlines, fixtures, results and a live-score view.",
       path: "/products/sporteefied",
+      noIndex: true,
     }),
   component: ProductPage,
 });

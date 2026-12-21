@@ -159,6 +159,49 @@ function VerifyPage() {
         </div>
       </section>
 
+      <section className="container-page pb-16">
+        <div className="mx-auto grid max-w-4xl gap-10 md:grid-cols-2">
+          <div>
+            <h2 className="font-display text-xl font-semibold">What a match means</h2>
+            <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+              A match shows the certificate title and the month it was issued, as recorded in the
+              academy registry. It tells you a record with that code exists. On its own it does not
+              confirm the holder&rsquo;s identity, eligibility, or the work behind the certificate —
+              if you are an employer relying on it, contact the academy and we will help you confirm
+              further.
+            </p>
+            <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+              Certificates are issued by Cyber Elias Academy Ltd (RC 8413776) for a named piece of
+              course work — a document, spreadsheet, design, website or serviced machine. They are
+              not a university degree or a government licence, and they record the course and the
+              work produced, not attendance alone.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-display text-xl font-semibold">If no record is found</h2>
+            <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+              First, re-read the code from the printed certificate. Codes such as
+              CEA-CERT-2026-8F3K2Q mix letters and numbers, and the usual culprits are the letter O
+              read as zero, the digit 1 read as the letter I, and a hyphen dropped or added. Type
+              the code exactly as printed, hyphens included, and try again.
+            </p>
+            <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+              Still no match? Contact the academy with the code and the certificate title, and we
+              will check the registry by hand.{" "}
+              <a className="text-primary underline" href="tel:+2349058628386">
+                +234 905 862 8386
+              </a>{" "}
+              or{" "}
+              <a className="text-primary underline" href="mailto:help@cea.ng">
+                help@cea.ng
+              </a>
+              , Monday to Saturday, 8:00–20:00 WAT. Please do not send anything beyond the code and
+              title — this page only ever needs the code.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <CTASection />
     </PageShell>
   );

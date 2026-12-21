@@ -31,6 +31,7 @@ export const Route = createFileRoute("/ai-engineering")({
       description:
         "Explore AI Engineering from Scratch, the free 542-lesson open curriculum: 20 phases from dev setup to agent engineering. Curated entry paths, an interactive gradient-descent lab and prompt engineering patterns — free for CEA learners. MIT licensed.",
       path: "/ai-engineering",
+      noIndex: true,
       structuredData: {
         "@context": "https://schema.org",
         "@type": "WebPage",
@@ -61,7 +62,7 @@ function AiEngineeringPage() {
             <span className="font-serif text-primary font-normal italic">from scratch.</span>
           </>
         }
-        description="The world's open AI curriculum — 542 lessons, 20 phases, five programming languages — is free for anyone, and every lesson is hosted right here. CEA adds the way in: starting points, a live gradient-descent lab, prompt engineering patterns, and the career routes that map to real AI work."
+        description="The world's open AI curriculum — 542 lessons, 20 phases, five programming languages — is free for anyone. CEA learners can read a licensed copy here, with the canonical source repository linked throughout. CEA adds the way in: starting points, a live gradient-descent lab, prompt engineering patterns, and the career routes that map to real AI work."
         meta={["542 lessons", "20 phases", "MIT licensed", "Free forever"]}
       >
         <div className="mt-8 flex flex-wrap gap-3">
@@ -121,8 +122,8 @@ function AiEngineeringPage() {
             <p>
               CEA teaches the foundation — computer basics, typing, Office, design, web — in the
               classroom. This page is the bridge beyond it: a curated, honest route through the open
-              AI curriculum, hosted here with the author's MIT blessing, with the hard parts made
-              visible before you commit.
+              AI curriculum, reproduced here under its MIT License with attribution to its author
+              and links to the canonical source, with the hard parts made visible before you commit.
             </p>
             <div className="flex flex-wrap gap-x-8 gap-y-3 pt-2 text-sm font-semibold">
               <Link to="/classes" className="text-primary hover:underline">
@@ -272,16 +273,16 @@ function AiEngineeringPage() {
         </div>
       </section>
 
-      {/* ── The mirror: every lesson is hosted here ─────────────────────── */}
+      {/* ── The library: browse the licensed copy ─────────────────────── */}
       <section className="border-border border-t" aria-labelledby="ai-mirror">
         <div className="container-page flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between md:gap-10">
           <p id="ai-mirror" className="leading-relaxed">
             <span className="font-mono text-xs tracking-[0.14em] text-primary uppercase">
-              Hosted here
+              Licensed copy here
             </span>
             <span className="mt-1 block font-semibold text-balance">
-              All 542 lessons — text, code and quizzes — are on this site now. No external tab, no
-              sign-up, no paywall.
+              All 542 lessons — text, code and quizzes — can be read here under the MIT License,
+              attributed to the author, with the source repository linked. No sign-up, no paywall.
             </span>
           </p>
           <Button asChild className="rounded-full shrink-0">

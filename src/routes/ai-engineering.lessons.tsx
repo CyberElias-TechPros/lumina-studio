@@ -23,8 +23,9 @@ export const Route = createFileRoute("/ai-engineering/lessons")({
     getPageHead({
       title: "All 542 Lessons — AI Engineering from Scratch (Free, MIT)",
       description:
-        "The complete AI Engineering from Scratch curriculum hosted free by CEA: 542 hands-on lessons across 20 phases — from dev setup to agent engineering — with self-check quizzes, code and canonical links. MIT licensed.",
+        "The complete AI Engineering from Scratch curriculum, reproduced under its MIT License: 542 hands-on lessons across 20 phases — from dev setup to agent engineering — with self-check quizzes, code and links to the canonical source. Author: Rohit Ghumare.",
       path: "/ai-engineering/lessons",
+      noIndex: true,
     }),
   component: AiLessonsIndexPage,
 });
@@ -60,14 +61,14 @@ function AiLessonsIndexPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="The full mirror · MIT licensed"
+        eyebrow="Curated library · MIT licensed"
         title={
           <>
-            Every lesson.{" "}
-            <span className="font-serif text-primary font-normal italic">On this site.</span>
+            Browse every lesson.{" "}
+            <span className="font-serif text-primary font-normal italic">By phase and topic.</span>
           </>
         }
-        description="AI Engineering from Scratch — 542 lessons, 20 phases, 392 self-check quizzes — hosted in full by CEA, free, with the author's MIT blessing. Nothing paywalled, nothing rewritten: the same hands-on curriculum, searchable here."
+        description="AI Engineering from Scratch — 542 lessons, 20 phases, 392 self-check quizzes — by Rohit Ghumare, reproduced here under the MIT License for CEA learners, free, with the canonical source repository linked. CEA's own teaching sits on the gateway page and in our courses."
         meta={[`${AI_LESSON_COUNT} lessons`, "20 phases", "392 quizzes", "MIT licensed"]}
       >
         <div className="mt-6 flex flex-wrap gap-3">

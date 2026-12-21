@@ -11,6 +11,7 @@ export const Route = createFileRoute("/shop/gadgets")({
       description:
         "Browse laptops, phones, monitors and accessories with Cyber Elias Academy. Add your preferred gadgets to your basket.",
       path: "/shop/gadgets",
+      noIndex: true,
     }),
   component: GadgetsPage,
 });
