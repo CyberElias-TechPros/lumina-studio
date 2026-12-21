@@ -82,7 +82,8 @@ const registerBlock = tracking.match(/export const PROCESSORS: Processor\[\] = \
 if (!registerBlock) {
   failures.push("PROCESSORS register not found in tracking.ts");
 } else {
-  const entries = [...registerBlock[1].matchAll(/\n  \{\n([\s\S]*?)\n  \},/g)].map((m) => m[1]);
+  const register = registerBlock[1].replace(/\r\n/g, "\n");
+    const entries = [...register.matchAll(/\n  \{\n([\s\S]*?)\n  \},/g)].map((m) => m[1]);
   if (entries.length < loaders.length) {
     failures.push(
       `PROCESSORS has ${entries.length} entries for ${loaders.length} loaders — every loaded tool must be disclosed`,
@@ -100,7 +101,7 @@ if (!registerBlock) {
     "Gatekeeper",
   ];
   for (const vendor of REQUIRED_VENDORS) {
-    if (!registerBlock[1].includes(vendor)) {
+    if (!register.includes(vendor)) {
       failures.push(`PROCESSORS is missing "${vendor}" — it is loaded but not disclosed`);
     }
   }
@@ -119,7 +120,7 @@ if (!registerBlock) {
 
   // Every function that injects a script must appear as a loader reference.
   for (const [, name] of loaders) {
-    if (!registerBlock[1].includes(name)) {
+    if (!register.includes(name)) {
       failures.push(`loader ${name} is not disclosed in PROCESSORS`);
     }
   }
