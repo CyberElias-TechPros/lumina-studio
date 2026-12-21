@@ -10,6 +10,8 @@ import { CampusImg } from "@/components/marketing/photos";
 import { flyerCourses, rotatingCourses, teachingLoop } from "@/data/academy/catalogue";
 import { FounderPhoto } from "@/components/marketing/founder-photo";
 import { getPageHead } from "@/lib/seo";
+import { TEAM } from "@/data/team";
+import Image from "next/image";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -125,34 +127,85 @@ function About() {
 
       {/* Chapter 05 — The People */}
       <section className="border-border bg-muted/35 border-b py-16 md:py-20">
-        <div className="container-page grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            <FounderPhoto className="size-32 shrink-0 rounded-xl md:size-40" />
-            <div>
-              <p className="font-mono text-xs font-semibold tracking-[0.14em] text-primary uppercase">
-                05 — The people
-              </p>
-              <h2 className="font-display mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-                Who runs CEA
-              </h2>
-              <p className="text-muted-foreground mt-3 text-base leading-relaxed">
-                Ellis Dennis Graham, an IT and network technician, founded the academy and leads the
-                teaching. He is joined by Peter Jonathan-Hart (frontend and web development) and
-                Rapheal Allison (graphic and product design). Their full backgrounds are on the{" "}
-                <Link to="/team" className="font-semibold underline">
-                  team page
-                </Link>
-                .
-              </p>
+        <div className="container-page">
+          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+              <FounderPhoto className="size-32 shrink-0 rounded-xl md:size-40" />
+              <div>
+                <p className="font-mono text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+                  05 — The people
+                </p>
+                <h2 className="font-display mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+                  Who runs CEA
+                </h2>
+                <p className="text-muted-foreground mt-3 text-base leading-relaxed">
+                  Ellis Dennis Graham, an IT and network technician, founded the academy and leads the
+                  teaching. He is joined by Peter Jonathan-Hart (frontend and web development) and
+                  Rapheal Allison (graphic and product design). Their full backgrounds are on the{" "}
+                  <Link to="/team" className="font-semibold underline">
+                    team page
+                  </Link>
+                  .
+                </p>
+              </div>
             </div>
+
+            <figure className="border-border bg-card overflow-hidden rounded-xl border">
+              <CampusImg id="lab-2" className="aspect-[4/3]" />
+              <figcaption className="text-muted-foreground border-t border-border px-4 py-2.5 text-xs">
+                24 Ebony Road, Off Rumuola Road · +234 905 862 8386 · help@cea.ng
+              </figcaption>
+            </figure>
           </div>
 
-          <figure className="border-border bg-card overflow-hidden rounded-xl border">
-            <CampusImg id="lab-2" className="aspect-[4/3]" />
-            <figcaption className="text-muted-foreground border-t border-border px-4 py-2.5 text-xs">
-              24 Ebony Road, Off Rumuola Road · +234 905 862 8386 · help@cea.ng
-            </figcaption>
-          </figure>
+          {/* The three portraits below are the most persuasive verifiable evidence
+              on this page: real faces with real credentials, each a working
+              engineer/designer. The team data is in @/data/team; we render
+              photo + role + courses-led so a reviewer can confirm this is a
+              real organisation, not a content farm. */}
+          <div className="mt-12 border-t border-border pt-12">
+            <p className="text-primary text-xs font-semibold tracking-[0.14em] uppercase">
+              The team, photographed
+            </p>
+            <p className="text-muted-foreground mt-2 max-w-2xl text-sm leading-relaxed">
+              Studio portraits of the three people who teach and run the academy. Each leads a
+              course track you can browse on the team page.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {TEAM.map((member) => (
+                <Link
+                  key={member.slug}
+                  to="/team"
+                  className="group border-border bg-card hover:border-primary/40 flex flex-col rounded-xl border p-5 transition-colors"
+                >
+                  <div className="border-border relative size-20 overflow-hidden rounded-xl border">
+                    <Image
+                      src={member.photo}
+                      alt={`${member.name}, ${member.role} at Cyber Elias Academy`}
+                      width={96}
+                      height={96}
+                      sizes="96px"
+                      className="size-full object-cover"
+                      style={{ objectPosition: member.photoPosition ?? "center" }}
+                      loading="lazy"
+                    />
+                  </div>
+                  <h3 className="font-display mt-4 text-lg font-semibold tracking-tight">
+                    {member.name}
+                  </h3>
+                  <p className="text-primary mt-0.5 text-xs font-medium">{member.role}</p>
+                  <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
+                    Leads {member.teaches.length} course{member.teaches.length === 1 ? "" : "s"}:{" "}
+                    {member.teaches.slice(0, 3).join(", ")}
+                    {member.teaches.length > 3 ? " …" : ""}
+                  </p>
+                  <span className="text-primary mt-3 inline-flex items-center gap-1 text-xs font-semibold group-hover:underline">
+                    Full profile <ArrowRight className="size-3" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

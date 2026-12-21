@@ -37,9 +37,9 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const strict = process.argv.includes("--strict");
 
-const { blogPosts } = await import(join(root, "src/data/blog.ts"));
+const { blogPosts } = await import(new URL("../src/data/blog.ts", import.meta.url).href);
 const { scoreLessonQuality } = await import(
-  join(root, "src/data/editorial/publication-standard.ts")
+  new URL("../src/data/editorial/publication-standard.ts", import.meta.url).href
 );
 const editorial = JSON.parse(
   readFileSync(join(root, "src/data/editorial/lesson-dates.generated.json"), "utf8"),

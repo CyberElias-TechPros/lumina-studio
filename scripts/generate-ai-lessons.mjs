@@ -25,7 +25,8 @@ import rehypeStringify from "rehype-stringify";
 import { visit } from "unist-util-visit";
 import katex from "katex";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+import { fileURLToPath } from "node:url";
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const CONTENT = join(ROOT, "src/content/ai-lessons");
 const OUT_RENDERED = join(ROOT, "src/content/ai-lessons-rendered");
 const OUT_INDEX = join(ROOT, "src/data/ai-lessons-index.generated.ts");
