@@ -29,6 +29,20 @@ export const CHANGELOG_STARTED = "2026-10-26";
 
 export const changelog: ChangeEntry[] = [
   {
+    date: "2026-12-21",
+    kind: "revised",
+    title: "The beginner path opens with real situations, and the sitemap only lists our own work",
+    detail:
+      "The first paragraph of 36 lessons was rewritten: the thirty beginner lessons in learning order, plus six higher-impression lessons (searching for a lost file, silent computers, undo and redo, email signatures, drag and drop, and megabytes). Each now opens with the situation the reader is in instead of repeating the same 'this lesson teaches you' formula, which the content audit still found across the corpus. No lesson was merged, shortened or re-dated, and none is marked human-reviewed as a result of this pass. Separately, 32 URLs left sitemap.xml and their routes were marked noindex while staying live for learners: the AI Engineering mirror hubs (the 542 third-party lessons were already noindex), the gadget shop hub that renders a supplier feed, the course practice workbenches that duplicate each course page, and the product-profile pages. The certificate verification, learning trail and contact pages gained the explanations visitors actually need there. Details and evidence: docs/adsense-cea-vs-grandtokyu-2026-12-21.md.",
+    affected: [
+      { label: "Sitting down at a computer (Lesson 1)", href: "/blog/sitting-down-at-a-computer" },
+      { label: "Verify a certificate", href: "/certificates/verify" },
+      { label: "Your beginner learning trail", href: "/learning-trail" },
+      { label: "Contact", href: "/contact" },
+      { label: "Open curriculum", href: "/open-curriculum" },
+    ],
+  },
+  {
     date: "2026-12-16",
     kind: "revised",
     title: "iDICE is easy to find, and the programme status is not guessed",

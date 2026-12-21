@@ -97,9 +97,30 @@ function routeSeo(
       seo.title = `${toolkit.courseTitle} Course Practice Workbench — ${SITE_NAME}`;
       seo.description = toolkit.description;
       seo.type = "website";
-    } else {
-      seo.noIndex = true;
     }
+    // One-way, like /manuals/* above: a workbench restates its /classes/*
+    // course as a worksheet form. Indexing both URLs for one course reads
+    // as programmatic duplication, so the workbench is noindex (the route
+    // also declares noIndex: true); /classes/<slug> is the indexed URL.
+    seo.noIndex = true;
+  }
+
+  // AdSense de-indexing, 2026-12-21 (docs/adsense-cea-vs-grandtokyu-2026-12-21.md).
+  // These surfaces stay live for learners but must not be presented to
+  // Google as authored CEA content: the AI mirror hubs advertise a full
+  // unrewritten third-party course; /shop renders the supplier-feed gadget
+  // catalogue; /products is off-mission profiles behind a ~50-word hub.
+  // Their routes also declare noIndex: true — this branch keeps the adapter
+  // honest even if a route head is later edited carelessly.
+  if (
+    pathname === "/ai-engineering" ||
+    pathname === "/ai-engineering/lessons" ||
+    pathname === "/shop" ||
+    pathname === "/shop/gadgets" ||
+    pathname === "/products" ||
+    pathname.startsWith("/products/")
+  ) {
+    seo.noIndex = true;
   }
 
   if (pathname.startsWith("/ai-engineering/") && params.phase && params.lesson) {

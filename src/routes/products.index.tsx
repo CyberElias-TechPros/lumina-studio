@@ -11,6 +11,7 @@ export const Route = createFileRoute("/products/")({
       description:
         "Explore practical digital products for selling, exam preparation, code review, sports, personal dates and Scripture study.",
       path: "/products",
+      noIndex: true,
     }),
   component: ProductsPage,
 });

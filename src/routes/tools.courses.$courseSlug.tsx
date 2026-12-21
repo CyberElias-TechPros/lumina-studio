@@ -12,6 +12,7 @@ export const Route = createFileRoute("/tools/courses/$courseSlug")({
         title: "Course practice workbench not found",
         description: "Browse the current Cyber Elias Academy course practice workbenches.",
         path: `/tools/courses/${params.courseSlug}`,
+        noIndex: true,
       });
     }
 
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/tools/courses/$courseSlug")({
       title: `${toolkit.courseTitle} Course Practice Workbench`,
       description: `${toolkit.headline} ${toolkit.description}`,
       path: `/tools/courses/${toolkit.courseSlug}`,
+      noIndex: true,
       structuredData: {
         "@context": "https://schema.org",
         "@type": "WebApplication",

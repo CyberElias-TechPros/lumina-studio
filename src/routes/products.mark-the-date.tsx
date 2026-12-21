@@ -8,6 +8,7 @@ export const Route = createFileRoute("/products/mark-the-date")({
       title: "Mark The Date — Personal reminders and observances",
       description: "Mark The Date brings together personal occasions and public observances.",
       path: "/products/mark-the-date",
+      noIndex: true,
     }),
   component: ProductPage,
 });

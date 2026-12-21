@@ -8,22 +8,27 @@ const SITE_URL = "https://www.cea.ng";
 
 // Current public school pages only. Historic cinematic URLs 301 elsewhere
 // and should not be advertised as live destinations.
+// AdSense de-indexing (2026-12-21, docs/adsense-cea-vs-grandtokyu-2026-12-21.md):
+// the following stay LIVE for learners but are excluded from this sitemap and
+// marked noindex on their routes, because a reviewer sampling them reads the
+// site as diluted/scaled rather than as one academy:
+//   · /ai-engineering + /ai-engineering/lessons — hubs for the 542-lesson
+//     third-party MIT mirror (lessons already noindex). /open-curriculum
+//     remains the indexed, CEA-authored curation page.
+//   · /shop + /shop/gadgets — the hub renders the 90-item supplier-feed
+//     gadget catalogue. The three original digital-product pages
+//     (/shop/<slug>, from digital-products.json below) stay indexed.
+//   · /products + /products/* — off-mission product profiles; the hub was
+//     ~50 visible words. (/bizz stays: it is substantive and CEA-operated.)
+//   · /tools/courses/* — workbench duplicates of /classes/* (see below).
 const staticRoutes = [
   "/",
-  "/ai-engineering",
-  "/ai-engineering/lessons",
   "/open-curriculum",
   "/about",
   "/accessibility",
   "/admissions",
   "/blog",
   "/bizz",
-  "/products",
-  "/products/iris-code",
-  "/products/aceminds",
-  "/products/sporteefied",
-  "/products/mark-the-date",
-  "/products/live-in-jesus-name",
   "/certificates/verify",
   "/contact",
   "/classes",
@@ -44,8 +49,6 @@ const staticRoutes = [
   "/partners",
   "/request-project",
   "/shipping",
-  "/shop",
-  "/shop/gadgets",
   "/team",
   "/terms",
   "/tools",
@@ -188,10 +191,12 @@ if (publishedSessionUrlCount !== publishedLectureKeys.size) {
   );
 }
 
-// Individual /ai-engineering/<phase>/<lesson> pages mirror upstream MIT prose
-// and are marked noIndex: true on the route so Google indexes CEA's original
-// hubs (/ai-engineering, /ai-engineering/lessons, /open-curriculum) rather
-// than 542 third-party lessons.
+// Individual /ai-engineering/<phase>/<lesson> pages mirror upstream MIT
+// prose and are marked noIndex: true on their routes. Since 2026-12-21 the
+// gateway hubs (/ai-engineering, /ai-engineering/lessons) are noindex and
+// out of the sitemap too (see staticRoutes note): the whole mirror section
+// stays available to learners but is no longer presented to Google as CEA
+// content. /open-curriculum remains indexed as CEA's own curation page.
 const aiLessonUrls = [];
 
 const urls = [
@@ -205,8 +210,11 @@ const urls = [
   ...classUrls
     .filter((url) => url.type === "session")
     .map((url) => ({ loc: `${SITE_URL}/classes/${url.course}/${url.session}` })),
-  // Each current short course has a static, browser-only practice workbench.
-  ...courseSlugs.map((slug) => ({ loc: `${SITE_URL}/tools/courses/${slug}` })),
+  // /tools/courses/<slug> workbenches are deliberately absent: each one
+  // restates a /classes/<slug> course as a worksheet form, so indexing both
+  // makes 22 duplicate programmatic pages. The workbenches stay live (they
+  // are linked from the course pages) and are noindex on the route and in
+  // metadata.ts; the course URL is the one Google should index.
 ];
 
 const uniqueUrls = new Set(urls.map((url) => url.loc));

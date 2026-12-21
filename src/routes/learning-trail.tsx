@@ -50,6 +50,50 @@ function LearningTrailPage() {
       <div className="container-page max-w-6xl py-12 md:py-16">
         <LearningTrail lessons={lessons} />
       </div>
+      <section className="border-border bg-muted/30 border-t">
+        <div className="container-page max-w-6xl py-12 md:py-16">
+          <h2 className="font-display text-2xl font-semibold tracking-tight">
+            How to use this trail
+          </h2>
+          <div className="mt-6 grid gap-8 md:grid-cols-3">
+            <div>
+              <h3 className="font-display font-semibold">One lesson at a time</h3>
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                The five lessons run in order: switch a computer on, keep your work in files, type
+                without hunting, use the internet on purpose, and send a first email. Each one takes
+                about ten minutes and builds on the one before it, so starting at the top is the
+                shortest route.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-display font-semibold">Your marks stay on this device</h3>
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                Bookmarking and marking a lesson complete happen only in this browser, with no
+                account and nothing sent to the academy. On a shared or business-centre computer,
+                clear your trail when you finish so the next person starts from their own place.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-display font-semibold">After the five</h3>
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
+                Practise the same skills in the{" "}
+                <Link to="/practice/computer-basics" className="text-primary underline">
+                  Computer Basics Lab
+                </Link>
+                , keep going through the{" "}
+                <Link to="/blog" className="text-primary underline">
+                  free Notes
+                </Link>
+                , or learn with a teacher in the{" "}
+                <Link to="/classes/computer-basics-typing" className="text-primary underline">
+                  Typing &amp; Computer Basics course
+                </Link>{" "}
+                at 24 Ebony Road.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </PageShell>
   );
 }

@@ -9,6 +9,7 @@ export const Route = createFileRoute("/products/live-in-jesus-name")({
       description:
         "Live In Jesus Name is a Christian teaching library on identity in Christ, the Holy Spirit, grace, prayer and related themes.",
       path: "/products/live-in-jesus-name",
+      noIndex: true,
     }),
   component: ProductPage,
 });

@@ -59,7 +59,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A learner sitting at a wooden desk in front of a desktop computer.",
     body: [
       p(
-        "This lesson teaches you the parts of a computer, how to switch it on, and how to type your first words. If you have never used one, that is a normal place to start. Nobody was born knowing this, and nothing in this lesson can damage the machine.",
+        "The first time somebody hands you a computer, the fear is usually the same: press the wrong thing and break it. You will not. By the end of these pages you will know the four parts by name, switch the machine on, move the pointer, and type your first words, and nobody was born knowing any of it.",
       ),
       p(
         "A computer has four parts you can see, and each one has a job. The tower, or the laptop body, stores your work and does the thinking. The monitor shows what is happening. The keyboard lets you type. The mouse lets you point. Most people who say they cannot use a computer were never shown these four parts by name.",
@@ -173,7 +173,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A computer screen showing folders named Documents, Pictures and Desktop.",
     body: [
       p(
-        "This lesson shows you where your work lives after you type it. You will learn what a file is, how to save it with a name you will still understand next year, and how to find it again. If you have ever lost work you typed, this lesson is the answer to that fear.",
+        "You typed a letter yesterday. Today it has vanished, and the panic that follows is familiar to almost everyone who works on a computer. Files and folders are simply where work lives so it can be found again: you will name a file so next year's version of you understands it, save it on purpose, and fetch it back without digging.",
       ),
       p(
         "A file is one complete piece of work: a letter, a picture, a form, a song. A folder is a container that holds files. Most people do not lose documents because computers are difficult. They lose them because nothing was ever given a name.",
@@ -292,7 +292,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "Two hands resting on the home row of a computer keyboard.",
     body: [
       p(
-        "In this lesson you will learn to type without hunting for every key. You will learn where to rest your fingers, how to fix mistakes quickly, and the shortcuts you will use every day. If your typing is slow today, that is normal, and it is also temporary.",
+        "Your fingers know where the keys are only after you have shown them, slowly, a few hundred times. Speed comes later and on its own. What you need first is a resting place for your fingers, a quick way to fix mistakes, and the shortcuts offices use every day. Slow today is normal, and temporary.",
       ),
       p(
         "Typing is a physical skill, like riding a bicycle. Reading about it does not make you faster. Your hands learn the positions by doing them slowly, and speed arrives on its own once accuracy is there.",
@@ -408,7 +408,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A laptop screen showing a web browser with the address bar visible at the top.",
     body: [
       p(
-        "Here you will learn to use the internet on purpose. You will open a browser, search for what you need, keep several pages open, and check that a site is really the one you wanted. Nothing here requires you to be technical, and nothing here can break the computer.",
+        "A browser is easy to open and surprisingly easy to wander off in: twenty tabs later, the page you wanted is gone. Staying on purpose is a learnable habit. You will open a browser, search with intent, keep a few pages open without losing your place, and check that a site is really the one you meant to visit.",
       ),
       p(
         "The internet is a very large library with no librarian and no locked door. Anyone can put a page on the shelf, including people who want your password or your money. Most of this lesson is about knowing which shelf you are standing at.",
@@ -527,7 +527,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A laptop showing an email being written, with To, Subject and a message body.",
     body: [
       p(
-        "This lesson teaches you to send an email that looks like a person wrote it on purpose. You will fill To, Subject, and the message, attach a file, and know when to use Reply instead of Reply all. If email makes you nervous, that is common, and it gets easier after the second one.",
+        "An employer's inbox is full of emails that look accidental: no subject, no name at the end, a message that stops mid-thought. Yours does not have to. You will fill To, Subject and the message properly, attach a file, and know when Reply is enough and when Reply all would embarrass you. The second email is always easier than the first.",
       ),
       p(
         "Email is a letter that arrives in seconds. WhatsApp is faster, but schools, banks, and employers still ask for email because it keeps a record. A message sent by email can be found a year later, along with the file that came with it.",
@@ -645,7 +645,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A notebook and pen beside a closed laptop on a wooden desk.",
     body: [
       p(
-        "In this lesson you will learn to make strong passwords, keep them somewhere safe, and add a second lock to the accounts that matter most. You will set one up today and build the habit over the next week. Forgetting a password is normal, and so is fixing it.",
+        "One password reused everywhere is convenient until the day it is not, and then every door it opens is open to a stranger. Build a small set you can actually keep: long, different for the important accounts, and backed by a second lock where it matters. You will set one up today, and forgetting one along the way is normal too, because fixing it is simple.",
       ),
       p(
         "A password is a key. It should be long and hard for another person to guess, and it should be different for each important account. One copied key opens every door in the house.",
@@ -770,7 +770,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A laptop on a wooden desk showing an email inbox.",
     body: [
       p(
-        "Here you will learn to recognise a dangerous link before you click it, and what to do if you already did. Most stolen accounts in Nigeria start with one message and one tap, not with a genius hacker.",
+        "Most stolen accounts in Nigeria do not begin with a genius hacker. They begin with one friendly-looking message and one tap. Before you tap anything, you can tell a dangerous link from a safe one by reading it the way a bank would, and if you have already tapped, there is a calm order of things to do next, none of it embarrassing.",
       ),
       p(
         "If you have already tapped one, this lesson tells you exactly what to do, and none of it is embarrassing. Being caught once is common, and it is how most people learn the habit.",
@@ -873,7 +873,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A small printer on a wooden desk beside a laptop and a stack of paper.",
     body: [
       p(
-        "This lesson teaches you to print the page you meant, on the paper you meant, without wasting ink or money. You will learn the settings that matter, what to check before you pay at a business centre, and how to clear a simple jam.",
+        "You paid for five pages at the business centre and needed one. It happens because printers print exactly what the settings say, not what you meant. Check the page range, the paper and the orientation before you pay, know what to look at on the print screen, and clear a simple jam without calling for help. You need no printer of your own for any of it.",
       ),
       p(
         "If you have ever paid for five pages you did not want, this lesson is for you. Nothing in it needs a printer of your own.",
@@ -972,7 +972,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A laptop screen showing a simple spreadsheet with names, items and amounts.",
     body: [
       p(
-        "In this lesson you will learn to use a spreadsheet for real work: a budget, a list of sales, or a record of school fees. You will enter numbers correctly, add a column with a formula, and spot the errors that make a total wrong.",
+        "A budget written on paper fails the moment one number changes, because every total after it is wrong too. A spreadsheet keeps the arithmetic honest while you change the inputs. You will enter numbers into the right boxes, add a column with a formula, and learn to spot the small errors that quietly make a total lie. No fast mental arithmetic required: the sheet adds, you judge.",
       ),
       p(
         "You do not need to be quick with arithmetic for this lesson. The sheet does the adding, and your job is to put the right numbers in the right boxes.",
@@ -1081,7 +1081,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A smartphone showing a chat beside a laptop with an email open.",
     body: [
       p(
-        "This lesson teaches you when to use WhatsApp and when to use email. Choosing the wrong one is why applications go unanswered, documents arrive unreadable, and important messages disappear with a lost phone.",
+        "Strictly speaking, your job application sent as a WhatsApp voice note is not an application, however nicely you spoke it. Choosing the wrong channel is why documents arrive unreadable and important messages vanish with a lost phone. The fix is a habit, not a skill: WhatsApp for quick conversation, email whenever a record must survive, be forwarded, or be found a year later.",
       ),
       p(
         "Choosing the wrong one is not a sign that you are behind. Most offices still lose documents this way, and the fix is a habit rather than a skill.",
@@ -1192,7 +1192,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A laptop showing a one-page formal letter in a word processor.",
     body: [
       p(
-        "This lesson teaches you to type a formal letter in Word or Google Docs and send it as a file that looks the same everywhere. You will set the margins, choose a readable font, write the parts an office expects, and save the result as a PDF.",
+        "A formal letter is mostly order: address, date, reference, greeting, body, sign-off, in the sequence offices have expected for decades. Follow that order in Word or Google Docs, choose margins and a font a reader can manage, and save the result as a PDF so it looks the same on every phone and printer. Nervous about typing one is normal; the sequence does most of the work.",
       ),
       p(
         "If typing a formal letter makes you nervous, that is common. The order of the parts below has not changed in decades, and following it is most of the work.",
@@ -1297,7 +1297,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A USB cable connecting a phone to a laptop on a wooden desk.",
     body: [
       p(
-        "In this lesson you will learn to move photographs off your phone and into a folder on a computer. You will use a cable, copy instead of cut, and decide what to keep so the phone does not fill up.",
+        "A phone that warns you about storage in the middle of a family occasion is a phone carrying years of photographs with nowhere backed up. Move them, in sections, to a folder on a computer, using a cable and copying rather than cutting, so the originals stay put until you decide. Nothing here can harm the phone or the computer, and the phone gets breathing room back.",
       ),
       p(
         "If you have never done this, nothing here can damage the phone or the computer. The photographs stay where they are until you delete them.",
@@ -1392,7 +1392,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A laptop screen showing a Windows restart and update message.",
     body: [
       p(
-        "This lesson shows system updates, why they matter, and how to install one without losing work. You will learn the three things to do before you start, and how to tell a real update from a fake message that wants your money.",
+        "A restart in the middle of your work feels like the machine has been taken from you, which is why update prompts so often get postponed until they force themselves. Decide in advance instead: three things to check before you start, what a genuine update asks for, and how to tell a real system message from a fake one that wants your money. Losing work to an update is avoidable, and the preparation takes minutes.",
       ),
       p(
         "If an update has ever frightened you, that is reasonable. It restarts the machine by itself, which feels like losing control of something you own.",
@@ -1487,7 +1487,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "An external drive and a USB flash drive beside a laptop on a wooden desk.",
     body: [
       p(
-        "This lesson teaches you to back up your work: what to copy, where to keep the copy, and how often. One hour a month is enough to protect years of documents, photographs, and certificates.",
+        "One power cut can erase a typed project, and retyping it from memory is the afternoon nobody budgets for. An hour a month prevents that: know what to copy, where the second copy lives, and how often to refresh it. Years of documents, photographs and certificates are worth that one hour. If you have already lost work once, you know exactly what this habit is worth.",
       ),
       p(
         "If you have lost work before, this lesson is for you. One hour a month is the whole habit, and it is easier than the afternoon you spend retyping.",
@@ -1586,7 +1586,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A laptop browser showing a simple account creation form.",
     body: [
       p(
-        "In this lesson you will learn to create a Google account on purpose, with details you will still recognise in five years. You will set a recovery phone number and email, add two-step verification, and know which services the account unlocks.",
+        "An account created in a hurry, with a recovery email you no longer open, is a locked door waiting for the wrong morning. Create one you will still recognize in five years: a recovery phone and email you actually check, two-step verification switched on, and a clear picture of which services, from Gmail to Drive, the one account unlocks. Already locked out of an old account? You are not alone, and starting clean on purpose is allowed.",
       ),
       p(
         "If you already have an account you cannot get into, you are not alone. This lesson builds one you can still open in five years.",
@@ -1682,7 +1682,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A small home Wi-Fi router on a wooden shelf, a laptop in the background.",
     body: [
       p(
-        "This lesson shows home Wi-Fi in plain words. You will learn how the router works, how to join a network, how to keep neighbours off your connection, and what to check when the page will not load.",
+        "The page will not load, the router light is blinking, and nobody in the house knows which button is safe to touch. Home Wi-Fi stops being a mystery once you can picture what the router does: it turns one connection into a small network you can join, guard from neighbours, and check in a sensible order when it stalls. Most of that order takes a minute and needs no technician.",
       ),
       p(
         "If the internet has ever stopped for no reason you could see, this lesson gives you the order to check. Most of it takes a minute and needs no technician.",
@@ -1778,7 +1778,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A laptop Start menu showing Shut down, Sleep and Restart.",
     body: [
       p(
-        "This lesson teaches you the difference between sleep, shut down, and restart. You will know which one to use at the end of the day, how to store a laptop safely, and what to do when the screen freezes.",
+        "Holding the power button feels decisive and occasionally saves the day, but used carelessly it can interrupt work mid-sentence. Sleep, shut down and restart are three different endings to a working day, and each suits a different one. You will know which to pick, how to store a laptop safely overnight, and what gentler order to try when the screen freezes before reaching for that button.",
       ),
       p(
         "If you have ever held the power button because nothing else worked, you are not alone. This lesson gives you the gentler order to try first.",
@@ -1877,7 +1877,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A laptop browser showing a simple web form with name, phone and email fields.",
     body: [
       p(
-        "In this lesson you will learn to fill a website form correctly the first time. You will move through the boxes with the keyboard, fix errors without starting again, and submit once, which matters most when the form involves money.",
+        "Twenty boxes filled, one error highlighted, and the form resets to blank: there is no better way to learn dread on a website. Preparation beats speed. You will move through the boxes with the keyboard, read the error without starting again, and submit once, which matters most on forms that involve money, applications and deadlines.",
       ),
       p(
         "If a form has ever timed out after you filled twenty boxes, this lesson is for you. The fix is preparation, not speed.",
@@ -1983,7 +1983,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "Over-the-shoulder view of a laptop on a video call, earphones beside it.",
     body: [
       p(
-        "Here you will learn to join a video call, check your microphone and camera before it starts, and fix the problems that stop people getting in. You will also learn the habits that make a call easier for everybody on it.",
+        "'Can you hear me?' asked into a muted microphone, while thirty faces watch, is the entire fear of a first video call in five words. Almost all of it is preventable: join early, check camera and microphone before the call starts, fix the usual blockers, and pick up the small habits that make the hour easier for everyone on it. Sound, not confidence, is usually the problem, and sound is fixable.",
       ),
       p(
         "If video calls make you nervous, you are not alone. Most of what goes wrong is sound rather than confidence, and both are fixable.",
@@ -2083,7 +2083,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A laptop on a wooden desk with many windows open.",
     body: [
       p(
-        "This lesson teaches you to find out why a computer has become slow. You will check the three usual causes in order, fix the ones that are free, and know when the machine needs a real repair rather than another cleaner program.",
+        "A computer does not slow down out of spite; it slows down for ordinary reasons, most of them free to fix. Work through the usual causes in order, apply the fixes that cost nothing, and learn the signs that say this machine needs a real repair rather than yet another cleaner program downloaded in hope.",
       ),
       p(
         "If your computer has become slow, the cause is usually one of four things, and three of them cost nothing to fix.",
@@ -2188,7 +2188,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A laptop screen showing a simple software installer with a Next button.",
     body: [
       p(
-        "In this lesson you will learn to install a program deliberately: where to get it, which buttons to read, and how to refuse the extras that arrive with it. By the end you will be able to install what you need without filling the machine with things you did not ask for.",
+        "Install one program and find three new ones tomorrow morning, none asked for: that is what happens when every button gets clicked in the order it appears. Install deliberately instead. Start from the right source, read each screen before agreeing, and refuse the extras that arrive attached. By the end, the machine contains what you chose, and only that.",
       ),
       p(
         "If you have installed one program and found three the next day, this lesson shows you where the extra two came from.",
@@ -2294,7 +2294,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A Windows Settings list of installed apps on a laptop screen.",
     body: [
       p(
-        "Here you will learn to remove programs you did not ask for, without removing the ones the computer needs. You will learn where the list of installed programs lives, what is safe to uninstall, and how to clear the icons that remain after the program is gone.",
+        "A laptop from a shop often arrives carrying programs its owner never chose, slowing the machine and cluttering the menu. Removing them takes about a minute each, once you know where the list of installed programs lives, what is safe to remove, and how to clear the icons left behind. The programs the computer actually needs stay untouched.",
       ),
       p(
         "If a laptop arrived with programs you never chose, you are not alone. Most of them take a minute each to remove.",
@@ -2396,7 +2396,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A document on a laptop showing the naira symbol and accented letters.",
     body: [
       p(
-        "This lesson teaches you to type the naira sign (₦), accented letters, and characters from another language. You will use the shortcut that works on your laptop or phone, plus a simple fallback that never fails.",
+        "Writing 'N1,500' because the naira sign refuses to appear looks small in a chat and unprofessional on an invoice. The ₦ sign is one shortcut away on most laptops and phones, accented letters behind it are not much further, and there is a simple fallback method that never fails when a keyboard will not cooperate. Fixing this takes about a minute, once.",
       ),
       table(
         ["Device / App", "Exact Shortcut or Action", "Best For"],
@@ -2523,7 +2523,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A Recycle Bin window on a laptop showing a few deleted files.",
     body: [
       p(
-        "In this lesson you will learn to recover a file you deleted by accident. You will learn where deleted files go, how to restore one, and the difference between a deletion you can undo and one you cannot.",
+        "Delete the wrong file and your chest tightens before your eye has finished reading the dialog. Stop before you retype a single word. Deleted files go to a waiting room, not a furnace: you will find that room, restore what you need in under a minute, and learn which deletions can be undone and which are final.",
       ),
       p(
         "If you have just deleted something and your chest feels tight, stop before you retype a single word. Most deletions can be undone in under a minute.",
@@ -2619,7 +2619,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A learner at a laptop with a helper pointing at the screen, not typing.",
     body: [
       p(
-        "Here you will learn to ask for help in a way that keeps your account and your money safe. You will learn what a helper actually needs, what they must never have, and how to allow remote help without handing over control for longer than necessary.",
+        "'Just give me the password, I will fix it' is a sentence nobody helping you needs to hear themselves say. A good helper needs a description of the problem, access to the machine while you watch, and very little else. You will learn what to share, what must never change hands, and how to accept remote help without surrendering control for longer than necessary. Refusing politely is a skill, and you will have the words.",
       ),
       p(
         "If somebody has ever told you to just hand over the password, this lesson gives you the words to refuse without offence.",
@@ -2714,7 +2714,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "Selected text highlighted in a document on a laptop screen.",
     body: [
       p(
-        "This lesson teaches you to move text and files between programs without retyping them. You will select, copy, switch windows, and paste, and you will know when to use Cut instead. If you have ever given up and retyped an address, this fixes that for good.",
+        "Retyping an address because it would not move between programs is a small defeat repeated daily. Text and files move through a temporary holding place called the clipboard: select, copy, switch windows, paste, and know when Cut is the right tool instead. The original stays where it was when you copy, which is exactly what saves you most often.",
       ),
       p(
         "The computer keeps one item in a temporary place called the clipboard. Copy puts a piece of work there. Paste takes it out and places it where you are working. The original stays where it was, which is why copying is the safer habit.",
@@ -2823,7 +2823,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A finger near the Print Screen key on a laptop keyboard.",
     body: [
       p(
-        "In this lesson you will learn to capture what is on the screen and save it as a file you can send. You will take a full screenshot, a cropped one, and an error message a support person can actually read. You will also learn what not to capture.",
+        "Somebody at support asks what the error says, and describing a screen from memory gets you nowhere. A screenshot is a photograph the computer takes of itself: take a full one, crop to the message that matters, and send a picture a support person can actually read. You will also learn what never belongs in a screenshot, because screens carry more than the message.",
       ),
       p(
         "A screenshot is a photograph taken by the computer itself. It is the fastest way to show a problem, keep proof of a payment, or explain a screen to somebody who is not in the room.",
@@ -2942,7 +2942,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A File Explorer window showing a zip folder beside ordinary folders.",
     body: [
       p(
-        "Here you will learn to pack a folder into one file, send it by email, and open a zip that somebody sends you. You will learn the size limits, what to do when a zip is refused, and when a zip should make you suspicious. Nothing here can damage the files inside.",
+        "Twenty photographs attached one by one will bounce off an email limit that one packed folder sails through. A zip is a suitcase for files: names and folders preserved inside, one item travelling outside. You will pack a folder, send it, open a zip somebody sends you, and recognize the zip that should make you suspicious. Nothing inside can be damaged by packing it.",
       ),
       p(
         "A zip is a suitcase. The files inside keep their names and their folders, but they travel as one item. Email limits are counted per item, so one suitcase passes where twenty loose files would be refused.",
@@ -3042,7 +3042,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A phone and a laptop on a wooden desk, sharing a file over Bluetooth.",
     body: [
       p(
-        "This lesson teaches you to send a file between a computer and a phone using Bluetooth, with no cable and no data. You will pair the two devices, send the file, and accept it on the other side. You will also learn when Bluetooth is the wrong tool.",
+        "No cable in the house, no data bundle to spare, and the file is on the computer while the person who needs it is holding a phone. Bluetooth closes that gap with a short radio link between nearby devices: pair the two, send, and accept on the other side. You will also learn the cases where Bluetooth is simply the wrong tool.",
       ),
       p(
         "Bluetooth is a short radio link between two devices that are close together. It works without a network, which makes it useful when there is no data and no cable in the house.",
@@ -3144,7 +3144,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A laptop screen showing a PDF of a one-page letter.",
     body: [
       p(
-        "This lesson explains the PDF, how to make one, and when to send one instead of a Word file. You will convert a document, open one safely, fill a form inside it, and know the case where a PDF is the wrong choice.",
+        "A Word document that looks perfect on your laptop can arrive at an office with its margins wandered off and its fonts replaced. A PDF freezes the page: every margin, font and line break fixed, identical on a phone, a printer, or a ten-year-old laptop. You will convert a document, open one safely, fill a form inside it, and learn the one case where a PDF is the wrong choice.",
       ),
       p(
         "A PDF is a photograph of a page that still contains real text. Every margin, font, and line break is fixed, so the page looks the same on a phone, a printer, and a ten-year-old laptop. That is why schools, banks, and employers ask for one.",
@@ -3473,7 +3473,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "File Explorer search box with results listed below.",
     body: [
       p(
-        "In this lesson you will learn to find a file you have lost. You will search by half a name, by the day you remember, and by what is inside the document. You will also learn why a search sometimes finds nothing, and what to do next.",
+        "The file was definitely saved. You saw it yesterday. Now it is nowhere, and retyping it is the expensive option. Search can find a file by half its name, by the day you remember, and even by words inside it, if you know where to look first and why a search sometimes honestly finds nothing. A file that was never saved, though, is not hiding anywhere.",
       ),
       p(
         "Search looks at file names and, on most machines, at the words inside files. It is fast, but it can only find what exists. A file that was never saved is not hiding, and no search will produce it.",
@@ -4205,7 +4205,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A young man looking at a silent laptop, earphones beside it.",
     body: [
       p(
-        "This lesson is a checklist for a computer with no sound. You will work from the simplest cause to the last one, and know what each result means. By the end you will either have sound back or know exactly which part failed.",
+        "The video is playing and the computer is silent, and the temptation is to keep raising a slider that is not the problem. Work the checklist in order instead, from the simplest cause to the least likely: muted somewhere, playing to the wrong device, a loose connection, a missing driver. Each result tells you something, and by the end you will have sound back or know exactly which part failed.",
       ),
       p(
         "Sound fails in order of likelihood: muted somewhere, playing to the wrong device, a loose plug, or a missing driver. Working in that order saves an hour of guessing.",
@@ -6888,7 +6888,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A word-processor letter on a laptop with an undo control nearby.",
     body: [
       p(
-        "In this lesson you will learn to undo a mistake and redo it if you change your mind. You will learn the two shortcuts, how far back they reach, and the mistakes they cannot fix. If you have ever deleted a paragraph by accident, this is the key that brings it back.",
+        "You deleted the paragraph you needed and kept the one you meant to cut. Undo is the key that walks your recent actions backwards, and Redo walks forwards again when you change your mind. You will learn both shortcuts, how far back the memory reaches, and the mistakes they cannot fix, including the moment to stop undoing and reach for the Recycle Bin instead.",
       ),
       p(
         "Most programs keep a list of your recent actions. Undo walks backwards through that list. Redo walks forwards again. The list only covers actions inside the program, and it only lasts while the program stays open.",
@@ -7301,7 +7301,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "An email with a short name-and-phone signature at the bottom.",
     body: [
       p(
-        "Here you will learn to set an email signature that ends every message properly. You will write four lines that tell a stranger who you are and how to reach you, and you will set it once so it appears automatically. Short signatures get replies; long ones get ignored.",
+        "A stranger reading your email should learn your name, your role, and one way to reach you without scrolling through your old messages hunting for a phone number. Four lines at the bottom do that job. Write them once, set them in Gmail or Outlook so every message ends properly on its own, and keep the signature short: short signatures get replies, long ones get ignored.",
       ),
       p(
         "A signature is the block of text at the bottom of your mail: your name, your role, and one way to reach you. It exists so that the reader does not have to search through old messages for your number.",
@@ -7717,7 +7717,7 @@ const NOTES_SERIES: BlogPost[] = [
     coverAlt: "A file icon being dragged toward a folder on a laptop screen.",
     body: [
       p(
-        "This lesson teaches you to move files with the mouse without losing them. You will learn when a drag copies and when it moves, how to be sure before you let go, and how to undo a drag that landed in the wrong folder.",
+        "A file dragged to the wrong folder teaches the same lesson every time: the dangerous moment is letting go. What a drag does depends on where it started, moving within one drive and copying between drives, and both outcomes are undoable if you notice quickly. You will learn to check the destination before releasing the mouse, and to put a file back without drama when it lands wrong.",
       ),
       p(
         "Dragging a file takes it from one place and puts it in another. Whether it moves or copies depends on where it came from: within one drive it moves, and between two drives it copies.",
@@ -19452,7 +19452,7 @@ const NOTES_SERIES: BlogPost[] = [
       "A hand holding a phone showing a simple coloured bar chart of data usage with soft screen glow.",
     body: [
       p(
-        "This lesson shows what a megabyte is and where your data goes. You will learn the difference between bits and bytes, how much a video or a song uses, and how to plan a bundle that lasts the month.",
+        "Your bundle says 5 GB and the video still buffers: somewhere between the advertisement and the download, gigabytes, megabytes and megabits stopped meaning the same thing. Untangle them once. A megabyte is a million bytes of actual stuff, a megabit is one eighth of that, and speeds are sold in the smaller unit while bundles are sold in the larger. With that settled, you can plan a month of data that actually lasts.",
       ),
       p(
         "A byte is a small unit of data, and a megabyte is a million of them. Providers sell bundles in megabytes or gigabytes, and they advertise speeds in megabits, which is one eighth of a megabyte.",

@@ -44,7 +44,7 @@ test("every current short course has a tailored, private course workbench", () =
   }
 });
 
-test("manual and workbench routes are generated, guarded, styled, and discoverable", () => {
+test("manual and workbench routes are generated, guarded, styled, and de-indexed", () => {
   const routeManifest = readFileSync(join(repoRoot, "src/lib/next-compat/routes.gen.ts"), "utf8");
   const routeEntries = routeManifest.split(String.fromCharCode(10));
   const manualsRoute = routeEntries.find((line) =>
@@ -56,7 +56,10 @@ test("manual and workbench routes are generated, guarded, styled, and discoverab
   assert.ok(manualsRoute?.includes('path: "/manuals/$courseSlug"'));
   assert.ok(manualsRoute?.includes("noIndex: true"));
   assert.ok(workbenchRoute?.includes('path: "/tools/courses/$courseSlug"'));
-  assert.ok(workbenchRoute?.includes("noIndex: false"));
+  // Workbenches restate /classes/* courses as worksheet forms. Since
+  // 2026-12-21 they are noindex and out of the sitemap (the course URL is
+  // the indexed one) — see docs/adsense-cea-vs-grandtokyu-2026-12-21.md.
+  assert.ok(workbenchRoute?.includes("noIndex: true"));
 
   for (const generatedRoute of [
     "src/app/(generated)/manuals/[courseSlug]/page.tsx",
@@ -70,8 +73,12 @@ test("manual and workbench routes are generated, guarded, styled, and discoverab
   const sitemap = readFileSync(join(repoRoot, "public/sitemap.xml"), "utf8");
   for (const toolkit of COURSE_TOOLKITS) {
     assert.ok(
-      sitemap.includes(`https://www.cea.ng/tools/courses/${toolkit.courseSlug}<`),
-      `${toolkit.courseSlug} is missing from the sitemap`,
+      !sitemap.includes(`https://www.cea.ng/tools/courses/${toolkit.courseSlug}<`),
+      `${toolkit.courseSlug} workbench must stay out of the sitemap (duplicate of /classes/${toolkit.courseSlug})`,
+    );
+    assert.ok(
+      sitemap.includes(`https://www.cea.ng/classes/${toolkit.courseSlug}<`),
+      `${toolkit.courseSlug} course page is missing from the sitemap`,
     );
   }
 
