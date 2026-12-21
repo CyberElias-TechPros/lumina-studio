@@ -27,7 +27,7 @@ const value = (name, fallback) => {
   return index === -1 ? fallback : argv[index + 1];
 };
 
-const { blogPosts } = await import(join(root, "src/data/blog.ts"));
+const { blogPosts } = await import(new URL("../src/data/blog.ts", import.meta.url).href);
 
 /* ---------- text helpers ---------- */
 
