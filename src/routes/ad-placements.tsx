@@ -9,7 +9,7 @@ import { NGADVERTS } from "@/lib/ads/ngadverts";
 /**
  * Ad placement reference — a factual, non-indexed page for the site owner.
  *
- * While a site is under AdSense and Ezoic review, nothing serves, so there is no
+ * While a site is under AdSense review, nothing serves, so there is no
  * way to confirm from the outside that placements exist. This page answers that
  * question from the source of truth (`slots.ts`) rather than from memory, and
  * links to a live preview of each one.
@@ -43,7 +43,7 @@ function AdPlacements() {
       <PageHero
         eyebrow="Operations · not indexed"
         title="Where advertising actually appears"
-        description="This site is in review with AdSense and Ezoic, so no ads serve yet. This page shows exactly where they will appear, generated from the same file that controls placement — so it cannot go stale."
+        description="This site is in review with AdSense, so no ads serve yet. This page shows exactly where they will appear, generated from the same file that controls placement — so it cannot go stale."
         meta={["4 declared", "1 per page", "Never on payment pages"]}
       />
 

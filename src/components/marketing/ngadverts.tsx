@@ -34,7 +34,7 @@ type UnitState = "waiting" | "loading" | "filled" | "empty" | "preview";
  *
  * ## The problem this solves
  *
- * While a site is under AdSense and Ezoic review, ads legitimately do not
+ * While a site is under ad-network review, ads legitimately do not
  * serve: the network has not approved the site yet. So the owner opens their
  * own site, sees nothing, and cannot tell whether placements exist at all. The
  * same thing happens after approval on a device with an ad blocker, or with

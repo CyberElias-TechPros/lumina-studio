@@ -294,7 +294,8 @@ including every surface that must stay clean. Neither needs a browser.
 | Option | Threshold / reality | Fit for CEA |
 |---|---|---|
 | Google's consent-message-only monetisation | None | Not revenue |
-| Ezoic / Monumetric | ~10k sessions/month, integrations change the page | Possible later; adds weight and risk to CWV |
+| HB Agency (header bidding, already in use) | No approval threshold; adds a Prebid script to the head | In use alongside AdSense; the Prebid wrapper is disclosed and consent-gated by the CMP |
+| Ezoic / Monumetric | ~10k sessions/month, integrations change the page | Removed December 2026 — replaced by HB Agency; do not reintroduce |
 | Mediavine / Raptive | 50k sessions–100k pageviews | Not realistic short-term |
 | **Local sponsorship** (internet café, computer shop, stationery, data reseller) | Direct deal | **Best fit**: one labelled sponsor block per section, disclosed, no tracking, no policy risk. Rate card by month, not by impression |
 | **Affiliate recommendations** for tools students actually need (hosting/domain, antivirus, laptops) | Disclosure required | Good fit if genuinely used in class and honestly compared |
