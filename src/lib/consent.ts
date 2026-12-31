@@ -184,3 +184,22 @@ export function onConsentChange(handler: (state: ConsentState) => void): () => v
   window.addEventListener(CONSENT_CHANGED_EVENT, listener);
   return () => window.removeEventListener(CONSENT_CHANGED_EVENT, listener);
 }
+
+/**
+ * The IAB Transparency & Consent Framework API exposed by the CMP
+ * (Gatekeeper). `cookie-consent.tsx` calls it to ask whether the CMP is
+ * already handling the visitor, so the banner can stay out of the way instead
+ * of competing with it.
+ *
+ * This global used to live in the Ezoic integration module; it is the CMP's
+ * API, not Ezoic's, so it belongs with the consent code that uses it.
+ */
+declare global {
+  interface Window {
+    __tcfapi?: (
+      command: string,
+      version: number,
+      callback: (tcData: { gdprApplies?: boolean }, success: boolean) => void,
+    ) => void;
+  }
+}

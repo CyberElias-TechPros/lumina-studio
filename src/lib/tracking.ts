@@ -18,6 +18,12 @@
  * `PROCESSORS` below, which is what `src/routes/privacy.tsx` reads to generate
  * the processor table. The two can no longer drift apart, which is how the old
  * AdSense loader ended up running un-declared.
+ *
+ * The exception is an ad tag that is part of the CMP chain: AdSense and the HB
+ * Agency Prebid wrapper load from `<head>` (below the Gatekeeper CMP) because
+ * they read the TCF string the CMP writes. They are declared in `PROCESSORS`
+ * with `loader: "app/layout.tsx (head)"` so the policy still names every
+ * vendor that receives data.
  */
 
 import { readConsent } from "@/lib/consent";
@@ -193,8 +199,8 @@ export function loadGA4(measurementId: string): void {
  * Three places must agree or AdSense silently refuses to serve: this constant,
  * `public/ads.txt`, and the meta tag emitted by `src/app/layout.tsx`.
  * `scripts/check-tracking-consent.mjs` fails the build if they drift, and
- * `scripts/test/ezoic-integration.test.mjs` asserts the tag survives into every
- * prerendered page.
+ * `scripts/test/ad-head.test.mjs` asserts the tag survives into every prerendered
+ * page.
  *
  * History, so nobody "restores" an old id by accident: `ca-pub-9124992249317290`
  * was replaced by `ca-pub-1270179436380403` in PR #54, and that in turn by the
@@ -285,13 +291,13 @@ export const PROCESSORS: Processor[] = [
     loader: "lib/tracking.ts · loadAdSense",
   },
   {
-    name: "Ezoic",
+    name: "HB Agency",
     purpose:
-      "Ad serving, ad mediation and traffic analytics, plus the Gatekeeper consent platform described below. Loaded from `<head>` so placements can be requested as pages render.",
+      "Header bidding (Prebid.js): offers each impression to several demand partners at once and passes the winning bid to the ad server. Loaded from `<head>` so the auction can start with the page.",
     category: "advertising",
-    data: "Ezoic Inc., United States. Cookies and the TCF consent string.",
-    policyUrl: "https://www.ezoic.com/privacy-policy/",
-    loader: "app/layout.tsx (head) · components/ezoic/ezoic-ads.tsx",
+    data: "ICardoo Digital Marketing S.r.l., Italy. Cookies and the TCF consent string; IAB TCF vendor 1431.",
+    policyUrl: "https://www.hbagency.ai/privacy",
+    loader: "app/layout.tsx (head)",
   },
   {
     name: "Gatekeeper Consent (Ezoic CMP)",

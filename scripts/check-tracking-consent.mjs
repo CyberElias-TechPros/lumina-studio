@@ -96,7 +96,7 @@ if (!registerBlock) {
     "Microsoft Clarity",
     "Google AdSense",
     "ngadverts",
-    "Ezoic",
+    "HB Agency",
     "Gatekeeper",
   ];
   for (const vendor of REQUIRED_VENDORS) {
@@ -183,7 +183,6 @@ const allowedInjectors = new Set([
   "src/lib/tracking.ts",
   "src/lib/ads/ngadverts.ts",
   "src/app/layout.tsx",
-  "src/components/ezoic/ezoic-ads.tsx",
 ]);
 
 /*
@@ -219,13 +218,14 @@ if (cmpIndex < 0) {
   );
 }
 
-// AdSense is rendered via the ADSENSE_SCRIPT_SRC constant, so match the JSX
-// expression as well as the literal host.
+// AdSense is rendered via the ADSENSE_SCRIPT_SRC constant and the HB Agency
+// Prebid wrapper via HB_AGENCY_PREBID_SRC, so match the JSX expressions as well
+// as the literal hosts.
 for (const [needle, label] of [
   ["ADSENSE_SCRIPT_SRC", "AdSense"],
   ["pagead2.googlesyndication.com", "AdSense"],
-  ["ezojs.com/ezoic", "Ezoic sa.min.js"],
-  ["ezoicanalytics.com", "Ezoic Analytics"],
+  ["HB_AGENCY_PREBID_SRC", "HB Agency Prebid"],
+  ["d3u598arehftfk.cloudfront.net", "HB Agency Prebid"],
 ]) {
   const at = headBlock.indexOf(needle);
   if (at >= 0 && cmpIndex >= 0 && at < cmpIndex) {
@@ -233,6 +233,12 @@ for (const [needle, label] of [
       `${label} appears before the CMP in layout.tsx — an ad request with no consent signal`,
     );
   }
+}
+
+// The Prebid wrapper is part of the CMP chain: it must be present in the head
+// on every page, and it must sit below the CMP.
+if (!headBlock.includes("HB_AGENCY_PREBID_SRC")) {
+  failures.push("layout.tsx does not load the HB Agency Prebid wrapper in the head");
 }
 
 for (const banned of ["googletagmanager.com", "clarity.ms"]) {

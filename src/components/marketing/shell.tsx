@@ -5,11 +5,6 @@ import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 import { ThemeSync } from "./theme-sync";
 import { ScrollExperience } from "./scroll-experience";
-import {
-  EzoicBottomOfPageAd,
-  EzoicTopOfPageAd,
-  EzoicUnderTitleAd,
-} from "@/components/ezoic/ezoic-ads";
 import { ChatWidget } from "@/components/assistant/chat-widget";
 import { cn } from "@/lib/utils";
 
@@ -32,9 +27,7 @@ export function PageShell({
       </a>
       <SiteHeader />
       <main id="main-content" className="flex-1">
-        <EzoicTopOfPageAd />
         {children}
-        <EzoicBottomOfPageAd />
       </main>
       <SiteFooter />
       {/* Public assistant: answers fee/schedule/enrolment questions on every
@@ -173,7 +166,6 @@ export function PageHero({
           {children}
         </div>
       </section>
-      <EzoicUnderTitleAd />
     </>
   );
 }

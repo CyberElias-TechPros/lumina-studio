@@ -32,11 +32,6 @@ import { getPageHead } from "@/lib/seo";
 import { TUITION_POLICY } from "@/data/academy/tuition-policy";
 import { CourseIntake } from "@/components/enrollment/course-intake";
 import { CourseEndAd } from "@/components/marketing/ad-slots";
-import {
-  EzoicMidContentAd,
-  EzoicUnderFirstParagraphAd,
-  EzoicUnderTitleAd,
-} from "@/components/ezoic/ezoic-ads";
 import { SITE_URL } from "@/lib/site-url";
 
 export const Route = createFileRoute("/classes/$courseSlug/")({
@@ -223,7 +218,6 @@ function CoursePage() {
           </div>
         </header>
 
-        <EzoicUnderTitleAd />
 
         {/* About + sidebar */}
         <section className="border-foreground/10 border-b">
@@ -378,7 +372,6 @@ function CoursePage() {
           </div>
         </section>
 
-        <EzoicUnderFirstParagraphAd />
 
         {/* Week outline + sessions */}
         <section className="border-foreground/10 bg-foreground/[0.02] border-b">
@@ -544,7 +537,6 @@ function CoursePage() {
         </section>
       </article>
 
-      <EzoicMidContentAd />
 
       <CTASection
         title={course.rotating ? `Ask about ${course.title}` : `Apply for ${course.title}`}

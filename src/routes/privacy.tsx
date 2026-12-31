@@ -163,7 +163,7 @@ function PrivacyPage() {
                 A transactional email provider to send enquiry receipts, replies and review notices
               </li>
               <li>
-                Google, Ezoic and advertising partners, when advertising, consent management or
+                Google, HB Agency and advertising partners, when advertising, consent management or
                 analytics run on a page
               </li>
               <li>A parent or sponsor, if you named them on an application</li>
@@ -259,16 +259,16 @@ function PrivacyPage() {
           <Reveal delay={0.25}>
             <UtilitySectionHeading index="06">Advertising</UtilitySectionHeading>
             <p className="text-muted-foreground mt-4 leading-relaxed">
-              This site uses <strong>Ezoic</strong> (including the Gatekeeper Consent management
-              platform and Ezoic Analytics), <strong>Google AdSense</strong> (publisher{" "}
-              <code>ca-pub-9117572925263537</code>) and <strong>ngadverts</strong> (zone 13225), a
-              Nigerian ad network. Where GDPR applies, <strong>Gatekeeper</strong> is the consent
-              platform that records your choices and passes them to each vendor through the IAB
-              Transparency and Consent Framework; Google and Ezoic&rsquo;s demand partners may then
-              use cookies, including the DoubleClick cookie, to serve ads based on your visit here
-              and on other sites. Outside those regions, the site&rsquo;s own banner records the
-              same two choices (advertising and analytics) and no network is contacted unless you
-              allow advertising.{" "}
+              This site serves advertising through <strong>HB Agency</strong> (header bidding,
+              operated by ICardoo Digital Marketing S.r.l.), <strong>Google AdSense</strong>{" "}
+              (publisher <code>ca-pub-9117572925263537</code>) and <strong>ngadverts</strong>{" "}
+              (zone 13225), a Nigerian ad network. Where GDPR applies,{" "}
+              <strong>Gatekeeper</strong> is the consent platform that records your choices and
+              passes them to each vendor through the IAB Transparency and Consent Framework; the
+              advertising vendors may then use cookies, including the DoubleClick cookie, to serve
+              ads based on your visit here and on other sites. Outside those regions, the
+              site&rsquo;s own banner records the same two choices (advertising and analytics) and no
+              network is contacted unless you allow advertising.{" "}
             </p>
             <p className="text-muted-foreground mt-4 leading-relaxed">
               Ad placements do not appear inside sign-in screens, private learner or staff
@@ -300,17 +300,16 @@ function PrivacyPage() {
               >
                 policies.google.com/technologies/partner-sites
               </a>
-              . Ezoic’s privacy disclosures for this domain are available at{" "}
+              . HB Agency’s privacy disclosures are available at{" "}
               <a
-                href="https://g.ezoic.net/privacy/cea.ng"
+                href="https://www.hbagency.ai/privacy"
                 className="text-primary underline"
                 rel="noopener noreferrer"
               >
-                g.ezoic.net/privacy/cea.ng
+                www.hbagency.ai/privacy
               </a>
               .
             </p>
-            <span id="ezoic-privacy-policy-embed" />
             <p className="text-muted-foreground mt-4 leading-relaxed">
               We do not click our own ads or ask visitors to click ads.
             </p>

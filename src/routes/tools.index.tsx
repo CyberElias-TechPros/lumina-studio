@@ -23,7 +23,6 @@ import {
   Calculator,
 } from "lucide-react";
 import { CTASection, PageShell } from "@/components/marketing/shell";
-import { EzoicUnderTitleAd } from "@/components/ezoic/ezoic-ads";
 import { CEA_BUILT_IN_LABS, type BuiltInLabEntry } from "@/data/cea-lab-registry";
 import { COURSE_TOOLKITS } from "@/data/course-toolkits";
 import { courseFamilyTheme, toolTrackTheme } from "@/lib/course-families";
@@ -171,7 +170,6 @@ function ToolsPage() {
         </div>
       </section>
 
-      <EzoicUnderTitleAd />
 
       {/* Graphite Workbench Tool Grid */}
       <section className="bg-brand-panel-raised py-14 text-brand-panel-foreground md:py-20">

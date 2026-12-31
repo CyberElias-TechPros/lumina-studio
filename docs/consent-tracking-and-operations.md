@@ -1,10 +1,12 @@
 # Consent, tracking and operations — November 2026
 
-> **Updated after merging `main`.** PR #54 landed an Ezoic + Gatekeeper CMP
-> stack and a new AdSense publisher id while this branch was open. The
-> architecture described in §2 now sits *alongside* a certified TCF platform
-> rather than replacing it — see §2a. The single most important change: the
-> fallback banner defers to `__tcfapi` and never competes with the CMP.
+> **Updated after merging `main` and after the Ezoic removal.** PR #54 landed an
+> Ezoic + Gatekeeper CMP stack and a new AdSense publisher id while this branch
+> was open. The architecture described in §2 now sits *alongside* a certified
+> TCF platform rather than replacing it — see §2a. The single most important
+> change: the fallback banner defers to `__tcfapi` and never competes with the
+> CMP. In December 2026 the Ezoic ad mediation was removed (replaced by HB
+> Agency header bidding); Gatekeeper, the CMP itself, is kept.
 
 What changed after adding Microsoft Clarity and confirming the ngadverts placement,
 and an audit of what else was missing for the site to work properly for everybody.
@@ -72,18 +74,18 @@ also required the flag, so the outcome was the same.
 
 ---
 
-## 2a. How this reconciles with Ezoic and Gatekeeper (merged from `main`)
+## 2a. How this reconciles with the ad vendors and Gatekeeper (merged from `main`)
 
 `main` added three things this branch had to absorb:
 
 | Added on `main` | What it is | How this branch treats it |
 |---|---|---|
 | Gatekeeper (`cmp.gatekeeperconsent.com`) | A **certified IAB TCF** consent platform | Kept in `<head>`, loading unconditionally. A CMP must load before consent is known or it can never ask. |
-| Ezoic (`sa.min.js`, `ezoicanalytics.com`) | Ad mediation + analytics | Kept; it reads the TCF string Gatekeeper writes. |
+| Ezoic (`sa.min.js`, `ezoicanalytics.com`) | Ad mediation + analytics | **Removed** in December 2026; replaced by HB Agency header bidding. |
 | AdSense publisher `ca-pub-9117572925263537` | Current id; earlier values were `ca-pub-9124992249317290` then `ca-pub-1270179436380403` | Adopted everywhere: `tracking.ts`, `ads.txt`, meta tag. `check-tracking-consent` enforces the three agree. |
 
-**Ezoic's CMP is now the primary consent UI.** Running a second independent
-banner asking the same question would be both a legal and a practical defect: a
+Gatekeeper is now the sole consent UI. Running a second independent banner
+asking the same question would be both a legal and a practical defect: a
 visitor could accept in one and refuse in the other, and the TCF string ad
 vendors actually read would disagree with the record our loaders read.
 
@@ -103,13 +105,19 @@ happen is an ad request **before** the CMP in document order, because that
 request has no consent signal behind it. So the head order is:
 
 ```
-Gatekeeper → Gatekeeper → Ezoic sa.min.js → ezstandalone init → Ezoic Analytics → AdSense
+Gatekeeper → Gatekeeper → HB Agency Prebid → AdSense
 ```
 
 `check-tracking-consent.mjs` enforces this by position, and
-`scripts/test/ezoic-integration.test.mjs` asserts it across every prerendered
-page. Analytics with no consent string to read (GA4, Clarity) is banned from the
+`scripts/test/ad-head.test.mjs` asserts it across every prerendered page.
+Analytics with no consent string to read (GA4, Clarity) is banned from the
 static head entirely and must go through `lib/tracking.ts`.
+
+The HB Agency Prebid wrapper (`https://d3u598arehftfk.cloudfront.net/prebid_hb_40928_46291.js`,
+async) is the site's header-bidding tag. It is an opaque vendor bundle — its
+bidder list and any server-side updates are outside this repository's control —
+and it is disclosed on `/privacy` through the `PROCESSORS` register as HB Agency
+(operated by ICardoo Digital Marketing S.r.l.).
 
 ### What was still broken after the merge, and is fixed here
 

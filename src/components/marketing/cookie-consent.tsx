@@ -158,7 +158,7 @@ export function CookieConsent() {
                     <CategoryRow
                       icon={<Megaphone className="size-4" />}
                       title="Advertising"
-                      description="Ezoic, Google AdSense and ngadverts, coordinated by the Gatekeeper consent platform where GDPR applies. Declining means you may still see non-personalised ads with no tracking cookies."
+                      description="Google AdSense and ngadverts, coordinated by the Gatekeeper consent platform where GDPR applies. Declining means you may still see non-personalised ads with no tracking cookies."
                       checked={ads}
                       onChange={setAds}
                     />
